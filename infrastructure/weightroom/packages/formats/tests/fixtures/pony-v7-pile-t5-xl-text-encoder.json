@@ -1,0 +1,168 @@
+{
+ "sourcePath": "text_encoders/ponyv7/model.fp16.safetensors",
+ "format": "safetensors",
+ "hub": "purplesmartai/pony-v7-base@af688af595b3ed4d482e2997a0804250a06a9e8f:text_encoder/model.fp16.safetensors",
+ "metadata": {
+  "format": "pt"
+ },
+ "tensorCountReal": 242,
+ "tensors": [
+  {
+   "name": "encoder.block.0.layer.1.DenseReluDense.wo.weight",
+   "dtype": "F32",
+   "shape": [
+    2048,
+    5120
+   ]
+  },
+  {
+   "name": "encoder.block.1.layer.1.DenseReluDense.wo.weight",
+   "dtype": "F32",
+   "shape": [
+    2048,
+    5120
+   ]
+  },
+  {
+   "name": "encoder.block.0.layer.0.SelfAttention.k.weight",
+   "dtype": "F16",
+   "shape": [
+    2048,
+    2048
+   ]
+  },
+  {
+   "name": "encoder.block.0.layer.0.SelfAttention.o.weight",
+   "dtype": "F16",
+   "shape": [
+    2048,
+    2048
+   ]
+  },
+  {
+   "name": "encoder.block.0.layer.0.SelfAttention.q.weight",
+   "dtype": "F16",
+   "shape": [
+    2048,
+    2048
+   ]
+  },
+  {
+   "name": "encoder.block.0.layer.0.SelfAttention.relative_attention_bias.weight",
+   "dtype": "F16",
+   "shape": [
+    32,
+    32
+   ]
+  },
+  {
+   "name": "encoder.block.0.layer.0.SelfAttention.v.weight",
+   "dtype": "F16",
+   "shape": [
+    2048,
+    2048
+   ]
+  },
+  {
+   "name": "encoder.block.0.layer.0.layer_norm.weight",
+   "dtype": "F16",
+   "shape": [
+    2048
+   ]
+  },
+  {
+   "name": "encoder.block.0.layer.1.DenseReluDense.wi_0.weight",
+   "dtype": "F16",
+   "shape": [
+    5120,
+    2048
+   ]
+  },
+  {
+   "name": "encoder.block.0.layer.1.DenseReluDense.wi_1.weight",
+   "dtype": "F16",
+   "shape": [
+    5120,
+    2048
+   ]
+  },
+  {
+   "name": "encoder.block.0.layer.1.layer_norm.weight",
+   "dtype": "F16",
+   "shape": [
+    2048
+   ]
+  },
+  {
+   "name": "encoder.block.1.layer.0.SelfAttention.k.weight",
+   "dtype": "F16",
+   "shape": [
+    2048,
+    2048
+   ]
+  },
+  {
+   "name": "encoder.block.1.layer.0.SelfAttention.o.weight",
+   "dtype": "F16",
+   "shape": [
+    2048,
+    2048
+   ]
+  },
+  {
+   "name": "encoder.block.1.layer.0.SelfAttention.q.weight",
+   "dtype": "F16",
+   "shape": [
+    2048,
+    2048
+   ]
+  },
+  {
+   "name": "encoder.block.1.layer.0.SelfAttention.relative_attention_bias.weight",
+   "dtype": "F16",
+   "shape": [
+    32,
+    32
+   ]
+  },
+  {
+   "name": "encoder.block.1.layer.0.SelfAttention.v.weight",
+   "dtype": "F16",
+   "shape": [
+    2048,
+    2048
+   ]
+  },
+  {
+   "name": "encoder.block.1.layer.1.DenseReluDense.wi_0.weight",
+   "dtype": "F16",
+   "shape": [
+    5120,
+    2048
+   ]
+  },
+  {
+   "name": "encoder.block.1.layer.1.DenseReluDense.wi_1.weight",
+   "dtype": "F16",
+   "shape": [
+    5120,
+    2048
+   ]
+  },
+  {
+   "name": "encoder.final_layer_norm.weight",
+   "dtype": "F16",
+   "shape": [
+    2048
+   ]
+  },
+  {
+   "name": "shared.weight",
+   "dtype": "F16",
+   "shape": [
+    32128,
+    2048
+   ]
+  }
+ ]
+}

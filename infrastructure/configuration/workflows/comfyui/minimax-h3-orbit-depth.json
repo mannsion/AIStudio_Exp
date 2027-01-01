@@ -1,0 +1,2057 @@
+{
+  "description": "Experimental FL2VA frozen orbit with 73 lossless depth PNG guides and Fun ControlNet 2.0. The rendered camera path is a conditioning target, not a measurement of the generated output.",
+  "parameters": {
+    "prompt": {
+      "type": "string",
+      "required": true
+    },
+    "width": {
+      "type": "integer",
+      "default": 832,
+      "min": 32,
+      "max": 2048,
+      "multiple": 32
+    },
+    "height": {
+      "type": "integer",
+      "default": 480,
+      "min": 32,
+      "max": 2048,
+      "multiple": 32
+    },
+    "length": {
+      "type": "integer",
+      "default": 124,
+      "min": 5,
+      "max": 3600
+    },
+    "fps": {
+      "type": "number",
+      "default": 24,
+      "min": 1,
+      "max": 120
+    },
+    "steps": {
+      "type": "integer",
+      "default": 20,
+      "min": 2,
+      "max": 60
+    },
+    "sampler": {
+      "type": "string",
+      "default": "res_multistep"
+    },
+    "scheduler": {
+      "type": "string",
+      "default": "simple"
+    },
+    "seed": {
+      "type": "seed"
+    },
+    "model": {
+      "type": "string",
+      "default": "minimax_h3_fl2va_pruned_int8_convrot.safetensors"
+    },
+    "text_encoder": {
+      "type": "string",
+      "default": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors"
+    },
+    "vae": {
+      "type": "string",
+      "default": "minimax_h3_video_vae_int8_convrot.safetensors"
+    },
+    "crf": {
+      "type": "integer",
+      "default": 18,
+      "min": 0,
+      "max": 51
+    },
+    "first": {
+      "type": "image"
+    },
+    "last": {
+      "type": "image"
+    },
+    "loras": {
+      "type": "loras",
+      "default": []
+    },
+    "attention": {
+      "type": "string",
+      "default": "pytorch attention"
+    },
+    "control_patch": {
+      "type": "string",
+      "default": "minimax_h3_fun_controlnet_union_2.0_pruned_int8_convrot.safetensors"
+    },
+    "control_strength": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0.01,
+      "max": 2
+    },
+    "depth_000": {
+      "type": "image",
+      "required": true
+    },
+    "depth_001": {
+      "type": "image",
+      "required": true
+    },
+    "depth_002": {
+      "type": "image",
+      "required": true
+    },
+    "depth_003": {
+      "type": "image",
+      "required": true
+    },
+    "depth_004": {
+      "type": "image",
+      "required": true
+    },
+    "depth_005": {
+      "type": "image",
+      "required": true
+    },
+    "depth_006": {
+      "type": "image",
+      "required": true
+    },
+    "depth_007": {
+      "type": "image",
+      "required": true
+    },
+    "depth_008": {
+      "type": "image",
+      "required": true
+    },
+    "depth_009": {
+      "type": "image",
+      "required": true
+    },
+    "depth_010": {
+      "type": "image",
+      "required": true
+    },
+    "depth_011": {
+      "type": "image",
+      "required": true
+    },
+    "depth_012": {
+      "type": "image",
+      "required": true
+    },
+    "depth_013": {
+      "type": "image",
+      "required": true
+    },
+    "depth_014": {
+      "type": "image",
+      "required": true
+    },
+    "depth_015": {
+      "type": "image",
+      "required": true
+    },
+    "depth_016": {
+      "type": "image",
+      "required": true
+    },
+    "depth_017": {
+      "type": "image",
+      "required": true
+    },
+    "depth_018": {
+      "type": "image",
+      "required": true
+    },
+    "depth_019": {
+      "type": "image",
+      "required": true
+    },
+    "depth_020": {
+      "type": "image",
+      "required": true
+    },
+    "depth_021": {
+      "type": "image",
+      "required": true
+    },
+    "depth_022": {
+      "type": "image",
+      "required": true
+    },
+    "depth_023": {
+      "type": "image",
+      "required": true
+    },
+    "depth_024": {
+      "type": "image",
+      "required": true
+    },
+    "depth_025": {
+      "type": "image",
+      "required": true
+    },
+    "depth_026": {
+      "type": "image",
+      "required": true
+    },
+    "depth_027": {
+      "type": "image",
+      "required": true
+    },
+    "depth_028": {
+      "type": "image",
+      "required": true
+    },
+    "depth_029": {
+      "type": "image",
+      "required": true
+    },
+    "depth_030": {
+      "type": "image",
+      "required": true
+    },
+    "depth_031": {
+      "type": "image",
+      "required": true
+    },
+    "depth_032": {
+      "type": "image",
+      "required": true
+    },
+    "depth_033": {
+      "type": "image",
+      "required": true
+    },
+    "depth_034": {
+      "type": "image",
+      "required": true
+    },
+    "depth_035": {
+      "type": "image",
+      "required": true
+    },
+    "depth_036": {
+      "type": "image",
+      "required": true
+    },
+    "depth_037": {
+      "type": "image",
+      "required": true
+    },
+    "depth_038": {
+      "type": "image",
+      "required": true
+    },
+    "depth_039": {
+      "type": "image",
+      "required": true
+    },
+    "depth_040": {
+      "type": "image",
+      "required": true
+    },
+    "depth_041": {
+      "type": "image",
+      "required": true
+    },
+    "depth_042": {
+      "type": "image",
+      "required": true
+    },
+    "depth_043": {
+      "type": "image",
+      "required": true
+    },
+    "depth_044": {
+      "type": "image",
+      "required": true
+    },
+    "depth_045": {
+      "type": "image",
+      "required": true
+    },
+    "depth_046": {
+      "type": "image",
+      "required": true
+    },
+    "depth_047": {
+      "type": "image",
+      "required": true
+    },
+    "depth_048": {
+      "type": "image",
+      "required": true
+    },
+    "depth_049": {
+      "type": "image",
+      "required": true
+    },
+    "depth_050": {
+      "type": "image",
+      "required": true
+    },
+    "depth_051": {
+      "type": "image",
+      "required": true
+    },
+    "depth_052": {
+      "type": "image",
+      "required": true
+    },
+    "depth_053": {
+      "type": "image",
+      "required": true
+    },
+    "depth_054": {
+      "type": "image",
+      "required": true
+    },
+    "depth_055": {
+      "type": "image",
+      "required": true
+    },
+    "depth_056": {
+      "type": "image",
+      "required": true
+    },
+    "depth_057": {
+      "type": "image",
+      "required": true
+    },
+    "depth_058": {
+      "type": "image",
+      "required": true
+    },
+    "depth_059": {
+      "type": "image",
+      "required": true
+    },
+    "depth_060": {
+      "type": "image",
+      "required": true
+    },
+    "depth_061": {
+      "type": "image",
+      "required": true
+    },
+    "depth_062": {
+      "type": "image",
+      "required": true
+    },
+    "depth_063": {
+      "type": "image",
+      "required": true
+    },
+    "depth_064": {
+      "type": "image",
+      "required": true
+    },
+    "depth_065": {
+      "type": "image",
+      "required": true
+    },
+    "depth_066": {
+      "type": "image",
+      "required": true
+    },
+    "depth_067": {
+      "type": "image",
+      "required": true
+    },
+    "depth_068": {
+      "type": "image",
+      "required": true
+    },
+    "depth_069": {
+      "type": "image",
+      "required": true
+    },
+    "depth_070": {
+      "type": "image",
+      "required": true
+    },
+    "depth_071": {
+      "type": "image",
+      "required": true
+    },
+    "depth_072": {
+      "type": "image",
+      "required": true
+    }
+  },
+  "outputs": {
+    "video": {
+      "node": "18",
+      "kind": "images"
+    },
+    "frames": {
+      "node": "frames",
+      "kind": "images"
+    }
+  },
+  "graph": {
+    "1": {
+      "class_type": "UNETLoader",
+      "inputs": {
+        "unet_name": "{{model}}",
+        "weight_dtype": "default"
+      },
+      "_meta": {
+        "title": "Loading MiniMax H3 (FL2VA)"
+      }
+    },
+    "2": {
+      "class_type": "LoraLoaderModelOnly",
+      "inputs": {
+        "model": [
+          "1",
+          0
+        ],
+        "lora_name": "{{item.name}}",
+        "strength_model": "{{item.strength}}"
+      },
+      "_each": "loras",
+      "_chain": {
+        "model": 0
+      },
+      "_meta": {
+        "title": "Applying the LoRA stack"
+      }
+    },
+    "2a": {
+      "class_type": "ModelAttentionBackend",
+      "inputs": {
+        "model": [
+          "controlApply",
+          0
+        ],
+        "attention": "{{attention}}"
+      },
+      "_meta": {
+        "title": "Choosing the attention kernel"
+      }
+    },
+    "2f": {
+      "class_type": "MiniMaxChunkFeedForward",
+      "inputs": {
+        "model": [
+          "2a",
+          0
+        ],
+        "chunks": 2,
+        "seq_threshold": 4096
+      },
+      "_meta": {
+        "title": "Chunking the feed-forward (exact, less VRAM)"
+      }
+    },
+    "2h": {
+      "class_type": "MiniMaxLowVRAMAttention",
+      "inputs": {
+        "model": [
+          "2f",
+          0
+        ],
+        "head_chunks": 4
+      },
+      "_meta": {
+        "title": "Splitting attention by heads (exact, less VRAM)"
+      }
+    },
+    "3": {
+      "class_type": "CLIPLoader",
+      "inputs": {
+        "clip_name": "{{text_encoder}}",
+        "type": "minimax",
+        "device": "default"
+      },
+      "_meta": {
+        "title": "Loading the Qwen3-VL-32B encoder"
+      }
+    },
+    "4": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "{{vae}}"
+      },
+      "_meta": {
+        "title": "Loading the video VAE"
+      }
+    },
+    "f1": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{first}}"
+      },
+      "_meta": {
+        "title": "Loading the first picture"
+      }
+    },
+    "f2": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{last}}"
+      },
+      "_meta": {
+        "title": "Loading the last picture"
+      }
+    },
+    "8": {
+      "class_type": "MiniMaxH3ImageToVideo",
+      "inputs": {
+        "clip": [
+          "3",
+          0
+        ],
+        "vae": [
+          "4",
+          0
+        ],
+        "prompt": "{{prompt}}",
+        "width": "{{width}}",
+        "height": "{{height}}",
+        "length": "{{length}}",
+        "first_frame": [
+          "f1",
+          0
+        ],
+        "last_frame": [
+          "f2",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Conditioning on the prompt and any first or last picture"
+      }
+    },
+    "9": {
+      "class_type": "RandomNoise",
+      "inputs": {
+        "noise_seed": "{{seed}}"
+      }
+    },
+    "10": {
+      "class_type": "BasicGuider",
+      "inputs": {
+        "model": [
+          "2h",
+          0
+        ],
+        "conditioning": [
+          "8",
+          0
+        ]
+      }
+    },
+    "11": {
+      "class_type": "KSamplerSelect",
+      "inputs": {
+        "sampler_name": "{{sampler}}"
+      }
+    },
+    "12": {
+      "class_type": "BasicScheduler",
+      "inputs": {
+        "model": [
+          "2h",
+          0
+        ],
+        "scheduler": "{{scheduler}}",
+        "steps": "{{steps}}",
+        "denoise": 1.0
+      }
+    },
+    "13": {
+      "class_type": "SamplerCustomAdvanced",
+      "inputs": {
+        "noise": [
+          "9",
+          0
+        ],
+        "guider": [
+          "10",
+          0
+        ],
+        "sampler": [
+          "11",
+          0
+        ],
+        "sigmas": [
+          "12",
+          0
+        ],
+        "latent_image": [
+          "8",
+          1
+        ]
+      },
+      "_meta": {
+        "title": "Sampling video and audio"
+      }
+    },
+    "14": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "13",
+          0
+        ],
+        "vae": [
+          "4",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Decoding frames"
+      }
+    },
+    "17": {
+      "class_type": "CreateVideo",
+      "inputs": {
+        "images": [
+          "14",
+          0
+        ],
+        "fps": "{{fps}}"
+      }
+    },
+    "18": {
+      "class_type": "SaveVideo",
+      "inputs": {
+        "video": [
+          "17",
+          0
+        ],
+        "filename_prefix": "aistudio/video",
+        "format": "mp4",
+        "format.codec": "h264",
+        "format.codec.encoding": "re-encode",
+        "format.codec.encoding.crf": "{{crf}}"
+      },
+      "_meta": {
+        "title": "Saving the mp4"
+      }
+    },
+    "frames": {
+      "class_type": "SaveImage",
+      "inputs": {
+        "images": [
+          "14",
+          0
+        ],
+        "filename_prefix": "aistudio/orbit-frame"
+      }
+    },
+    "depth0": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_000}}"
+      }
+    },
+    "depth1": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_001}}"
+      }
+    },
+    "depth2": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_002}}"
+      }
+    },
+    "depth3": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_003}}"
+      }
+    },
+    "depth4": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_004}}"
+      }
+    },
+    "depth5": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_005}}"
+      }
+    },
+    "depth6": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_006}}"
+      }
+    },
+    "depth7": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_007}}"
+      }
+    },
+    "depth8": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_008}}"
+      }
+    },
+    "depth9": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_009}}"
+      }
+    },
+    "depth10": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_010}}"
+      }
+    },
+    "depth11": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_011}}"
+      }
+    },
+    "depth12": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_012}}"
+      }
+    },
+    "depth13": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_013}}"
+      }
+    },
+    "depth14": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_014}}"
+      }
+    },
+    "depth15": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_015}}"
+      }
+    },
+    "depth16": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_016}}"
+      }
+    },
+    "depth17": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_017}}"
+      }
+    },
+    "depth18": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_018}}"
+      }
+    },
+    "depth19": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_019}}"
+      }
+    },
+    "depth20": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_020}}"
+      }
+    },
+    "depth21": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_021}}"
+      }
+    },
+    "depth22": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_022}}"
+      }
+    },
+    "depth23": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_023}}"
+      }
+    },
+    "depth24": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_024}}"
+      }
+    },
+    "depth25": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_025}}"
+      }
+    },
+    "depth26": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_026}}"
+      }
+    },
+    "depth27": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_027}}"
+      }
+    },
+    "depth28": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_028}}"
+      }
+    },
+    "depth29": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_029}}"
+      }
+    },
+    "depth30": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_030}}"
+      }
+    },
+    "depth31": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_031}}"
+      }
+    },
+    "depth32": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_032}}"
+      }
+    },
+    "depth33": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_033}}"
+      }
+    },
+    "depth34": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_034}}"
+      }
+    },
+    "depth35": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_035}}"
+      }
+    },
+    "depth36": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_036}}"
+      }
+    },
+    "depth37": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_037}}"
+      }
+    },
+    "depth38": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_038}}"
+      }
+    },
+    "depth39": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_039}}"
+      }
+    },
+    "depth40": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_040}}"
+      }
+    },
+    "depth41": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_041}}"
+      }
+    },
+    "depth42": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_042}}"
+      }
+    },
+    "depth43": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_043}}"
+      }
+    },
+    "depth44": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_044}}"
+      }
+    },
+    "depth45": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_045}}"
+      }
+    },
+    "depth46": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_046}}"
+      }
+    },
+    "depth47": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_047}}"
+      }
+    },
+    "depth48": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_048}}"
+      }
+    },
+    "depth49": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_049}}"
+      }
+    },
+    "depth50": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_050}}"
+      }
+    },
+    "depth51": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_051}}"
+      }
+    },
+    "depth52": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_052}}"
+      }
+    },
+    "depth53": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_053}}"
+      }
+    },
+    "depth54": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_054}}"
+      }
+    },
+    "depth55": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_055}}"
+      }
+    },
+    "depth56": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_056}}"
+      }
+    },
+    "depth57": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_057}}"
+      }
+    },
+    "depth58": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_058}}"
+      }
+    },
+    "depth59": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_059}}"
+      }
+    },
+    "depth60": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_060}}"
+      }
+    },
+    "depth61": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_061}}"
+      }
+    },
+    "depth62": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_062}}"
+      }
+    },
+    "depth63": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_063}}"
+      }
+    },
+    "depth64": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_064}}"
+      }
+    },
+    "depth65": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_065}}"
+      }
+    },
+    "depth66": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_066}}"
+      }
+    },
+    "depth67": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_067}}"
+      }
+    },
+    "depth68": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_068}}"
+      }
+    },
+    "depth69": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_069}}"
+      }
+    },
+    "depth70": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_070}}"
+      }
+    },
+    "depth71": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_071}}"
+      }
+    },
+    "depth72": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{depth_072}}"
+      }
+    },
+    "controlPatch": {
+      "class_type": "ModelPatchLoader",
+      "inputs": {
+        "name": "{{control_patch}}"
+      }
+    },
+    "controlApply": {
+      "class_type": "MiniMaxH3FunControlNetApply",
+      "inputs": {
+        "model": [
+          "2",
+          0
+        ],
+        "model_patch": [
+          "controlPatch",
+          0
+        ],
+        "vae": [
+          "4",
+          0
+        ],
+        "strength": "{{control_strength}}",
+        "start_percent": 0.0,
+        "end_percent": 1.0,
+        "control_video": [
+          "batch72",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Following the rendered depth guide"
+      }
+    },
+    "batch1": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "depth0",
+          0
+        ],
+        "image2": [
+          "depth1",
+          0
+        ]
+      }
+    },
+    "batch2": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "depth2",
+          0
+        ],
+        "image2": [
+          "depth3",
+          0
+        ]
+      }
+    },
+    "batch3": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "depth4",
+          0
+        ],
+        "image2": [
+          "depth5",
+          0
+        ]
+      }
+    },
+    "batch4": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "depth6",
+          0
+        ],
+        "image2": [
+          "depth7",
+          0
+        ]
+      }
+    },
+    "batch5": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "depth8",
+          0
+        ],
+        "image2": [
+          "depth9",
+          0
+        ]
+      }
+    },
+    "batch6": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "depth10",
+          0
+        ],
+        "image2": [
+          "depth11",
+          0
+        ]
+      }
+    },
+    "batch7": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "depth12",
+          0
+        ],
+        "image2": [
+          "depth13",
+          0
+        ]
+      }
+    },
+    "batch8": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "depth14",
+          0
+        ],
+        "image2": [
+          "depth15",
+          0
+        ]
+      }
+    },
+    "batch9": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "depth16",
+          0
+        ],
+        "image2": [
+          "depth17",
+          0
+        ]
+      }
+    },
+    "batch10": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "depth18",
+          0
+        ],
+        "image2": [
+          "depth19",
+          0
+        ]
+      }
+    },
+    "batch11": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "depth20",
+          0
+        ],
+        "image2": [
+          "depth21",
+          0
+        ]
+      }
+    },
+    "batch12": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "depth22",
+          0
+        ],
+        "image2": [
+          "depth23",
+          0
+        ]
+      }
+    },
+    "batch13": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "depth24",
+          0
+        ],
+        "image2": [
+          "depth25",
+          0
+        ]
+      }
+    },
+    "batch14": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "depth26",
+          0
+        ],
+        "image2": [
+          "depth27",
+          0
+        ]
+      }
+    },
+    "batch15": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "depth28",
+          0
+        ],
+        "image2": [
+          "depth29",
+          0
+        ]
+      }
+    },
+    "batch16": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "depth30",
+          0
+        ],
+        "image2": [
+          "depth31",
+          0
+        ]
+      }
+    },
+    "batch17": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "depth32",
+          0
+        ],
+        "image2": [
+          "depth33",
+          0
+        ]
+      }
+    },
+    "batch18": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "depth34",
+          0
+        ],
+        "image2": [
+          "depth35",
+          0
+        ]
+      }
+    },
+    "batch19": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "depth36",
+          0
+        ],
+        "image2": [
+          "depth37",
+          0
+        ]
+      }
+    },
+    "batch20": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "depth38",
+          0
+        ],
+        "image2": [
+          "depth39",
+          0
+        ]
+      }
+    },
+    "batch21": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "depth40",
+          0
+        ],
+        "image2": [
+          "depth41",
+          0
+        ]
+      }
+    },
+    "batch22": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "depth42",
+          0
+        ],
+        "image2": [
+          "depth43",
+          0
+        ]
+      }
+    },
+    "batch23": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "depth44",
+          0
+        ],
+        "image2": [
+          "depth45",
+          0
+        ]
+      }
+    },
+    "batch24": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "depth46",
+          0
+        ],
+        "image2": [
+          "depth47",
+          0
+        ]
+      }
+    },
+    "batch25": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "depth48",
+          0
+        ],
+        "image2": [
+          "depth49",
+          0
+        ]
+      }
+    },
+    "batch26": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "depth50",
+          0
+        ],
+        "image2": [
+          "depth51",
+          0
+        ]
+      }
+    },
+    "batch27": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "depth52",
+          0
+        ],
+        "image2": [
+          "depth53",
+          0
+        ]
+      }
+    },
+    "batch28": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "depth54",
+          0
+        ],
+        "image2": [
+          "depth55",
+          0
+        ]
+      }
+    },
+    "batch29": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "depth56",
+          0
+        ],
+        "image2": [
+          "depth57",
+          0
+        ]
+      }
+    },
+    "batch30": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "depth58",
+          0
+        ],
+        "image2": [
+          "depth59",
+          0
+        ]
+      }
+    },
+    "batch31": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "depth60",
+          0
+        ],
+        "image2": [
+          "depth61",
+          0
+        ]
+      }
+    },
+    "batch32": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "depth62",
+          0
+        ],
+        "image2": [
+          "depth63",
+          0
+        ]
+      }
+    },
+    "batch33": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "depth64",
+          0
+        ],
+        "image2": [
+          "depth65",
+          0
+        ]
+      }
+    },
+    "batch34": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "depth66",
+          0
+        ],
+        "image2": [
+          "depth67",
+          0
+        ]
+      }
+    },
+    "batch35": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "depth68",
+          0
+        ],
+        "image2": [
+          "depth69",
+          0
+        ]
+      }
+    },
+    "batch36": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "depth70",
+          0
+        ],
+        "image2": [
+          "depth71",
+          0
+        ]
+      }
+    },
+    "batch37": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "batch1",
+          0
+        ],
+        "image2": [
+          "batch2",
+          0
+        ]
+      }
+    },
+    "batch38": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "batch3",
+          0
+        ],
+        "image2": [
+          "batch4",
+          0
+        ]
+      }
+    },
+    "batch39": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "batch5",
+          0
+        ],
+        "image2": [
+          "batch6",
+          0
+        ]
+      }
+    },
+    "batch40": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "batch7",
+          0
+        ],
+        "image2": [
+          "batch8",
+          0
+        ]
+      }
+    },
+    "batch41": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "batch9",
+          0
+        ],
+        "image2": [
+          "batch10",
+          0
+        ]
+      }
+    },
+    "batch42": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "batch11",
+          0
+        ],
+        "image2": [
+          "batch12",
+          0
+        ]
+      }
+    },
+    "batch43": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "batch13",
+          0
+        ],
+        "image2": [
+          "batch14",
+          0
+        ]
+      }
+    },
+    "batch44": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "batch15",
+          0
+        ],
+        "image2": [
+          "batch16",
+          0
+        ]
+      }
+    },
+    "batch45": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "batch17",
+          0
+        ],
+        "image2": [
+          "batch18",
+          0
+        ]
+      }
+    },
+    "batch46": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "batch19",
+          0
+        ],
+        "image2": [
+          "batch20",
+          0
+        ]
+      }
+    },
+    "batch47": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "batch21",
+          0
+        ],
+        "image2": [
+          "batch22",
+          0
+        ]
+      }
+    },
+    "batch48": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "batch23",
+          0
+        ],
+        "image2": [
+          "batch24",
+          0
+        ]
+      }
+    },
+    "batch49": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "batch25",
+          0
+        ],
+        "image2": [
+          "batch26",
+          0
+        ]
+      }
+    },
+    "batch50": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "batch27",
+          0
+        ],
+        "image2": [
+          "batch28",
+          0
+        ]
+      }
+    },
+    "batch51": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "batch29",
+          0
+        ],
+        "image2": [
+          "batch30",
+          0
+        ]
+      }
+    },
+    "batch52": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "batch31",
+          0
+        ],
+        "image2": [
+          "batch32",
+          0
+        ]
+      }
+    },
+    "batch53": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "batch33",
+          0
+        ],
+        "image2": [
+          "batch34",
+          0
+        ]
+      }
+    },
+    "batch54": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "batch35",
+          0
+        ],
+        "image2": [
+          "batch36",
+          0
+        ]
+      }
+    },
+    "batch55": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "batch37",
+          0
+        ],
+        "image2": [
+          "batch38",
+          0
+        ]
+      }
+    },
+    "batch56": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "batch39",
+          0
+        ],
+        "image2": [
+          "batch40",
+          0
+        ]
+      }
+    },
+    "batch57": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "batch41",
+          0
+        ],
+        "image2": [
+          "batch42",
+          0
+        ]
+      }
+    },
+    "batch58": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "batch43",
+          0
+        ],
+        "image2": [
+          "batch44",
+          0
+        ]
+      }
+    },
+    "batch59": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "batch45",
+          0
+        ],
+        "image2": [
+          "batch46",
+          0
+        ]
+      }
+    },
+    "batch60": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "batch47",
+          0
+        ],
+        "image2": [
+          "batch48",
+          0
+        ]
+      }
+    },
+    "batch61": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "batch49",
+          0
+        ],
+        "image2": [
+          "batch50",
+          0
+        ]
+      }
+    },
+    "batch62": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "batch51",
+          0
+        ],
+        "image2": [
+          "batch52",
+          0
+        ]
+      }
+    },
+    "batch63": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "batch53",
+          0
+        ],
+        "image2": [
+          "batch54",
+          0
+        ]
+      }
+    },
+    "batch64": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "batch55",
+          0
+        ],
+        "image2": [
+          "batch56",
+          0
+        ]
+      }
+    },
+    "batch65": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "batch57",
+          0
+        ],
+        "image2": [
+          "batch58",
+          0
+        ]
+      }
+    },
+    "batch66": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "batch59",
+          0
+        ],
+        "image2": [
+          "batch60",
+          0
+        ]
+      }
+    },
+    "batch67": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "batch61",
+          0
+        ],
+        "image2": [
+          "batch62",
+          0
+        ]
+      }
+    },
+    "batch68": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "batch63",
+          0
+        ],
+        "image2": [
+          "depth72",
+          0
+        ]
+      }
+    },
+    "batch69": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "batch64",
+          0
+        ],
+        "image2": [
+          "batch65",
+          0
+        ]
+      }
+    },
+    "batch70": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "batch66",
+          0
+        ],
+        "image2": [
+          "batch67",
+          0
+        ]
+      }
+    },
+    "batch71": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "batch69",
+          0
+        ],
+        "image2": [
+          "batch70",
+          0
+        ]
+      }
+    },
+    "batch72": {
+      "class_type": "ImageBatch",
+      "inputs": {
+        "image1": [
+          "batch71",
+          0
+        ],
+        "image2": [
+          "batch68",
+          0
+        ]
+      }
+    }
+  }
+}

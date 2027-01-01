@@ -1,0 +1,614 @@
+{
+ "sourcePath": "diffusion_models/anima/anima-base-v1.0.safetensors",
+ "format": "safetensors",
+ "hub": "circlestone-labs/Anima@f973fc41ec7545364ac9776c2440285f43ff2a30:split_files/diffusion_models/anima-base-v1.0.safetensors",
+ "metadata": {},
+ "tensorCountReal": 685,
+ "tensors": [
+  {
+   "name": "net.blocks.0.adaln_modulation_cross_attn.1.weight",
+   "dtype": "BF16",
+   "shape": [
+    256,
+    2048
+   ]
+  },
+  {
+   "name": "net.blocks.0.adaln_modulation_cross_attn.2.weight",
+   "dtype": "BF16",
+   "shape": [
+    6144,
+    256
+   ]
+  },
+  {
+   "name": "net.blocks.0.adaln_modulation_mlp.1.weight",
+   "dtype": "BF16",
+   "shape": [
+    256,
+    2048
+   ]
+  },
+  {
+   "name": "net.blocks.0.adaln_modulation_mlp.2.weight",
+   "dtype": "BF16",
+   "shape": [
+    6144,
+    256
+   ]
+  },
+  {
+   "name": "net.blocks.0.adaln_modulation_self_attn.1.weight",
+   "dtype": "BF16",
+   "shape": [
+    256,
+    2048
+   ]
+  },
+  {
+   "name": "net.blocks.0.adaln_modulation_self_attn.2.weight",
+   "dtype": "BF16",
+   "shape": [
+    6144,
+    256
+   ]
+  },
+  {
+   "name": "net.blocks.0.cross_attn.k_norm.weight",
+   "dtype": "BF16",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "net.blocks.0.cross_attn.k_proj.weight",
+   "dtype": "BF16",
+   "shape": [
+    2048,
+    1024
+   ]
+  },
+  {
+   "name": "net.blocks.0.cross_attn.output_proj.weight",
+   "dtype": "BF16",
+   "shape": [
+    2048,
+    2048
+   ]
+  },
+  {
+   "name": "net.blocks.0.cross_attn.q_norm.weight",
+   "dtype": "BF16",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "net.blocks.0.cross_attn.q_proj.weight",
+   "dtype": "BF16",
+   "shape": [
+    2048,
+    2048
+   ]
+  },
+  {
+   "name": "net.blocks.0.cross_attn.v_proj.weight",
+   "dtype": "BF16",
+   "shape": [
+    2048,
+    1024
+   ]
+  },
+  {
+   "name": "net.blocks.0.mlp.layer1.weight",
+   "dtype": "BF16",
+   "shape": [
+    8192,
+    2048
+   ]
+  },
+  {
+   "name": "net.blocks.0.mlp.layer2.weight",
+   "dtype": "BF16",
+   "shape": [
+    2048,
+    8192
+   ]
+  },
+  {
+   "name": "net.blocks.0.self_attn.k_norm.weight",
+   "dtype": "BF16",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "net.blocks.0.self_attn.k_proj.weight",
+   "dtype": "BF16",
+   "shape": [
+    2048,
+    2048
+   ]
+  },
+  {
+   "name": "net.blocks.0.self_attn.output_proj.weight",
+   "dtype": "BF16",
+   "shape": [
+    2048,
+    2048
+   ]
+  },
+  {
+   "name": "net.blocks.0.self_attn.q_norm.weight",
+   "dtype": "BF16",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "net.blocks.0.self_attn.q_proj.weight",
+   "dtype": "BF16",
+   "shape": [
+    2048,
+    2048
+   ]
+  },
+  {
+   "name": "net.blocks.0.self_attn.v_proj.weight",
+   "dtype": "BF16",
+   "shape": [
+    2048,
+    2048
+   ]
+  },
+  {
+   "name": "net.blocks.1.cross_attn.k_norm.weight",
+   "dtype": "BF16",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "net.blocks.1.cross_attn.k_proj.weight",
+   "dtype": "BF16",
+   "shape": [
+    2048,
+    1024
+   ]
+  },
+  {
+   "name": "net.blocks.1.cross_attn.output_proj.weight",
+   "dtype": "BF16",
+   "shape": [
+    2048,
+    2048
+   ]
+  },
+  {
+   "name": "net.blocks.1.cross_attn.q_norm.weight",
+   "dtype": "BF16",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "net.blocks.1.cross_attn.q_proj.weight",
+   "dtype": "BF16",
+   "shape": [
+    2048,
+    2048
+   ]
+  },
+  {
+   "name": "net.blocks.1.cross_attn.v_proj.weight",
+   "dtype": "BF16",
+   "shape": [
+    2048,
+    1024
+   ]
+  },
+  {
+   "name": "net.blocks.1.mlp.layer1.weight",
+   "dtype": "BF16",
+   "shape": [
+    8192,
+    2048
+   ]
+  },
+  {
+   "name": "net.blocks.1.mlp.layer2.weight",
+   "dtype": "BF16",
+   "shape": [
+    2048,
+    8192
+   ]
+  },
+  {
+   "name": "net.blocks.1.self_attn.k_norm.weight",
+   "dtype": "BF16",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "net.blocks.1.self_attn.k_proj.weight",
+   "dtype": "BF16",
+   "shape": [
+    2048,
+    2048
+   ]
+  },
+  {
+   "name": "net.blocks.1.self_attn.output_proj.weight",
+   "dtype": "BF16",
+   "shape": [
+    2048,
+    2048
+   ]
+  },
+  {
+   "name": "net.blocks.1.self_attn.q_norm.weight",
+   "dtype": "BF16",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "net.blocks.1.self_attn.q_proj.weight",
+   "dtype": "BF16",
+   "shape": [
+    2048,
+    2048
+   ]
+  },
+  {
+   "name": "net.blocks.1.self_attn.v_proj.weight",
+   "dtype": "BF16",
+   "shape": [
+    2048,
+    2048
+   ]
+  },
+  {
+   "name": "net.final_layer.adaln_modulation.1.weight",
+   "dtype": "BF16",
+   "shape": [
+    256,
+    2048
+   ]
+  },
+  {
+   "name": "net.final_layer.adaln_modulation.2.weight",
+   "dtype": "BF16",
+   "shape": [
+    4096,
+    256
+   ]
+  },
+  {
+   "name": "net.final_layer.linear.weight",
+   "dtype": "BF16",
+   "shape": [
+    64,
+    2048
+   ]
+  },
+  {
+   "name": "net.llm_adapter.blocks.0.cross_attn.k_norm.weight",
+   "dtype": "BF16",
+   "shape": [
+    64
+   ]
+  },
+  {
+   "name": "net.llm_adapter.blocks.0.cross_attn.k_proj.weight",
+   "dtype": "BF16",
+   "shape": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "name": "net.llm_adapter.blocks.0.cross_attn.o_proj.weight",
+   "dtype": "BF16",
+   "shape": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "name": "net.llm_adapter.blocks.0.cross_attn.q_norm.weight",
+   "dtype": "BF16",
+   "shape": [
+    64
+   ]
+  },
+  {
+   "name": "net.llm_adapter.blocks.0.cross_attn.q_proj.weight",
+   "dtype": "BF16",
+   "shape": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "name": "net.llm_adapter.blocks.0.cross_attn.v_proj.weight",
+   "dtype": "BF16",
+   "shape": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "name": "net.llm_adapter.blocks.0.mlp.0.bias",
+   "dtype": "BF16",
+   "shape": [
+    4096
+   ]
+  },
+  {
+   "name": "net.llm_adapter.blocks.0.mlp.0.weight",
+   "dtype": "BF16",
+   "shape": [
+    4096,
+    1024
+   ]
+  },
+  {
+   "name": "net.llm_adapter.blocks.0.mlp.2.bias",
+   "dtype": "BF16",
+   "shape": [
+    1024
+   ]
+  },
+  {
+   "name": "net.llm_adapter.blocks.0.mlp.2.weight",
+   "dtype": "BF16",
+   "shape": [
+    1024,
+    4096
+   ]
+  },
+  {
+   "name": "net.llm_adapter.blocks.0.norm_cross_attn.weight",
+   "dtype": "BF16",
+   "shape": [
+    1024
+   ]
+  },
+  {
+   "name": "net.llm_adapter.blocks.0.norm_mlp.weight",
+   "dtype": "BF16",
+   "shape": [
+    1024
+   ]
+  },
+  {
+   "name": "net.llm_adapter.blocks.0.norm_self_attn.weight",
+   "dtype": "BF16",
+   "shape": [
+    1024
+   ]
+  },
+  {
+   "name": "net.llm_adapter.blocks.0.self_attn.k_norm.weight",
+   "dtype": "BF16",
+   "shape": [
+    64
+   ]
+  },
+  {
+   "name": "net.llm_adapter.blocks.0.self_attn.k_proj.weight",
+   "dtype": "BF16",
+   "shape": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "name": "net.llm_adapter.blocks.0.self_attn.o_proj.weight",
+   "dtype": "BF16",
+   "shape": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "name": "net.llm_adapter.blocks.0.self_attn.q_norm.weight",
+   "dtype": "BF16",
+   "shape": [
+    64
+   ]
+  },
+  {
+   "name": "net.llm_adapter.blocks.0.self_attn.q_proj.weight",
+   "dtype": "BF16",
+   "shape": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "name": "net.llm_adapter.blocks.0.self_attn.v_proj.weight",
+   "dtype": "BF16",
+   "shape": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "name": "net.llm_adapter.blocks.1.cross_attn.k_norm.weight",
+   "dtype": "BF16",
+   "shape": [
+    64
+   ]
+  },
+  {
+   "name": "net.llm_adapter.blocks.1.cross_attn.k_proj.weight",
+   "dtype": "BF16",
+   "shape": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "name": "net.llm_adapter.blocks.1.cross_attn.o_proj.weight",
+   "dtype": "BF16",
+   "shape": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "name": "net.llm_adapter.blocks.1.cross_attn.q_norm.weight",
+   "dtype": "BF16",
+   "shape": [
+    64
+   ]
+  },
+  {
+   "name": "net.llm_adapter.blocks.1.cross_attn.q_proj.weight",
+   "dtype": "BF16",
+   "shape": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "name": "net.llm_adapter.blocks.1.cross_attn.v_proj.weight",
+   "dtype": "BF16",
+   "shape": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "name": "net.llm_adapter.blocks.1.norm_cross_attn.weight",
+   "dtype": "BF16",
+   "shape": [
+    1024
+   ]
+  },
+  {
+   "name": "net.llm_adapter.blocks.1.norm_mlp.weight",
+   "dtype": "BF16",
+   "shape": [
+    1024
+   ]
+  },
+  {
+   "name": "net.llm_adapter.blocks.1.norm_self_attn.weight",
+   "dtype": "BF16",
+   "shape": [
+    1024
+   ]
+  },
+  {
+   "name": "net.llm_adapter.blocks.1.self_attn.k_norm.weight",
+   "dtype": "BF16",
+   "shape": [
+    64
+   ]
+  },
+  {
+   "name": "net.llm_adapter.blocks.1.self_attn.k_proj.weight",
+   "dtype": "BF16",
+   "shape": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "name": "net.llm_adapter.blocks.1.self_attn.o_proj.weight",
+   "dtype": "BF16",
+   "shape": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "name": "net.llm_adapter.blocks.1.self_attn.q_norm.weight",
+   "dtype": "BF16",
+   "shape": [
+    64
+   ]
+  },
+  {
+   "name": "net.llm_adapter.blocks.1.self_attn.q_proj.weight",
+   "dtype": "BF16",
+   "shape": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "name": "net.llm_adapter.blocks.1.self_attn.v_proj.weight",
+   "dtype": "BF16",
+   "shape": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "name": "net.llm_adapter.embed.weight",
+   "dtype": "BF16",
+   "shape": [
+    32128,
+    1024
+   ]
+  },
+  {
+   "name": "net.llm_adapter.norm.weight",
+   "dtype": "BF16",
+   "shape": [
+    1024
+   ]
+  },
+  {
+   "name": "net.llm_adapter.out_proj.bias",
+   "dtype": "BF16",
+   "shape": [
+    1024
+   ]
+  },
+  {
+   "name": "net.llm_adapter.out_proj.weight",
+   "dtype": "BF16",
+   "shape": [
+    1024,
+    1024
+   ]
+  },
+  {
+   "name": "net.t_embedder.1.linear_1.weight",
+   "dtype": "BF16",
+   "shape": [
+    2048,
+    2048
+   ]
+  },
+  {
+   "name": "net.t_embedder.1.linear_2.weight",
+   "dtype": "BF16",
+   "shape": [
+    6144,
+    2048
+   ]
+  },
+  {
+   "name": "net.t_embedding_norm.weight",
+   "dtype": "BF16",
+   "shape": [
+    2048
+   ]
+  },
+  {
+   "name": "net.x_embedder.proj.1.weight",
+   "dtype": "BF16",
+   "shape": [
+    2048,
+    68
+   ]
+  }
+ ]
+}

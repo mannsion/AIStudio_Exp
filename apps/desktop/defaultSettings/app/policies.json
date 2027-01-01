@@ -1,0 +1,118 @@
+{
+  "$schema": "aistudio.settings/v1",
+  "id": "app/policies",
+  "version": 64,
+  "value": {
+    "validation": {
+      "nameChars": 120, "labelChars": 160,
+      "descriptionChars": 4000, "longTextChars": 48000,
+      "promptChars": 8000, "instructionChars": 4000, "summaryChars": 24000,
+      "errorChars": 8000, "modelChars": 400, "identifierChars": 200, "pathChars": 512,
+      "queryChars": 200, "tagChars": 48, "tagCount": 32, "settingsTextChars": 4096,
+      "activityLabelChars": 400, "toolSummaryChars": 400, "imageSummaryPromptChars": 1000, "researchBackgroundChars": 16000,
+      "providerParallel": { "min": 1, "max": 32 }, "tabLimit": { "min": 2, "max": 60 },
+      "loraStrength": { "min": 0, "max": 2, "step": 0.05, "default": 1 }, "clipSkip": { "min": 1, "max": 12 }
+    },
+    "agents": {
+      "attachments": 8, "activityEntries": 400, "activityKindChars": 40,
+      "contextWindowFallback": 128000, "charactersPerToken": 4,
+      "conversationMinTokens": 4000, "conversationContextFraction": 0.6, "contextWarningFraction": 0.8, "recentMessages": 6,
+      "responseChars": 48000, "reasoningBufferChars": 120000, "reasoningSavedChars": 40000, "recentImages": 12, "recentImagePromptChars": 160,
+      "searchDefault": 12, "searchMax": 40, "attachmentPromptExcerpt": 600,
+      "turnIdleMs": 3600000, "turnReasoning": "medium", "turnThinkingTokens": 12000, "turnAttempts": 1, "runtimeIdleMs": 15000, "toolResultExcerptChars": 220, "imageTokens": 1024, "traceEntries": 600, "traceChars": 8000, "traceSavedChars": 6000000,
+      "imageUpload": { "maxEdge": 2048, "maxBytes": 20000000 },
+      "modelPictures": { "maxEdge": 1536, "jpegQuality": 85 },
+      "window": { "fullResults": 6, "briefChars": 240, "nudges": 3, "keepExchanges": 16 }
+    },
+    "history": { "messages": 1000, "imageRunsRecentMs": 600000 },
+    "session": { "tabGraceMs": 1800000 },
+    "images": {
+      "dimensions": { "min": 256, "max": 4096, "multiple": 16 }, "steps": { "min": 1, "max": 200 }, "pageDefault": 48, "pageMax": 200, "promptExcerptChars": 600, "lineageMax": 64,
+      "allowedDeviceTypes": ["cuda"],
+      "refine": { "scale": { "min": 1.1, "max": 3 }, "strength": { "min": 0.05, "max": 0.8 } },
+      "face": { "strength": { "min": 0.05, "max": 0.8 }, "size": { "min": 256, "max": 2048 }, "padding": { "min": 1.5, "max": 6 }, "threshold": { "min": 0.1, "max": 0.9 }, "feather": { "min": 0, "max": 50 } },
+      "detail": { "strength": { "min": 0.1, "max": 1 }, "controlStrength": { "min": 0, "max": 1.5 } },
+      "loras": { "experimental": 4, "companionShare": 0.6, "companionExamples": 3 },
+      "listModels": 80,
+      "scout": { "searchLimit": 24, "downloadBytes": 40000000000, "stallMs": 300000, "surveyMax": 12, "researchMs": 180000, "exampleTerms": 16, "descriptionChars": 700, "catalogLimit": 24, "aboutChars": 220, "notesLimit": 30 },
+      "judge": { "textChars": 600, "goalChars": 1200, "reasoning": "medium" },
+      "knowledge": { "strengthBudget": 1.6, "reasoning": "low", "improvement": 0.5, "plateau": 3, "candidates": 6, "phrases": 12, "causes": 8 },
+      "loraSearch": { "candidates": 12, "seeds": 2, "strength": 0.8, "sweep": [0.55, 1.05], "finalists": 4, "pairStrength": 1.2, "shares": [0.5, 0.7, 0.3] },
+      "stageLabels": { "CheckpointLoaderSimple": "Loading checkpoint", "UNETLoader": "Loading image model", "CLIPLoader": "Loading text model", "VAELoader": "Loading image decoder", "LoraLoaderModelOnly": "Loading LoRA", "TextEncodeQwenImage21": "Encoding prompt", "CLIPTextEncode": "Encoding prompt", "KSampler": "Sampling image", "KSamplerAdvanced": "Sampling image", "SamplerCustomAdvanced": "Sampling image", "VAEDecode": "Decoding image", "VAEEncodeTiled": "Encoding image", "VAEDecodeTiled": "Decoding image", "LatentUpscale": "Enlarging image", "UpscaleModelLoader": "Loading upscaler", "ImageUpscaleWithModel": "Upscaling image", "ImageScale": "Scaling image", "LoadImage": "Loading image", "LoadImageOutput": "Loading source image", "PreviewImage": "Preparing image output", "SaveImage": "Saving image" }
+    },
+    "storage": {
+      "sessionBytes": 16777216,
+      "indexBytes": 33554432, "metadataBytes": 1048576, "scratchImageBytes": 100663296,
+      "tabsBytes": 65536, "workspaceDefinitionBytes": 1048576
+    },
+    "models": { "listLimit": 100000, "contextCacheMs": 60000, "docsCacheMs": 300000, "supportRecheckMs": 30000, "guideExamples": 6, "pageExamples": 24 },
+    "requests": {
+      "aiProxyMs": 15000, "conductorSyncMs": 2000, "modelListingMs": 20000, "proxyAgentMs": 3600000,
+      "weightroomMs": 15000, "providerRefreshMs": 30000, "providerRefreshEarlyMs": 60000,
+      "agentContextCacheMs": 10000
+    },
+    "polling": { "agentIdleMs": 30000, "elapsedMs": 1000 },
+    "edit": {
+      "import": { "maxEdge": 8192, "maxBytes": 160000000, "thumbEdge": 512, "concurrency": 3 },
+      "concurrency": 2, "stacksMax": 2000, "versionsMax": 300, "batchMax": 200, "shotsMax": 32,
+      "enhance": { "strength": 0.3, "steps": 12, "refineMegapixels": 4.3, "maxEdge": 8192 },
+      "waitMs": 900000, "stateStacks": 60
+    },
+    "studio": {
+      "rackMax": 8,
+      "explore": { "budget": 24, "finalists": 3, "strengths": [0.5, 0.8, 1.1], "poolMax": 200, "budgetMax": 400, "mine": { "coverage": [0.9, 0.97, 1], "tolerance": 0.75, "componentsMax": 65536 } },
+      "dissect": { "featuresMax": 8, "threshold": 0.5 },
+      "trace": { "stepBuckets": 4, "grid": 32, "componentsTop": 32, "bytesMax": 33554432 },
+      "hunt": { "rendersMin": 24, "rendersMax": 200, "heldOut": 6, "permutations": 200, "minCorrelation": 0.35 },
+      "forge": { "rankMax": 256, "previewPrompts": 4 },
+      "merge": { "worker": "comfyui", "experimentsMax": 200, "candidatesMax": 200, "sourcesMax": 8, "lorasMax": 8, "sweepMax": 12, "promptsMax": 24, "rendersMax": 5000, "testPrompts": 4, "loraRankMax": 1024,
+        "plotCellsMax": 49, "optimizeBudgetMax": 300, "analysesMax": 100, "presetsMax": 500, "analysisSample": 0.25, "graphNodesMax": 24 },
+      "sessionsMax": 500, "rendersMax": 5000, "concurrency": 1
+    },
+    "bit": { "holdMs": 1500, "queueMax": 12 },
+    "characters": { "waitMs": 120000 },
+    "sound": {
+      "maxTakes": 4,
+      "maxDialogueLines": 40,
+      "uploadMaxBytes": 50000000,
+      "maxTextChars": 4000,
+      "maxInstructChars": 1200,
+      "sessionsMax": 300,
+      "clipsMax": 500,
+      "voicesMax": 200
+    },
+    "video": {
+      "scratch": {
+        "variationsMax": 4, "picturesMax": 8, "waitMs": 120000, "keepFinishedMs": 60000,
+        "mediaBytes": { "picture": 41943040, "video": 524288000, "audio": 104857600 },
+        "heartbeat": { "warnMs": 30000, "stallMs": 120000 },
+        "script": { "rowsMax": 120, "batch": 6, "tries": 3 }
+      },
+      "scripts": {
+        "uploadBytes": { "picture": 41943040, "video": 1073741824, "audio": 209715200 },
+        "analysis": { "sheetEverySeconds": 2, "scrubFrames": 10, "judge": true }
+      },
+      "judge": { "passScore": 6.5 }
+    },
+    "import": { "concurrency": 2, "maxEdge": 8192, "maxBytes": 64000000, "judgeTimeoutMs": 180000 },
+    "judge": { "reasoning": "low", "thinkingTokens": 2048 },
+    "vision": { "analyzeTimeoutMs": 60000, "readyWaitMs": 20000, "pendingStaleMs": 300000, "bootPollMs": 1000, "concurrency": 1 },
+    "ui": {
+      "tabsAutosaveMs": 600, "layoutAutosaveMs": 400,
+      "workspaceChangeMs": 120, "clipboardFeedbackMs": 1500,
+      "queue": { "finishedRequests": 100, "finishedImages": 100, "badgeMax": 99 },
+      "scroll": { "conversationFollowPx": 90, "reasoningFollowPx": 40 }, "stallNoticeMs": 90000,
+      "zoom": { "min": 0.1, "max": 8, "fitStep": 0.1, "dragThreshold": 4, "clickScale": 2, "wheelBase": 1.0015, "stops": [{ "below": 200, "step": 10 }, { "below": 400, "step": 25 }, { "below": null, "step": 50 }] },
+      "floating": { "width": 520, "height": 640, "minWidth": 280, "minHeight": 200, "headerVisible": 48, "headerHeight": 36, "cascadeOffset": 24, "maximizedInset": 8, "viewportWidth": 1280, "viewportHeight": 800 },
+      "windows": { "image": { "width": 720, "height": 820, "minWidth": 280, "minHeight": 240 }, "metadata": { "width": 560, "height": 620, "minWidth": 280, "minHeight": 200 }, "queue": { "width": 560, "height": 640, "minWidth": 320, "minHeight": 260 }, "scout": { "width": 1180, "height": 760, "minWidth": 640, "minHeight": 400 }, "film-picture": { "width": 1180, "height": 760, "minWidth": 560, "minHeight": 360 } },
+      "gallery": { "defaultSize": "M", "sizes": [{ "label": "S", "edge": 140 }, { "label": "M", "edge": 200 }, { "label": "L", "edge": 300 }], "overscanRows": 3, "pageCacheMs": 30000, "thumbnails": { "edges": [256, 512, 768], "quality": 82, "cacheBytes": 134217728 } },
+      "flight": { "durationMs": 950, "targetTimeoutMs": 2000, "arrivalMs": 1600, "chipMs": 1700 },
+      "dock": { "sideMin": 200, "bottomMin": 120 },
+      "remembered": { "keyChars": 120, "valueChars": 16384 },
+      "viewPanels": { "count": 16, "idChars": 80 },
+      "tree": { "indent": { "min": 8, "max": 32 }, "gap": { "min": 0, "max": 24 }, "control": { "min": 10, "max": 28 } },
+      "fontFamilyChars": 512,
+      "typography": { "min": 1, "max": 160 }
+    }
+  }
+}

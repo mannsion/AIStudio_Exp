@@ -1,0 +1,165 @@
+{
+ "sourcePath": "ipadapter/noobIPAMARK1_mark1.safetensors",
+ "format": "safetensors",
+ "metadata": {
+  "global_step": "245000",
+  "current_epoch": "2"
+ },
+ "tensorCountReal": 288,
+ "tensors": [
+  {
+   "name": "adapter_modules.1.to_k_ip.weight",
+   "dtype": "BF16",
+   "shape": [
+    640,
+    2048
+   ]
+  },
+  {
+   "name": "adapter_modules.1.to_v_ip.weight",
+   "dtype": "BF16",
+   "shape": [
+    640,
+    2048
+   ]
+  },
+  {
+   "name": "adapter_modules.101.to_k_ip.weight",
+   "dtype": "BF16",
+   "shape": [
+    1280,
+    2048
+   ]
+  },
+  {
+   "name": "adapter_modules.101.to_v_ip.weight",
+   "dtype": "BF16",
+   "shape": [
+    1280,
+    2048
+   ]
+  },
+  {
+   "name": "adapter_modules.103.to_k_ip.weight",
+   "dtype": "BF16",
+   "shape": [
+    1280,
+    2048
+   ]
+  },
+  {
+   "name": "adapter_modules.103.to_v_ip.weight",
+   "dtype": "BF16",
+   "shape": [
+    1280,
+    2048
+   ]
+  },
+  {
+   "name": "image_proj.norm.bias",
+   "dtype": "BF16",
+   "shape": [
+    2048
+   ]
+  },
+  {
+   "name": "image_proj.norm.weight",
+   "dtype": "BF16",
+   "shape": [
+    2048
+   ]
+  },
+  {
+   "name": "image_proj.proj.bias",
+   "dtype": "BF16",
+   "shape": [
+    8192
+   ]
+  },
+  {
+   "name": "image_proj.proj.weight",
+   "dtype": "BF16",
+   "shape": [
+    8192,
+    1280
+   ]
+  },
+  {
+   "name": "image_proj_model.norm.bias",
+   "dtype": "BF16",
+   "shape": [
+    2048
+   ]
+  },
+  {
+   "name": "image_proj_model.norm.weight",
+   "dtype": "BF16",
+   "shape": [
+    2048
+   ]
+  },
+  {
+   "name": "image_proj_model.proj.bias",
+   "dtype": "BF16",
+   "shape": [
+    8192
+   ]
+  },
+  {
+   "name": "image_proj_model.proj.weight",
+   "dtype": "BF16",
+   "shape": [
+    8192,
+    1280
+   ]
+  },
+  {
+   "name": "ip_adapter.1.to_k_ip.weight",
+   "dtype": "BF16",
+   "shape": [
+    640,
+    2048
+   ]
+  },
+  {
+   "name": "ip_adapter.1.to_v_ip.weight",
+   "dtype": "BF16",
+   "shape": [
+    640,
+    2048
+   ]
+  },
+  {
+   "name": "ip_adapter.101.to_k_ip.weight",
+   "dtype": "BF16",
+   "shape": [
+    1280,
+    2048
+   ]
+  },
+  {
+   "name": "ip_adapter.101.to_v_ip.weight",
+   "dtype": "BF16",
+   "shape": [
+    1280,
+    2048
+   ]
+  },
+  {
+   "name": "ip_adapter.103.to_k_ip.weight",
+   "dtype": "BF16",
+   "shape": [
+    1280,
+    2048
+   ]
+  },
+  {
+   "name": "ip_adapter.103.to_v_ip.weight",
+   "dtype": "BF16",
+   "shape": [
+    1280,
+    2048
+   ]
+  }
+ ]
+}

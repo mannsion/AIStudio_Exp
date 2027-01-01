@@ -1,0 +1,3562 @@
+{
+  "$schema": "aistudio.settings/v1",
+  "id": "app/catalog",
+  "version": 162,
+  "value": {
+    "providers": [
+      {
+        "concurrency": {
+          "parallel": true,
+          "maxParallel": 4,
+          "locked": "Managed per model from LLM Gate metadata and healthy backend pool size.",
+          "mode": "model"
+        },
+        "id": "llm-gate",
+        "label": "LLM Gate",
+        "description": "Home lab LLM gateway (llama-swap)",
+        "secretId": "providers.llm-gate.apiKey",
+        "defaultBaseUrl": "https://llm.mannsion.me/v1",
+        "fallbackModelIds": [],
+        "runtimeApi": "openai-completions"
+      },
+      {
+        "concurrency": {
+          "parallel": true,
+          "maxParallel": 4
+        },
+        "id": "openai",
+        "label": "OpenAI",
+        "description": "platform.openai.com",
+        "secretId": "providers.openai.apiKey",
+        "defaultBaseUrl": "https://api.openai.com/v1",
+        "fallbackModelIds": [
+          "gpt-6.1-sol",
+          "gpt-6-astra"
+        ],
+        "runtimeApi": "openai-responses",
+        "signIn": {
+          "flow": "openai-codex",
+          "label": "Sign in with ChatGPT Plus or Pro",
+          "baseUrl": "https://chatgpt.com/backend-api",
+          "runtimeApi": "openai-codex-responses",
+          "models": "catalog"
+        },
+        "reasoningModelPattern": "^(gpt-[56]|o[1-9])",
+        "serviceTiers": [
+          "flex",
+          "priority"
+        ],
+        "modelCatalog": "openai"
+      },
+      {
+        "concurrency": {
+          "parallel": true,
+          "maxParallel": 4
+        },
+        "id": "xai",
+        "label": "xAI \u00b7 Grok",
+        "description": "console.x.ai",
+        "secretId": "providers.xai.apiKey",
+        "defaultBaseUrl": "https://api.x.ai/v1",
+        "fallbackModelIds": [
+          "grok-4"
+        ],
+        "runtimeApi": "openai-responses",
+        "signIn": {
+          "flow": "xai",
+          "label": "Sign in with SuperGrok or X Premium",
+          "models": "listing"
+        },
+        "modelCatalog": "xai"
+      },
+      {
+        "concurrency": {
+          "parallel": true,
+          "maxParallel": 4
+        },
+        "id": "openrouter",
+        "label": "OpenRouter",
+        "description": "openrouter.ai",
+        "secretId": "providers.openrouter.apiKey",
+        "defaultBaseUrl": "https://openrouter.ai/api/v1",
+        "fallbackModelIds": [],
+        "runtimeApi": "openai-completions",
+        "modelCatalog": "openrouter"
+      },
+      {
+        "concurrency": {
+          "parallel": true,
+          "maxParallel": 4
+        },
+        "id": "venice",
+        "label": "Venice AI",
+        "description": "venice.ai",
+        "secretId": "providers.venice.apiKey",
+        "defaultBaseUrl": "https://api.venice.ai/api/v1",
+        "fallbackModelIds": [
+          "llama-3.3-70b"
+        ],
+        "runtimeApi": "openai-completions"
+      },
+      {
+        "concurrency": {
+          "parallel": true,
+          "maxParallel": 4
+        },
+        "id": "meta",
+        "label": "Meta",
+        "description": "Meta Model API (dev.meta.ai)",
+        "secretId": "providers.meta.apiKey",
+        "defaultBaseUrl": "https://api.meta.ai/v1",
+        "fallbackModelIds": [
+          "muse-spark-1.3-contributor"
+        ],
+        "runtimeApi": "openai-completions",
+        "modelCatalog": "meta"
+      },
+      {
+        "concurrency": {
+          "parallel": true,
+          "maxParallel": 4
+        },
+        "id": "deepseek",
+        "label": "DeepSeek",
+        "description": "platform.deepseek.com",
+        "secretId": "providers.deepseek.apiKey",
+        "defaultBaseUrl": "https://api.deepseek.com/v1",
+        "fallbackModelIds": [
+          "deepseek-chat"
+        ],
+        "runtimeApi": "openai-completions",
+        "modelCatalog": "deepseek"
+      },
+      {
+        "concurrency": {
+          "parallel": true,
+          "maxParallel": 4
+        },
+        "id": "cerebras",
+        "label": "Cerebras",
+        "description": "cloud.cerebras.ai",
+        "secretId": "providers.cerebras.apiKey",
+        "defaultBaseUrl": "https://api.cerebras.ai/v1",
+        "fallbackModelIds": [
+          "llama-3.3-70b"
+        ],
+        "runtimeApi": "openai-completions",
+        "modelCatalog": "cerebras"
+      },
+      {
+        "concurrency": {
+          "parallel": true,
+          "maxParallel": 4
+        },
+        "id": "google",
+        "label": "Google Gemini",
+        "description": "Gemini API key (aistudio.google.com/apikey)",
+        "secretId": "providers.google.apiKey",
+        "defaultBaseUrl": "https://generativelanguage.googleapis.com/v1beta",
+        "fallbackModelIds": [
+          "gemini-pro-latest"
+        ],
+        "runtimeApi": "google-generative-ai",
+        "reasoningModelPattern": "^(gemini-(2\\.5|[3-9]|[1-9][0-9])|gemma-?4)",
+        "modelCatalog": "google"
+      }
+    ],
+    "decisionProviders": [
+      {
+        "concurrency": {
+          "parallel": true,
+          "maxParallel": 8
+        },
+        "id": "typesafe",
+        "label": "TypeSafe (Jev)",
+        "description": "Typed, calibrated decisions instead of text (api.typesafe.ai)",
+        "secretId": "judges.typesafe.apiKey",
+        "defaultBaseUrl": "https://api.typesafe.ai/v1",
+        "fallbackModelIds": [
+          "jev-1.14.0",
+          "jev-latest"
+        ],
+        "runtimeApi": "systemone",
+        "modalities": [
+          "text",
+          "image"
+        ],
+        "primitives": [
+          "choice",
+          "score",
+          "noul",
+          "box"
+        ]
+      },
+      {
+        "concurrency": {
+          "parallel": true,
+          "maxParallel": 4
+        },
+        "id": "systemone-custom",
+        "label": "System One server",
+        "description": "Your own server speaking the System One API (open weights: Kev, Laya, Span-02)",
+        "secretId": "judges.systemone-custom.apiKey",
+        "defaultBaseUrl": "",
+        "fallbackModelIds": [],
+        "runtimeApi": "systemone",
+        "modalities": [
+          "text"
+        ],
+        "primitives": [
+          "choice",
+          "score",
+          "noul"
+        ],
+        "apiKey": "optional",
+        "customBaseUrl": true
+      },
+      {
+        "concurrency": {
+          "parallel": true,
+          "maxParallel": 8
+        },
+        "id": "openai-decisions",
+        "label": "OpenAI Decisions (Luna)",
+        "description": "Typed answers from GPT-6 Luna (platform.openai.com)",
+        "secretId": "judges.openai-decisions.apiKey",
+        "defaultBaseUrl": "https://api.openai.com/v1",
+        "fallbackModelIds": [
+          "gpt-6-luna"
+        ],
+        "runtimeApi": "openai-decisions",
+        "modalities": [
+          "text",
+          "image"
+        ],
+        "primitives": [
+          "choice",
+          "score",
+          "noul"
+        ]
+      }
+    ],
+    "soundProviders": [
+      {
+        "concurrency": {
+          "parallel": true,
+          "maxParallel": 4
+        },
+        "id": "elevenlabs",
+        "label": "ElevenLabs",
+        "description": "Voices for every line: design, directed delivery, dialogue, sound effects and music (api.elevenlabs.io)",
+        "secretId": "sound.elevenlabs.apiKey",
+        "defaultBaseUrl": "https://api.elevenlabs.io/v1",
+        "fallbackModelIds": [
+          "eleven_v4",
+          "eleven_v4_turbo",
+          "eleven_v3",
+          "eleven_multilingual_v2",
+          "eleven_flash_v2_5"
+        ],
+        "runtimeApi": "elevenlabs",
+        "capabilities": [
+          "speech",
+          "dialogue",
+          "voice-design",
+          "sound-effects",
+          "music"
+        ]
+      }
+    ],
+    "engines": [
+      {
+        "id": "qwen-image",
+        "label": "Qwen-Image 2.1",
+        "short": "Qwen 2.1",
+        "runtime": "comfyui-image",
+        "target": "comfyui/qwen-image-2.1",
+        "roles": [
+          {
+            "role": "model",
+            "label": "Diffusion model",
+            "kinds": [
+              "diffusion-model",
+              "checkpoint"
+            ],
+            "families": [
+              {
+                "is": "qwen-image-2.1",
+                "fit": "native"
+              }
+            ],
+            "formats": [
+              "safetensors",
+              "gguf"
+            ],
+            "folder": "diffusion_models",
+            "required": false,
+            "standardStage": "qwen-image-model"
+          },
+          {
+            "role": "lora",
+            "label": "LoRA",
+            "kinds": [
+              "lora"
+            ],
+            "families": [
+              {
+                "is": "qwen-image-2.1",
+                "fit": "native"
+              },
+              {
+                "is": "qwen-image-2",
+                "fit": "compatible"
+              }
+            ],
+            "folder": "loras"
+          }
+        ],
+        "preferredFamily": "qwen-image-2.1",
+        "promptTokens": 1000,
+        "defaultAspect": "16:9",
+        "control": {
+          "workflow": "qwen-image-control",
+          "editWorkflow": "qwen-image-edit-control",
+          "types": [
+            "pose",
+            "depth",
+            "canny",
+            "lineart"
+          ],
+          "stage": "qwen-image-control",
+          "model": "qwen_image_2.1_fun_controlnet_union_int8_convrot.safetensors"
+        },
+        "workflows": {
+          "generate": "qwen-image-generate",
+          "edit": "qwen-image-edit",
+          "enhance": "qwen-image-enhance"
+        },
+        "editing": {
+          "mode": "instruction",
+          "keepFrameWorkflow": "qwen-image-edit-consistency",
+          "references": true
+        },
+        "guidance": false,
+        "support": "qwen-image",
+        "performance": {
+          "convert": "int8-convrot",
+          "attention": "pytorch"
+        }
+      },
+      {
+        "id": "sdxl",
+        "label": "SDXL",
+        "short": "SDXL",
+        "runtime": "comfyui-image",
+        "target": "comfyui/sdxl-illustrious",
+        "roles": [
+          {
+            "role": "model",
+            "label": "Checkpoint",
+            "kinds": [
+              "checkpoint"
+            ],
+            "families": [
+              {
+                "within": "illustrious",
+                "fit": "native"
+              },
+              {
+                "within": "sdxl",
+                "fit": "compatible"
+              }
+            ],
+            "folder": "checkpoints",
+            "required": true
+          },
+          {
+            "role": "lora",
+            "label": "LoRA",
+            "kinds": [
+              "lora"
+            ],
+            "families": [
+              {
+                "within": "illustrious",
+                "fit": "native"
+              },
+              {
+                "within": "pony",
+                "fit": "compatible"
+              },
+              {
+                "within": "sdxl",
+                "fit": "compatible"
+              }
+            ],
+            "folder": "loras"
+          },
+          {
+            "role": "vae",
+            "label": "VAE",
+            "kinds": [
+              "vae"
+            ],
+            "families": [
+              {
+                "within": "sdxl",
+                "fit": "native"
+              }
+            ],
+            "folder": "vae",
+            "standardStage": "sdxl"
+          }
+        ],
+        "clipSkip": {
+          "max": 12
+        },
+        "refine": {
+          "scale": 1.5,
+          "strength": 0.35,
+          "upscaler": "auto",
+          "steps": null
+        },
+        "face": {
+          "strength": 0.4,
+          "size": 1024,
+          "padding": 3,
+          "threshold": 0.5,
+          "feather": 5,
+          "steps": null
+        },
+        "detail": {
+          "workflow": "sdxl-detail",
+          "strength": 0.5,
+          "referenceStrength": 0.75,
+          "size": 1024,
+          "padding": 1.4,
+          "feather": 12,
+          "controlStrength": 0.7,
+          "controlEnd": 0.8,
+          "steps": null
+        },
+        "preferredFamily": "illustrious",
+        "control": {
+          "workflow": "sdxl-control",
+          "types": [
+            "pose",
+            "depth",
+            "canny",
+            "lineart",
+            "scribble",
+            "hed",
+            "mlsd"
+          ],
+          "stage": "sdxl-control",
+          "model": "sdxl/xinsir-controlnet-union-sdxl-1.0-promax.safetensors",
+          "typeParams": {
+            "pose": {
+              "control_type": "openpose"
+            },
+            "depth": {
+              "control_type": "depth"
+            },
+            "canny": {
+              "control_type": "canny/lineart/anime_lineart/mlsd"
+            },
+            "lineart": {
+              "control_type": "canny/lineart/anime_lineart/mlsd"
+            },
+            "mlsd": {
+              "control_type": "canny/lineart/anime_lineart/mlsd"
+            },
+            "scribble": {
+              "control_type": "hed/pidi/scribble/ted"
+            },
+            "hed": {
+              "control_type": "hed/pidi/scribble/ted"
+            }
+          }
+        },
+        "workflows": {
+          "generate": "sdxl-generate",
+          "edit": "sdxl-edit"
+        },
+        "editing": {
+          "mode": "img2img",
+          "denoise": {
+            "min": 0.2,
+            "max": 0.85,
+            "default": 0.55
+          }
+        },
+        "guidance": true
+      },
+      {
+        "id": "flux1-dev",
+        "label": "FLUX.1 [dev]",
+        "short": "FLUX.1",
+        "runtime": "comfyui-image",
+        "target": "comfyui/flux1-dev",
+        "roles": [
+          {
+            "role": "model",
+            "label": "Diffusion model",
+            "kinds": [
+              "diffusion-model",
+              "checkpoint"
+            ],
+            "families": [
+              {
+                "is": "flux1-dev",
+                "fit": "native"
+              },
+              {
+                "is": "flux1-krea",
+                "fit": "compatible"
+              },
+              {
+                "is": "flux1-schnell",
+                "fit": "compatible"
+              },
+              {
+                "is": "flux1",
+                "fit": "compatible"
+              }
+            ],
+            "folder": "diffusion_models",
+            "required": false,
+            "standardStage": "flux1-dev-model"
+          },
+          {
+            "role": "lora",
+            "label": "LoRA",
+            "kinds": [
+              "lora"
+            ],
+            "families": [
+              {
+                "is": "flux1-dev",
+                "fit": "native"
+              },
+              {
+                "is": "flux1-krea",
+                "fit": "compatible"
+              },
+              {
+                "is": "flux1-schnell",
+                "fit": "compatible"
+              },
+              {
+                "is": "flux1",
+                "fit": "compatible"
+              }
+            ],
+            "folder": "loras"
+          },
+          {
+            "role": "vae",
+            "label": "VAE",
+            "kinds": [
+              "vae"
+            ],
+            "families": [
+              {
+                "is": "flux1",
+                "fit": "native"
+              },
+              {
+                "is": "flux1-dev",
+                "fit": "native"
+              },
+              {
+                "is": "flux1-krea",
+                "fit": "compatible"
+              },
+              {
+                "is": "flux1-schnell",
+                "fit": "compatible"
+              }
+            ],
+            "folder": "vae",
+            "standardStage": "flux1-dev"
+          }
+        ],
+        "preferredFamily": "flux1-dev",
+        "control": {
+          "workflow": "flux1-dev-control",
+          "types": [
+            "pose",
+            "depth",
+            "canny",
+            "hed",
+            "gray"
+          ],
+          "stage": "flux1-dev-control",
+          "model": "flux1/flux1-dev-controlnet-union-pro-2.0.safetensors"
+        },
+        "workflows": {
+          "generate": "flux1-dev-generate",
+          "edit": "flux1-dev-edit"
+        },
+        "editing": {
+          "mode": "img2img",
+          "denoise": {
+            "min": 0.25,
+            "max": 0.85,
+            "default": 0.6
+          }
+        },
+        "guidance": false,
+        "performance": {
+          "weightDtype": "fp8_e4m3fn_fast",
+          "attention": "kitchen"
+        }
+      },
+      {
+        "id": "krea2",
+        "label": "Krea 2",
+        "short": "Krea 2",
+        "runtime": "comfyui-image",
+        "target": "comfyui/krea2",
+        "roles": [
+          {
+            "role": "model",
+            "label": "Diffusion model",
+            "kinds": [
+              "diffusion-model",
+              "checkpoint"
+            ],
+            "families": [
+              {
+                "within": "krea2",
+                "fit": "native"
+              }
+            ],
+            "folder": "diffusion_models",
+            "required": false,
+            "standardStage": "krea2-model"
+          },
+          {
+            "role": "lora",
+            "label": "LoRA",
+            "kinds": [
+              "lora"
+            ],
+            "families": [
+              {
+                "within": "krea2",
+                "fit": "native"
+              }
+            ],
+            "folder": "loras"
+          },
+          {
+            "role": "vae",
+            "label": "VAE",
+            "kinds": [
+              "vae"
+            ],
+            "families": [
+              {
+                "is": "qwen-image",
+                "fit": "native"
+              }
+            ],
+            "folder": "vae",
+            "standardStage": "krea2"
+          }
+        ],
+        "preferredFamily": "krea2",
+        "control": {
+          "workflow": "krea2-control",
+          "types": [
+            "pose",
+            "depth"
+          ],
+          "stage": "krea2-control",
+          "model": "krea2-control/krea2-depth-control.safetensors",
+          "typeParams": {
+            "pose": {
+              "control_model": "krea2-control/krea2-turbo-openpose-control.safetensors",
+              "control_latent": false,
+              "control_edit": true,
+              "control_channel_mode": "rgb",
+              "control_normalize": "none"
+            }
+          }
+        },
+        "workflows": {
+          "generate": "krea2-generate",
+          "keyframe": "krea2-keyframe",
+          "edit": "krea2-edit"
+        },
+        "editing": {
+          "mode": "instruction",
+          "references": true
+        },
+        "guidance": true,
+        "performance": {
+          "convert": "int8-convrot",
+          "attention": "kitchen"
+        }
+      },
+      {
+        "id": "flux3-klein",
+        "label": "FLUX 3 Image Klein",
+        "short": "FLUX 3",
+        "runtime": "comfyui-image",
+        "target": "comfyui/flux3-klein",
+        "roles": [
+          {
+            "role": "model",
+            "label": "Diffusion model",
+            "kinds": [
+              "diffusion-model",
+              "checkpoint"
+            ],
+            "families": [
+              {
+                "within": "flux3-klein",
+                "fit": "native"
+              }
+            ],
+            "folder": "diffusion_models",
+            "required": false,
+            "standardStage": "flux3-klein-model"
+          },
+          {
+            "role": "lora",
+            "label": "LoRA",
+            "kinds": [
+              "lora"
+            ],
+            "families": [
+              {
+                "within": "flux3-klein",
+                "fit": "native"
+              }
+            ],
+            "folder": "loras"
+          },
+          {
+            "role": "vae",
+            "label": "VAE",
+            "kinds": [
+              "vae"
+            ],
+            "families": [
+              {
+                "is": "flux2",
+                "fit": "native"
+              }
+            ],
+            "folder": "vae",
+            "standardStage": "flux3-klein"
+          },
+          {
+            "role": "text-encoder",
+            "label": "Text encoder",
+            "kinds": [
+              "text-encoder"
+            ],
+            "families": [
+              {
+                "within": "qwen3-vl",
+                "fit": "native"
+              }
+            ],
+            "folder": "text_encoders",
+            "nameHint": "4b",
+            "offers": [
+              {
+                "stage": "flux3-klein-encoder-uncensored",
+                "adult": true
+              }
+            ]
+          }
+        ],
+        "preferredFamily": "flux3-klein",
+        "promptTokens": 3584,
+        "layout": {
+          "format": "flux3",
+          "edits": true,
+          "maxBoxes": 32
+        },
+        "workflows": {
+          "generate": "flux3-klein-generate",
+          "edit": "flux3-klein-edit"
+        },
+        "editing": {
+          "mode": "instruction",
+          "keepFrameWorkflow": "flux3-klein-edit-consistency",
+          "references": true
+        },
+        "guidance": false,
+        "support": "flux3-klein",
+        "performance": {
+          "convert": "int8-convrot",
+          "attention": "kitchen"
+        }
+      },
+      {
+        "id": "moss-image",
+        "label": "MOSS-Image",
+        "short": "MOSS",
+        "runtime": "comfyui-image",
+        "target": "comfyui/moss-image",
+        "roles": [
+          {
+            "role": "model",
+            "label": "Diffusion model",
+            "kinds": [
+              "diffusion-model",
+              "checkpoint"
+            ],
+            "families": [
+              {
+                "within": "moss-image",
+                "fit": "native"
+              }
+            ],
+            "folder": "diffusion_models",
+            "required": false,
+            "standardStage": "moss-image-model"
+          },
+          {
+            "role": "lora",
+            "label": "LoRA",
+            "kinds": [
+              "lora"
+            ],
+            "families": [
+              {
+                "within": "moss-image",
+                "fit": "native"
+              }
+            ],
+            "folder": "loras"
+          },
+          {
+            "role": "vae",
+            "label": "VAE",
+            "kinds": [
+              "vae"
+            ],
+            "families": [
+              {
+                "is": "flux2",
+                "fit": "native"
+              }
+            ],
+            "folder": "vae",
+            "standardStage": "moss-image"
+          },
+          {
+            "role": "text-encoder",
+            "label": "Text encoder",
+            "kinds": [
+              "text-encoder"
+            ],
+            "families": [
+              {
+                "within": "qwen3.5",
+                "fit": "native"
+              }
+            ],
+            "folder": "text_encoders"
+          }
+        ],
+        "preferredFamily": "moss-image",
+        "promptTokens": 4096,
+        "layout": {
+          "format": "moss",
+          "edits": false,
+          "maxBoxes": 32,
+          "params": {
+            "slg": true
+          }
+        },
+        "control": {
+          "workflow": "moss-image-control",
+          "types": [
+            "depth"
+          ],
+          "stage": "moss-image-control",
+          "model": "moss-image/moss_image_color_depth_control.safetensors"
+        },
+        "workflows": {
+          "generate": "moss-image-generate",
+          "edit": "moss-image-edit"
+        },
+        "editing": {
+          "mode": "img2img",
+          "denoise": {
+            "min": 0.2,
+            "max": 0.85,
+            "default": 0.55
+          }
+        },
+        "guidance": true,
+        "support": "moss-image",
+        "performance": {
+          "convert": "int8-convrot",
+          "attention": "pytorch"
+        }
+      },
+      {
+        "id": "fibo2",
+        "label": "Fibo 2.0",
+        "short": "Fibo 2",
+        "runtime": "comfyui-image",
+        "target": "comfyui/fibo2",
+        "roles": [
+          {
+            "role": "model",
+            "label": "Diffusion model",
+            "kinds": [
+              "diffusion-model",
+              "checkpoint"
+            ],
+            "families": [
+              {
+                "within": "fibo2",
+                "fit": "native"
+              }
+            ],
+            "folder": "diffusion_models",
+            "required": false,
+            "standardStage": "fibo2-model"
+          },
+          {
+            "role": "lora",
+            "label": "LoRA",
+            "kinds": [
+              "lora"
+            ],
+            "families": [
+              {
+                "within": "fibo2",
+                "fit": "native"
+              }
+            ],
+            "folder": "loras"
+          },
+          {
+            "role": "vae",
+            "label": "VAE",
+            "kinds": [
+              "vae"
+            ],
+            "families": [
+              {
+                "is": "flux2",
+                "fit": "native"
+              }
+            ],
+            "folder": "vae",
+            "standardStage": "fibo2"
+          },
+          {
+            "role": "text-encoder",
+            "label": "Text encoder",
+            "kinds": [
+              "text-encoder"
+            ],
+            "families": [
+              {
+                "within": "qwen3-vl",
+                "fit": "native"
+              }
+            ],
+            "folder": "text_encoders",
+            "nameHint": "4b"
+          }
+        ],
+        "preferredFamily": "fibo2",
+        "layout": {
+          "format": "vgl",
+          "edits": true,
+          "maxBoxes": 5
+        },
+        "workflows": {
+          "generate": "fibo2-generate",
+          "edit": "fibo2-edit"
+        },
+        "editing": {
+          "mode": "instruction",
+          "maskWorkflow": "fibo2-edit-mask",
+          "references": true
+        },
+        "guidance": true,
+        "support": "fibo2",
+        "performance": {
+          "attention": "pytorch"
+        }
+      },
+      {
+        "id": "anima",
+        "label": "Anima",
+        "short": "Anima",
+        "runtime": "comfyui-image",
+        "target": "comfyui/anima",
+        "roles": [
+          {
+            "role": "model",
+            "label": "Diffusion model",
+            "kinds": [
+              "diffusion-model",
+              "checkpoint"
+            ],
+            "families": [
+              {
+                "within": "anima",
+                "fit": "native"
+              }
+            ],
+            "folder": "diffusion_models",
+            "required": false,
+            "standardStage": "anima-model"
+          },
+          {
+            "role": "lora",
+            "label": "LoRA",
+            "kinds": [
+              "lora"
+            ],
+            "families": [
+              {
+                "within": "anima",
+                "fit": "native"
+              }
+            ],
+            "folder": "loras"
+          },
+          {
+            "role": "vae",
+            "label": "VAE",
+            "kinds": [
+              "vae"
+            ],
+            "families": [
+              {
+                "is": "qwen-image",
+                "fit": "native"
+              }
+            ],
+            "folder": "vae",
+            "standardStage": "anima"
+          },
+          {
+            "role": "text-encoder",
+            "label": "Text encoder",
+            "kinds": [
+              "text-encoder"
+            ],
+            "families": [
+              {
+                "within": "qwen3",
+                "fit": "native"
+              }
+            ],
+            "folder": "text_encoders"
+          }
+        ],
+        "preferredFamily": "anima",
+        "refine": {
+          "scale": 1.5,
+          "strength": 0.35,
+          "upscaler": "auto",
+          "steps": null
+        },
+        "face": {
+          "strength": 0.4,
+          "size": 1024,
+          "padding": 3,
+          "threshold": 0.5,
+          "feather": 5,
+          "steps": null
+        },
+        "workflows": {
+          "generate": "anima-generate",
+          "edit": "anima-edit"
+        },
+        "editing": {
+          "mode": "img2img",
+          "denoise": {
+            "min": 0.2,
+            "max": 0.85,
+            "default": 0.55
+          }
+        },
+        "guidance": true,
+        "support": "anima",
+        "performance": {
+          "attention": "pytorch"
+        }
+      },
+      {
+        "id": "z-image",
+        "label": "Z-Image",
+        "short": "Z-Image",
+        "runtime": "comfyui-image",
+        "target": "comfyui/z-image",
+        "roles": [
+          {
+            "role": "model",
+            "label": "Diffusion model",
+            "kinds": [
+              "diffusion-model",
+              "checkpoint"
+            ],
+            "families": [
+              {
+                "within": "z-image",
+                "fit": "native"
+              }
+            ],
+            "folder": "diffusion_models",
+            "required": false,
+            "standardStage": "z-image-model"
+          },
+          {
+            "role": "lora",
+            "label": "LoRA",
+            "kinds": [
+              "lora"
+            ],
+            "families": [
+              {
+                "within": "z-image",
+                "fit": "native"
+              }
+            ],
+            "folder": "loras"
+          },
+          {
+            "role": "vae",
+            "label": "VAE",
+            "kinds": [
+              "vae"
+            ],
+            "families": [
+              {
+                "is": "flux1",
+                "fit": "native"
+              }
+            ],
+            "folder": "vae",
+            "standardStage": "z-image"
+          },
+          {
+            "role": "text-encoder",
+            "label": "Text encoder",
+            "kinds": [
+              "text-encoder"
+            ],
+            "families": [
+              {
+                "within": "qwen3",
+                "fit": "native"
+              }
+            ],
+            "folder": "text_encoders"
+          }
+        ],
+        "preferredFamily": "z-image",
+        "control": {
+          "workflow": "z-image-control",
+          "types": [
+            "pose",
+            "depth",
+            "canny"
+          ],
+          "stage": "z-image-control",
+          "model": "z-image/Z-Image-Turbo-Fun-Controlnet-Union.safetensors"
+        },
+        "workflows": {
+          "generate": "z-image-generate",
+          "edit": "z-image-edit"
+        },
+        "editing": {
+          "mode": "img2img",
+          "denoise": {
+            "min": 0.25,
+            "max": 0.85,
+            "default": 0.6
+          }
+        },
+        "guidance": false,
+        "support": "z-image",
+        "performance": {
+          "convert": "int8-convrot",
+          "attention": "kitchen"
+        }
+      },
+      {
+        "id": "ponyv7",
+        "label": "Pony V7",
+        "short": "Pony V7",
+        "runtime": "comfyui-image",
+        "target": "comfyui/ponyv7",
+        "roles": [
+          {
+            "role": "model",
+            "label": "Diffusion model",
+            "kinds": [
+              "diffusion-model",
+              "checkpoint"
+            ],
+            "families": [
+              {
+                "within": "pony-v7",
+                "fit": "native"
+              }
+            ],
+            "folder": "diffusion_models",
+            "required": false,
+            "standardStage": "ponyv7-model"
+          },
+          {
+            "role": "lora",
+            "label": "LoRA",
+            "kinds": [
+              "lora"
+            ],
+            "families": [
+              {
+                "within": "pony-v7",
+                "fit": "native"
+              }
+            ],
+            "folder": "loras"
+          },
+          {
+            "role": "vae",
+            "label": "VAE",
+            "kinds": [
+              "vae"
+            ],
+            "families": [
+              {
+                "is": "sdxl",
+                "fit": "compatible"
+              }
+            ],
+            "folder": "vae",
+            "standardStage": "ponyv7"
+          }
+        ],
+        "preferredFamily": "pony-v7",
+        "workflows": {
+          "generate": "ponyv7-generate",
+          "edit": "ponyv7-edit"
+        },
+        "editing": {
+          "mode": "img2img",
+          "denoise": {
+            "min": 0.25,
+            "max": 0.85,
+            "default": 0.6
+          }
+        },
+        "guidance": true,
+        "support": "ponyv7",
+        "performance": {
+          "attention": "kitchen"
+        }
+      },
+      {
+        "id": "chroma",
+        "label": "Chroma1-HD",
+        "short": "Chroma",
+        "runtime": "comfyui-image",
+        "target": "comfyui/chroma",
+        "roles": [
+          {
+            "role": "model",
+            "label": "Diffusion model",
+            "kinds": [
+              "diffusion-model",
+              "checkpoint"
+            ],
+            "families": [
+              {
+                "within": "chroma",
+                "fit": "native"
+              }
+            ],
+            "folder": "diffusion_models",
+            "required": false,
+            "standardStage": "chroma-model"
+          },
+          {
+            "role": "lora",
+            "label": "LoRA",
+            "kinds": [
+              "lora"
+            ],
+            "families": [
+              {
+                "within": "chroma",
+                "fit": "native"
+              }
+            ],
+            "folder": "loras"
+          },
+          {
+            "role": "vae",
+            "label": "VAE",
+            "kinds": [
+              "vae"
+            ],
+            "families": [
+              {
+                "is": "flux1",
+                "fit": "native"
+              }
+            ],
+            "folder": "vae",
+            "standardStage": "chroma"
+          }
+        ],
+        "preferredFamily": "chroma",
+        "workflows": {
+          "generate": "chroma-generate",
+          "edit": "chroma-edit"
+        },
+        "editing": {
+          "mode": "img2img",
+          "denoise": {
+            "min": 0.25,
+            "max": 0.85,
+            "default": 0.6
+          }
+        },
+        "guidance": true,
+        "support": "chroma",
+        "performance": {
+          "attention": "kitchen"
+        }
+      },
+      {
+        "id": "hidream-o1",
+        "label": "HiDream-O1-Image",
+        "short": "HiDream O1",
+        "runtime": "comfyui-image",
+        "target": "comfyui/hidream-o1",
+        "license": {
+          "name": "MIT",
+          "url": "https://opensource.org/license/mit",
+          "note": "HiDream-ai weights and code; Comfy-Org repack."
+        },
+        "roles": [
+          {
+            "role": "model",
+            "label": "Checkpoint",
+            "kinds": [
+              "checkpoint"
+            ],
+            "families": [
+              {
+                "within": "hidream-o1",
+                "fit": "native"
+              }
+            ],
+            "folder": "checkpoints",
+            "required": false,
+            "standardStage": "hidream-o1-model"
+          },
+          {
+            "role": "lora",
+            "label": "LoRA",
+            "kinds": [
+              "lora"
+            ],
+            "families": [
+              {
+                "within": "hidream-o1",
+                "fit": "native"
+              }
+            ],
+            "folder": "loras"
+          }
+        ],
+        "preferredFamily": "hidream-o1",
+        "workflows": {
+          "generate": "hidream-o1-generate",
+          "edit": "hidream-o1-edit"
+        },
+        "editing": {
+          "mode": "instruction",
+          "references": true
+        },
+        "guidance": true
+      },
+      {
+        "id": "ideogram4",
+        "label": "Ideogram 4",
+        "short": "Ideogram 4",
+        "runtime": "comfyui-image",
+        "target": "comfyui/ideogram4",
+        "license": {
+          "name": "Ideogram Non-Commercial Model Agreement",
+          "url": "https://huggingface.co/ideogram-ai/ideogram-4-fp8/blob/main/LICENSE.md",
+          "note": "Weights non-commercial; upstream code Apache-2.0."
+        },
+        "roles": [
+          {
+            "role": "model",
+            "label": "Diffusion model (conditional)",
+            "kinds": [
+              "diffusion-model"
+            ],
+            "families": [
+              {
+                "within": "ideogram4",
+                "fit": "native"
+              }
+            ],
+            "folder": "diffusion_models",
+            "required": false,
+            "standardStage": "ideogram4-model"
+          },
+          {
+            "role": "uncond",
+            "label": "Unconditional twin",
+            "kinds": [
+              "diffusion-model"
+            ],
+            "families": [
+              {
+                "within": "ideogram4",
+                "fit": "native"
+              }
+            ],
+            "folder": "diffusion_models",
+            "required": true,
+            "standardStage": "ideogram4-uncond"
+          },
+          {
+            "role": "lora",
+            "label": "LoRA",
+            "kinds": [
+              "lora"
+            ],
+            "families": [
+              {
+                "within": "ideogram4",
+                "fit": "native"
+              }
+            ],
+            "folder": "loras"
+          },
+          {
+            "role": "vae",
+            "label": "VAE",
+            "kinds": [
+              "vae"
+            ],
+            "families": [
+              {
+                "is": "flux2",
+                "fit": "native"
+              }
+            ],
+            "folder": "vae",
+            "standardStage": "ideogram4"
+          },
+          {
+            "role": "text-encoder",
+            "label": "Text encoder",
+            "kinds": [
+              "text-encoder"
+            ],
+            "families": [
+              {
+                "within": "qwen3-vl",
+                "fit": "native"
+              }
+            ],
+            "folder": "text_encoders"
+          }
+        ],
+        "preferredFamily": "ideogram4",
+        "promptTokens": 2048,
+        "workflows": {
+          "generate": "ideogram4-generate"
+        },
+        "editing": {
+          "mode": "none"
+        },
+        "guidance": false,
+        "support": "ideogram4"
+      },
+      {
+        "id": "minimax-h3-image",
+        "label": "MiniMax H3 Image",
+        "short": "H3 Image",
+        "runtime": "comfyui-image",
+        "target": "comfyui/minimax-h3-image",
+        "license": {
+          "name": "MiniMax-H3-Image Community License Agreement",
+          "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/blob/main/LICENSE",
+          "note": "Its territory excludes the US, the EU, the UK and South Korea."
+        },
+        "roles": [
+          {
+            "role": "model",
+            "label": "Diffusion model",
+            "kinds": [
+              "diffusion-model",
+              "checkpoint"
+            ],
+            "families": [
+              {
+                "within": "minimax-h3-image",
+                "fit": "native"
+              }
+            ],
+            "formats": [
+              "safetensors"
+            ],
+            "folder": "diffusion_models",
+            "required": false,
+            "standardStage": "minimax-h3-image-model"
+          },
+          {
+            "role": "lora",
+            "label": "LoRA",
+            "kinds": [
+              "lora"
+            ],
+            "families": [
+              {
+                "within": "minimax-h3-image",
+                "fit": "native"
+              },
+              {
+                "within": "minimax-h3",
+                "fit": "compatible"
+              }
+            ],
+            "folder": "loras"
+          },
+          {
+            "role": "vae",
+            "label": "VAE",
+            "kinds": [
+              "vae"
+            ],
+            "families": [
+              {
+                "is": "minimax-h3-image",
+                "fit": "native"
+              }
+            ],
+            "sources": [
+              "hf"
+            ],
+            "folder": "vae",
+            "standardStage": "minimax-h3-image"
+          },
+          {
+            "role": "text-encoder",
+            "label": "Text encoder",
+            "kinds": [
+              "text-encoder"
+            ],
+            "families": [
+              {
+                "is": "qwen3-vl-32b",
+                "fit": "native"
+              }
+            ],
+            "sources": [
+              "hf"
+            ],
+            "folder": "text_encoders"
+          }
+        ],
+        "preferredFamily": "minimax-h3-image",
+        "promptTokens": 4096,
+        "workflows": {
+          "generate": "minimax-h3-image-generate",
+          "edit": "minimax-h3-image-edit"
+        },
+        "editing": {
+          "mode": "instruction",
+          "references": true
+        },
+        "guidance": false,
+        "support": "minimax-h3-image",
+        "performance": {
+          "attention": "pytorch"
+        }
+      },
+      {
+        "id": "ideogram46",
+        "label": "Ideogram 4.6 Dev",
+        "short": "Ideogram 4.6",
+        "runtime": "comfyui-image",
+        "target": "comfyui/ideogram4.6",
+        "license": {
+          "name": "Ideogram 4.6 Non-Commercial",
+          "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev/blob/main/LICENSE",
+          "note": "Non-commercial and commercial under US$1M annual revenue; gated Hugging Face repository."
+        },
+        "roles": [
+          {
+            "role": "model",
+            "label": "Diffusion model",
+            "kinds": [
+              "diffusion-model"
+            ],
+            "families": [
+              {
+                "within": "ideogram4.6",
+                "fit": "native"
+              }
+            ],
+            "folder": "diffusion_models",
+            "required": false,
+            "standardStage": "ideogram46-model"
+          },
+          {
+            "role": "lora",
+            "label": "LoRA",
+            "kinds": [
+              "lora"
+            ],
+            "families": [
+              {
+                "within": "ideogram4.6",
+                "fit": "native"
+              }
+            ],
+            "folder": "loras"
+          },
+          {
+            "role": "vae",
+            "label": "VAE",
+            "kinds": [
+              "vae"
+            ],
+            "families": [
+              {
+                "is": "flux2",
+                "fit": "native"
+              }
+            ],
+            "folder": "vae",
+            "standardStage": "ideogram46"
+          },
+          {
+            "role": "text-encoder",
+            "label": "Text encoder",
+            "kinds": [
+              "text-encoder"
+            ],
+            "families": [
+              {
+                "within": "qwen3-vl",
+                "fit": "native"
+              }
+            ],
+            "folder": "text_encoders"
+          }
+        ],
+        "preferredFamily": "ideogram4.6",
+        "promptTokens": 4096,
+        "workflows": {
+          "generate": "ideogram46-generate",
+          "edit": "ideogram46-edit"
+        },
+        "editing": {
+          "mode": "instruction",
+          "references": true
+        },
+        "guidance": false,
+        "support": "ideogram46"
+      },
+      {
+        "id": "ming-image",
+        "label": "Ming-Image 0.2 Design",
+        "short": "Ming 0.2",
+        "runtime": "comfyui-image",
+        "target": "comfyui/ming-image-0.2",
+        "license": {
+          "name": "MIT",
+          "url": "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design",
+          "note": "MIT license."
+        },
+        "roles": [
+          {
+            "role": "model",
+            "label": "Diffusion model",
+            "kinds": [
+              "diffusion-model"
+            ],
+            "families": [
+              {
+                "within": "ming-image-0.2",
+                "fit": "native"
+              }
+            ],
+            "folder": "diffusion_models",
+            "required": false,
+            "standardStage": "ming-image-model"
+          },
+          {
+            "role": "lora",
+            "label": "LoRA",
+            "kinds": [
+              "lora"
+            ],
+            "families": [
+              {
+                "within": "ming-image",
+                "fit": "native"
+              }
+            ],
+            "folder": "loras"
+          },
+          {
+            "role": "vae",
+            "label": "VAE",
+            "kinds": [
+              "vae"
+            ],
+            "families": [
+              {
+                "is": "ming-image",
+                "fit": "native"
+              }
+            ],
+            "folder": "vae",
+            "standardStage": "ming-image"
+          },
+          {
+            "role": "text-encoder",
+            "label": "Text encoder",
+            "kinds": [
+              "text-encoder"
+            ],
+            "families": [
+              {
+                "within": "ling-mini-2.0",
+                "fit": "native"
+              }
+            ],
+            "folder": "text_encoders"
+          }
+        ],
+        "preferredFamily": "ming-image-0.2",
+        "promptTokens": 4096,
+        "workflows": {
+          "generate": "ming-image-generate",
+          "edit": "ming-image-edit"
+        },
+        "editing": {
+          "mode": "instruction",
+          "references": true
+        },
+        "guidance": false,
+        "support": "ming-image"
+      },
+      {
+        "id": "sensenova-u16",
+        "label": "SenseNova-U1.6 8B MoT",
+        "short": "SenseNova 1.6",
+        "runtime": "comfyui-image",
+        "target": "comfyui/sensenova-u1.6",
+        "license": {
+          "name": "Apache-2.0",
+          "url": "https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT",
+          "note": "Apache 2.0 license."
+        },
+        "roles": [
+          {
+            "role": "model",
+            "label": "Checkpoint",
+            "kinds": [
+              "checkpoint"
+            ],
+            "families": [
+              {
+                "within": "sensenova-u1.6",
+                "fit": "native"
+              }
+            ],
+            "folder": "checkpoints",
+            "required": false,
+            "standardStage": "sensenova-u1.6-model"
+          },
+          {
+            "role": "lora",
+            "label": "LoRA",
+            "kinds": [
+              "lora"
+            ],
+            "families": [
+              {
+                "within": "sensenova-u1",
+                "fit": "native"
+              }
+            ],
+            "folder": "loras"
+          }
+        ],
+        "preferredFamily": "sensenova-u1.6",
+        "promptTokens": 4096,
+        "workflows": {
+          "generate": "sensenova-u16-generate",
+          "edit": "sensenova-u16-edit"
+        },
+        "editing": {
+          "mode": "instruction",
+          "references": true
+        },
+        "guidance": true,
+        "support": "sensenova-u1.6"
+      },
+      {
+        "id": "minimax-h3",
+        "label": "MiniMax H3",
+        "short": "H3",
+        "runtime": "comfyui-video",
+        "target": "comfyui/minimax-h3",
+        "license": {
+          "name": "MiniMax H3 Community License Agreement",
+          "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE",
+          "note": "Made with MiniMax H3"
+        },
+        "roles": [
+          {
+            "role": "model",
+            "label": "Diffusion model",
+            "kinds": [
+              "diffusion-model",
+              "checkpoint"
+            ],
+            "families": [
+              {
+                "within": "minimax-h3",
+                "fit": "native"
+              }
+            ],
+            "formats": [
+              "safetensors"
+            ],
+            "folder": "diffusion_models",
+            "required": false,
+            "standardStage": "minimax-h3-model"
+          },
+          {
+            "role": "lora",
+            "label": "LoRA",
+            "kinds": [
+              "lora"
+            ],
+            "families": [
+              {
+                "within": "minimax-h3",
+                "fit": "native"
+              }
+            ],
+            "folder": "loras"
+          },
+          {
+            "role": "text-encoder",
+            "label": "Text encoder",
+            "kinds": [
+              "text-encoder"
+            ],
+            "families": [
+              {
+                "is": "qwen3-vl-32b",
+                "fit": "native"
+              }
+            ],
+            "sources": [
+              "hf"
+            ],
+            "folder": "text_encoders"
+          },
+          {
+            "role": "vae",
+            "label": "Video VAE",
+            "kinds": [
+              "vae"
+            ],
+            "families": [
+              {
+                "is": "minimax-h3",
+                "fit": "native"
+              }
+            ],
+            "sources": [
+              "hf"
+            ],
+            "folder": "vae"
+          },
+          {
+            "role": "audio-vae",
+            "label": "Audio VAE",
+            "kinds": [
+              "vae"
+            ],
+            "families": [
+              {
+                "is": "minimax-h3-audio",
+                "fit": "native"
+              }
+            ],
+            "sources": [
+              "hf"
+            ],
+            "folder": "vae"
+          }
+        ],
+        "preferredFamily": "minimax-h3",
+        "workflows": {
+          "generate": "minimax-h3-ref2va",
+          "frames": "minimax-h3-fl2va"
+        },
+        "support": "minimax-h3",
+        "performance": {
+          "convert": "int8-convrot"
+        },
+        "control": {
+          "stage": "minimax-h3-control",
+          "patch": "minimax_h3_fun_controlnet_union_2.0_pruned_int8_convrot.safetensors",
+          "types": [
+            "pose",
+            "depth",
+            "canny",
+            "hed",
+            "mlsd",
+            "scribble",
+            "layout",
+            "gray",
+            "inpaint"
+          ],
+          "version": "2.0"
+        },
+        "embeddings": {
+          "stage": "minimax-h3-embeddings",
+          "names": [
+            "minimaxh3_art_is_explosion",
+            "minimaxh3_blooming_flowers",
+            "minimaxh3_bullet_time",
+            "minimaxh3_dark_magic",
+            "minimaxh3_fire_breath",
+            "minimaxh3_four_seasons",
+            "minimaxh3_kiss_camera",
+            "minimaxh3_spiral_ascent",
+            "minimaxh3_storm_magic",
+            "minimaxh3_truman_show"
+          ]
+        },
+        "modes": [
+          {
+            "id": "quality",
+            "label": "Quality",
+            "description": "The full MiniMax H3 models at their own schedule: 20 steps for a draft, 25 for a final. The best motion and sound; a draft of 8 s takes about two minutes on an RTX 4090.",
+            "frames": {
+              "stage": "minimax-h3-fl2va-model",
+              "model": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+              "steps": {
+                "draft": 20,
+                "final": 25
+              },
+              "sampler": "res_multistep",
+              "scheduler": "simple",
+              "attention": "kitchen"
+            },
+            "references": {
+              "stage": "minimax-h3-model",
+              "model": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+              "steps": {
+                "draft": 20,
+                "final": 25
+              },
+              "sampler": "res_multistep",
+              "scheduler": "simple",
+              "attention": "kitchen"
+            }
+          },
+          {
+            "id": "quality-fp8",
+            "label": "Quality FP8",
+            "description": "The full MiniMax H3 models as scaled FP8 (Comfy-Org's fp8_scaled files, no conversion): the Quality schedule on FP8 tensor cores. One RTX 4090 owner measured it 1.38x faster than INT8; it needs the video engine's fp8_matrix_mult fast option (Settings, ComfyUI) on an RTX 40-series card or newer.",
+            "frames": {
+              "stage": "minimax-h3-fl2va-model-fp8",
+              "model": "minimax_h3_fl2va_pruned_fp8_scaled.safetensors",
+              "steps": {
+                "draft": 20,
+                "final": 25
+              },
+              "sampler": "res_multistep",
+              "scheduler": "simple",
+              "attention": "kitchen"
+            },
+            "references": {
+              "stage": "minimax-h3-model-fp8",
+              "model": "minimax_h3_ref2va_pruned_fp8_scaled.safetensors",
+              "steps": {
+                "draft": 20,
+                "final": 25
+              },
+              "sampler": "res_multistep",
+              "scheduler": "simple",
+              "attention": "kitchen"
+            }
+          },
+          {
+            "id": "fast",
+            "label": "Fast",
+            "description": "FastVideo's FastH3 8-step V2 for shots with pictures (a distilled first/last-frame model with video sparse attention), the 8-step turbo LoRA for shots made from references alone.",
+            "frames": {
+              "stage": "minimax-h3-fast",
+              "model": "fastvideo_fasth3_8step_v2_pruned_int8_convrot.safetensors",
+              "steps": {
+                "draft": 8,
+                "final": 8
+              },
+              "sampler": "res_multistep",
+              "scheduler": "simple",
+              "shift": {
+                "video": 10,
+                "audio": 3
+              },
+              "attention": "kitchen",
+              "sparse": {
+                "method": "vsa",
+                "value": 10,
+                "start": 0.2
+              }
+            },
+            "references": {
+              "stage": "minimax-h3-model",
+              "model": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+              "lora": {
+                "stage": "minimax-h3-turbo",
+                "name": "minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+                "strength": 1
+              },
+              "steps": {
+                "draft": 8,
+                "final": 8
+              },
+              "sampler": "res_multistep",
+              "scheduler": "simple",
+              "attention": "kitchen"
+            }
+          },
+          {
+            "id": "turbo",
+            "label": "Turbo LoRA",
+            "description": "lightx2v's 8-step turbo LoRAs on the full models: fastest, with jumpier motion and plainer sound.",
+            "frames": {
+              "stage": "minimax-h3-fl2va-model",
+              "model": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+              "lora": {
+                "stage": "minimax-h3-fl2va-turbo-8-768",
+                "name": "minimax_h3_fl2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+                "strength": 1
+              },
+              "steps": {
+                "draft": 8,
+                "final": 8
+              },
+              "sampler": "res_multistep",
+              "scheduler": "simple",
+              "shift": {
+                "video": 6,
+                "audio": 3
+              },
+              "attention": "kitchen"
+            },
+            "references": {
+              "stage": "minimax-h3-model",
+              "model": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+              "lora": {
+                "stage": "minimax-h3-turbo",
+                "name": "minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+                "strength": 1
+              },
+              "steps": {
+                "draft": 8,
+                "final": 8
+              },
+              "sampler": "res_multistep",
+              "scheduler": "simple",
+              "shift": {
+                "video": 12,
+                "audio": 3
+              },
+              "attention": "kitchen"
+            }
+          },
+          {
+            "id": "turbo-nsfw",
+            "label": "Turbo NSFW",
+            "description": "For concept LoRAs (NSFW and others): the 8-step turbo LoRAs at half strength over 12 euler steps. Turbo pulls concept LoRAs off their look and thins the sound; less of it with more steps keeps both (H3's sound needs 12+ steps).",
+            "frames": {
+              "stage": "minimax-h3-fl2va-model",
+              "model": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+              "lora": {
+                "stage": "minimax-h3-fl2va-turbo-8-768",
+                "name": "minimax_h3_fl2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+                "strength": 0.55
+              },
+              "steps": {
+                "draft": 12,
+                "final": 12
+              },
+              "sampler": "res_multistep",
+              "scheduler": "simple",
+              "shift": {
+                "video": 6,
+                "audio": 3
+              },
+              "attention": "kitchen"
+            },
+            "references": {
+              "stage": "minimax-h3-model",
+              "model": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+              "lora": {
+                "stage": "minimax-h3-turbo",
+                "name": "minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+                "strength": 0.55
+              },
+              "steps": {
+                "draft": 12,
+                "final": 12
+              },
+              "sampler": "res_multistep",
+              "scheduler": "simple",
+              "shift": {
+                "video": 12,
+                "audio": 3
+              },
+              "attention": "kitchen"
+            }
+          },
+          {
+            "id": "turbo-4",
+            "label": "Turbo 4-step",
+            "description": "lightx2v's 4-step turbo LoRAs (768p, FL2V v1.3 for clips from words and frames at video shift 6, Ref2V v1.0 for references at 12): the fastest, with plainer sound; best for quick drafts, never with concept LoRAs (use Turbo NSFW for those).",
+            "frames": {
+              "stage": "minimax-h3-fl2va-model",
+              "model": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+              "lora": {
+                "stage": "minimax-h3-turbo-768",
+                "name": "minimax_h3_fl2v_turbo_4step_v1.3_768p_comfyui_bf16.safetensors",
+                "strength": 1
+              },
+              "steps": {
+                "draft": 4,
+                "final": 4
+              },
+              "sampler": "res_multistep",
+              "scheduler": "simple",
+              "shift": {
+                "video": 6,
+                "audio": 3
+              },
+              "attention": "kitchen"
+            },
+            "references": {
+              "stage": "minimax-h3-model",
+              "model": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+              "lora": {
+                "stage": "minimax-h3-turbo-768",
+                "name": "minimax_h3_ref2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors",
+                "strength": 1
+              },
+              "steps": {
+                "draft": 4,
+                "final": 4
+              },
+              "sampler": "res_multistep",
+              "scheduler": "simple",
+              "shift": {
+                "video": 12,
+                "audio": 3
+              },
+              "attention": "kitchen"
+            }
+          }
+        ],
+        "h3Presets": [
+          {
+            "id": "sketch",
+            "label": "Sketch",
+            "description": "The fastest look at a shot, for text and frames only: 4 steps with the 4-step turbo LoRAs, to check framing and motion before spending more time. Never send references through it: a 4-step turbo barely holds a reference.",
+            "frames": {
+              "model": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+              "stage": "minimax-h3-fl2va-model",
+              "loras": [
+                {
+                  "name": "minimax_h3_fl2v_turbo_4step_v1.3_768p_comfyui_bf16.safetensors",
+                  "strength": 1,
+                  "stage": "minimax-h3-turbo-768"
+                }
+              ],
+              "steps": 4,
+              "sampler": "res_multistep",
+              "scheduler": "simple",
+              "shift": {
+                "video": 6,
+                "audio": 3
+              },
+              "attention": "kitchen",
+              "sparse": {
+                "method": "sol-attn",
+                "value": 1.3,
+                "start": 0.2,
+                "end": 1,
+                "sink": "exact_kv_and_rows",
+                "denseBlocks": "",
+                "extraTokens": 256,
+                "minTokens": 12288,
+                "verbose": true
+              },
+              "refDetail": "match",
+              "files": {
+                "textEncoder": null,
+                "vae": null,
+                "audioVae": null
+              },
+              "crf": null
+            },
+            "references": {
+              "model": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+              "stage": "minimax-h3-model",
+              "loras": [
+                {
+                  "name": "minimax_h3_ref2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors",
+                  "strength": 1,
+                  "stage": "minimax-h3-turbo-768"
+                }
+              ],
+              "steps": 4,
+              "sampler": "res_multistep",
+              "scheduler": "simple",
+              "shift": {
+                "video": 12,
+                "audio": 3
+              },
+              "attention": "kitchen",
+              "sparse": {
+                "method": "sol-attn",
+                "value": 1.3,
+                "start": 0.2,
+                "end": 1,
+                "sink": "exact_kv_and_rows",
+                "denseBlocks": "",
+                "extraTokens": 256,
+                "minTokens": 12288,
+                "verbose": true
+              },
+              "refDetail": "match",
+              "files": {
+                "textEncoder": null,
+                "vae": null,
+                "audioVae": null
+              },
+              "crf": null
+            }
+          },
+          {
+            "id": "blocking",
+            "label": "Blocking",
+            "description": "The blocking pass at 576p: 12 steps with each task's 8-step turbo LoRA at 0.8, with the shot's blocking track as control, to check where people and things stand before a take counts.",
+            "frames": {
+              "model": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+              "stage": "minimax-h3-fl2va-model",
+              "loras": [
+                {
+                  "name": "minimax_h3_fl2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+                  "strength": 0.8,
+                  "stage": "minimax-h3-fl2va-turbo-8-768"
+                }
+              ],
+              "steps": 12,
+              "sampler": "res_multistep",
+              "scheduler": "simple",
+              "shift": {
+                "video": 6,
+                "audio": 3
+              },
+              "attention": "kitchen",
+              "sparse": {
+                "method": "sol-attn",
+                "value": 1.3,
+                "start": 0.2,
+                "end": 1,
+                "sink": "exact_kv_and_rows",
+                "denseBlocks": "",
+                "extraTokens": 256,
+                "minTokens": 12288,
+                "verbose": true
+              },
+              "refDetail": "match",
+              "files": {
+                "textEncoder": null,
+                "vae": null,
+                "audioVae": null
+              },
+              "crf": null
+            },
+            "references": {
+              "model": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+              "stage": "minimax-h3-model",
+              "loras": [
+                {
+                  "name": "minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+                  "strength": 0.8,
+                  "stage": "minimax-h3-turbo"
+                }
+              ],
+              "steps": 12,
+              "sampler": "res_multistep",
+              "scheduler": "simple",
+              "shift": null,
+              "attention": "kitchen",
+              "sparse": {
+                "method": "sol-attn",
+                "value": 1.3,
+                "start": 0.2,
+                "end": 1,
+                "sink": "exact_kv_and_rows",
+                "denseBlocks": "",
+                "extraTokens": 256,
+                "minTokens": 12288,
+                "verbose": true
+              },
+              "refDetail": "match",
+              "files": {
+                "textEncoder": null,
+                "vae": null,
+                "audioVae": null
+              },
+              "crf": null
+            }
+          },
+          {
+            "id": "take",
+            "label": "Take",
+            "description": "The take that counts: 768p, 20 steps with no LoRA on the full models, and sparse attention between 40% and 90% of the steps.",
+            "frames": {
+              "model": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+              "stage": "minimax-h3-fl2va-model",
+              "loras": [],
+              "steps": 20,
+              "sampler": "res_multistep",
+              "scheduler": "simple",
+              "shift": null,
+              "attention": "kitchen",
+              "sparse": {
+                "method": "sol-attn",
+                "value": 1.3,
+                "start": 0.4,
+                "end": 0.9,
+                "sink": "exact_kv_and_rows",
+                "denseBlocks": "",
+                "extraTokens": 256,
+                "minTokens": 12288,
+                "verbose": true
+              },
+              "refDetail": "match",
+              "files": {
+                "textEncoder": null,
+                "vae": null,
+                "audioVae": null
+              },
+              "crf": null
+            },
+            "references": {
+              "model": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+              "stage": "minimax-h3-model",
+              "loras": [],
+              "steps": 20,
+              "sampler": "res_multistep",
+              "scheduler": "simple",
+              "shift": null,
+              "attention": "kitchen",
+              "sparse": {
+                "method": "sol-attn",
+                "value": 1.3,
+                "start": 0.4,
+                "end": 0.9,
+                "sink": "exact_kv_and_rows",
+                "denseBlocks": "",
+                "extraTokens": 256,
+                "minTokens": 12288,
+                "verbose": true
+              },
+              "refDetail": "max",
+              "files": {
+                "textEncoder": null,
+                "vae": null,
+                "audioVae": null
+              },
+              "crf": null
+            }
+          },
+          {
+            "id": "final",
+            "label": "Final",
+            "description": "The finished take: the full models at 25 steps with no LoRA and dense attention on every step.",
+            "frames": {
+              "model": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+              "stage": "minimax-h3-fl2va-model",
+              "loras": [],
+              "steps": 25,
+              "sampler": "res_multistep",
+              "scheduler": "simple",
+              "shift": null,
+              "attention": "pytorch",
+              "sparse": null,
+              "refDetail": "match",
+              "files": {
+                "textEncoder": null,
+                "vae": null,
+                "audioVae": null
+              },
+              "crf": null
+            },
+            "references": {
+              "model": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+              "stage": "minimax-h3-model",
+              "loras": [],
+              "steps": 25,
+              "sampler": "res_multistep",
+              "scheduler": "simple",
+              "shift": null,
+              "attention": "pytorch",
+              "sparse": null,
+              "refDetail": "max",
+              "files": {
+                "textEncoder": null,
+                "vae": null,
+                "audioVae": null
+              },
+              "crf": null
+            }
+          },
+          {
+            "id": "draft",
+            "label": "Draft",
+            "description": "A quick take to judge a shot: 8 steps with the 8-step turbo LoRAs and sparse attention.",
+            "frames": {
+              "model": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+              "stage": "minimax-h3-fl2va-model",
+              "loras": [
+                {
+                  "name": "minimax_h3_fl2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+                  "strength": 1,
+                  "stage": "minimax-h3-fl2va-turbo-8-768"
+                }
+              ],
+              "steps": 8,
+              "sampler": "res_multistep",
+              "scheduler": "simple",
+              "shift": {
+                "video": 6,
+                "audio": 3
+              },
+              "attention": "kitchen",
+              "sparse": {
+                "method": "sol-attn",
+                "value": 1.3,
+                "start": 0.2,
+                "end": 1,
+                "sink": "exact_kv_and_rows",
+                "denseBlocks": "",
+                "extraTokens": 256,
+                "minTokens": 12288,
+                "verbose": true
+              },
+              "refDetail": "match",
+              "files": {
+                "textEncoder": null,
+                "vae": null,
+                "audioVae": null
+              },
+              "crf": null
+            },
+            "references": {
+              "model": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+              "stage": "minimax-h3-model",
+              "loras": [
+                {
+                  "name": "minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+                  "strength": 1,
+                  "stage": "minimax-h3-turbo"
+                }
+              ],
+              "steps": 8,
+              "sampler": "res_multistep",
+              "scheduler": "simple",
+              "shift": null,
+              "attention": "kitchen",
+              "sparse": {
+                "method": "sol-attn",
+                "value": 1.3,
+                "start": 0.2,
+                "end": 1,
+                "sink": "exact_kv_and_rows",
+                "denseBlocks": "",
+                "extraTokens": 256,
+                "minTokens": 12288,
+                "verbose": true
+              },
+              "refDetail": "match",
+              "files": {
+                "textEncoder": null,
+                "vae": null,
+                "audioVae": null
+              },
+              "crf": null
+            }
+          },
+          {
+            "id": "review",
+            "label": "Review",
+            "description": "A closer look at a shot that works: the Draft setup at 12 steps instead of 8.",
+            "frames": {
+              "model": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+              "stage": "minimax-h3-fl2va-model",
+              "loras": [
+                {
+                  "name": "minimax_h3_fl2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+                  "strength": 1,
+                  "stage": "minimax-h3-fl2va-turbo-8-768"
+                }
+              ],
+              "steps": 12,
+              "sampler": "res_multistep",
+              "scheduler": "simple",
+              "shift": {
+                "video": 6,
+                "audio": 3
+              },
+              "attention": "kitchen",
+              "sparse": {
+                "method": "sol-attn",
+                "value": 1.3,
+                "start": 0.2,
+                "end": 1,
+                "sink": "exact_kv_and_rows",
+                "denseBlocks": "",
+                "extraTokens": 256,
+                "minTokens": 12288,
+                "verbose": true
+              },
+              "refDetail": "match",
+              "files": {
+                "textEncoder": null,
+                "vae": null,
+                "audioVae": null
+              },
+              "crf": null
+            },
+            "references": {
+              "model": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+              "stage": "minimax-h3-model",
+              "loras": [
+                {
+                  "name": "minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+                  "strength": 1,
+                  "stage": "minimax-h3-turbo"
+                }
+              ],
+              "steps": 12,
+              "sampler": "res_multistep",
+              "scheduler": "simple",
+              "shift": null,
+              "attention": "kitchen",
+              "sparse": {
+                "method": "sol-attn",
+                "value": 1.3,
+                "start": 0.2,
+                "end": 1,
+                "sink": "exact_kv_and_rows",
+                "denseBlocks": "",
+                "extraTokens": 256,
+                "minTokens": 12288,
+                "verbose": true
+              },
+              "refDetail": "match",
+              "files": {
+                "textEncoder": null,
+                "vae": null,
+                "audioVae": null
+              },
+              "crf": null
+            }
+          },
+          {
+            "id": "turbo-nsfw",
+            "label": "Turbo NSFW",
+            "description": "For takes with concept LoRAs (NSFW and others): the 8-step turbo LoRAs at 0.55 over 12 steps with dense attention, as Scratch's Turbo NSFW mode. Turbo at full strength pulls concept LoRAs off their look and thins the sound; less of it with more steps keeps both.",
+            "frames": {
+              "model": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+              "stage": "minimax-h3-fl2va-model",
+              "loras": [
+                {
+                  "name": "minimax_h3_fl2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+                  "strength": 0.55,
+                  "stage": "minimax-h3-fl2va-turbo-8-768"
+                }
+              ],
+              "steps": 12,
+              "sampler": "res_multistep",
+              "scheduler": "simple",
+              "shift": {
+                "video": 6,
+                "audio": 3
+              },
+              "attention": "kitchen",
+              "sparse": null,
+              "refDetail": "match",
+              "files": {
+                "textEncoder": null,
+                "vae": null,
+                "audioVae": null
+              },
+              "crf": null
+            },
+            "references": {
+              "model": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+              "stage": "minimax-h3-model",
+              "loras": [
+                {
+                  "name": "minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+                  "strength": 0.55,
+                  "stage": "minimax-h3-turbo"
+                }
+              ],
+              "steps": 12,
+              "sampler": "res_multistep",
+              "scheduler": "simple",
+              "shift": {
+                "video": 12,
+                "audio": 3
+              },
+              "attention": "kitchen",
+              "sparse": null,
+              "refDetail": "match",
+              "files": {
+                "textEncoder": null,
+                "vae": null,
+                "audioVae": null
+              },
+              "crf": null
+            }
+          },
+          {
+            "id": "dense-final",
+            "label": "Dense final",
+            "description": "The finished take with full attention all the way: 25 steps on the full models and no sparse attention, the slowest and the safest.",
+            "frames": {
+              "model": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+              "stage": "minimax-h3-fl2va-model",
+              "loras": [],
+              "steps": 25,
+              "sampler": "res_multistep",
+              "scheduler": "simple",
+              "shift": null,
+              "attention": "pytorch",
+              "sparse": null,
+              "refDetail": "match",
+              "files": {
+                "textEncoder": null,
+                "vae": null,
+                "audioVae": null
+              },
+              "crf": null
+            },
+            "references": {
+              "model": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+              "stage": "minimax-h3-model",
+              "loras": [],
+              "steps": 25,
+              "sampler": "res_multistep",
+              "scheduler": "simple",
+              "shift": null,
+              "attention": "pytorch",
+              "sparse": null,
+              "refDetail": "max",
+              "files": {
+                "textEncoder": null,
+                "vae": null,
+                "audioVae": null
+              },
+              "crf": null
+            }
+          },
+          {
+            "id": "master",
+            "label": "Master",
+            "description": "The most the model gives: 40 steps on the full models with dense PyTorch attention on every step and full-detail references; the slowest.",
+            "frames": {
+              "model": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+              "stage": "minimax-h3-fl2va-model",
+              "loras": [],
+              "steps": 40,
+              "sampler": "res_multistep",
+              "scheduler": "simple",
+              "shift": null,
+              "attention": "pytorch",
+              "sparse": null,
+              "refDetail": "match",
+              "files": {
+                "textEncoder": null,
+                "vae": null,
+                "audioVae": null
+              },
+              "crf": null
+            },
+            "references": {
+              "model": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+              "stage": "minimax-h3-model",
+              "loras": [],
+              "steps": 40,
+              "sampler": "res_multistep",
+              "scheduler": "simple",
+              "shift": null,
+              "attention": "pytorch",
+              "sparse": null,
+              "refDetail": "max",
+              "files": {
+                "textEncoder": null,
+                "vae": null,
+                "audioVae": null
+              },
+              "crf": null
+            }
+          },
+          {
+            "id": "fasth3",
+            "label": "FastH3 V2",
+            "description": "FastVideo's 8-step FastH3 V2 for shots with pictures, with its sparse attention built in; shots made from references run the Draft setup.",
+            "frames": {
+              "model": "fastvideo_fasth3_8step_v2_pruned_int8_convrot.safetensors",
+              "stage": "minimax-h3-fast",
+              "loras": [],
+              "steps": 8,
+              "sampler": "res_multistep",
+              "scheduler": "simple",
+              "shift": {
+                "video": 10,
+                "audio": 3
+              },
+              "attention": "kitchen",
+              "sparse": {
+                "method": "vsa",
+                "value": 10,
+                "start": 0.2,
+                "end": 1,
+                "sink": "exact_kv_and_rows",
+                "denseBlocks": "",
+                "extraTokens": 256,
+                "minTokens": 12288,
+                "verbose": true
+              },
+              "refDetail": "match",
+              "files": {
+                "textEncoder": null,
+                "vae": null,
+                "audioVae": null
+              },
+              "crf": null
+            },
+            "references": {
+              "model": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+              "stage": "minimax-h3-model",
+              "loras": [
+                {
+                  "name": "minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+                  "strength": 1,
+                  "stage": "minimax-h3-turbo"
+                }
+              ],
+              "steps": 8,
+              "sampler": "res_multistep",
+              "scheduler": "simple",
+              "shift": null,
+              "attention": "kitchen",
+              "sparse": {
+                "method": "sol-attn",
+                "value": 1.3,
+                "start": 0.2,
+                "end": 1,
+                "sink": "exact_kv_and_rows",
+                "denseBlocks": "",
+                "extraTokens": 256,
+                "minTokens": 12288,
+                "verbose": true
+              },
+              "refDetail": "match",
+              "files": {
+                "textEncoder": null,
+                "vae": null,
+                "audioVae": null
+              },
+              "crf": null
+            }
+          }
+        ]
+      },
+      {
+        "id": "minimax-music3",
+        "label": "MiniMax Music 3",
+        "short": "Music 3",
+        "runtime": "comfyui-audio",
+        "target": "comfyui/minimax-music3",
+        "roles": [
+          {
+            "role": "model",
+            "label": "Diffusion model",
+            "kinds": [
+              "diffusion-model",
+              "checkpoint"
+            ],
+            "families": [
+              {
+                "within": "minimax-music3",
+                "fit": "native"
+              }
+            ],
+            "formats": [
+              "safetensors"
+            ],
+            "folder": "diffusion_models",
+            "required": false,
+            "standardStage": "minimax-music3-model"
+          },
+          {
+            "role": "text-encoder",
+            "label": "Text encoder",
+            "kinds": [
+              "text-encoder"
+            ],
+            "families": [
+              {
+                "is": "minimax-music3-text",
+                "fit": "native"
+              }
+            ],
+            "sources": [
+              "hf"
+            ],
+            "folder": "text_encoders"
+          },
+          {
+            "role": "vae",
+            "label": "Audio VAE",
+            "kinds": [
+              "vae"
+            ],
+            "families": [
+              {
+                "is": "minimax-music3",
+                "fit": "native"
+              }
+            ],
+            "sources": [
+              "hf"
+            ],
+            "folder": "vae"
+          }
+        ],
+        "workflows": {
+          "generate": "minimax-music3"
+        },
+        "support": "minimax-music3",
+        "sampling": {
+          "steps": 30,
+          "cfg": 1.7,
+          "sampler": "euler",
+          "scheduler": "simple",
+          "encoderCfg": 1.7,
+          "topK": 50
+        },
+        "seconds": {
+          "min": 10,
+          "max": 300,
+          "default": 120
+        }
+      },
+      {
+        "id": "yolo26-dwpose",
+        "label": "YOLO26 + DWPose",
+        "short": "YOLO26",
+        "runtime": "vision",
+        "service": "vision",
+        "stage": "vision",
+        "pipeline": {
+          "id": "yolo26-dwpose",
+          "label": "YOLO26 + DWPose",
+          "analyzers": [
+            {
+              "id": "objects",
+              "kind": "yolo-seg",
+              "weights": "vision/yolo26x-seg.pt",
+              "imgsz": 1024,
+              "conf": 0.25
+            },
+            {
+              "id": "people",
+              "kind": "yolo-pose",
+              "weights": "vision/yolo26x-pose.pt",
+              "imgsz": 1024,
+              "conf": 0.25
+            },
+            {
+              "id": "wholebody",
+              "kind": "dwpose",
+              "weights": "vision/dw-ll_ucoco_384.onnx",
+              "on": "people",
+              "conf": 0.3
+            }
+          ]
+        }
+      }
+    ],
+    "agentProfiles": [
+      {
+        "id": "image-scratchpad",
+        "name": "Image agent",
+        "subject": "image-session",
+        "required": [
+          "image-session"
+        ],
+        "optional": [
+          {
+            "id": "research",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "image-sessions",
+        "name": "Sessions agent",
+        "subject": "image-library",
+        "required": [
+          "image-sessions"
+        ],
+        "optional": []
+      },
+      {
+        "id": "image-edit",
+        "name": "Edit agent",
+        "subject": "image-edit-board",
+        "required": [
+          "image-edit"
+        ],
+        "optional": [],
+        "subjectImageSetup": true
+      },
+      {
+        "id": "image-detail",
+        "name": "Detail agent",
+        "subject": "image-detail-session",
+        "required": [
+          "image-detail"
+        ],
+        "optional": [],
+        "subjectImageSetup": true
+      },
+      {
+        "id": "lora-forge",
+        "name": "LoRA Forge agent",
+        "subject": "forge-session",
+        "required": [
+          "lora-forge"
+        ],
+        "optional": [],
+        "subjectImageSetup": true
+      },
+      {
+        "id": "merge-exp",
+        "name": "Merge agent",
+        "subject": "merge-experiment",
+        "required": [
+          "model-merge"
+        ],
+        "optional": [
+          {
+            "id": "research",
+            "on": false
+          }
+        ],
+        "subjectImageSetup": true
+      },
+      {
+        "id": "video-scratch",
+        "name": "Bit",
+        "subject": "video-session",
+        "required": [
+          "video-scratch"
+        ],
+        "optional": [
+          {
+            "id": "research",
+            "on": false
+          }
+        ],
+        "subjectImageSetup": true
+      },
+      {
+        "id": "video-scripts",
+        "name": "Scripts assistant",
+        "subject": "scripts-session",
+        "required": [
+          "video-scripts-core",
+          "video-scripts-story",
+          "video-scripts-world",
+          "video-scripts-shots",
+          "video-scripts-make",
+          "video-scripts-drive"
+        ],
+        "optional": [
+          {
+            "id": "research",
+            "on": false
+          }
+        ],
+        "subjectImageSetup": true
+      },
+      {
+        "id": "characters",
+        "name": "Bit",
+        "subject": "characters-library",
+        "required": [
+          "characters"
+        ],
+        "optional": [
+          {
+            "id": "research",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "sound-make",
+        "name": "Bit",
+        "subject": "sound-session",
+        "required": [
+          "sound-make"
+        ],
+        "optional": [
+          {
+            "id": "research",
+            "on": false
+          }
+        ]
+      },
+      {
+        "id": "sound-library",
+        "name": "Bit",
+        "subject": "sound-library",
+        "required": [
+          "sound-library"
+        ],
+        "optional": [
+          {
+            "id": "research",
+            "on": false
+          }
+        ]
+      }
+    ],
+    "toolsets": [
+      {
+        "id": "image-session",
+        "label": "Image session",
+        "description": "Generate, edit, find, look at and select images in the session; redraw one body region of an image from its own prompt (on engines with a detail pass); switch the engine, the model (on any engine) and the LoRAs; build its LoRA tree; read model pages; loop or learn toward a goal, rating when asked; search which combination of its installed LoRAs does a goal best. Includes the model scout, a helper on this agent's model that researches, notes and downloads models and LoRAs for the engine in use.",
+        "subjects": [
+          "image-session"
+        ],
+        "imageEngine": true,
+        "tools": {
+          "generate": true,
+          "edit": true,
+          "detail": true,
+          "look": true,
+          "find": true,
+          "select": true,
+          "use_model": true,
+          "use_engine": true,
+          "add_base_lora": true,
+          "add_lora_group": true,
+          "set_lora_step": true,
+          "remove_lora": true,
+          "clear_loras": true,
+          "models": true,
+          "search_store": true,
+          "catalog_search": true,
+          "survey_models": true,
+          "read_store_page": true,
+          "library_models": true,
+          "research_notes": true,
+          "note_model": true,
+          "download_model": true,
+          "loop": true,
+          "learn": true,
+          "stop_task": true,
+          "try_loras": true,
+          "rate": true
+        }
+      },
+      {
+        "id": "image-edit",
+        "label": "Image edit",
+        "description": "Edit, fill, resize and enhance the pictures on an Image Edit board, one or many at once: queue the work, curate each picture's versions, and watch the queue.",
+        "subjects": [
+          "image-edit-board"
+        ],
+        "imageEngine": true,
+        "tools": {
+          "images": true,
+          "history": true,
+          "look": true,
+          "edit": true,
+          "fill": true,
+          "resize": true,
+          "enhance": true,
+          "pick": true,
+          "make_original": true,
+          "discard": true,
+          "prune": true,
+          "split": true,
+          "delete_images": true,
+          "rename": true,
+          "queue": true,
+          "models": true,
+          "setup": true
+        }
+      },
+      {
+        "id": "image-detail",
+        "label": "Image detail",
+        "description": "Work one main picture in detail with named references: put references onto it, make variations, turn the camera, pose, dress, relight, extend, enhance and resize, and curate its versions.",
+        "subjects": [
+          "image-detail-session"
+        ],
+        "imageEngine": true,
+        "tools": {
+          "session": true,
+          "look": true,
+          "add_reference": true,
+          "rename_reference": true,
+          "note_reference": true,
+          "remove_reference": true,
+          "edit": true,
+          "turn_camera": true,
+          "pose": true,
+          "restage": true,
+          "dress": true,
+          "relight": true,
+          "extend": true,
+          "next_scene": true,
+          "enhance": true,
+          "resize": true,
+          "make_main": true,
+          "undo": true,
+          "discard": true,
+          "queue": true,
+          "models": true,
+          "setup": true
+        }
+      },
+      {
+        "id": "lora-forge",
+        "label": "LoRA Forge",
+        "description": "Work a concept in Model Studio's LoRA Forge: set the rack and render, explore LoRA combinations, dissect renders into features, trace which LoRA components made them, prove it with ablations, hunt traits and forge chosen components into a new LoRA draft. It cannot save: only the user does.",
+        "subjects": [
+          "forge-session"
+        ],
+        "imageEngine": true,
+        "tools": {
+          "shelf": true,
+          "rack_add": true,
+          "rack_set": true,
+          "rack_remove": true,
+          "rack_clear": true,
+          "setup": true,
+          "concept": true,
+          "render": true,
+          "look": true,
+          "rate": true,
+          "explore": true,
+          "stop_task": true,
+          "dissect": true,
+          "trace": true,
+          "attribute": true,
+          "ablate": true,
+          "signature": true,
+          "hunt": true,
+          "forge": true,
+          "forge_test": true,
+          "fill_save_form": true,
+          "scout_models": true,
+          "scout_report": true,
+          "status": true
+        }
+      },
+      {
+        "id": "model-merge",
+        "label": "Merge Exp",
+        "description": "Work a Model Studio Merge Exp experiment: add the models, text encoders, VAEs and LoRAs to merge, build the recipe as a graph of operations with per-block, per-element and per-input weights and regex rules, analyze the models (compare, decompose, contribution), merge candidates, sweeps, XY plots and optimizer runs, trace which weights make a picture and take them into the merge, keep presets, fork and import or export recipes, write test prompts and render them on the candidates and on the sources they came from, look, compare and rate, and fill the Save form. It cannot save: only the user does.",
+        "subjects": [
+          "merge-experiment"
+        ],
+        "imageEngine": true,
+        "tools": {
+          "models": true,
+          "read_model": true,
+          "add_source": true,
+          "remove_source": true,
+          "tensors": true,
+          "set_inputs": true,
+          "set_method": true,
+          "set_weights": true,
+          "set_component": true,
+          "bake_lora": true,
+          "set_output": true,
+          "add_operation": true,
+          "connect": true,
+          "remove_operation": true,
+          "set_operation": true,
+          "merge": true,
+          "sweep": true,
+          "set_prompts": true,
+          "render": true,
+          "look": true,
+          "rate": true,
+          "compare": true,
+          "drop": true,
+          "analyze": true,
+          "plot": true,
+          "optimize": true,
+          "presets": true,
+          "fork": true,
+          "import_recipe": true,
+          "export_candidate": true,
+          "trace": true,
+          "segment": true,
+          "activations": true,
+          "take_weights": true,
+          "fill_save_form": true,
+          "status": true,
+          "scout_models": true,
+          "scout_report": true
+        }
+      },
+      {
+        "id": "research",
+        "label": "Research (AI proxy)",
+        "description": "Hand hard questions to the research agent in the AI proxy, which answers on its own model (Settings \u203a Agents \u203a Proxy agent \u00b7 Research).",
+        "subjects": "any",
+        "tools": {
+          "ask_research": true
+        }
+      },
+      {
+        "id": "agent-self",
+        "label": "Agent self",
+        "description": "Every agent: read its own setup (its system prompt by section, toolsets and tools), its recent requests and what it kept of its thinking, and revise its own sections for this session only.",
+        "subjects": "any",
+        "tools": {
+          "my_setup": true,
+          "my_turns": true,
+          "revise_self": true,
+          "my_revisions": true
+        }
+      },
+      {
+        "id": "image-sessions",
+        "label": "Image sessions",
+        "description": "Create, organize and delete the workspace's Make sessions: pin each to an engine line, make folders whose rules and image setup their sessions inherit, and move sessions between them.",
+        "subjects": [
+          "image-library"
+        ],
+        "tools": {
+          "create_session": true,
+          "delete_session": true,
+          "move_session": true,
+          "create_folder": true,
+          "update_folder": true,
+          "delete_folder": true,
+          "set_rules": true,
+          "set_setup": true,
+          "models": true
+        }
+      },
+      {
+        "id": "video-scratch",
+        "label": "Video scratch",
+        "description": "Help write a string of MiniMax H3 videos: add rows, write each row's prompt words (style, shots with cuts, voices and lines, soundscape, music, embeddings), draw or pick each scene's opening picture with the session's picture setup (row 1 and new-scene rows), mark a row as a new scene, place bin items into each row (a start picture, end picture, guides and references on any row, references carrying down), switch Auto on when asked to lay out and render the shots, render a row's takes, choose the take each row uses, wait, cancel, delete takes and stitch the chosen takes into one video. Includes the script writer, a helper on this agent's model that writes (or revises) the whole string's story as one checked script, which apply_script lays out on the rows. It gives each row the length its events take and may change the length new rows start with; the script keeps what everyone wears, so clothes change only through a row that shows it. It changes no model, LoRA, mode or other H3 setting.",
+        "subjects": [
+          "video-session"
+        ],
+        "tools": {
+          "read_scratch": true,
+          "write_prompt": true,
+          "write_section": true,
+          "set_line": true,
+          "remove_line": true,
+          "new_video": true,
+          "open_video": true,
+          "redo_from": true,
+          "stop_auto": true,
+          "run_status": true,
+          "use_reference": true,
+          "add_row": true,
+          "write_row": true,
+          "cut_to": true,
+          "uncut": true,
+          "set_speaker": true,
+          "say": true,
+          "unsay": true,
+          "set_row": true,
+          "move_row": true,
+          "remove_row": true,
+          "set_length": true,
+          "make_picture": true,
+          "use_picture": true,
+          "start_auto": true,
+          "place": true,
+          "unplace": true,
+          "move_guide": true,
+          "render_row": true,
+          "choose_take": true,
+          "stitch": true,
+          "wait": true,
+          "cancel": true,
+          "delete_takes": true,
+          "apply_script": true,
+          "write_script": true,
+          "script_report": true,
+          "read_string": true,
+          "plan_script": true,
+          "write_rows": true
+        }
+      },
+      {
+        "id": "video-scripts-core",
+        "label": "Scripts core",
+        "description": "Always on. Read the script and one shot, ask the page to open a view, shot or entity, and see or stop the running drawings and takes.",
+        "subjects": [
+          "scripts-session"
+        ],
+        "tools": {
+          "read_script": true,
+          "read_shot": true,
+          "set_flow": true,
+          "look": true,
+          "show": true,
+          "queue": true
+        }
+      },
+      {
+        "id": "video-scripts-story",
+        "label": "Scripts story",
+        "description": "Plan the script and write it one piece at a time: Bit's own plan and notes, the logline and style, and each scene.",
+        "subjects": [
+          "scripts-session"
+        ],
+        "tools": {
+          "plan": true,
+          "note": true,
+          "set_story": true,
+          "add_scene": true,
+          "set_scene": true,
+          "set_conditions": true,
+          "remove_scene": true
+        }
+      },
+      {
+        "id": "video-scripts-world",
+        "label": "Scripts World",
+        "description": "Keep the World: add, change and remove characters, objects and places, their appearances and a place's zones.",
+        "subjects": [
+          "scripts-session"
+        ],
+        "tools": {
+          "add_entity": true,
+          "set_entity": true,
+          "remove_entity": true,
+          "add_appearance": true,
+          "set_appearance": true,
+          "add_zone": true
+        }
+      },
+      {
+        "id": "video-scripts-shots",
+        "label": "Scripts shots",
+        "description": "Build a scene's shots: add, change and remove shots, set their events, lines, camera and length, and set where a scene starts.",
+        "subjects": [
+          "scripts-session"
+        ],
+        "tools": {
+          "add_shot": true,
+          "set_shot": true,
+          "set_events": true,
+          "remove_shot": true,
+          "set_prop": true,
+          "set_start": true
+        }
+      },
+      {
+        "id": "video-scripts-make",
+        "label": "Scripts make",
+        "description": "Draw the World's entities, edit drawings, compose a shot's first and last frames, render takes, throw out takes that no longer fit and finish a take when asked. Lists the installed picture and video LoRAs, and includes the model scout to find and install more.",
+        "subjects": [
+          "scripts-session"
+        ],
+        "imageEngine": true,
+        "tools": {
+          "draw": true,
+          "draw_sheet": true,
+          "edit_drawing": true,
+          "compose_frame": true,
+          "render": true,
+          "discard_takes": true,
+          "finish_take": true,
+          "stitch_film": true,
+          "judge": true,
+          "loras": true,
+          "adult_loras": true,
+          "set_engines": true,
+          "scout_models": true,
+          "install_model": true
+        }
+      },
+      {
+        "id": "video-scripts-drive",
+        "label": "Scripts drive",
+        "description": "Take the script toward a goal the user gave in words, say where it stands with the next step, and hand it back to the user.",
+        "subjects": [
+          "scripts-session"
+        ],
+        "tools": {
+          "drive": true,
+          "drive_status": true,
+          "hand_over": true
+        }
+      },
+      {
+        "id": "characters",
+        "label": "Characters",
+        "description": "Make a new character from the user's words and follow its stages; on the character in front or one named: write the brief, run, watch and stop its stages, look at what each stage made, read its numbers and checks, pick runs and delete them.",
+        "subjects": [
+          "characters-library"
+        ],
+        "tools": {
+          "make_character": true,
+          "read_character": true,
+          "set_brief": true,
+          "run_stage": true,
+          "wait": true,
+          "stop": true,
+          "pick_run": true,
+          "look": true,
+          "runs": true,
+          "delete_run": true
+        }
+      },
+      {
+        "id": "sound-make",
+        "label": "Sound › Make",
+        "description": "Direct Qwen3-TTS (and any installed sound engine) inside a Sound › Make session: CustomVoice speakers with emotion direction, natural-language Voice Design, 3-second zero-shot Voice Cloning (ICL and x-vector), two-stage Design → Clone consistency, multi-speaker Dialogue synthesis, audio stitching, non-destructive FFmpeg mastering/export, deterministic acoustic inspection, Voice Bank casting, Weightroom model discovery and 12Hz speech tokenizer checks.",
+        "subjects": [
+          "sound-session"
+        ],
+        "tools": {
+          "generate_custom_voice": true,
+          "design_voice": true,
+          "clone_voice": true,
+          "design_and_clone": true,
+          "generate_dialogue": true,
+          "stitch_clips": true,
+          "process_clip": true,
+          "inspect_clip": true,
+          "find_clips": true,
+          "select_clip": true,
+          "delete_clips": true,
+          "voices": true,
+          "save_voice": true,
+          "update_voice": true,
+          "delete_voice": true,
+          "engines": true,
+          "set_setup": true,
+          "set_rules": true,
+          "tokenize_check": true
+        }
+      },
+      {
+        "id": "sound-library",
+        "label": "Sound Library & Voice Bank",
+        "description": "Organize Sound › Make folders and sessions with inherited engine setup and vocal rules, inspect Weightroom-installed TTS checkpoints, and design or manage reusable cast voices in the Workspace Voice Bank.",
+        "subjects": [
+          "sound-library"
+        ],
+        "tools": {
+          "create_session": true,
+          "delete_session": true,
+          "move_session": true,
+          "create_folder": true,
+          "update_folder": true,
+          "delete_folder": true,
+          "set_setup": true,
+          "set_rules": true,
+          "engines": true,
+          "voices": true,
+          "design_voice": true,
+          "update_voice": true,
+          "delete_voice": true
+        }
+      }
+    ],
+    "proxyAgents": [
+      {
+        "id": "research",
+        "name": "Research",
+        "description": "Answers questions on its own model, inside the AI proxy. Pick a strong model.",
+        "optional": [
+          {
+            "id": "browser",
+            "on": true
+          }
+        ]
+      }
+    ],
+    "proxyToolsets": [
+      {
+        "id": "browser",
+        "label": "Web browser",
+        "description": "Search the web and read pages, such as documentation, in the isolated browser service. Works with any model that can call tools.",
+        "subjects": "any",
+        "runtimeServices": [
+          "browser"
+        ],
+        "tools": {
+          "web_search": true,
+          "open_page": true,
+          "read_page": true,
+          "find_in_page": true,
+          "click": true,
+          "type_text": true,
+          "go_back": true
+        }
+      }
+    ]
+  }
+}

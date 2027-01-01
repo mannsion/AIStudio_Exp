@@ -1,0 +1,753 @@
+{
+ "schema": "aistudio.bodyplan.bones/1",
+ "records": [
+  {
+   "id": "pelvis",
+   "class": "segment",
+   "frame": "root",
+   "unverified": true,
+   "note": "origin midway between the hip joint centers, anterior pelvic plane (ASIS and pubic tubercles) vertical; the ischial spine and tuberosity heights and depths and the pubic tubercle spacing are design fractions of the inter-ASIS width until Phase 0 measures them from TotalSegmentator pelves",
+   "dims": {
+    "asis_width": {
+     "F": [
+      234.3,
+      27.7
+     ],
+     "M": [
+      237.8,
+      26.1
+     ],
+     "scale": "B",
+     "def": "inter-ASIS width (IA)",
+     "src": "derived: TotalSegmentator v2 hip-centre distance F 174.2 (9.1) n 167 / M 176.5 (8.6) n 248 (derived/totalseg.json) through the hip-centre regression Y = 10 + 0.329 IA (PMC5121588); the Milan 18-year value 218 (PMC12808299) gave hip centres 11 mm too close"
+    },
+    "psis_width": {
+     "both": [
+      92,
+      9
+     ],
+     "src": "Milan collection growth series at 18 y, PMC12808299 (spec/skeleton.md §5)",
+     "scale": "B"
+    },
+    "depth": {
+     "both": [
+      142,
+      9
+     ],
+     "src": "Milan collection growth series at 18 y, PMC12808299 (spec/skeleton.md §5)",
+     "scale": "B",
+     "def": "pelvic depth: mid-ASIS to mid-PSIS"
+    },
+    "bicristal": {
+     "F": [
+      273.3,
+      22.3
+     ],
+     "M": [
+      275.4,
+      17.5
+     ],
+     "src": "ANSUR II 2012, NATICK/TR-15/007 (spec/skeleton.md §4.1)",
+     "scale": "B",
+     "def": "bicristal breadth over the skin, firm pressure"
+    },
+    "inlet_transverse": {
+     "F": [
+      135.0,
+      8.5
+     ],
+     "M": [
+      126.8,
+      7.0
+     ],
+     "src": "CT living adults, PMC5768563 (spec/pelvis-genitalia.md §1)",
+     "scale": "B"
+    },
+    "inlet_ap": {
+     "F": [
+      124.6,
+      10.3
+     ],
+     "M": [
+      119.2,
+      10.2
+     ],
+     "src": "CT living adults, PMC5768563 (spec/pelvis-genitalia.md §1)",
+     "scale": "B",
+     "def": "symphysis top (inner edge) to the sacral promontory"
+    },
+    "bispinous": {
+     "F": [
+      112.2,
+      9.2
+     ],
+     "M": [
+      93.6,
+      8.4
+     ],
+     "src": "CT living adults, PMC5768563 (spec/pelvis-genitalia.md §1)",
+     "scale": "B"
+    },
+    "bituberous": {
+     "F": [
+      123.9,
+      10.4
+     ],
+     "M": [
+      103.5,
+      9.3
+     ],
+     "src": "CT living adults, PMC5768563 (spec/pelvis-genitalia.md §1)",
+     "scale": "B",
+     "def": "outlet transverse: between the medial lips of the ischial tuberosities"
+    },
+    "subpubic_angle": {
+     "F": [
+      132,
+      12
+     ],
+     "M": [
+      94,
+      12
+     ],
+     "src": "CT living adults, PMC5768563 (spec/pelvis-genitalia.md §1)",
+     "scale": "A"
+    },
+    "incidence": {
+     "both": [
+      51.0,
+      11.7
+     ],
+     "src": "250 asymptomatic adults > 50 y, PMC12499943 (spec/skeleton.md §6.3)",
+     "scale": "A"
+    },
+    "sacral_slope": {
+     "both": [
+      38.1,
+      9.7
+     ],
+     "src": "250 asymptomatic adults > 50 y, PMC12499943 (spec/skeleton.md §6.3)",
+     "scale": "A",
+     "note": "the CT series gives 39 for both sexes (spec/pelvis-genitalia.md §1); this one keeps PI = PT + SS in one population"
+    },
+    "symphysis_drop": {
+     "both": [
+      8,
+      6
+     ],
+     "unverified": true,
+     "scale": "L",
+     "note": "hip-center level to the symphysis top; R, Phase 0 from CT"
+    },
+    "symphysis_height": {
+     "F": [
+      38,
+      4
+     ],
+     "M": [
+      45,
+      5
+     ],
+     "unverified": true,
+     "scale": "L",
+     "note": "symphyseal length; R textbook 35-50 mm"
+    },
+    "symphysis_depth": {
+     "both": [
+      14,
+      2
+     ],
+     "unverified": true,
+     "scale": "B",
+     "note": "AP thickness of the pubic body at the symphysis; R"
+    },
+    "symphysis_gap": {
+     "both": [
+      4,
+      1
+     ],
+     "unverified": true,
+     "scale": "A",
+     "note": "interpubic disc width; R 3-5 mm"
+    },
+    "crest_soft_tissue": {
+     "both": [
+      2.5,
+      1
+     ],
+     "unverified": true,
+     "scale": "A",
+     "note": "skin and compressed fat over the iliac crest: ANSUR palpates the crests and presses firmly, so the bone sits within ~3 mm of the reading (was 6, which put the bone 12 mm inside ANSUR)"
+    },
+    "asis_psis_tilt": {
+     "both": [
+      11,
+      5
+     ],
+     "unverified": true,
+     "scale": "A",
+     "note": "PSIS above ASIS with the anterior pelvic plane vertical; R 10-15 degrees"
+    },
+    "tuberosity_drop": {
+     "F": [
+      72,
+      6
+     ],
+     "M": [
+      80,
+      6
+     ],
+     "unverified": true,
+     "scale": "L",
+     "note": "hip-center level to the tuberosity's lowest medial lip; R"
+    }
+   },
+   "derived": {
+    "ia": "pelvis.asis_width*dial.hips",
+    "hjc_x": "10 + 0.329*pelvis.ia",
+    "asis_y": "15 + 0.280*pelvis.ia",
+    "asis_z": "4 + 0.178*pelvis.ia",
+    "psis_x": "pelvis.psis_width*dial.hips/2",
+    "psis_y": "pelvis.asis_y + pelvis.depth*sin(pelvis.asis_psis_tilt)",
+    "psis_z": "pelvis.asis_z - pelvis.depth*cos(pelvis.asis_psis_tilt)",
+    "crest_x": "pelvis.bicristal*dial.hips/2 - pelvis.crest_soft_tissue",
+    "inlet_x": "pelvis.inlet_transverse*dial.hips/2",
+    "spine_x": "pelvis.bispinous*dial.hips/2",
+    "spine_y": "-0.10*pelvis.ia",
+    "spine_z": "-0.19*pelvis.ia",
+    "tuber_x": "pelvis.bituberous*dial.hips/2",
+    "tuber_y": "-pelvis.tuberosity_drop",
+    "tuber_z": "-0.12*pelvis.ia",
+    "tubercle_x": "pelvis.symphysis_gap/2 + 0.10*pelvis.ia",
+    "symph_top_y": "-pelvis.symphysis_drop",
+    "symph_bot_y": "pelvis.symph_top_y - pelvis.symphysis_height",
+    "symph_z": "pelvis.asis_z - pelvis.symphysis_depth/2",
+    "inlet_z": "pelvis.asis_z - pelvis.symphysis_depth",
+    "tilt": "pelvis.incidence - pelvis.sacral_slope",
+    "s1_half_depth": "sacrum.endplate_depth/2",
+    "p0y": "-pelvis.s1_half_depth*sin(pelvis.sacral_slope) - pelvis.symph_top_y",
+    "p0z": "pelvis.s1_half_depth*cos(pelvis.sacral_slope) - pelvis.inlet_z",
+    "up0": "cos(pelvis.tilt)*pelvis.p0y - sin(pelvis.tilt)*pelvis.p0z",
+    "s1_dist": "-pelvis.up0 + sqrt(pelvis.up0**2 - pelvis.p0y**2 - pelvis.p0z**2 + pelvis.inlet_ap**2)",
+    "s1_y": "pelvis.s1_dist*cos(pelvis.tilt)",
+    "s1_z": "-pelvis.s1_dist*sin(pelvis.tilt)",
+    "prom_y": "pelvis.s1_y - pelvis.s1_half_depth*sin(pelvis.sacral_slope)",
+    "prom_z": "pelvis.s1_z + pelvis.s1_half_depth*cos(pelvis.sacral_slope)"
+   },
+   "anchors": {
+    "acetabulum": {
+     "pos": [
+      "pelvis.hjc_x",
+      0,
+      0
+     ]
+    },
+    "asis": {
+     "pos": [
+      "pelvis.ia/2",
+      "pelvis.asis_y",
+      "pelvis.asis_z"
+     ]
+    },
+    "psis": {
+     "pos": [
+      "pelvis.psis_x",
+      "pelvis.psis_y",
+      "pelvis.psis_z"
+     ]
+    },
+    "pubic_tubercle": {
+     "pos": [
+      "pelvis.tubercle_x",
+      "pelvis.symph_top_y - 3",
+      "pelvis.asis_z"
+     ]
+    },
+    "symphysis": {
+     "pos": [
+      0,
+      "(pelvis.symph_top_y + pelvis.symph_bot_y)/2",
+      "pelvis.symph_z"
+     ]
+    },
+    "ischial_tuberosity": {
+     "pos": [
+      "pelvis.tuber_x",
+      "pelvis.tuber_y",
+      "pelvis.tuber_z"
+     ]
+    },
+    "ischial_spine": {
+     "pos": [
+      "pelvis.spine_x",
+      "pelvis.spine_y",
+      "pelvis.spine_z"
+     ]
+    },
+    "sacrum": {
+     "pos": [
+      0,
+      "pelvis.s1_y",
+      "pelvis.s1_z"
+     ],
+     "rot": [
+      "pelvis.sacral_slope",
+      0,
+      0
+     ]
+    }
+   },
+   "landmarks": {}
+  },
+  {
+   "id": "hip_bone",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "class": "irregular",
+   "generator": "hip_bone",
+   "frame": {
+    "joint": "hip_bone_fix"
+   },
+   "unverified": true,
+   "note": "shape values are design fractions of the inter-ASIS width (pelvis.ia) placing the crest points, the arcuate line's heart bulge, plate thicknesses, the sciatic notch, the tuberosity and the rami; Phase 0 replaces them with TotalSegmentator hip-bone statistics",
+   "dims": {
+    "cartilage_gap": {
+     "both": [
+      1.25,
+      0.25
+     ],
+     "unverified": true,
+     "scale": "A",
+     "note": "radius gap: acetabulum diameter = femoral head + 2-3 mm (spec/joints.md §7, R)"
+    },
+    "ce_angle": {
+     "both": [
+      32.5,
+      4
+     ],
+     "unverified": true,
+     "scale": "A",
+     "note": "center-edge angle 25-40 degrees (spec/joints.md §7, R); the cup is a hemisphere (depth = radius) opening down by this angle"
+    },
+    "anteversion": {
+     "both": [
+      17.5,
+      2.5
+     ],
+     "unverified": true,
+     "scale": "A",
+     "note": "acetabular anteversion 15-20 degrees (spec/joints.md §7, R)"
+    }
+   },
+   "shape": {
+    "acetabular_wall": 0.022,
+    "acetabular_notch": 0.28,
+    "aiis": [
+     -0.06,
+     -0.17,
+     -0.02
+    ],
+    "aiis_radius": 0.02,
+    "iliac_tubercle": [
+     0.0,
+     0.11,
+     -0.2
+    ],
+    "crest_top": [
+     -0.05,
+     0.27,
+     -0.36
+    ],
+    "crest_post": [
+     0.06,
+     0.04,
+     0.0
+    ],
+    "crest_post2": [
+     0.06,
+     0.07,
+     0.08
+    ],
+    "piis": [
+     0.01,
+     -0.1,
+     0.05
+    ],
+    "crest_radius": [
+     0.022,
+     0.032,
+     0.026,
+     0.026,
+     0.028,
+     0.03
+    ],
+    "brim_heart": 0.25,
+    "brim_eminence_deg": 70,
+    "brim_si_deg": 140,
+    "brim_radius": 0.014,
+    "wing_half": 0.011,
+    "fossa_depth": 0.04,
+    "body_half": 0.03,
+    "roof_dirs": [
+     [
+      -0.1,
+      0.75,
+      0.65
+     ],
+     [
+      0.0,
+      1.0,
+      0.05
+     ],
+     [
+      -0.1,
+      0.8,
+      -0.6
+     ]
+    ],
+    "notch_apex": [
+     -0.06,
+     0.12,
+     -0.2
+    ],
+    "notch_radius": 0.022,
+    "wall_front": [
+     0.08,
+     0.07
+    ],
+    "wall_mid": [
+     0.0,
+     -0.06
+    ],
+    "wall_low_front": [
+     0.03,
+     0.16
+    ],
+    "wall_low_mid": [
+     0.01,
+     0.08
+    ],
+    "spine_projection": 0.04,
+    "spine_base": [
+     0.015,
+     -0.01
+    ],
+    "spine_radius": 0.012,
+    "tuberosity_radii": [
+     0.05,
+     0.1,
+     0.065
+    ],
+    "tuberosity_tilt": 30,
+    "ischial_dir": [
+     -0.2,
+     -0.6,
+     -0.75
+    ],
+    "ischial_radius": 0.055,
+    "pubic_body_half": 0.045,
+    "pubic_round": 0.35,
+    "ramus_radius": [
+     0.022,
+     0.03
+    ],
+    "superior_ramus": [
+     0.0,
+     -0.035,
+     0.03
+    ],
+    "superior_ramus_radius": 0.036,
+    "pubic_dir": [
+     -0.4,
+     0.15,
+     0.9
+    ],
+    "auricular_thickness": 0.065,
+    "buttress_radius": 0.06,
+    "tuberosity_block_radius": 0.05,
+    "gluteal_lift": 0.08,
+    "arcus_anterior": 0.06,
+    "arcus_posterior": [
+     0.0,
+     0.03,
+     0.04
+    ]
+   },
+   "landmarks": {
+    "asis": {
+     "skin_visible": true,
+     "note": "anterior superior iliac spine (pelvis.asis)"
+    },
+    "aiis": {
+     "skin_visible": false,
+     "note": "anterior inferior iliac spine: rectus femoris, iliofemoral ligament"
+    },
+    "psis": {
+     "skin_visible": true,
+     "note": "posterior superior iliac spine: the sacral dimples (pelvis.psis)"
+    },
+    "piis": {
+     "skin_visible": false,
+     "note": "posterior inferior iliac spine at the top of the greater sciatic notch"
+    },
+    "iliac_tubercle": {
+     "skin_visible": true,
+     "note": "widest point of the crest (bicristal breadth less the soft tissue)"
+    },
+    "iliac_crest_top": {
+     "skin_visible": true,
+     "note": "highest point of the crest"
+    },
+    "pubic_tubercle": {
+     "skin_visible": true,
+     "note": "inguinal ligament insertion (pelvis.pubic_tubercle)"
+    },
+    "pubic_crest": {
+     "skin_visible": false,
+     "note": "between the tubercle and the symphysis: rectus abdominis"
+    },
+    "symphysis_top": {
+     "skin_visible": true,
+     "note": "superior border of the pubic body at its medial face"
+    },
+    "symphysis_bottom": {
+     "skin_visible": false,
+     "note": "inferior border at the medial face: apex of the subpubic angle"
+    },
+    "ischial_tuberosity": {
+     "skin_visible": true,
+     "note": "medial lip at the tuberosity's lowest level, where the bituberous diameter is measured"
+    },
+    "ischial_spine": {
+     "skin_visible": false,
+     "note": "spine tip: bispinous diameter, sacrospinous ligament"
+    },
+    "acetabulum_center": {
+     "skin_visible": false,
+     "note": "the hip joint center (pelvis.acetabulum)"
+    },
+    "acetabular_rim_superior": {
+     "skin_visible": false,
+     "note": "highest rim point: center-edge angle, labrum"
+    },
+    "obturator_center": {
+     "skin_visible": false,
+     "note": "middle of the obturator foramen: obturator membrane and muscles"
+    },
+    "arcus_tendineus_anterior": {
+     "skin_visible": false,
+     "note": "levator ani origin on the back of the pubic body"
+    },
+    "arcus_tendineus_posterior": {
+     "skin_visible": false,
+     "note": "levator ani origin beside the ischial spine"
+    }
+   },
+   "curves": {
+    "iliac_crest": {
+     "note": "ASIS → tubercle → top → PSIS on the crest surface"
+    },
+    "anterior_gluteal_line": {
+     "note": "outer wing surface, crest near the tubercle → upper sciatic notch"
+    },
+    "posterior_gluteal_line": {
+     "note": "outer wing surface, crest near the PSIS → PIIS"
+    },
+    "arcuate_line": {
+     "note": "pelvic brim on the ilium, eminence → sacroiliac front; its widest point is half the inlet transverse diameter"
+    },
+    "pectineal_line": {
+     "note": "pecten pubis, eminence → pubic tubercle"
+    },
+    "ischiopubic_ramus": {
+     "note": "inferior border, symphysis bottom → tuberosity; its first chord makes half the subpubic angle"
+    }
+   }
+  },
+  {
+   "id": "sacrum",
+   "class": "vertebra",
+   "generator": "sacrum",
+   "frame": {
+    "joint": "sacrum_fix"
+   },
+   "unverified": true,
+   "note": "origin the center of the S1 superior end plate, +Y its normal (tilted by the sacral slope), +Z anterior along it; segment boundaries, alar taper, canal, laminae, crest, foramina and auricular outline are design values",
+   "dims": {
+    "endplate_width": {
+     "both": [
+      49.8,
+      0
+     ],
+     "src": "pooled 18 studies, 1,481 individuals, PMC11624215: L5 lower end plate (spec/skeleton.md §6.2)",
+     "scale": "B",
+     "note": "sd not reported"
+    },
+    "endplate_depth": {
+     "both": [
+      33.2,
+      0
+     ],
+     "src": "pooled 18 studies, 1,481 individuals, PMC11624215: L5 lower end plate (spec/skeleton.md §6.2)",
+     "scale": "B",
+     "note": "sd not reported"
+    },
+    "length": {
+     "F": [
+      100,
+      8
+     ],
+     "M": [
+      110,
+      8
+     ],
+     "unverified": true,
+     "scale": "L",
+     "note": "S1 top to apex along the curve; R 100-115 mm, Phase 0 from TotalSegmentator"
+    },
+    "curvature": {
+     "both": [
+      35,
+      10
+     ],
+     "unverified": true,
+     "scale": "A",
+     "note": "turn of the sacral axis from S1 to the apex (anterior concavity); R"
+    },
+    "base_width": {
+     "both": [
+      108,
+      8
+     ],
+     "unverified": true,
+     "scale": "B",
+     "note": "breadth across the alae; R"
+    }
+   },
+   "derived": {
+    "base_w": "sacrum.base_width*dial.hips",
+    "curve": "max(sacrum.curvature, 5)",
+    "radius": "sacrum.length/(sacrum.curve*0.017453292519943295)"
+   },
+   "anchors": {
+    "s1_superior": {
+     "pos": [
+      0,
+      0,
+      0
+     ]
+    },
+    "apex": {
+     "pos": [
+      0,
+      "-sacrum.radius*sin(sacrum.curve)",
+      "sacrum.radius*(1 - cos(sacrum.curve))"
+     ],
+     "rot": [
+      "-sacrum.curve",
+      0,
+      0
+     ]
+    }
+   },
+   "shape": {
+    "segments": [
+     0.27,
+     0.49,
+     0.68,
+     0.85
+    ],
+    "taper": 0.78,
+    "mass_start": 0.08,
+    "mass_depth": [
+     0.62,
+     0.25
+    ],
+    "mass_offset": [
+     -0.15,
+     -0.12
+    ],
+    "canal_width": "0.532*sacrum.endplate_width",
+    "canal_depth": "0.473*sacrum.endplate_depth",
+    "lamina": 0.1,
+    "crest_radius": 0.1,
+    "foramen_radius": 0.16,
+    "auricular_level": 0.26,
+    "auricular_length": 0.24,
+    "auricular_width": 0.4,
+    "auricular_tilt": 20,
+    "auricular_offset": -0.3,
+    "auricular_plate": 0.3,
+    "si_gap": 2.0,
+    "articular": [
+     0.32,
+     0.2
+    ],
+    "articular_height": 0.35
+   },
+   "landmarks": {
+    "promontory": {
+     "skin_visible": false,
+     "note": "anterior edge of the S1 end plate: inlet AP diameter"
+    },
+    "s1_center": {
+     "skin_visible": false,
+     "note": "center of the S1 superior end plate (anchor s1_superior)"
+    },
+    "sacral_hiatus": {
+     "skin_visible": false,
+     "note": "top of the hiatus on the dorsal midline"
+    },
+    "apex": {
+     "skin_visible": false,
+     "note": "center of the inferior end: the sacrococcygeal joint"
+    },
+    "posterior_superior_iliac_level": {
+     "skin_visible": false,
+     "note": "median crest at the height of the PSIS"
+    },
+    "s3_lateral": {
+     "skin_visible": false,
+     "note": "lateral margin at S3: sacrotuberous and sacrospinous ligaments"
+    }
+   }
+  },
+  {
+   "id": "coccyx",
+   "class": "vertebra",
+   "generator": "coccyx",
+   "frame": {
+    "joint": "sacrococcygeal"
+   },
+   "unverified": true,
+   "note": "segment count, curve, widths and disc are design values (3-5 fused segments)",
+   "dims": {
+    "length": {
+     "both": [
+      33,
+      6
+     ],
+     "unverified": true,
+     "scale": "L",
+     "note": "coccygeal length; R 30-35 mm"
+    }
+   },
+   "shape": {
+    "segments": 4,
+    "curve_deg": 25,
+    "disc": 1.5,
+    "base_width": "0.22*sacrum.base_w",
+    "tip_width": 5,
+    "depth_ratio": 0.45
+   },
+   "landmarks": {
+    "tip": {
+     "skin_visible": false,
+     "note": "coccygeal tip: anococcygeal body, outlet AP"
+    }
+   }
+  }
+ ]
+}

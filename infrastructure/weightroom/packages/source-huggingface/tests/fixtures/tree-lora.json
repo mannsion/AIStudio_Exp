@@ -1,0 +1,26 @@
+[
+  {
+    "type": "file",
+    "oid": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+    "size": 1519,
+    "path": ".gitattributes"
+  },
+  {
+    "type": "file",
+    "oid": "cd4543f2b030625a1183c2cd4cc7fbcb05936e07",
+    "size": 2030,
+    "path": "README.md"
+  },
+  {
+    "type": "file",
+    "oid": "fe5524890cd0a7390ec1ff835788be4e6a3304db",
+    "size": 170543052,
+    "lfs": {
+      "oid": "4234637cb80c998f41e348e6a6cb6bc20d8d038b2b0f256b6129b3b5e353eef7",
+      "size": 170543052,
+      "pointerSize": 134
+    },
+    "xetHash": "642413eec144aa5f6a1ef3b27035acd353a174bec8e3371974636f0d21da487b",
+    "path": "pixel-art-xl.safetensors"
+  }
+]

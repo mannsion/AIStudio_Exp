@@ -1,0 +1,818 @@
+{
+  "version": 1,
+  "app": {
+    "host": "app",
+    "port": 3100
+  },
+  "gateway": {
+    "host": "traefik",
+    "port": 3000,
+    "publicHost": "127.0.0.1"
+  },
+  "conductor": {
+    "host": "0.0.0.0",
+    "port": 8791
+  },
+  "docker": {
+    "project": "aistudio",
+    "socket": "/var/run/docker.sock",
+    "stackRoot": "/stack",
+    "controllerService": "conductor",
+    "identityProbeImage": "oven/bun:1-alpine"
+  },
+  "timings": {
+    "pollMs": 2000,
+    "healthTimeoutMs": 2000,
+    "dockerTimeoutMs": 5000,
+    "commandTimeoutMs": 900000,
+    "cacheMs": 1000,
+    "requestTimeoutMs": 45000,
+    "readinessTimeoutMs": 600000
+  },
+  "groups": {
+    "bootstrap": [
+      "traefik",
+      "conductor",
+      "app"
+    ],
+    "development": [
+      "traefik",
+      "conductor"
+    ],
+    "unlock": [
+      "conductor"
+    ],
+    "foundation": [
+      "traefik",
+      "conductor"
+    ],
+    "provisioning": [
+      "weightroom"
+    ]
+  },
+  "services": [
+    {
+      "id": "traefik",
+      "label": "Service gateway",
+      "dependencies": [],
+      "route": {
+        "path": "",
+        "apiBasePath": "",
+        "ui": false
+      },
+      "allowedModes": [
+        "local"
+      ],
+      "health": {
+        "path": "/ping",
+        "kind": "text",
+        "field": null,
+        "readyConditions": [],
+        "loading": [],
+        "unavailable": [
+          {
+            "statuses": [
+              502,
+              504
+            ],
+            "conditions": []
+          }
+        ],
+        "errors": [
+          {
+            "statuses": [
+              401,
+              403,
+              500,
+              503
+            ],
+            "conditions": []
+          }
+        ]
+      },
+      "loadsModel": false,
+      "configuration": [],
+      "hardware": null,
+      "containerRequired": true,
+      "libraryMounts": []
+    },
+    {
+      "id": "conductor",
+      "label": "Conductor",
+      "dependencies": [
+        "traefik"
+      ],
+      "route": {
+        "path": "/conductor",
+        "apiBasePath": "",
+        "ui": false
+      },
+      "allowedModes": [
+        "local"
+      ],
+      "health": {
+        "path": "/health",
+        "kind": "ok",
+        "field": "ok",
+        "readyConditions": [],
+        "loading": [],
+        "unavailable": [
+          {
+            "statuses": [
+              503
+            ],
+            "conditions": [
+              {
+                "path": [
+                  "error",
+                  "code"
+                ],
+                "equals": "service_unavailable"
+              }
+            ]
+          },
+          {
+            "statuses": [
+              502,
+              504
+            ],
+            "conditions": []
+          }
+        ],
+        "errors": [
+          {
+            "statuses": [
+              401,
+              403,
+              500,
+              503
+            ],
+            "conditions": []
+          }
+        ]
+      },
+      "loadsModel": false,
+      "configuration": [],
+      "hardware": null,
+      "containerRequired": true,
+      "libraryMounts": []
+    },
+    {
+      "id": "app",
+      "label": "AIStudio interface",
+      "dependencies": [],
+      "route": {
+        "path": "",
+        "apiBasePath": "",
+        "ui": true
+      },
+      "allowedModes": [
+        "local"
+      ],
+      "health": {
+        "path": "/health",
+        "kind": "ok",
+        "field": "ok",
+        "readyConditions": [],
+        "loading": [],
+        "unavailable": [
+          {
+            "statuses": [
+              503
+            ],
+            "conditions": [
+              {
+                "path": [
+                  "error",
+                  "code"
+                ],
+                "equals": "service_unavailable"
+              }
+            ]
+          },
+          {
+            "statuses": [
+              502,
+              504
+            ],
+            "conditions": []
+          }
+        ],
+        "errors": [
+          {
+            "statuses": [
+              401,
+              403,
+              500,
+              503
+            ],
+            "conditions": []
+          }
+        ]
+      },
+      "loadsModel": false,
+      "configuration": [],
+      "hardware": null,
+      "containerRequired": false,
+      "libraryMounts": []
+    },
+    {
+      "id": "weightroom",
+      "label": "Model library",
+      "dependencies": [
+        "traefik"
+      ],
+      "route": {
+        "path": "/weightroom",
+        "apiBasePath": "/api",
+        "ui": true
+      },
+      "allowedModes": [
+        "local"
+      ],
+      "health": {
+        "path": "/api/health",
+        "kind": "ok",
+        "field": "ok",
+        "readyConditions": [],
+        "loading": [],
+        "unavailable": [
+          {
+            "statuses": [
+              503
+            ],
+            "conditions": [
+              {
+                "path": [
+                  "error",
+                  "code"
+                ],
+                "equals": "service_unavailable"
+              }
+            ]
+          },
+          {
+            "statuses": [
+              502,
+              504
+            ],
+            "conditions": []
+          }
+        ],
+        "errors": [
+          {
+            "statuses": [
+              401,
+              403,
+              500,
+              503
+            ],
+            "conditions": []
+          }
+        ]
+      },
+      "loadsModel": false,
+      "configuration": [
+        {
+          "id": "home",
+          "label": "Model library location",
+          "environment": "WEIGHTROOM_HOME",
+          "required": true,
+          "kind": "directory",
+          "extensions": []
+        }
+      ],
+      "hardware": null,
+      "containerRequired": true,
+      "libraryMounts": [
+        {
+          "target": "/weightroom",
+          "path": ""
+        }
+      ]
+    },
+    {
+      "id": "browser",
+      "label": "Research browser",
+      "dependencies": [
+        "traefik"
+      ],
+      "route": {
+        "path": "/browser",
+        "apiBasePath": "",
+        "ui": false
+      },
+      "allowedModes": [
+        "local"
+      ],
+      "health": {
+        "path": "/health",
+        "kind": "ok",
+        "field": "ok",
+        "readyConditions": [],
+        "loading": [],
+        "unavailable": [
+          {
+            "statuses": [
+              503
+            ],
+            "conditions": [
+              {
+                "path": [
+                  "error",
+                  "code"
+                ],
+                "equals": "service_unavailable"
+              }
+            ]
+          },
+          {
+            "statuses": [
+              502,
+              504
+            ],
+            "conditions": []
+          }
+        ],
+        "errors": [
+          {
+            "statuses": [
+              401,
+              403,
+              500,
+              503
+            ],
+            "conditions": []
+          }
+        ]
+      },
+      "loadsModel": false,
+      "configuration": [],
+      "hardware": null,
+      "containerRequired": true,
+      "libraryMounts": []
+    },
+    {
+      "id": "comfyui",
+      "label": "Image engine",
+      "dependencies": [
+        "traefik",
+        "weightroom"
+      ],
+      "route": {
+        "path": "/comfyui",
+        "apiBasePath": "",
+        "ui": true
+      },
+      "allowedModes": [
+        "local"
+      ],
+      "health": {
+        "path": "/system_stats",
+        "kind": "array",
+        "field": "devices",
+        "readyConditions": [],
+        "loading": [],
+        "unavailable": [
+          {
+            "statuses": [
+              503
+            ],
+            "conditions": [
+              {
+                "path": [
+                  "error",
+                  "code"
+                ],
+                "equals": "service_unavailable"
+              }
+            ]
+          },
+          {
+            "statuses": [
+              502,
+              504
+            ],
+            "conditions": []
+          }
+        ],
+        "errors": [
+          {
+            "statuses": [
+              401,
+              403,
+              500,
+              503
+            ],
+            "conditions": []
+          }
+        ]
+      },
+      "loadsModel": false,
+      "configuration": [
+        {
+          "id": "performance",
+          "label": "Performance optimizations",
+          "environment": "AISTUDIO_COMFY_FAST",
+          "required": false,
+          "kind": "options",
+          "extensions": [],
+          "options": [
+            {
+              "id": "fp8_matrix_mult",
+              "label": "FP8 matrix math",
+              "detail": "Runs fp8 models' matrix multiplications on FP8 tensor cores. The largest speed-up for fp8 models such as Krea 2 and FLUX. Needs an NVIDIA RTX 40-series (Ada) or newer GPU; ignored on older ones."
+            },
+            {
+              "id": "fp16_accumulation",
+              "label": "FP16 accumulation",
+              "detail": "Accumulates fp16 matrix math in fp16 instead of fp32. Faster on NVIDIA and AMD GPUs, slightly less precise."
+            },
+            {
+              "id": "autotune",
+              "label": "cuDNN autotune",
+              "detail": "Benchmarks convolution algorithms on first use and keeps the fastest. The first image at each new size is slower."
+            }
+          ]
+        }
+      ],
+      "hardware": {
+        "allowed": [
+          "nvidia"
+        ],
+        "exclusive": true,
+        "environment": "COMFY_GPU",
+        "defaultBackend": "cuda",
+        "backendEnvironment": "AISTUDIO_COMFYUI_BACKEND",
+        "computeBackends": [
+          {
+            "id": "cuda",
+            "label": "CUDA (NVIDIA)",
+            "available": true
+          },
+          {
+            "id": "rocm",
+            "label": "ROCm (AMD)",
+            "available": false
+          },
+          {
+            "id": "xpu",
+            "label": "XPU / oneAPI (Intel)",
+            "available": false
+          }
+        ]
+      },
+      "containerRequired": true,
+      "libraryMounts": [
+        {
+          "target": "/models",
+          "path": "views/comfyui"
+        }
+      ]
+    },
+    {
+      "id": "comfyui-video",
+      "label": "Video engine",
+      "dependencies": [
+        "traefik",
+        "weightroom"
+      ],
+      "route": {
+        "path": "/comfyui-video",
+        "apiBasePath": "",
+        "ui": true
+      },
+      "allowedModes": [
+        "local",
+        "disabled"
+      ],
+      "health": {
+        "path": "/system_stats",
+        "kind": "array",
+        "field": "devices",
+        "readyConditions": [],
+        "loading": [],
+        "unavailable": [
+          {
+            "statuses": [
+              503
+            ],
+            "conditions": [
+              {
+                "path": [
+                  "error",
+                  "code"
+                ],
+                "equals": "service_unavailable"
+              }
+            ]
+          },
+          {
+            "statuses": [
+              502,
+              504
+            ],
+            "conditions": []
+          }
+        ],
+        "errors": [
+          {
+            "statuses": [
+              401,
+              403,
+              500,
+              503
+            ],
+            "conditions": []
+          }
+        ]
+      },
+      "loadsModel": false,
+      "configuration": [
+        {
+          "id": "performance",
+          "label": "Performance optimizations",
+          "environment": "AISTUDIO_COMFY_VIDEO_FAST",
+          "required": false,
+          "kind": "options",
+          "extensions": [],
+          "options": [
+            {
+              "id": "fp8_matrix_mult",
+              "label": "FP8 matrix math",
+              "detail": "Runs fp8 models' matrix multiplications on FP8 tensor cores. The largest speed-up for fp8 models such as Krea 2 and FLUX. Needs an NVIDIA RTX 40-series (Ada) or newer GPU; ignored on older ones."
+            },
+            {
+              "id": "fp16_accumulation",
+              "label": "FP16 accumulation",
+              "detail": "Accumulates fp16 matrix math in fp16 instead of fp32. Faster on NVIDIA and AMD GPUs, slightly less precise."
+            },
+            {
+              "id": "autotune",
+              "label": "cuDNN autotune",
+              "detail": "Benchmarks convolution algorithms on first use and keeps the fastest. The first image at each new size is slower."
+            }
+          ]
+        }
+      ],
+      "hardware": {
+        "allowed": [
+          "nvidia"
+        ],
+        "exclusive": true,
+        "environment": "COMFY_VIDEO_GPU",
+        "defaultBackend": "cuda",
+        "backendEnvironment": "AISTUDIO_COMFYUI_BACKEND",
+        "computeBackends": [
+          {
+            "id": "cuda",
+            "label": "CUDA (NVIDIA)",
+            "available": true
+          },
+          {
+            "id": "rocm",
+            "label": "ROCm (AMD)",
+            "available": false
+          },
+          {
+            "id": "xpu",
+            "label": "XPU / oneAPI (Intel)",
+            "available": false
+          }
+        ]
+      },
+      "containerRequired": true,
+      "libraryMounts": [
+        {
+          "target": "/models",
+          "path": "views/comfyui"
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "label": "Media engine",
+      "dependencies": [
+        "traefik"
+      ],
+      "route": {
+        "path": "/media",
+        "apiBasePath": "",
+        "ui": false
+      },
+      "allowedModes": [
+        "local"
+      ],
+      "health": {
+        "path": "/health",
+        "kind": "ok",
+        "field": "ok",
+        "readyConditions": [],
+        "loading": [],
+        "unavailable": [
+          {
+            "statuses": [
+              503
+            ],
+            "conditions": [
+              {
+                "path": [
+                  "error",
+                  "code"
+                ],
+                "equals": "service_unavailable"
+              }
+            ]
+          },
+          {
+            "statuses": [
+              502,
+              504
+            ],
+            "conditions": []
+          }
+        ],
+        "errors": [
+          {
+            "statuses": [
+              401,
+              403,
+              500,
+              503
+            ],
+            "conditions": []
+          }
+        ]
+      },
+      "loadsModel": false,
+      "configuration": [],
+      "hardware": null,
+      "containerRequired": true,
+      "libraryMounts": []
+    },
+    {
+      "id": "vision",
+      "label": "Vision (people and objects)",
+      "dependencies": [
+        "traefik",
+        "weightroom"
+      ],
+      "route": {
+        "path": "/vision",
+        "apiBasePath": "",
+        "ui": false
+      },
+      "allowedModes": [
+        "local",
+        "disabled"
+      ],
+      "health": {
+        "path": "/health",
+        "kind": "ok",
+        "field": "ok",
+        "readyConditions": [],
+        "loading": [],
+        "unavailable": [
+          {
+            "statuses": [
+              503
+            ],
+            "conditions": [
+              {
+                "path": [
+                  "error",
+                  "code"
+                ],
+                "equals": "service_unavailable"
+              }
+            ]
+          },
+          {
+            "statuses": [
+              502,
+              504
+            ],
+            "conditions": []
+          }
+        ],
+        "errors": [
+          {
+            "statuses": [
+              401,
+              403,
+              500,
+              503
+            ],
+            "conditions": []
+          }
+        ]
+      },
+      "loadsModel": false,
+      "configuration": [],
+      "hardware": {
+        "allowed": [
+          "cpu",
+          "nvidia"
+        ],
+        "exclusive": false,
+        "environment": "VISION_GPU",
+        "defaultBackend": "cpu",
+        "backendEnvironment": "AISTUDIO_VISION_BACKEND",
+        "computeBackends": [
+          {
+            "id": "cpu",
+            "label": "CPU (ONNX Runtime)",
+            "available": true
+          },
+          {
+            "id": "cuda",
+            "label": "CUDA (NVIDIA)",
+            "available": false
+          }
+        ]
+      },
+      "containerRequired": true,
+      "libraryMounts": [
+        {
+          "target": "/models",
+          "path": "views/comfyui"
+        }
+      ]
+    },
+    {
+      "id": "anatomy",
+      "label": "Anatomy worker",
+      "dependencies": [
+        "traefik"
+      ],
+      "route": {
+        "path": "/anatomy",
+        "apiBasePath": "",
+        "ui": false
+      },
+      "allowedModes": [
+        "local"
+      ],
+      "health": {
+        "path": "/health",
+        "kind": "ok",
+        "field": "ok",
+        "readyConditions": [],
+        "loading": [],
+        "unavailable": [
+          {
+            "statuses": [
+              502,
+              503,
+              504
+            ],
+            "conditions": []
+          }
+        ],
+        "errors": [
+          {
+            "statuses": [
+              401,
+              403,
+              500
+            ],
+            "conditions": []
+          }
+        ]
+      },
+      "loadsModel": false,
+      "configuration": [],
+      "hardware": {
+        "allowed": [
+          "cpu",
+          "nvidia"
+        ],
+        "exclusive": false,
+        "environment": "ANATOMY_DEVICE",
+        "backendEnvironment": "AISTUDIO_ANATOMY_BACKEND",
+        "defaultBackend": "cpu",
+        "computeBackends": [
+          {
+            "id": "cpu",
+            "label": "CPU (Embree, Open3D)",
+            "available": true
+          },
+          {
+            "id": "cuda",
+            "label": "CUDA (NVIDIA)",
+            "available": true
+          }
+        ]
+      },
+      "containerRequired": true,
+      "libraryMounts": []
+    }
+  ],
+  "limits": {
+    "configurationChars": 4096,
+    "composeOutputBytes": 8388608,
+    "launcherDiagnosticChars": 8192,
+    "healthResponseBytes": 1048576,
+    "probeParallelism": 8
+  }
+}

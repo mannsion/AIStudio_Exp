@@ -1,0 +1,44 @@
+services:
+  media:
+    profiles: [managed]
+    image: aistudio-media:local
+    build:
+      context: ../../../media
+    init: true
+    restart: unless-stopped
+    user: "${MEDIA_UID:-1000}:${MEDIA_GID:-1000}"
+    # No published port: private behind the Traefik gateway (infrastructure/traefik), reached at <gateway>/media.
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.aistudio-media.rule: "Path(`/media`) || PathPrefix(`/media/`)"
+      traefik.http.routers.aistudio-media.entrypoints: web
+      traefik.http.routers.aistudio-media.priority: "10"
+      traefik.http.routers.aistudio-media.middlewares: aistudio-media-stripprefix
+      traefik.http.middlewares.aistudio-media-stripprefix.stripprefix.prefixes: /media
+      traefik.http.services.aistudio-media.loadbalancer.server.port: "${MEDIA_PORT:-8791}"
+    volumes:
+      # Per-job scratch files (inputs the app uploads, outputs it downloads); the app deletes them after each run.
+      - type: bind
+        source: ../../../media/data/scratch
+        target: /scratch
+    environment:
+      MEDIA_PORT: "${MEDIA_PORT:-8791}"
+      MEDIA_BIND: "0.0.0.0"
+      MEDIA_PARALLEL: "${MEDIA_PARALLEL:-2}"
+      SCRATCH_DIR: /scratch
+      HOME: /tmp
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:${MEDIA_PORT:-8791}/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: "3"

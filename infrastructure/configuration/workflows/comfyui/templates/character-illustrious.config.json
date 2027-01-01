@@ -1,0 +1,85 @@
+{
+  "positive": "masterpiece, extremely detailed, best quality, photorealistic, lifelike, 1girl 20 year old, blonde hair, blue eyes, cute, adorable, attractive, busty, wearing a plain fitted light gray long-sleeved bodysuit, covered chest and hips, barefoot",
+  "negative": "(worst quality:1.3), (low quality:1.3), error, mistake, multiple_subjects, clone, mirror, duplicate, multiple_people, 1guy, guy, man, logo, lettering, printed graphics",
+  "model": "sdxl/illustrious/realismIllustriousBy_v55FP16.safetensors",
+  "seed": 31103000,
+  "generation": {
+    "width": 1200,
+    "height": 1200,
+    "steps": 32,
+    "cfg": 5.5,
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "denoise": 1
+  },
+  "multiview": {
+    "method": "corradapter",
+    "backbone": "checkpoint",
+    "base_model": "diffusers/stable-diffusion-xl-base-1.0",
+    "adapter": "mvadapter/mvadapter_i2mv_sdxl.safetensors",
+    "width": 768,
+    "height": 768,
+    "steps": 50,
+    "cfg": 3,
+    "reference_strength": 1
+  },
+  "detail": {
+    "enabled": false,
+    "detector": "bbox/face_yolov8m.pt",
+    "guide_size": 512,
+    "max_size": 1024,
+    "steps": 16,
+    "denoise": 0.2
+  },
+  "refinement": {
+    "enabled": true,
+    "method": "upscale",
+    "width": 2048,
+    "height": 2048,
+    "upscale_model": "4xNomos8k_atd_jpg.safetensors",
+    "steps": 28,
+    "cfg": 5,
+    "denoise": 0.24,
+    "detail_daemon": 0.08,
+    "control": {
+      "model": "illustriousXL_tile_v2.5.safetensors",
+      "strength": 0.65,
+      "end": 1
+    },
+    "tiles": {
+      "size": 1024,
+      "padding": 128,
+      "mask_blur": 16
+    },
+    "faces": {
+      "enabled": false,
+      "detector": "bbox/face_yolov8m.pt",
+      "guide_size": 1024,
+      "max_size": 1536,
+      "steps": 24,
+      "denoise": 0.2,
+      "reference_strength": 0.25
+    },
+    "hands": {
+      "enabled": false,
+      "detector": "bbox/hand_yolov8s.pt",
+      "guide_size": 1024,
+      "max_size": 1536,
+      "steps": 24,
+      "denoise": 0.4
+    }
+  },
+  "qwen": {
+    "model": "qwen_image_edit_2511_fp8mixed.safetensors",
+    "text_encoder": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+    "vae": "qwen_image_vae.safetensors",
+    "angles_lora": "qwen-image-edit-2511-multiple-angles-lora.safetensors",
+    "lightning_lora": "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors",
+    "lora_strength": 0.9,
+    "steps": 4,
+    "cfg": 1.5,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "shift": 3.1
+  }
+}

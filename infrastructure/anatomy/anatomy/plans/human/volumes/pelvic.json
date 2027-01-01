@@ -1,0 +1,317 @@
+{
+  "schema": "aistudio.bodyplan.volumes/1",
+  "genital_states": {
+    "note": "the genital_fit op (anatomy/plan/genital_states.py): the internals fitted beneath a reconstructed surface and the physiological states as shapes of body.glb. The fit sizes are this file's records (clitoris, labia, perineal_body, penis, glans, scrotum) plus `fit` below; the engorgement factors are the records' shapes (clitoris glans/body/bulb_engorge, labia minora_engorge/minora_widen, penis root_engorge, glans erect_growth); erection lengthens and thickens by the Veale ratios of means (penis.erect_length / flaccid_length, erect_circ / flaccid_circ). Every state's sizes are gated against `gates` (a size outside its range fails the op)",
+    "states": { "F": ["arousal"], "M": ["erection"] },
+    "fit": {
+      "minora_length": { "both": [42.5, 16.3], "src": "Kreklau 2018 n 657: labia minora length R 42.1 (16.35), L 42.97 (16.29) mm (research genital_geometry.md Q1)", "scale": "A" },
+      "minora_width": { "both": [13.8, 7.8], "src": "Kreklau 2018 n 657: labia minora width R 13.4 (7.88), L 14.15 (7.64) mm (research genital_geometry.md Q1)", "scale": "A" },
+      "skin_gap": { "both": [0.2, 0], "unverified": true, "scale": "A", "note": "skin over a flush erectile body or fold; genital skin thickness [U] (spec §8)" },
+      "shaft_skin": { "both": [1.0, 0], "unverified": true, "scale": "A", "note": "penile skin and dartos over the tunica; design value" },
+      "bartholin": { "both": [10, 3], "unverified": true, "scale": "A", "note": "greater vestibular gland length; design value" },
+      "bartholin_depth": { "both": [8, 2], "unverified": true, "scale": "A", "note": "gland centre beneath the vestibule's skin; design value" },
+      "prostate_width": { "both": [40, 5], "unverified": true, "scale": "A", "note": "transverse prostate; transrectal ultrasound would verify" },
+      "prostate_height": { "both": [30, 5], "unverified": true, "scale": "A", "note": "craniocaudal prostate; design value" },
+      "prostate_depth": { "both": [28, 5], "unverified": true, "scale": "A", "note": "anteroposterior prostate; design value" },
+      "floor_depth": { "both": [30, 6], "unverified": true, "scale": "A", "note": "levator hiatus plane above the perineal skin; MRI would verify" },
+      "floor_width": { "both": [20, 4], "unverified": true, "scale": "A", "note": "levator sheet from the hiatus' edge to its outer border, design value" },
+      "membrane_band": { "both": [12, 0], "unverified": true, "scale": "A", "note": "skin around a pushed patch that follows it (the harmonic membrane's free band), design value" },
+      "base_blend": { "both": [10, 0], "unverified": true, "scale": "A", "note": "shaft length at the penopubic junction over which the erect girth ratio blends in, design value" }
+    },
+    "gates": {
+      "arousal": {
+        "clitoral_glans_length": { "range": [1, 21], "src": "meta-analysis of 21 studies: glans length 6.40 [1-21] mm (spec/pelvis-genitalia.md §3.2)" },
+        "clitoral_glans_width": { "range": [2, 32], "src": "meta-analysis of 21 studies: glans width 5.14 [2-32] mm (spec/pelvis-genitalia.md §3.2)" },
+        "bulb_width": { "range": [3, 29], "src": "meta-analysis of 21 studies: vestibular bulb width 10.33 [3-29] mm (spec/pelvis-genitalia.md §3.2)" },
+        "minora_width": { "range": [1, 61], "src": "Kreklau 2018 n 657: labia minora width min-max R 2-61, L 1-42 mm (research genital_geometry.md Q1)" }
+      },
+      "erection": {
+        "erect_length": { "range": [81.4, 181.0], "src": "Veale 2015 erect length 13.12 (1.66) cm, n 692: mean ± 3 SD (spec/pelvis-genitalia.md §5.1)" },
+        "erect_circ": { "range": [83.6, 149.6], "src": "Veale 2015 erect circumference 11.66 (1.10) cm, n 381: mean ± 3 SD (spec/pelvis-genitalia.md §5.1)" },
+        "volume_ratio": { "range": [1.7, 5.0], "src": "Udelson 2007 erect / flaccid volume 2.89 (0.76) [1.7-5.0] (spec/pelvis-genitalia.md §5.1)" }
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "perineal_body", "generator": "perineal_body", "tags": ["perineum"],
+      "unverified": true,
+      "note": "placed in the pelvis frame from the tuberosities (pelvis.tuber_*) and the anal verge; its centre is the layout point the perineal muscles attach to. Built with nsfw on or off (the floor is always built)",
+      "dims": {
+        "length": { "both": [17.5, 3.0], "src": "perineal body length on ultrasound, 148 nulligravid women (spec/pelvis-genitalia.md §2)", "scale": "L",
+                    "note": "female series; applied to men until a male source is found" },
+        "height": { "both": [9.7, 1.4], "src": "perineal body AP height, 148 nulligravid women (spec/pelvis-genitalia.md §2)", "scale": "L" },
+        "width": { "both": [16, 4], "unverified": true, "scale": "B", "note": "transverse extent, not in the spec; ultrasound of the perineal body would verify" },
+        "skin_drop": { "both": [6, 4], "unverified": true, "scale": "L", "note": "perineal skin below the tuberosities' lowest medial lips in standing; ANSUR crotch height against the hip centres would verify" },
+        "depth": { "both": [12, 3], "unverified": true, "scale": "L", "note": "perineal skin to the perineal body's centre" },
+        "hiatus_ap": { "both": [52.2, 7.0], "src": "levator hiatus AP, nulliparous 3 T MRI (spec/pelvis-genitalia.md §2)", "scale": "L" },
+        "hiatus_t": { "both": [33.2, 4.0], "src": "levator hiatus transverse, nulliparous 3 T MRI (spec/pelvis-genitalia.md §2)", "scale": "B" },
+        "modulus_mpa": { "both": [0.0289, 0], "src": "perineal body FE modulus (spec/pelvis-genitalia.md §2)", "scale": "A" },
+        "tactile_kpa": { "both": [11.1, 4.3], "src": "in-vivo tactile modulus of the perineum at term (spec/pelvis-genitalia.md §2)", "scale": "A" },
+        "levator_modulus_mpa": { "both": [0.8654, 0], "src": "levator ani FE modulus (spec/pelvis-genitalia.md §2)", "scale": "A" },
+        "levator_stretch_limit": { "both": [3.55, 0], "src": "hiatus perimeter 85 → 302 mm in childbirth, mean stretch 3.55 (spec/pelvis-genitalia.md §2)", "scale": "A" },
+        "iliococcygeus_mm": { "both": [3.2, 0.25], "src": "iliococcygeus thickness 2.9-3.4 mm (spec/pelvis-genitalia.md §2)", "scale": "A" }
+      },
+      "derived": {
+        "skin_y": "pelvis.tuber_y - perineal_body.skin_drop",
+        "cz": "anus.verge_z + anus.outer_r + perineal_body.length/2",
+        "cy": "perineal_body.skin_y + perineal_body.depth"
+      }
+    },
+    {
+      "id": "anus", "generator": "anus", "tags": ["anal"],
+      "unverified": true,
+      "note": "verge on the perineal skin behind the interischial line; canal up and forward along `tilt_deg`; the lumen is the carve (tag carve), the wall (internal + external sphincter thickness) the canal_wall layer",
+      "dims": {
+        "length": { "F": [31, 5], "M": [36, 5], "src": "anal canal functional length 34 (5) mm, M 36, F 31, n 30 (spec/pelvis-genitalia.md §4)", "scale": "L" },
+        "ias_mm": { "both": [1.55, 0.35], "src": "internal sphincter 1.5-1.6 (0.2-0.5) mm, 3D endoanal ultrasound (spec/pelvis-genitalia.md §4)", "scale": "A" },
+        "eas_mm": { "F": [2.8, 0.8], "M": [4.1, 1.8], "src": "external sphincter anterior thickness (spec/pelvis-genitalia.md §4)", "scale": "A" },
+        "eas_length": { "both": [14.5, 1.0], "src": "external anal sphincter anterior length 14.4-14.6 mm, 70 nulliparous women (spec/pelvis-genitalia.md §2)", "scale": "L",
+                        "note": "female series; applied to men until a male source is found" },
+        "rest_radius": { "both": [5, 1.5], "unverified": true, "scale": "A", "note": "rest lumen radius from its collapsed perimeter (r = P / 2π); the spec gives none" },
+        "offset": { "both": [-4, 4], "unverified": true, "scale": "L", "note": "verge centre behind (−) the interischial line (pelvis.tuber_z)" },
+        "tilt_deg": { "both": [25, 8], "unverified": true, "scale": "A", "note": "canal axis forward of the vertical, verge to anorectal junction; defecography would verify" },
+        "stretch_limit": { "both": [2.0, 0], "unverified": true, "scale": "A", "note": "maximum distension [U] (spec/pelvis-genitalia.md §4): set conservatively like the vaginal mucosa" },
+        "rest_mmhg": { "F": [57.6, 13.9], "M": [73.4, 13.9], "src": "anal manometry rest pressure 65.5 (13.9) mmHg, PMC8281378 (spec/pelvis-genitalia.md §4)", "scale": "A" },
+        "squeeze_mmhg": { "F": [142, 61], "M": [194, 61], "src": "anal manometry squeeze pressure 168 (61) mmHg, PMC8281378 (spec/pelvis-genitalia.md §4)", "scale": "A" },
+        "compliance": { "both": [27, 11], "src": "rectal compliance 27 (11) mL/mmHg, barostat PMC1884263 (spec/pelvis-genitalia.md §4)", "scale": "A" }
+      },
+      "derived": {
+        "verge_y": "perineal_body.skin_y",
+        "verge_z": "pelvis.tuber_z + anus.offset",
+        "outer_r": "anus.rest_radius + anus.ias_mm + anus.eas_mm",
+        "cos_t": "cos(anus.tilt_deg)",
+        "sin_t": "sin(anus.tilt_deg)",
+        "top_y": "anus.verge_y + anus.length*anus.cos_t",
+        "top_z": "anus.verge_z + anus.length*anus.sin_t",
+        "ias_r": "anus.rest_radius + anus.ias_mm/2",
+        "ias_y": "anus.verge_y + 0.5*anus.length*anus.cos_t",
+        "ias_z": "anus.verge_z + 0.5*anus.length*anus.sin_t",
+        "eas_r": "anus.rest_radius + anus.ias_mm + anus.eas_mm/2",
+        "eas_y": "anus.verge_y + 0.5*anus.eas_length*anus.cos_t",
+        "eas_z": "anus.verge_z + 0.5*anus.eas_length*anus.sin_t"
+      },
+      "shape": { "folds": 10, "fold_length": 7, "fold_width": 1.4, "slit": 0.6, "open_mm": 3, "carve_k": 1.0 }
+    },
+
+    {
+      "id": "mons", "sex": "F", "generator": "mons", "tags": ["fat_pad"],
+      "unverified": true,
+      "note": "lens-shaped pubic fat pad on the front of the symphysis, under the fat layer; fat/regions.json `mons_pubis` adds its own thickness on top. Depot by BMI: 5-10 mm at BMI < 20 rising to >= 25 mm at BMI > 30 (UNVERIFIED, recalled; spec/pelvis-genitalia.md §3); `derived.depot_mm` is that curve (7.5 mm up to BMI 20, linear to 25 mm at BMI 30, BMI = mass / stature²) and the pad is the thickness dim × depot_mm / 11 (the curve at BMI 22), so the dim keeps its person-to-person spread while BMI moves the whole pad",
+      "derived": { "depot_mm": "7.5 + 17.5*clamp((mass/(stature/1000)**2 - 20)/10, 0, 1)" },
+      "shape": { "depot_ref": 11 },
+      "dims": {
+        "thickness": { "both": [12, 4], "unverified": true, "scale": "A", "note": "mons fat [U] (spec/pelvis-genitalia.md §8); MRI of the mons would verify" },
+        "half_width": { "both": [48, 6], "unverified": true, "scale": "B", "note": "design value" },
+        "half_height": { "both": [35, 6], "unverified": true, "scale": "L", "note": "design value" }
+      }
+    },
+    {
+      "id": "labia", "sides": ["L", "R"], "sex": "F", "generator": "labia", "tags": ["surface", "vulva"],
+      "unverified": true,
+      "note": "majora: elongated fat folds either side of the cleft along the vulvar midline (anterior commissure → posterior commissure); minora: thin folds inside them from the clitoral frenulum to the fourchette, bases flanking the vestibule, free edges meeting near the midline. The cleft (x < cleft_gap/2) and a cleft_gap clearance around each minus are kept empty by construction",
+      "dims": {
+        "majora_length_kreklau": { "both": [80, 15.3], "src": "Kreklau 2018 n 657: labia majora length 79.7-80.0 (15.3) mm (spec/pelvis-genitalia.md §3.1)", "scale": "L" },
+        "majora_length_lloyd": { "both": [93, 13], "src": "Lloyd 2005 n 50: labia majora length 93 (13) mm (spec/pelvis-genitalia.md §3.1)", "scale": "L" },
+        "majora_width": { "both": [11, 3], "unverified": true, "scale": "B", "note": "half thickness of each labium majus across the cleft; thickness [U] (spec §8)" },
+        "majora_height": { "both": [9, 3], "unverified": true, "scale": "A", "note": "projection of each labium majus beyond the vestibule floor" },
+        "minora_thickness": { "both": [3, 1], "unverified": true, "scale": "A", "note": "labia minora thickness [U] (spec §8)" },
+        "cleft_gap": { "both": [1.2, 0], "unverified": true, "scale": "A", "note": "the 1-1.5 mm cleft kept open above the 0.5 mm extraction voxel (design rule, not a measurement)" }
+      },
+      "derived": {
+        "majora_length": "lerp(labia.majora_length_kreklau, labia.majora_length_lloyd, dial.vulva_reference)"
+      },
+      "shape": {
+        "protrusion_mm": [-3, 10, 30, 45],
+        "minora_start": 4, "commissure_back": 3, "base_clearance": 2.0,
+        "minora_widen": 0.3, "minora_engorge": 0.5, "majora_part": 1.5, "majora_flatten": 0.15
+      }
+    },
+    {
+      "id": "clitoris", "sex": "F", "generator": "clitoris", "tags": ["vulva"],
+      "unverified": true,
+      "note": "glans at the front of the vulvar midline below the symphysis, hood over it, body rising to the lower symphysis, crura along the ischiopubic rami and vestibular bulbs flanking the vestibule (deep). The glans position and the midline's arc are design values",
+      "dims": {
+        "glans_length": { "both": [6.40, 2.86], "src": "meta-analysis of 21 studies 6.40 [1-21] mm; sd Han 6.59 (2.86) (spec/pelvis-genitalia.md §3.1-3.2)", "scale": "A" },
+        "glans_width": { "both": [5.14, 0], "src": "meta-analysis of 21 studies 5.14 [2-32] mm (spec/pelvis-genitalia.md §3.2)", "scale": "A" },
+        "body_length": { "both": [25.46, 0], "src": "meta-analysis of 21 studies: body 25.46 [5-59] mm (spec/pelvis-genitalia.md §3.2)", "scale": "A" },
+        "body_width": { "both": [9.0, 0], "src": "meta-analysis of 21 studies: body width 9.00 [5-20] mm (spec/pelvis-genitalia.md §3.2)", "scale": "A" },
+        "crura_length": { "both": [52.41, 0], "src": "meta-analysis of 21 studies: crura 52.41 [23-90] mm (spec/pelvis-genitalia.md §3.2)", "scale": "A" },
+        "crura_width": { "both": [8.71, 0], "src": "meta-analysis of 21 studies: crura width 8.71 [2-13] mm (spec/pelvis-genitalia.md §3.2)", "scale": "A" },
+        "bulb_length": { "both": [52.0, 0], "src": "meta-analysis of 21 studies: vestibular bulbs 52.00 [13-70] mm (spec/pelvis-genitalia.md §3.2)", "scale": "A" },
+        "bulb_width": { "both": [10.33, 0], "src": "meta-analysis of 21 studies: bulb width 10.33 [3-29] mm (spec/pelvis-genitalia.md §3.2)", "scale": "A" },
+        "to_meatus_kreklau": { "both": [22.63, 7.66], "src": "Kreklau 2018 n 657: glans to urethral meatus 22.63 (7.66) mm (spec/pelvis-genitalia.md §3.1)", "scale": "A" },
+        "to_meatus_lloyd": { "both": [28.5, 7.1], "src": "Lloyd 2005 n 50: glans to urethral meatus 28.5 (7.1) mm (spec/pelvis-genitalia.md §3.1)", "scale": "A" },
+        "to_vagina": { "both": [43.14, 0], "src": "meta-analysis: glans to vagina 43.14 mm (spec/pelvis-genitalia.md §3.2)", "scale": "A" },
+        "to_anus": { "both": [76.30, 9.2], "src": "meta-analysis: glans to anus 76.30 [59.5-96.1] mm (spec/pelvis-genitalia.md §3.2)", "scale": "A",
+                     "note": "sd: the range / 4; the built midline length is checked against it" },
+        "glans_drop": { "both": [10, 4], "unverified": true, "scale": "L", "note": "glans below the symphysis' inferior border in standing" },
+        "glans_ahead": { "both": [4, 3], "unverified": true, "scale": "L", "note": "glans in front of the anterior pubic plane (pelvis.asis_z)" }
+      },
+      "derived": {
+        "glans_y": "pelvis.symph_bot_y - clitoris.glans_drop",
+        "glans_z": "pelvis.asis_z + clitoris.glans_ahead",
+        "to_meatus": "lerp(clitoris.to_meatus_kreklau, clitoris.to_meatus_lloyd, dial.vulva_reference)"
+      },
+      "shape": {
+        "arc_deg": 70, "hood_thickness": 1.4, "gap": 0.6,
+        "glans_engorge": 0.3, "body_engorge": 0.4, "bulb_engorge": 0.6, "bulb_depth": 3.0
+      }
+    },
+    {
+      "id": "vestibule", "sex": "F", "generator": "vestibule", "tags": ["vulva"],
+      "unverified": true,
+      "note": "the space between the labia minora from the meatus to the fourchette, carved a little into the floor; the minora themselves are never carved",
+      "dims": {
+        "introitus_length": { "both": [27.9, 10.4], "src": "Kreklau 2018 n 657: introitus length 27.9 (10.4) mm (spec/pelvis-genitalia.md §3.1)", "scale": "A" },
+        "meatus_gap": { "both": [4, 1.5], "unverified": true, "scale": "A", "note": "urethral meatus to the introitus' anterior edge" },
+        "depth": { "both": [1.5, 0.5], "unverified": true, "scale": "A", "note": "vestibule floor below the midline surface" }
+      },
+      "shape": { "carve_k": 0.6 }
+    },
+    {
+      "id": "urethral_meatus", "sex": "F", "generator": "urethral_meatus", "tags": ["vulva"],
+      "unverified": true, "note": "a small slit dimple on the vestibule floor",
+      "dims": {
+        "slit": { "both": [4, 1], "unverified": true, "scale": "A", "note": "meatus length along the midline" },
+        "width": { "both": [1.5, 0.5], "unverified": true, "scale": "A", "note": "meatus width" },
+        "depth": { "both": [3, 1], "unverified": true, "scale": "A", "note": "dimple depth" }
+      },
+      "shape": { "carve_k": 0.4 }
+    },
+    {
+      "id": "hymenal_ring", "sex": "F", "generator": "hymenal_ring", "tags": ["surface", "vulva"],
+      "unverified": true, "note": "a thin fold ring just inside the introitus, trimmed by the canal's lumen (so stretching the canal leaves only remnants); hymenal orifice [U]",
+      "dims": {
+        "orifice_ratio": { "both": [0.7, 0.15], "unverified": true, "scale": "A", "note": "ring hole over the station-1 rest radius; hymenal orifice [U] (spec §3.3)" },
+        "thickness": { "both": [1.2, 0.4], "unverified": true, "scale": "A", "note": "fold thickness" },
+        "width": { "both": [2.5, 1], "unverified": true, "scale": "A", "note": "fold width from the wall" },
+        "depth": { "both": [1.5, 0.5], "unverified": true, "scale": "A", "note": "ring inside the opening along the canal axis" }
+      }
+    },
+    {
+      "id": "vagina", "sex": "F", "generator": "canal", "tags": ["canal"],
+      "unverified": true,
+      "note": "a carved tube from the introitus through five stations: rest cross-sections collapsed (U, W, H, horizontal-linear slits of the measured lateral widths, rest radius from the perimeter r = P / 2π ≈ width / π), wall as its own layer, the cervix closing the vault. Station fractions along the axis, the posterior bend, horn offsets and aroused widening are design values",
+      "dims": {
+        "station_1": { "both": [17, 5], "src": "Luo 2016 MRI n 80: collapsed lateral width at the introitus (spec/pelvis-genitalia.md §3.3)", "scale": "A" },
+        "station_2": { "both": [24, 4], "src": "Luo 2016 MRI n 80: station 2 width (spec/pelvis-genitalia.md §3.3)", "scale": "A" },
+        "station_3": { "both": [30, 7], "src": "Luo 2016 MRI n 80: station 3 (levator diaphragm) width (spec/pelvis-genitalia.md §3.3)", "scale": "A" },
+        "station_4": { "both": [41, 9], "src": "Luo 2016 MRI n 80: station 4 width (spec/pelvis-genitalia.md §3.3)", "scale": "A" },
+        "station_5": { "both": [45, 12], "src": "Luo 2016 MRI n 80: fornix width (spec/pelvis-genitalia.md §3.3)", "scale": "A" },
+        "anterior_len": { "both": [63, 9], "src": "anterior wall length 63 (9) [44-84] mm (spec/pelvis-genitalia.md §3.3)", "scale": "A" },
+        "posterior_len": { "both": [98, 18], "src": "posterior wall length 98 (18) [51-144] mm (spec/pelvis-genitalia.md §3.3)", "scale": "A" },
+        "wall_mm": { "both": [3.97, 0.56], "src": "vaginal wall 3.97 (0.56) mm premenopausal (spec/pelvis-genitalia.md §3.3)", "scale": "A" },
+        "wall_post_mm": { "both": [2.25, 0], "src": "vaginal wall 2.25 mm postmenopausal (spec/pelvis-genitalia.md §3.3)", "scale": "A" },
+        "axis_deg": { "both": [70.1, 4.8], "src": "vaginal axis inclination 70.1 (4.8) degrees (spec/pelvis-genitalia.md §3.3)", "scale": "A",
+                      "note": "reference line [U]: taken as the pelvis frame's horizontal, the canal rising toward the sacrum" },
+        "bend_deg": { "both": [25, 10], "unverified": true, "scale": "A", "note": "the upper canal's turn toward the horizontal over the levator plate" },
+        "stretch_limit": { "both": [2.0, 0], "unverified": true, "scale": "A", "note": "mucosal limit for non-obstetric loads [U], set conservatively at 2.0 (spec/pelvis-genitalia.md §3.3)" },
+        "aroused_len": { "both": [10, 0], "src": "Schultz 1999 MRI: anterior wall lengthens ≈ 10 mm with arousal (spec/pelvis-genitalia.md §3.3)", "scale": "A" },
+        "uterus_lift": { "both": [24, 0], "src": "Schultz 1999 MRI: uterus elevates ≈ 24 mm with arousal (spec/pelvis-genitalia.md §3.3)", "scale": "A" },
+        "cervix_length": { "both": [40, 10], "src": "cervix curved length 40 (10) [21-60] mm (spec/pelvis-genitalia.md §3.3)", "scale": "A" },
+        "cervix_diameter": { "both": [25, 5], "unverified": true, "scale": "A", "note": "non-pregnant cervix diameter [U] (spec §3.3)" },
+        "modulus_mpa": { "both": [0.015, 0], "src": "vaginal wall FE modulus 0.015 MPa, ν 0.3 (spec/pelvis-genitalia.md §3.3)", "scale": "A" },
+        "tensile_mpa": { "both": [0.58, 0], "src": "vaginal wall tensile strength 0.58 MPa (S) (spec/pelvis-genitalia.md §3.3)", "scale": "A" }
+      },
+      "shape": {
+        "fractions": [0, 0.2, 0.42, 0.7, 1.0],
+        "aroused_width": [1.0, 1.0, 1.1, 1.3, 1.5],
+        "horns": [[2.5, 1.2], [-1.5, 2.0], [0, 3.0], [0, 0.6], [0, 0.6]],
+        "slit": 0.6, "open_mm": 3, "carve_k": 1.0, "menopause_age": [45, 55]
+      }
+    },
+
+    {
+      "id": "pubic_fat", "sex": "M", "generator": "pubic_fat", "tags": ["fat_pad"],
+      "unverified": true, "note": "suprapubic fat pad on the front of the symphysis; the penis leaves the body under its lower edge",
+      "dims": {
+        "thickness": { "both": [15, 6], "unverified": true, "scale": "A", "note": "suprapubic fat; MRI or ultrasound would verify" },
+        "half_width": { "both": [45, 6], "unverified": true, "scale": "B", "note": "design value" },
+        "half_height": { "both": [32, 6], "unverified": true, "scale": "L", "note": "design value" }
+      }
+    },
+    {
+      "id": "penis", "sex": "M", "generator": "penis", "tags": ["genital"],
+      "unverified": true,
+      "note": "pendulous shaft from the penopubic junction under the pubic fat (the suspensory ligament, a midline band from the front of the symphysis `lig_up` mm above its lower border to the junction, UNVERIFIED design values): two corpora cavernosa and the corpus spongiosum as one smooth-unioned tube field whose outline perimeter is the girth; hangs by gravity when flaccid and swings to the erection angle with erection; root (crura along the rami, bulb in front of the perineal body) deep. Section offsets, base direction and lean are design values",
+      "dims": {
+        "flaccid_length": { "both": [91.6, 15.7], "src": "Veale 2015 flaccid length 9.16 (1.57) cm, n 10,704 (spec/pelvis-genitalia.md §5.1)", "scale": "A" },
+        "erect_length": { "both": [131.2, 16.6], "src": "Veale 2015 erect length 13.12 (1.66) cm, n 692 (spec/pelvis-genitalia.md §5.1)", "scale": "A" },
+        "flaccid_circ": { "both": [93.1, 9.0], "src": "Veale 2015 flaccid circumference 9.31 (0.90) cm, n 9,407 (spec/pelvis-genitalia.md §5.1)", "scale": "A" },
+        "erect_circ": { "both": [116.6, 11.0], "src": "Veale 2015 erect circumference 11.66 (1.10) cm, n 381 (spec/pelvis-genitalia.md §5.1)", "scale": "A" },
+        "volume_ratio": { "both": [2.89, 0.76], "src": "Udelson 2007 erect / flaccid volume 2.89 (0.76) [1.7-5.0] (spec/pelvis-genitalia.md §5.1)", "scale": "A" },
+        "base_up": { "both": [8, 4], "unverified": true, "scale": "L", "note": "penopubic junction above the symphysis' inferior border" },
+        "crura_length": { "both": [60, 10], "unverified": true, "scale": "A", "note": "root ≈ one third of ≈ 22 cm (spec §5.1) shared by the crura and the bulb" },
+        "crus_width": { "both": [12, 3], "unverified": true, "scale": "A", "note": "design value" },
+        "bulb_length": { "both": [40, 8], "unverified": true, "scale": "A", "note": "design value" },
+        "bulb_width": { "both": [25, 5], "unverified": true, "scale": "A", "note": "design value" },
+        "tunica_mpa": { "both": [12, 0], "src": "tunica albuginea modulus 12 MPa (range 5-118) (spec/pelvis-genitalia.md §5.1)", "scale": "A" },
+        "tunica_flaccid_mm": { "both": [2.5, 0], "src": "tunica thickness 2-3 mm flaccid (spec/pelvis-genitalia.md §5.1)", "scale": "A" },
+        "tunica_erect_mm": { "both": [0.5, 0], "src": "tunica thickness 0.5 mm erect (spec/pelvis-genitalia.md §5.1)", "scale": "A" },
+        "cavernosum_mpa": { "both": [0.02, 0], "src": "cavernosum modulus 0.02 MPa (spec/pelvis-genitalia.md §5.1)", "scale": "A" },
+        "icp_flaccid": { "both": [10, 0], "src": "intracavernosal pressure ≈ 10 mmHg flaccid (spec/pelvis-genitalia.md §5.1)", "scale": "A" },
+        "icp_erect": { "both": [75, 15], "src": "intracavernosal pressure 60-90 mmHg erect (spec/pelvis-genitalia.md §5.1)", "scale": "A" }
+      },
+      "derived": {
+        "base_y": "pelvis.symph_bot_y + penis.base_up",
+        "base_z": "pelvis.asis_z + 0.7*pubic_fat.thickness",
+        "length_ratio": "penis.erect_length/penis.flaccid_length",
+        "girth_ratio": "penis.erect_circ/penis.flaccid_circ"
+      },
+      "shape": {
+        "lean": 0.25, "base_dir": [0.8, 0.6], "inset": 12, "bend_end": 0.6,
+        "cavernosa": [0.42, 0.16, 0.62], "spongiosum": [0.52, 0.40], "blend": 0.22,
+        "root_engorge": 0.25,
+        "lig_up": 10, "lig_width": 12, "lig_thickness": 4
+      }
+    },
+    {
+      "id": "glans", "sex": "M", "generator": "glans", "tags": ["genital"],
+      "unverified": true, "note": "a cone on the shaft's end: neck, corona ridge, a domed tip, the meatus slit carved (tag carve) and the frenulum on the ventral side. Glans, corona, frenulum and meatus dimensions [U] (spec §5.1)",
+      "dims": {
+        "length": { "both": [22, 4], "unverified": true, "scale": "A", "note": "glans length [U]" },
+        "flare": { "both": [1.08, 0.04], "unverified": true, "scale": "A", "note": "corona radius over the shaft radius" },
+        "tip_radius": { "both": [3, 1], "unverified": true, "scale": "A", "note": "design value" },
+        "meatus_length": { "both": [6, 1.5], "unverified": true, "scale": "A", "note": "meatus slit length [U]" },
+        "erect_growth": { "both": [0.15, 0.05], "unverified": true, "scale": "A", "note": "glans lengthening at full erection" },
+        "frenulum_rise": { "both": [0.3, 0], "unverified": true, "scale": "A", "note": "frenulum ridge above the glans surface; kept under the foreskin gap" }
+      },
+      "shape": { "profile_power": 1.7, "carve_k": 0.4 }
+    },
+    {
+      "id": "foreskin", "sex": "M", "generator": "foreskin", "tags": ["surface", "genital"],
+      "unverified": true, "note": "a sleeve over the glans by coverage state (0 exposed: bunched behind the sulcus, 1 corona covered, 2 partially, 3 completely and past the tip), open at the tip, its inside kept `gap` mm off the glans by construction",
+      "dims": {
+        "gap": { "both": [0.9, 0], "unverified": true, "scale": "A", "note": "the 0.5-1 mm foreskin-glans gap above the extraction voxel (design rule)" },
+        "thickness": { "both": [1.6, 0.4], "unverified": true, "scale": "A", "note": "prepuce (two layers) thickness [U]" },
+        "opening_radius": { "both": [3, 1], "unverified": true, "scale": "A", "note": "preputial orifice when it covers the tip" },
+        "overhang": { "both": [3, 1.5], "unverified": true, "scale": "A", "note": "length past the tip in state 3" }
+      }
+    },
+    {
+      "id": "scrotum", "sex": "M", "generator": "scrotum", "tags": ["genital"],
+      "unverified": true, "note": "a sac with its raphe around two testes (ellipsoids of the ultrasound volumes) hanging by gravity below the neck between the perineum and the penis base; retraction lifts them; the sac never comes within 0.8 mm of the penis (carved by construction). Scrotal wall, hang and retraction distance [U] (spec §5.2)",
+      "dims": {
+        "testis_R": { "both": [10.6, 3.07], "src": "ultrasound ellipsoid × 0.71, n 212: right testis 10.6 (3.07) [5.7-18.0] mL (spec/pelvis-genitalia.md §5.2)", "scale": "A" },
+        "testis_L": { "both": [10.2, 3.02], "src": "ultrasound ellipsoid × 0.71, n 212: left testis 10.2 (3.02) [5.2-17.0] mL (spec/pelvis-genitalia.md §5.2)", "scale": "A" },
+        "wall": { "both": [3, 1], "unverified": true, "scale": "A", "note": "scrotal wall [U]" },
+        "clearance": { "both": [3, 1], "unverified": true, "scale": "A", "note": "space between a testis and the wall" },
+        "hang": { "both": [38, 8], "unverified": true, "scale": "A", "note": "testis centre below the scrotal neck at rest" },
+        "left_drop": { "both": [8, 4], "unverified": true, "scale": "A", "note": "the left testis hangs lower" },
+        "posterior_junction": { "both": [45, 10], "unverified": true, "scale": "L", "note": "anal verge to the posterior scrotal junction (anoscrotal distance)" }
+      },
+      "shape": { "testis_axes": [45, 28, 25], "lift": 0.6, "septum": 2, "penis_gap": 0.8, "erection_lift": 0.5, "neck_radius": 9, "blend": 6 }
+    },
+
+    {
+      "id": "envelope", "generator": "envelope", "tags": ["surface", "envelope"],
+      "unverified": true,
+      "note": "nsfw off only: a smooth underwear-shaped fill over the same pelvis and groin, from the mons down under the crotch to behind the anus; a man's adds a smooth front pouch sized from the genital dials. Design values",
+      "shape": {
+        "front_half_width": 45, "low_half_width": 34, "crotch_half_width": [22, 16, 12],
+        "front_thickness": 8, "crotch_thickness": 6, "pouch": [32, 42, 22], "blend": 8
+      }
+    }
+  ]
+}

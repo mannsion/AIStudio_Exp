@@ -1,0 +1,34 @@
+{
+  "description": "MiniMax H3 Image text-to-image (MiniMaxAI, Comfy-Org's repack), wired as Comfy-Org's image_minimax_h3_image_t2i template without its prompt-expansion branch (the app's agents write the full prompt). The pruned bf16 DiT (UNETLoader), H3's own Qwen3-VL-32B text encoder (CLIPLoader type minimax; the INT8 ConvRot file the template loads, not the 4-bit NVFP4 file of the video engine) and the H3 Image VAE, which is not the video VAE. MiniMaxH3ImageConditioning encodes the prompt and makes the width x height canvas (multiples of 32); the negative is ConditioningZeroOut, since the model is distilled to 6 steps with no guidance and takes no negative prompt (cfg 1, euler, simple: the plain schedulers land on its 6-step grid, and each of its six output heads is distilled for the deterministic Euler step between two grid points). The model works at about 4 to 20 MP and is best near 16 MP; 4096 x 4096 (16.8 MP) is the default. loras (optional) applies a list of LoRAs, in order, to the model. One image out.",
+  "parameters": {
+    "prompt": { "type": "string", "required": true },
+    "width": { "type": "integer", "default": 4096, "min": 256, "max": 8192, "multiple": 32 },
+    "height": { "type": "integer", "default": 4096, "min": 256, "max": 8192, "multiple": 32 },
+    "steps": { "type": "integer", "default": 6, "min": 1, "max": 100 },
+    "cfg": { "type": "number", "default": 1.0, "min": 0, "max": 10 },
+    "sampler": { "type": "string", "default": "euler" },
+    "scheduler": { "type": "string", "default": "simple" },
+    "seed": { "type": "seed" },
+    "model": { "type": "string", "default": "minimax-h3-image/minimax_h3_image_pruned_bf16.safetensors" },
+    "weight_dtype": { "type": "string", "default": "default" },
+    "attention": { "type": "string", "default": "pytorch attention" },
+    "text_encoder": { "type": "string", "default": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors" },
+    "vae": { "type": "string", "default": "minimax-h3-image/minimax_h3_image_vae_fp16.safetensors" },
+    "loras": { "type": "loras", "default": [] }
+  },
+  "outputs": {
+    "image": { "node": "16", "kind": "images" }
+  },
+  "graph": {
+    "1": { "class_type": "UNETLoader", "inputs": { "unet_name": "{{model}}", "weight_dtype": "{{weight_dtype}}" }, "_meta": { "title": "Loading MiniMax H3 Image" } },
+    "2": { "class_type": "LoraLoaderModelOnly", "inputs": { "model": ["1", 0], "lora_name": "{{item.name}}", "strength_model": "{{item.strength}}" }, "_each": "loras", "_chain": { "model": 0 }, "_otherwise": ["model"], "_meta": { "title": "Applying the LoRA stack" } },
+    "2a": { "class_type": "ModelAttentionBackend", "inputs": { "model": ["2", 0], "attention": "{{attention}}" }, "_meta": { "title": "Choosing the attention kernel" } },
+    "3": { "class_type": "CLIPLoader", "inputs": { "clip_name": "{{text_encoder}}", "type": "minimax", "device": "default" }, "_meta": { "title": "Loading the Qwen3-VL-32B text encoder" } },
+    "4": { "class_type": "VAELoader", "inputs": { "vae_name": "{{vae}}" }, "_meta": { "title": "Loading the H3 Image VAE" } },
+    "10": { "class_type": "MiniMaxH3ImageConditioning", "inputs": { "clip": ["3", 0], "vae": ["4", 0], "prompt": "{{prompt}}", "width": "{{width}}", "height": "{{height}}" }, "_meta": { "title": "Encoding the prompt" } },
+    "11": { "class_type": "ConditioningZeroOut", "inputs": { "conditioning": ["10", 0] }, "_meta": { "title": "Empty negative (no guidance)" } },
+    "14": { "class_type": "KSampler", "inputs": { "model": ["2a", 0], "positive": ["10", 0], "negative": ["11", 0], "latent_image": ["10", 1], "seed": "{{seed}}", "steps": "{{steps}}", "cfg": "{{cfg}}", "sampler_name": "{{sampler}}", "scheduler": "{{scheduler}}", "denoise": 1.0 }, "_meta": { "title": "Generating" } },
+    "15": { "class_type": "VAEDecode", "inputs": { "samples": ["14", 0], "vae": ["4", 0] }, "_meta": { "title": "Decoding the image" } },
+    "16": { "class_type": "PreviewImage", "inputs": { "images": ["15", 0] } }
+  }
+}

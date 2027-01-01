@@ -1,0 +1,9 @@
+{
+  "$comment": "Explicit terms that mark a model NSFW when they appear in its name, version name or tags, whatever the source flags (Civitai marks some explicit LoRAs safe). Matched case-insensitively against whole words: a term ending in '*' also matches any word that starts with it ('porn*' takes 'pornmaster'), any other term must be the whole word ('cum' does not take 'cumulus'). Words split on anything that is not a letter or digit. 'substrings' are for scripts without word breaks (CJK) and match anywhere. Keep to clearly explicit terms; no lingerie, bikini or latex.",
+  "words": [
+    "porn*", "nsfw", "nude*", "nudity", "naked", "hentai", "sex", "sexual*", "sexy*", "erotic*", "lewd", "fetish*",
+    "bdsm", "bondage", "xxx", "pussy", "vagina*", "penis", "cum", "cumshot*", "breasts", "nipple*", "ahegao",
+    "futa*", "futanari", "hucow", "milking", "blowjob*", "orgasm*", "topless", "genital*"
+  ],
+  "substrings": ["色情", "裸体", "エロ", "ヌード", "えろ", "성인"]
+}

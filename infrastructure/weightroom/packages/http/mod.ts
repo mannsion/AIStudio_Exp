@@ -1,0 +1,7 @@
+export { createHttp } from './src/http.ts'
+export type { AuthRule, Http, HttpOptions, RequestOptions } from './src/http.ts'
+export { HttpError, snippet } from './src/errors.ts'
+export { createMediaFetcher } from './src/media.ts'
+export type { MediaFetcher, MediaFetcherOptions } from './src/media.ts'
+export { rangedByteSource } from './src/range-source.ts'
+export type { ByteSource, RangedFile } from './src/range-source.ts'

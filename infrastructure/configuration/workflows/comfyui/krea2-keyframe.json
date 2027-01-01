@@ -1,0 +1,393 @@
+{
+  "description": "Krea 2 picture drawing with reference pictures: a NEW composition from words, with up to three optional reference pictures (ref_1, ref_2, ref_3, filled in order: the anchors' pictures) that carry identity (people, objects, places). The references go through the Qwen3-VL vision encoder only (TextEncodeKrea2OstrisEdit with no vae, Krea2OstrisEditModelPatch): measured 2026-10-13, wiring the vae (references also as reference latents) lays a dot-mosaic over the frame with the stock Turbo model and no edit LoRA, and takes twice as long (about 12 s against 6 s at 1344x768 on a 3090 Ti); the vision path alone keeps faces, hair, clothes and cars from the anchors. The sampled latent is a fresh width x height EmptySD3LatentImage, so the frame is never the anchor's. With no ref_1 the model patch and the Ostris encoder are dropped and it draws from words alone (a plain Krea 2 prompt). Krea 2 Turbo: 8-10 steps, cfg 1, euler, simple, about 1 MP (1344x768 is valid; multiples of 16); the negative does nothing at cfg 1. model, text_encoder, vae, loras, weight_dtype and attention as krea2-generate.",
+  "parameters": {
+    "prompt": {
+      "type": "string",
+      "required": true
+    },
+    "negative": {
+      "type": "string",
+      "default": ""
+    },
+    "width": {
+      "type": "integer",
+      "default": 1344,
+      "min": 256,
+      "max": 4096,
+      "multiple": 16
+    },
+    "height": {
+      "type": "integer",
+      "default": 768,
+      "min": 256,
+      "max": 4096,
+      "multiple": 16
+    },
+    "steps": {
+      "type": "integer",
+      "default": 8,
+      "min": 1,
+      "max": 100
+    },
+    "cfg": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0,
+      "max": 10
+    },
+    "sampler": {
+      "type": "string",
+      "default": "er_sde"
+    },
+    "scheduler": {
+      "type": "string",
+      "default": "simple"
+    },
+    "seed": {
+      "type": "seed"
+    },
+    "model": {
+      "type": "string",
+      "default": "krea2/krea2_turbo_int8_convrot.safetensors"
+    },
+    "model_gguf": {
+      "type": "string"
+    },
+    "weight_dtype": {
+      "type": "string",
+      "default": "default"
+    },
+    "attention": {
+      "type": "string",
+      "default": "pytorch attention"
+    },
+    "text_encoder": {
+      "type": "string",
+      "default": "qwen3vl_4b_fp8_scaled.safetensors"
+    },
+    "vae": {
+      "type": "string",
+      "default": "qwen_image_vae.safetensors"
+    },
+    "loras": {
+      "type": "loras",
+      "default": []
+    },
+    "ref_1": {
+      "type": "image"
+    },
+    "ref_2": {
+      "type": "image"
+    },
+    "ref_3": {
+      "type": "image"
+    },
+    "merge": {
+      "type": "string"
+    }
+  },
+  "outputs": {
+    "image": {
+      "node": "16",
+      "kind": "images"
+    }
+  },
+  "graph": {
+    "1": {
+      "class_type": "UNETLoader",
+      "inputs": {
+        "unet_name": "{{model}}",
+        "weight_dtype": "{{weight_dtype}}"
+      },
+      "_when": "model",
+      "_meta": {
+        "title": "Loading Krea 2"
+      }
+    },
+    "1g": {
+      "class_type": "UnetLoaderGGUF",
+      "inputs": {
+        "unet_name": "{{model_gguf}}"
+      },
+      "_when": "model_gguf",
+      "_otherwise": [
+        [
+          "1",
+          0
+        ]
+      ],
+      "_meta": {
+        "title": "Loading the GGUF Krea 2"
+      }
+    },
+    "2": {
+      "class_type": "LoraLoaderModelOnly",
+      "inputs": {
+        "model": [
+          "mg",
+          0
+        ],
+        "lora_name": "{{item.name}}",
+        "strength_model": "{{item.strength}}"
+      },
+      "_each": "loras",
+      "_chain": {
+        "model": 0
+      },
+      "_otherwise": [
+        "model"
+      ],
+      "_meta": {
+        "title": "Applying the LoRA stack"
+      }
+    },
+    "2p": {
+      "class_type": "Krea2OstrisEditModelPatch",
+      "inputs": {
+        "model": [
+          "2",
+          0
+        ],
+        "kv_cache": false
+      },
+      "_when": "ref_1",
+      "_otherwise": [
+        "model"
+      ],
+      "_meta": {
+        "title": "Letting the model read the reference pictures"
+      }
+    },
+    "2a": {
+      "class_type": "ModelAttentionBackend",
+      "inputs": {
+        "model": [
+          "2p",
+          0
+        ],
+        "attention": "{{attention}}"
+      },
+      "_meta": {
+        "title": "Choosing the attention kernel"
+      }
+    },
+    "3": {
+      "class_type": "CLIPLoader",
+      "inputs": {
+        "clip_name": "{{text_encoder}}",
+        "type": "krea2",
+        "device": "default"
+      },
+      "_meta": {
+        "title": "Loading the Qwen3-VL-4B text encoder"
+      }
+    },
+    "4": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "{{vae}}"
+      }
+    },
+    "mg": {
+      "class_type": "AIStudioMerge",
+      "inputs": {
+        "recipe": "{{merge}}",
+        "model": [
+          "1g",
+          0
+        ],
+        "clip": [
+          "3",
+          0
+        ],
+        "vae": [
+          "4",
+          0
+        ]
+      },
+      "_when": "merge",
+      "_otherwise": [
+        "model",
+        "clip",
+        "vae"
+      ],
+      "_meta": {
+        "title": "Merging models"
+      }
+    },
+    "r1": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{ref_1}}"
+      },
+      "_when": "ref_1",
+      "_meta": {
+        "title": "Loading reference picture 1"
+      }
+    },
+    "r2": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{ref_2}}"
+      },
+      "_when": "ref_2",
+      "_meta": {
+        "title": "Loading reference picture 2"
+      }
+    },
+    "r3": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{ref_3}}"
+      },
+      "_when": "ref_3",
+      "_meta": {
+        "title": "Loading reference picture 3"
+      }
+    },
+    "10": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "clip": [
+          "mg",
+          1
+        ],
+        "text": "{{prompt}}"
+      },
+      "_meta": {
+        "title": "Encoding the prompt"
+      }
+    },
+    "11": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "clip": [
+          "mg",
+          1
+        ],
+        "text": "{{negative}}"
+      },
+      "_meta": {
+        "title": "Encoding the negative prompt"
+      }
+    },
+    "10e": {
+      "class_type": "TextEncodeKrea2OstrisEdit",
+      "inputs": {
+        "clip": [
+          "mg",
+          1
+        ],
+        "prompt": "{{prompt}}",
+        "image1": [
+          "r1",
+          0
+        ],
+        "image2": [
+          "r2",
+          0
+        ],
+        "image3": [
+          "r3",
+          0
+        ]
+      },
+      "_when": "ref_1",
+      "_otherwise": [
+        [
+          "10",
+          0
+        ]
+      ],
+      "_meta": {
+        "title": "Encoding the prompt with the reference pictures"
+      }
+    },
+    "10f": {
+      "class_type": "FluxKontextMultiReferenceLatentMethod",
+      "inputs": {
+        "conditioning": [
+          "10e",
+          0
+        ],
+        "reference_latents_method": "index_timestep_zero"
+      },
+      "_when": "ref_1",
+      "_otherwise": [
+        [
+          "10",
+          0
+        ]
+      ],
+      "_meta": {
+        "title": "References at timestep zero"
+      }
+    },
+    "13": {
+      "class_type": "EmptySD3LatentImage",
+      "inputs": {
+        "width": "{{width}}",
+        "height": "{{height}}",
+        "batch_size": 1
+      },
+      "_meta": {
+        "title": "A new, empty frame"
+      }
+    },
+    "14": {
+      "class_type": "KSampler",
+      "inputs": {
+        "model": [
+          "2a",
+          0
+        ],
+        "positive": [
+          "10f",
+          0
+        ],
+        "negative": [
+          "11",
+          0
+        ],
+        "latent_image": [
+          "13",
+          0
+        ],
+        "seed": "{{seed}}",
+        "steps": "{{steps}}",
+        "cfg": "{{cfg}}",
+        "sampler_name": "{{sampler}}",
+        "scheduler": "{{scheduler}}",
+        "denoise": 1.0
+      },
+      "_meta": {
+        "title": "Drawing"
+      }
+    },
+    "15": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "14",
+          0
+        ],
+        "vae": [
+          "mg",
+          2
+        ]
+      },
+      "_meta": {
+        "title": "Decoding the image"
+      }
+    },
+    "16": {
+      "class_type": "PreviewImage",
+      "inputs": {
+        "images": [
+          "15",
+          0
+        ]
+      }
+    }
+  }
+}

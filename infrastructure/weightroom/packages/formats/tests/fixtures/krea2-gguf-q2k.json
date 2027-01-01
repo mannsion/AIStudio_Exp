@@ -1,0 +1,349 @@
+{
+  "sourcePath": "checkpoints/krea2/museByStableYogi_v40Q2Extended.gguf",
+  "format": "gguf",
+  "version": 3,
+  "tensorCountReal": 430,
+  "kv": {
+    "general.architecture": "qwen_image",
+    "general.quantization_version": 2,
+    "general.file_type": 10
+  },
+  "tensors": [
+    {
+      "name": "blocks.0.attn.qknorm.knorm.scale",
+      "type": 0,
+      "shape": [
+        128
+      ]
+    },
+    {
+      "name": "blocks.0.attn.qknorm.qnorm.scale",
+      "type": 0,
+      "shape": [
+        128
+      ]
+    },
+    {
+      "name": "blocks.0.mod.lin",
+      "type": 0,
+      "shape": [
+        36864
+      ]
+    },
+    {
+      "name": "blocks.0.postnorm.scale",
+      "type": 0,
+      "shape": [
+        6144
+      ]
+    },
+    {
+      "name": "blocks.0.prenorm.scale",
+      "type": 0,
+      "shape": [
+        6144
+      ]
+    },
+    {
+      "name": "first.bias",
+      "type": 0,
+      "shape": [
+        6144
+      ]
+    },
+    {
+      "name": "first.weight",
+      "type": 0,
+      "shape": [
+        64,
+        6144
+      ]
+    },
+    {
+      "name": "last.linear.bias",
+      "type": 0,
+      "shape": [
+        64
+      ]
+    },
+    {
+      "name": "last.linear.weight",
+      "type": 0,
+      "shape": [
+        6144,
+        64
+      ]
+    },
+    {
+      "name": "last.modulation.lin",
+      "type": 0,
+      "shape": [
+        6144,
+        2
+      ]
+    },
+    {
+      "name": "last.norm.scale",
+      "type": 0,
+      "shape": [
+        6144
+      ]
+    },
+    {
+      "name": "txtfusion.layerwise_blocks.0.attn.qknorm.knorm.scale",
+      "type": 0,
+      "shape": [
+        128
+      ]
+    },
+    {
+      "name": "txtfusion.layerwise_blocks.0.attn.qknorm.qnorm.scale",
+      "type": 0,
+      "shape": [
+        128
+      ]
+    },
+    {
+      "name": "txtfusion.layerwise_blocks.0.postnorm.scale",
+      "type": 0,
+      "shape": [
+        2560
+      ]
+    },
+    {
+      "name": "txtfusion.layerwise_blocks.0.prenorm.scale",
+      "type": 0,
+      "shape": [
+        2560
+      ]
+    },
+    {
+      "name": "txtfusion.projector.weight",
+      "type": 0,
+      "shape": [
+        12,
+        1
+      ]
+    },
+    {
+      "name": "txtfusion.refiner_blocks.0.attn.qknorm.knorm.scale",
+      "type": 0,
+      "shape": [
+        128
+      ]
+    },
+    {
+      "name": "txtfusion.refiner_blocks.0.attn.qknorm.qnorm.scale",
+      "type": 0,
+      "shape": [
+        128
+      ]
+    },
+    {
+      "name": "txtfusion.refiner_blocks.0.postnorm.scale",
+      "type": 0,
+      "shape": [
+        2560
+      ]
+    },
+    {
+      "name": "txtfusion.refiner_blocks.0.prenorm.scale",
+      "type": 0,
+      "shape": [
+        2560
+      ]
+    },
+    {
+      "name": "blocks.0.attn.gate.weight",
+      "type": 10,
+      "shape": [
+        6144,
+        6144
+      ]
+    },
+    {
+      "name": "blocks.0.attn.wk.weight",
+      "type": 10,
+      "shape": [
+        6144,
+        1536
+      ]
+    },
+    {
+      "name": "blocks.0.attn.wo.weight",
+      "type": 10,
+      "shape": [
+        6144,
+        6144
+      ]
+    },
+    {
+      "name": "blocks.0.attn.wq.weight",
+      "type": 10,
+      "shape": [
+        6144,
+        6144
+      ]
+    },
+    {
+      "name": "blocks.0.attn.wv.weight",
+      "type": 10,
+      "shape": [
+        6144,
+        1536
+      ]
+    },
+    {
+      "name": "blocks.0.mlp.down.weight",
+      "type": 10,
+      "shape": [
+        16384,
+        6144
+      ]
+    },
+    {
+      "name": "blocks.0.mlp.gate.weight",
+      "type": 10,
+      "shape": [
+        6144,
+        16384
+      ]
+    },
+    {
+      "name": "blocks.0.mlp.up.weight",
+      "type": 10,
+      "shape": [
+        6144,
+        16384
+      ]
+    },
+    {
+      "name": "txtfusion.layerwise_blocks.0.attn.gate.weight",
+      "type": 10,
+      "shape": [
+        2560,
+        2560
+      ]
+    },
+    {
+      "name": "txtfusion.layerwise_blocks.0.attn.wk.weight",
+      "type": 10,
+      "shape": [
+        2560,
+        2560
+      ]
+    },
+    {
+      "name": "txtfusion.layerwise_blocks.0.attn.wo.weight",
+      "type": 10,
+      "shape": [
+        2560,
+        2560
+      ]
+    },
+    {
+      "name": "txtfusion.layerwise_blocks.0.attn.wq.weight",
+      "type": 10,
+      "shape": [
+        2560,
+        2560
+      ]
+    },
+    {
+      "name": "txtfusion.layerwise_blocks.0.attn.wv.weight",
+      "type": 10,
+      "shape": [
+        2560,
+        2560
+      ]
+    },
+    {
+      "name": "txtfusion.layerwise_blocks.0.mlp.down.weight",
+      "type": 10,
+      "shape": [
+        6912,
+        2560
+      ]
+    },
+    {
+      "name": "txtfusion.layerwise_blocks.0.mlp.gate.weight",
+      "type": 10,
+      "shape": [
+        2560,
+        6912
+      ]
+    },
+    {
+      "name": "txtfusion.layerwise_blocks.0.mlp.up.weight",
+      "type": 10,
+      "shape": [
+        2560,
+        6912
+      ]
+    },
+    {
+      "name": "txtfusion.refiner_blocks.0.attn.gate.weight",
+      "type": 10,
+      "shape": [
+        2560,
+        2560
+      ]
+    },
+    {
+      "name": "txtfusion.refiner_blocks.0.attn.wk.weight",
+      "type": 10,
+      "shape": [
+        2560,
+        2560
+      ]
+    },
+    {
+      "name": "txtfusion.refiner_blocks.0.attn.wo.weight",
+      "type": 10,
+      "shape": [
+        2560,
+        2560
+      ]
+    },
+    {
+      "name": "txtfusion.refiner_blocks.0.attn.wq.weight",
+      "type": 10,
+      "shape": [
+        2560,
+        2560
+      ]
+    },
+    {
+      "name": "txtfusion.refiner_blocks.0.attn.wv.weight",
+      "type": 10,
+      "shape": [
+        2560,
+        2560
+      ]
+    },
+    {
+      "name": "txtfusion.refiner_blocks.0.mlp.down.weight",
+      "type": 10,
+      "shape": [
+        6912,
+        2560
+      ]
+    },
+    {
+      "name": "txtfusion.refiner_blocks.0.mlp.gate.weight",
+      "type": 10,
+      "shape": [
+        2560,
+        6912
+      ]
+    },
+    {
+      "name": "txtfusion.refiner_blocks.0.mlp.up.weight",
+      "type": 10,
+      "shape": [
+        2560,
+        6912
+      ]
+    }
+  ]
+}

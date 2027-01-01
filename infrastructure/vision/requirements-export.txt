@@ -1,0 +1,10 @@
+# Only for the one-time .pt -> ONNX conversion (AGPL-3.0 ultralytics, CPU torch). Installed from the CPU wheel index so
+# the export never tries to pip-install anything at run time.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.8.0+cpu
+torchvision==0.23.0+cpu
+ultralytics==8.4.41
+onnx==1.19.0
+onnxslim==0.1.71
+# WiLoR's hand detector was pickled with dill (its checkpoint names dill._dill), so loading it to export needs it.
+dill==0.4.0

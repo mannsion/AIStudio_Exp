@@ -1,0 +1,13 @@
+{
+  "description": "Forge a LoRA from chosen SVD components (AIStudioForgeCompose): spec is the compose JSON (sources by loader name or forge-inbox path with sha256, components {source, module, k, scale}, rank or none for exact, safetensors metadata, filename). Writes one bf16 PEFT .safetensors into the forge inbox; no model is loaded. filename_prefix overrides the spec's filename.",
+  "parameters": {
+    "spec": {"type": "string", "required": true},
+    "filename_prefix": {"type": "string", "default": ""}
+  },
+  "outputs": {
+    "file": {"node": "1", "kind": "files"}
+  },
+  "graph": {
+    "1": {"class_type": "AIStudioForgeCompose", "inputs": {"spec": "{{spec}}", "filename_prefix": "{{filename_prefix}}"}, "_meta": {"title": "Composing the LoRA"}}
+  }
+}

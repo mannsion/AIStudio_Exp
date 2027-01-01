@@ -1,0 +1,362 @@
+{
+  "items": [
+    {
+      "id": 122359,
+      "name": "Detail Tweaker XL",
+      "description": "<p>Short description.</p>",
+      "allowNoCredit": false,
+      "allowCommercialUse": [
+        "Image",
+        "RentCivit",
+        "Rent"
+      ],
+      "allowDerivatives": true,
+      "allowDifferentLicense": false,
+      "type": "LORA",
+      "minor": false,
+      "sfwOnly": false,
+      "poi": false,
+      "nsfw": false,
+      "nsfwLevel": 5,
+      "availability": "Public",
+      "userId": 1969604,
+      "hasActivePaidAccess": false,
+      "baseModels": [
+        "SDXL 1.0"
+      ],
+      "cosmetic": null,
+      "supportsGeneration": true,
+      "stats": {
+        "downloadCount": 456109,
+        "thumbsUpCount": 43695,
+        "thumbsDownCount": 68,
+        "commentCount": 0,
+        "tippedAmountCount": 12535
+      },
+      "creator": {
+        "username": "w4r10ck",
+        "image": null
+      },
+      "tags": [
+        "detailed",
+        "enhancer",
+        "undetailed",
+        "detail",
+        "concept"
+      ],
+      "modelVersions": [
+        {
+          "id": 135867,
+          "index": 0,
+          "name": "v1.0",
+          "baseModel": "SDXL 1.0",
+          "baseModelType": "Standard",
+          "publishedAt": "2023-08-07T14:55:02.627Z",
+          "flags": 0,
+          "availability": "Public",
+          "nsfwLevel": 1,
+          "description": null,
+          "trainedWords": [],
+          "vaeId": null,
+          "coveredNext": true,
+          "paidAccess": null,
+          "stats": {
+            "downloadCount": 451300,
+            "thumbsUpCount": 43540,
+            "thumbsDownCount": 67
+          },
+          "supportsGeneration": true,
+          "files": [
+            {
+              "id": 99264,
+              "sizeKB": 223097.9921875,
+              "name": "add-detail-xl.safetensors",
+              "overrideName": null,
+              "type": "Model",
+              "pickleScanResult": "Success",
+              "pickleScanMessage": "No Pickle imports",
+              "virusScanResult": "Success",
+              "virusScanMessage": null,
+              "scannedAt": "2023-08-07T14:55:53.517Z",
+              "metadata": {
+                "format": "SafeTensor",
+                "size": null,
+                "fp": null
+              },
+              "hashes": {
+                "AutoV1": "29A40D2E",
+                "AutoV2": "0D9BD1B873",
+                "SHA256": "0D9BD1B873A7863E128B4672E3E245838858F71469A3CEC58123C16C06F83BD7",
+                "CRC32": "A94E124F",
+                "BLAKE3": "595854A2079ABB9AF0FD84830DDF1142ABFFAA70DEBF51C25C2E73A248CB11CA",
+                "AutoV3": "9C783C8CE46C",
+                "SHA256_12": "0D9BD1B873A7"
+              },
+              "downloadUrl": "https://civitai.com/api/download/models/135867",
+              "primary": true
+            }
+          ],
+          "images": [
+            {
+              "id": 1917130,
+              "url": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/217179cb-87a0-4e96-8d77-e410f757aba0/original=true/1917130.jpeg",
+              "nsfwLevel": 1,
+              "width": 2698,
+              "height": 1158,
+              "hash": "UUHK;5WYoJR*~qWCj[j[_Ns:a}of_3s:azof",
+              "type": "image",
+              "minor": false,
+              "poi": false,
+              "hasMeta": true,
+              "hasPositivePrompt": true,
+              "onSite": false,
+              "remixOfId": null
+            }
+          ],
+          "downloadUrl": "https://civitai.com/api/download/models/135867"
+        }
+      ]
+    },
+    {
+      "id": 58390,
+      "name": "Detail Tweaker LoRA (\u7ec6\u8282\u8c03\u6574LoRA)",
+      "description": "<p>Short description.</p>",
+      "allowNoCredit": true,
+      "allowCommercialUse": [],
+      "allowDerivatives": true,
+      "allowDifferentLicense": true,
+      "type": "LORA",
+      "minor": false,
+      "sfwOnly": false,
+      "poi": false,
+      "nsfw": false,
+      "nsfwLevel": 3,
+      "availability": "Public",
+      "userId": 275939,
+      "hasActivePaidAccess": false,
+      "baseModels": [
+        "SD 1.5"
+      ],
+      "cosmetic": null,
+      "supportsGeneration": false,
+      "stats": {
+        "downloadCount": 581829,
+        "thumbsUpCount": 33538,
+        "thumbsDownCount": 15,
+        "commentCount": 0,
+        "tippedAmountCount": 3518
+      },
+      "creator": {
+        "username": "CyberAIchemist",
+        "image": null
+      },
+      "tags": [
+        "lora",
+        "concept",
+        "anime",
+        "photorealistic",
+        "detailed",
+        "undetailed"
+      ],
+      "modelVersions": [
+        {
+          "id": 62833,
+          "index": 0,
+          "name": "v1.0",
+          "baseModel": "SD 1.5",
+          "baseModelType": "Standard",
+          "publishedAt": "2023-05-05T07:28:19.122Z",
+          "flags": 0,
+          "availability": "Public",
+          "nsfwLevel": 3,
+          "description": null,
+          "trainedWords": [],
+          "vaeId": null,
+          "coveredNext": false,
+          "paidAccess": null,
+          "stats": {
+            "downloadCount": 581829,
+            "thumbsUpCount": 33538,
+            "thumbsDownCount": 15
+          },
+          "supportsGeneration": false,
+          "files": [
+            {
+              "id": 44319,
+              "sizeKB": 36973.8046875,
+              "name": "add_detail.safetensors",
+              "overrideName": null,
+              "type": "Model",
+              "pickleScanResult": "Success",
+              "pickleScanMessage": "No Pickle imports",
+              "virusScanResult": "Success",
+              "virusScanMessage": null,
+              "scannedAt": "2023-05-05T06:50:46.007Z",
+              "metadata": {
+                "format": "SafeTensor",
+                "size": null,
+                "fp": null
+              },
+              "hashes": {
+                "AutoV1": "2DAE719F",
+                "AutoV2": "47AAAF0D29",
+                "SHA256": "47AAAF0D2945CA937151D61304946DD229B3F072140B85484BC93E38F2A6E2F7",
+                "CRC32": "F1D60397",
+                "BLAKE3": "5664139789418CE9328FB4E71FF9380FFDBBA2268747A40C428ED9D35501C047",
+                "AutoV3": "7C6BAD76EB54",
+                "SHA256_12": "47AAAF0D2945"
+              },
+              "downloadUrl": "https://civitai.com/api/download/models/62833",
+              "primary": true
+            }
+          ],
+          "images": [
+            {
+              "id": 692411,
+              "url": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/8db45d23-7bcf-4979-8b35-0e7779c5a8f8/original=true/692411.jpeg",
+              "nsfwLevel": 1,
+              "width": 1920,
+              "height": 3840,
+              "hash": "UHHfVC~pI8M{XqkDact3RpRlocofXWkDjEob",
+              "type": "image",
+              "minor": false,
+              "poi": false,
+              "hasMeta": true,
+              "hasPositivePrompt": true,
+              "onSite": false,
+              "remixOfId": null
+            }
+          ],
+          "downloadUrl": "https://civitai.com/api/download/models/62833"
+        }
+      ]
+    },
+    {
+      "id": 264290,
+      "name": "Not Artists Styles for Pony Diffusion V6 XL",
+      "description": "<p>Short description.</p>",
+      "allowNoCredit": true,
+      "allowCommercialUse": [
+        "RentCivit",
+        "Rent",
+        "Image"
+      ],
+      "allowDerivatives": true,
+      "allowDifferentLicense": true,
+      "type": "LORA",
+      "minor": false,
+      "sfwOnly": false,
+      "poi": false,
+      "nsfw": false,
+      "nsfwLevel": 23,
+      "availability": "Public",
+      "userId": 1461,
+      "hasActivePaidAccess": false,
+      "baseModels": [
+        "Pony"
+      ],
+      "cosmetic": null,
+      "supportsGeneration": true,
+      "stats": {
+        "downloadCount": 662503,
+        "thumbsUpCount": 26759,
+        "thumbsDownCount": 39,
+        "commentCount": 0,
+        "tippedAmountCount": 525024
+      },
+      "creator": {
+        "username": "obuyb404",
+        "image": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/f952faa0-33fb-4bf8-8e5c-75bdaabda037/width=96/obuyb404.jpeg"
+      },
+      "tags": [
+        "female",
+        "anime",
+        "western art",
+        "digital art",
+        "bara",
+        "male",
+        "yaoi",
+        "ponyxl",
+        "style"
+      ],
+      "modelVersions": [
+        {
+          "id": 1558543,
+          "index": 0,
+          "name": "Abstract Painting",
+          "baseModel": "Pony",
+          "baseModelType": "Standard",
+          "publishedAt": "2025-03-20T21:38:31.969Z",
+          "flags": 0,
+          "availability": "Public",
+          "nsfwLevel": 3,
+          "description": null,
+          "trainedWords": [
+            "abstractionism, brush stroke, traditional media, "
+          ],
+          "vaeId": null,
+          "coveredNext": true,
+          "paidAccess": null,
+          "stats": {
+            "downloadCount": 14664,
+            "thumbsUpCount": 1369,
+            "thumbsDownCount": 2
+          },
+          "supportsGeneration": true,
+          "files": [
+            {
+              "id": 1458454,
+              "sizeKB": 56075.02734375,
+              "name": "Abstract Painting - Style [LoRA] - Pony V6 XL.safetensors",
+              "overrideName": null,
+              "type": "Model",
+              "pickleScanResult": "Success",
+              "pickleScanMessage": "No Pickle imports",
+              "virusScanResult": "Success",
+              "virusScanMessage": null,
+              "scannedAt": "2025-03-20T21:40:46.942Z",
+              "metadata": {
+                "format": "SafeTensor",
+                "size": null,
+                "fp": null
+              },
+              "hashes": {
+                "AutoV1": "709B4299",
+                "AutoV2": "DF7C757437",
+                "SHA256": "DF7C757437EF3696E76EE5CC18C063681478639132547B6292B0B4D773814BA5",
+                "CRC32": "E98D67FC",
+                "BLAKE3": "CB5461E03231F3A5C6F6AD84A56512B0D9CA50760E6985D4FA898259899A9D80",
+                "AutoV3": "ED4B441296AC",
+                "SHA256_12": "DF7C757437EF"
+              },
+              "downloadUrl": "https://civitai.com/api/download/models/1558543",
+              "primary": true
+            }
+          ],
+          "images": [
+            {
+              "id": 64739376,
+              "url": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/7c79113b-a6d7-4e22-a3d4-b06c9bb2cfa4/original=true/64739376.jpeg",
+              "nsfwLevel": 1,
+              "width": 768,
+              "height": 1152,
+              "hash": "U6E:3yEU?K~VMckspKI.0Jr;QRDiFyDiRf?b",
+              "type": "image",
+              "minor": false,
+              "poi": false,
+              "hasMeta": true,
+              "hasPositivePrompt": true,
+              "onSite": false,
+              "remixOfId": null
+            }
+          ],
+          "downloadUrl": "https://civitai.com/api/download/models/1558543"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "nextCursor": "23769|287828|12597",
+    "nextPage": "https://civitai.com/api/v1/models?limit=3&types=LORA&sort=Highest%20Rated&cursor=23769%7C287828%7C12597"
+  }
+}

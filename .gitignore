@@ -1,0 +1,51 @@
+node_modules/
+.output/
+dist/
+.nitro/
+.tanstack/
+.vinxi/
+*.tsbuildinfo
+*.log
+*.partial
+.DS_Store
+aistudio.settings.json
+aistudio.secrets.json
+aistudio.ui.json
+aistudio.workspaces.json
+/output/
+/workspaces/
+.pytest_cache/
+/infrastructure/comfyui/data/
+/infrastructure/comfyui/data/user-video/*
+/infrastructure/comfyui/data/input-video/*
+# Media engine: local data only.
+/infrastructure/media/data/*
+!/infrastructure/media/data/.gitkeep
+# Vision: converted models and the persisted pipeline stay local.
+/infrastructure/vision/data/cache/*
+!/infrastructure/vision/data/cache/.gitkeep
+# Conductor: service token and host-process metadata stay local.
+/infrastructure/conductor/data/*
+!/infrastructure/conductor/data/.gitkeep
+/infrastructure/browser/data/*
+!/infrastructure/browser/data/.gitkeep
+# Weightroom (monorepo model library service): local runtime state and env overrides stay local.
+/infrastructure/weightroom/configuration/local.env
+/infrastructure/weightroom/data/*
+!/infrastructure/weightroom/data/.gitkeep
+/infrastructure/weightroom/.home/
+# NATS: generated auth token and JetStream storage (event replay, aistudio-config KV) stay local.
+/infrastructure/nats/data/*
+!/infrastructure/nats/data/.gitkeep
+__pycache__/
+.env
+.env.local
+/infrastructure/configuration/services/*/local.env
+/infrastructure/configuration/bootstrap/local.env
+/infrastructure/configuration/services/traefik/dynamic/*
+!/infrastructure/configuration/services/traefik/dynamic/.gitkeep
+/infrastructure/configuration/services/*/extra-model-paths.local.yaml
+/.claude/settings.local.json
+/.claude/worktrees/
+.playwright-mcp/
+/infrastructure/engines/data/

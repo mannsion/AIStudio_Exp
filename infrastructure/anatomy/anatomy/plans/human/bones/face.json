@@ -1,0 +1,174 @@
+{
+  "schema": "aistudio.bodyplan.bones/1",
+  "records": [
+    {
+      "id": "nasal", "sides": ["L", "R"], "class": "flat", "generator": "facial_bone", "frame": {"joint": "nasal_fix"},
+      "shape": {"bone": "nasal", "length": 0.5, "ahead": 9.0, "dorsum_slope": 35.0, "top_width": 5.0, "bottom_width": 10.0, "half": 1.25},
+      "unverified": true,
+      "note": "shape: rhinion NLH×0.5 below and 9 mm ahead of nasion, the dorsum's lateral slope and the widths are design values (head.md §1 gives no nasal-bone table); verify against CT nasal-bone length and dorsum angle",
+      "landmarks": {
+        "rhinion": {"skin_visible": true, "note": "lower end of the internasal suture, on the outer surface; T-Table rhinion 3.0 mm"},
+        "mid_nasal": {"skin_visible": true, "note": "midway nasion–rhinion on the outer surface; T-Table mid-nasal 4.5 mm"},
+        "nasion_bone": {"skin_visible": false, "note": "the bone's corner at the skull's nasion (frontonasal suture)"}
+      }
+    },
+    {
+      "id": "maxilla", "sides": ["L", "R"], "class": "irregular", "generator": "facial_bone", "frame": {"joint": "maxilla_fix"},
+      "dims": {
+        "intercanine_upper": {"F": [34.9, 3.1], "M": [36.1, 3.1], "scale": "A", "src": "head.md §1.3: 1,575 maxillary casts, intercanine 35.4 (3.1) (F)"},
+        "intermolar_upper": {"both": [51.9, 0], "scale": "A", "src": "head.md §1.3: intermolar at cusp tips 50.8–53.0 upper, 90 patients (F)", "note": "mid of the range; no sd printed"},
+        "arch_depth_upper": {"both": [27.0, 2.0], "scale": "A", "unverified": true, "note": "head.md §1.3: upper arch depth UNVERIFIED; design value (prosthion to the M1 cusp line) that puts the canine ≈ 9 mm behind prosthion"},
+        "md_U1": {"both": [9.15, 0], "scale": "A", "src": "head.md §1.3: mesiodistal crown width, n = 400 adolescents (F)", "note": "adolescent value; adults UNVERIFIED"},
+        "md_U2": {"both": [7.0, 0], "scale": "A", "src": "head.md §1.3: n = 400 adolescents (F)", "note": "adolescent value; adults UNVERIFIED"},
+        "md_U3": {"both": [8.25, 0], "scale": "A", "src": "head.md §1.3: n = 400 adolescents (F)", "note": "adolescent value; adults UNVERIFIED"},
+        "md_U4": {"both": [7.27, 0], "scale": "A", "src": "head.md §1.3: n = 400 adolescents (F)", "note": "adolescent value; adults UNVERIFIED"},
+        "md_U5": {"both": [6.94, 0], "scale": "A", "src": "head.md §1.3: n = 400 adolescents (F)", "note": "adolescent value; adults UNVERIFIED"},
+        "md_U6": {"both": [10.2, 0], "scale": "A", "src": "head.md §1.3: n = 400 adolescents (F)", "note": "adolescent value; adults UNVERIFIED"},
+        "md_U7": {"both": [9.6, 0], "scale": "A", "src": "head.md §1.3: n = 400 adolescents (F)", "note": "adolescent value; adults UNVERIFIED"},
+        "bl_U1": {"both": [7.4, 0], "scale": "A", "src": "head.md §1.3: buccolingual crown width upper incisor (F)", "note": "adolescent value"},
+        "bl_U3": {"both": [8.2, 0], "scale": "A", "src": "head.md §1.3: buccolingual upper canine (F)", "note": "adolescent value"},
+        "bl_U6": {"both": [10.8, 0], "scale": "A", "src": "head.md §1.3: buccolingual upper molars 10.6–11.0 (F)", "note": "mid of the range; adolescent value"}
+      },
+      "shape": {
+        "bone": "maxilla", "ns_ahead": 2.0, "pr_ahead": 3.0, "alare_rise": 0.33, "alare_back": 7.0,
+        "arch_power": 0.35, "occlusal_tilt": 8.0, "ridge_height": 6.0, "ridge_wall": 1.5, "tuberosity": 8.0,
+        "palate_height": 11.0, "palate_half": 2.0, "zm_breadth": 0.38, "zm_drop": 0.33, "zm_back": 12.0,
+        "rim_radius": 3.0, "process_half": 2.0, "aperture_radius": 2.5
+      },
+      "unverified": true,
+      "note": "shape: nasospinale/prosthion lead over nasion, alare at NLH×0.33 above nasospinale, the arch exponent, occlusal plane tilt 8° to FH, ridge and palate sizes, zygomaxillare at ZYB×0.38 lateral and NPH×0.33 below orbitale are design values; verify against CT craniofacial landmark sets",
+      "landmarks": {
+        "prosthion": {"skin_visible": false, "note": "anterior alveolar crest between the upper central incisors; nasion–prosthion = NPH"},
+        "nasospinale": {"skin_visible": false, "note": "lowest point of the aperture at the anterior nasal spine; nasion–nasospinale = NLH"},
+        "subspinale": {"skin_visible": false, "note": "A point; T-Table subspinale 13.5 mm"},
+        "zygomaxillare": {"skin_visible": false, "note": "lowest point of the zygomaticomaxillary suture"},
+        "infraorbital_foramen": {"skin_visible": false, "note": "foramen on the anterior wall about 7 mm below orbitale"},
+        "alare": {"skin_visible": false, "note": "most lateral point of the nasal aperture; alare–alare = NLB; T-Table alare curvature 10.0 mm"},
+        "ectomolare": {"skin_visible": false, "note": "most lateral point of the alveolar ridge at the second molar"},
+        "supra_canine": {"skin_visible": false, "note": "alveolar bone over the canine root; T-Table supra-canine 10.5 mm"},
+        "supra_m2": {"skin_visible": false, "note": "alveolar bone over the second molar; T-Table supra-M2 26.0 mm"},
+        "anterior_lacrimal_crest": {"skin_visible": false, "note": "frontal process border of the lacrimal fossa"}
+      }
+    },
+    {
+      "id": "lacrimal", "sides": ["L", "R"], "class": "flat", "generator": "facial_bone", "frame": {"joint": "lacrimal_fix"},
+      "shape": {"bone": "lacrimal", "height": 14.0, "depth": 11.0, "half": 0.8},
+      "unverified": true,
+      "note": "shape: plate height, depth and thickness are design values for the medial orbit wall behind dacryon",
+      "landmarks": {
+        "dacryon_bone": {"skin_visible": false, "note": "the plate's corner at the skull's dacryon (frontal–lacrimal–maxilla junction)"},
+        "lacrimal_hamulus": {"skin_visible": false, "note": "hook at the nasolacrimal canal's upper opening"},
+        "posterior_lacrimal_crest": {"skin_visible": false, "note": "crest behind the lacrimal fossa (orbicularis oculi pars lacrimalis)"}
+      }
+    },
+    {
+      "id": "zygomatic", "sides": ["L", "R"], "class": "irregular", "generator": "facial_bone", "frame": {"joint": "zygomatic_fix"},
+      "shape": {
+        "bone": "zygomatic", "malar_lateral": 9.0, "malar_drop": 13.0, "malar_back": 12.0, "body_radii": [10.0, 11.0, 8.5],
+        "malar_direction": 40.0, "rim_radius": 3.0, "process_radius": 3.5, "arch_height": 5.5, "arch_thickness": 3.0
+      },
+      "unverified": true,
+      "note": "shape: the body's place under orbitale, its radii, the malar eminence direction and the process sizes are design values; ZYB, OBH and the cranium's suture anchors set the rest",
+      "landmarks": {
+        "zygion_bone": {"skin_visible": true, "note": "most lateral point of the temporal process; zygion–zygion = ZYB; T-Table zygion 7.5 mm"},
+        "malar_eminence": {"skin_visible": true, "note": "most prominent anterolateral point of the body; Cha 2013 inferior malar row"},
+        "frontomalare_bone": {"skin_visible": false, "note": "frontal process end at the skull's frontomalare (frontozygomatic suture)"},
+        "mid_infraorbital": {"skin_visible": false, "note": "inferior orbital margin below the orbit centre, OBH/2 below it; T-Table mid-infraorbital 6.5 mm"},
+        "jugale": {"skin_visible": false, "note": "angle between the frontal and temporal processes"},
+        "ectoconchion_bone": {"skin_visible": false, "note": "lateral orbital margin at the skull's ectoconchion; dacryon–ectoconchion = OBB"}
+      }
+    },
+    {
+      "id": "palatine", "sides": ["L", "R"], "class": "irregular", "generator": "facial_bone", "frame": {"joint": "palatine_fix"},
+      "shape": {"bone": "palatine", "plate_length": 10.0, "wall_offset": 1.0, "plate_half": 0.9},
+      "unverified": true,
+      "note": "shape: horizontal plate length behind the transverse palatine suture (at the second molar), the perpendicular plate's place on the lateral nasal wall and its thickness are design values",
+      "landmarks": {
+        "posterior_nasal_spine": {"skin_visible": false, "note": "PNS, the hard palate's posterior midline point"},
+        "greater_palatine_foramen": {"skin_visible": false, "note": "foramen at the plate's posterolateral corner"},
+        "orbital_process": {"skin_visible": false, "note": "top of the perpendicular plate at the orbit apex"}
+      }
+    },
+    {
+      "id": "inferior_concha", "sides": ["L", "R"], "class": "irregular", "generator": "facial_bone", "frame": {"joint": "inferior_concha_fix"},
+      "shape": {"bone": "inferior_concha", "inset": 2.5, "rise": 9.0, "front_back": 14.0, "height": 6.0, "thickness": 2.0},
+      "unverified": true,
+      "note": "shape: the scroll's place (NLB/2 − 2.5 lateral, 9 mm above nasospinale, from 14 mm behind it to 4 mm in front of PNS) and its section are design values",
+      "landmarks": {
+        "concha_anterior": {"skin_visible": false, "note": "anterior end of the scroll"},
+        "concha_posterior": {"skin_visible": false, "note": "posterior end of the scroll"}
+      }
+    },
+    {
+      "id": "vomer", "class": "flat", "generator": "facial_bone", "frame": {"joint": "vomer_fix"},
+      "shape": {"bone": "vomer", "sphenoid_drop": 16.0, "half": 1.0},
+      "unverified": true,
+      "note": "shape: the sphenoid contact 16 mm below sella, the anterior border and the thickness are design values",
+      "landmarks": {
+        "vomer_sphenoid": {"skin_visible": false, "note": "alae at the sphenoid rostrum"},
+        "vomer_pns": {"skin_visible": false, "note": "posterior-inferior corner over the posterior nasal spine"},
+        "vomer_anterior": {"skin_visible": false, "note": "anterior-inferior end on the nasal crest"}
+      }
+    },
+    {
+      "id": "mandible", "class": "irregular", "generator": "mandible", "frame": {"joint": "tmj"},
+      "dims": {
+        "intermolar_lower": {"both": [47.75, 0], "scale": "A", "src": "head.md §1.3: intermolar at cusp tips 46.9–48.6 lower, 90 patients (F)", "note": "mid of the range; no sd printed"},
+        "arch_depth_lower": {"both": [33.9, 0], "scale": "A", "src": "head.md §1.3: lower arch depth ≈ 33.9 (S)"},
+        "intercanine_lower": {"both": [26.0, 1.8], "scale": "A", "unverified": true, "note": "head.md §1.3 gives the upper intercanine only; lower cusp-tip value is a design estimate"},
+        "symphysis_height": {"F": [30.0, 3.0], "M": [33.5, 3.0], "scale": "A", "unverified": true, "note": "chin height id–gn mean UNVERIFIED (head.md §1.2); read times dial.head_size"},
+        "md_L1": {"both": [5.84, 0], "scale": "A", "src": "head.md §1.3: n = 400 adolescents (F)", "note": "adolescent value; adults UNVERIFIED"},
+        "md_L2": {"both": [6.3, 0], "scale": "A", "src": "head.md §1.3: n = 400 adolescents (F)", "note": "adolescent value; adults UNVERIFIED"},
+        "md_L3": {"both": [7.23, 0], "scale": "A", "src": "head.md §1.3: n = 400 adolescents (F)", "note": "adolescent value; adults UNVERIFIED"},
+        "md_L4": {"both": [7.36, 0], "scale": "A", "src": "head.md §1.3: n = 400 adolescents (F)", "note": "adolescent value; adults UNVERIFIED"},
+        "md_L5": {"both": [7.28, 0], "scale": "A", "src": "head.md §1.3: n = 400 adolescents (F)", "note": "adolescent value; adults UNVERIFIED"},
+        "md_L6": {"both": [11.25, 0], "scale": "A", "src": "head.md §1.3: n = 400 adolescents (F)", "note": "adolescent value; adults UNVERIFIED"},
+        "md_L7": {"both": [10.2, 0], "scale": "A", "src": "head.md §1.3: n = 400 adolescents (F)", "note": "adolescent value; adults UNVERIFIED"},
+        "bl_L1": {"both": [6.35, 0], "scale": "A", "src": "head.md §1.3: buccolingual lower incisors 6.2–6.5 (F)", "note": "mid of the range; adolescent value"},
+        "bl_L3": {"both": [7.5, 0], "scale": "A", "src": "head.md §1.3: buccolingual lower canine (F)", "note": "adolescent value"},
+        "bl_L6": {"both": [10.3, 0], "scale": "A", "src": "head.md §1.3: buccolingual lower molars 10.0–10.6 (F)", "note": "mid of the range; adolescent value"}
+      },
+      "shape": {
+        "gap_incisor": 22.2, "gap_molar": 17.4, "incisor_setback": 3.5, "arch_power": 0.35, "ridge_height": 5.0, "ridge_wall": 1.5,
+        "retromolar": 10.0, "symphysis_thickness": 7.0, "symphysis_lean": 1.0, "chin_ahead": 2.5,
+        "body_height_molar": 27.0, "body_thickness": 6.5, "body_flare": 3.0, "angle_height": 8.0, "angle_thickness": 4.0,
+        "condyle_radii": [9.5, 5.0, 4.5], "condyle_twist": 15.0, "coronoid_ahead": 30.0, "coronoid_drop": 3.0,
+        "coronoid_inset": 8.0, "notch_depth": 13.0, "ramus_half": 3.0
+      },
+      "unverified": true,
+      "note": "shape: crest separations in occlusion, set on the built head so the lower incisal edge stands 2.5 mm above the upper (overbite) and the lower first molar's buccal edge 1.5 mm above the upper's (the crowns stand 1.5 mm CEJ above their crests: incisors 10.5 + 9 + 3 − 2.5 by the crowns alone, 2.2 mm more for the ridges' tilt; tests/test_plan_head_soft.py checks the occlusion), incisor setback, body and ramus sizes, condyle radii and twist, coronoid and notch placement are design values; overbite/overjet UNVERIFIED (head.md §1.3)",
+      "landmarks": {
+        "gonion": {"skin_visible": true, "note": "angle point (left); ramus height to condylion and the gonial angle are solved here; T-Table gonion 12.5 mm"},
+        "condylion": {"skin_visible": false, "note": "superior point of the left condyle (ramus height is measured from it, OPG)"},
+        "condyle": {"skin_visible": false, "note": "left condyle centre at tmj_axis + bicondylar/2 along the hinge axis"},
+        "coronion": {"skin_visible": false, "note": "tip of the left coronoid process"},
+        "mental_foramen": {"skin_visible": false, "note": "left, below the second premolar at mid body height"},
+        "mid_ramus": {"skin_visible": false, "note": "centre of the left ramus' lateral surface; T-Table mid-ramus 19.5 mm"},
+        "mid_mandibular_border": {"skin_visible": true, "note": "left lower border below M1; T-Table 11.0 mm"},
+        "infra_canine": {"skin_visible": false, "note": "left alveolar bone below the canine; T-Table infra-canine 11.0 mm"},
+        "infra_m2": {"skin_visible": false, "note": "left body below the second molar; T-Table infra-M2 22.0 mm"},
+        "gnathion": {"skin_visible": true, "note": "midline, between pogonion and menton; T-Table 7.5 mm"},
+        "menton": {"skin_visible": true, "note": "lowest midline point of the symphysis; T-Table 7.0 mm"},
+        "pogonion": {"skin_visible": true, "note": "most anterior midline point of the chin; T-Table 11.0 mm"},
+        "infradentale": {"skin_visible": false, "note": "anterior alveolar crest between the lower central incisors; T-Table 13.5 mm"},
+        "supramentale": {"skin_visible": false, "note": "B point, between infradentale and pogonion; T-Table 11.0 mm"}
+      }
+    },
+    {
+      "id": "hyoid", "class": "irregular", "generator": "hyoid", "frame": {"joint": "hyoid_fix"},
+      "dims": {
+        "body_breadth": {"both": [25.0, 2.5], "scale": "L", "unverified": true, "note": "no hyoid table in the spec; textbook-order estimate, verify against CT hyoid morphometry"},
+        "body_height": {"both": [10.0, 1.0], "scale": "L", "unverified": true, "note": "no hyoid table in the spec; estimate"},
+        "horn_length": {"both": [30.0, 3.0], "scale": "L", "unverified": true, "note": "greater horn length; no hyoid table in the spec; estimate"}
+      },
+      "shape": {"horn_spread": 35.0, "horn_rise": 4.0},
+      "unverified": true,
+      "note": "shape: greater horns run back 35° off the sagittal plane and rise 4 mm (design values)",
+      "landmarks": {
+        "body_center": {"skin_visible": false, "note": "centre of the body, at the spine's c3.hyoid_level"},
+        "greater_horn_tip": {"skin_visible": false, "note": "left greater horn tubercle"},
+        "lesser_horn_tip": {"skin_visible": false, "note": "left lesser horn tip (stylohyoid ligament)"}
+      }
+    }
+  ]
+}

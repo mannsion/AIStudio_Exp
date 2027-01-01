@@ -1,0 +1,2378 @@
+{
+ "schema": "aistudio.bodyplan.muscles/1",
+ "records": [
+  {
+   "id": "masseter",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "jaw_elevator",
+   "group": "face",
+   "layer": 2,
+   "type": "multi_head",
+   "volume": {
+    "mass": {
+     "F": [
+      22,
+      5.5
+     ],
+     "M": [
+      30,
+      7.5
+     ],
+     "scale": "V",
+     "unverified": true,
+     "note": "facial muscle masses are not in the spec (spec/head.md §4 gives attachments only); a measured MRI/CT facial-muscle volume series would verify"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.25
+   },
+   "note": "a thick quadrilateral: the superficial part from the zygomatic process of the maxilla and the front two thirds of the arch's lower border down and back to the angle and the lower lateral ramus; the deep part from the arch's back third and inner face straight down to the upper ramus and the coronoid's base; ≈ 4.5 cm wide, 1 cm thick. Gray's Anatomy 42nd ed. ch. 29 (face and scalp) and ch. 30 (masticatory muscles); facial muscle sizes as in Standring and in Freilinger et al. 1987 (lengths and widths of the mimic muscles)",
+   "sheet": {
+    "fibres": 11,
+    "hug": false,
+    "across_heads": true
+   },
+   "heads": [
+    {
+     "id": "superficial",
+     "origin": {
+      "line": [
+       "maxilla.zygomaxillare",
+       "zygomatic.zygion_bone"
+      ],
+      "offset_mm": 2
+     },
+     "insertion": {
+      "line": [
+       {
+        "bone": "mandible",
+        "local": [
+         "0.2473*skull.XCB",
+         "-0.3684*skull.GOL",
+         "0.1968*skull.GOL"
+        ]
+       },
+       "mandible.gonion"
+      ],
+      "offset_mm": 2
+     },
+     "belly": {
+      "max_pos": 0.5,
+      "taper": [
+       1.0,
+       1.0
+      ],
+      "length_frac": 0.85
+     },
+     "section": {
+      "aspect": 4.0,
+      "up": "normal"
+     },
+     "strands": 3,
+     "share": 0.7
+    },
+    {
+     "id": "deep",
+     "origin": {
+      "line": [
+       "zygomatic.zygion_bone",
+       "skull.zygion"
+      ],
+      "offset_mm": 2
+     },
+     "insertion": {
+      "point": {
+       "bone": "mandible",
+       "local": [
+        "0.3727*skull.XCB",
+        "-0.1329*skull.GOL",
+        "0.0927*skull.GOL"
+       ]
+      }
+     },
+     "belly": {
+      "max_pos": 0.5,
+      "taper": [
+       1.0,
+       1.0
+      ],
+      "length_frac": 0.85
+     },
+     "section": {
+      "aspect": 3.0,
+      "up": "normal"
+     },
+     "strands": 2,
+     "share": 0.3
+    }
+   ]
+  },
+  {
+   "id": "temporalis",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "jaw_elevator",
+   "group": "face",
+   "layer": 2,
+   "type": "fan",
+   "volume": {
+    "mass": {
+     "F": [
+      18,
+      4.5
+     ],
+     "M": [
+      25,
+      6.25
+     ],
+     "scale": "V",
+     "unverified": true,
+     "note": "facial muscle masses are not in the spec (spec/head.md §4 gives attachments only); a measured MRI/CT facial-muscle volume series would verify"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.25
+   },
+   "note": "a fan from the whole temporal fossa up to the inferior temporal line and its fascia, ≈ 10 cm front to back, converging under the zygomatic arch on the coronoid process and the ramus' front border; thickest in front. Gray's Anatomy 42nd ed. ch. 29 (face and scalp) and ch. 30 (masticatory muscles); facial muscle sizes as in Standring and in Freilinger et al. 1987 (lengths and widths of the mimic muscles)",
+   "sheet": {
+    "fibres": 13,
+    "hug": false
+   },
+   "heads": [
+    {
+     "id": "fan",
+     "origin": {
+      "line": [
+       {
+        "bone": "frontal",
+        "local": [
+         "0.3540*skull.XCB",
+         "0.3897*skull.GOL",
+         "0.4374*skull.GOL"
+        ]
+       },
+       {
+        "bone": "frontal",
+        "local": [
+         "0.3958*skull.XCB",
+         "0.5356*skull.GOL",
+         "0.3271*skull.GOL"
+        ]
+       },
+       {
+        "bone": "parietal",
+        "local": [
+         "0.4275*skull.XCB",
+         "0.5901*skull.GOL",
+         "0.1717*skull.GOL"
+        ]
+       },
+       {
+        "bone": "parietal",
+        "local": [
+         "0.4802*skull.XCB",
+         "0.5339*skull.GOL",
+         "0.0058*skull.GOL"
+        ]
+       },
+       {
+        "bone": "temporal",
+        "local": [
+         "0.4600*skull.XCB",
+         "0.3713*skull.GOL",
+         "-0.1501*skull.GOL"
+        ]
+       }
+      ]
+     },
+     "via": [
+      {
+       "line": [
+        {
+         "bone": "frontal",
+         "local": [
+          "0.3771*skull.XCB",
+          "0.2922*skull.GOL",
+          "0.4112*skull.GOL"
+         ]
+        },
+        {
+         "bone": "temporal",
+         "local": [
+          "0.4629*skull.XCB",
+          "0.4036*skull.GOL",
+          "0.3048*skull.GOL"
+         ]
+        },
+        {
+         "bone": "parietal",
+         "local": [
+          "0.5213*skull.XCB",
+          "0.4370*skull.GOL",
+          "0.1573*skull.GOL"
+         ]
+        },
+        {
+         "bone": "temporal",
+         "local": [
+          "0.5047*skull.XCB",
+          "0.3696*skull.GOL",
+          "0.0381*skull.GOL"
+         ]
+        },
+        {
+         "bone": "temporal",
+         "local": [
+          "0.4585*skull.XCB",
+          "0.3440*skull.GOL",
+          "-0.0176*skull.GOL"
+         ]
+        }
+       ]
+      },
+      {
+       "line": [
+        {
+         "bone": "temporal",
+         "local": [
+          "0.3461*skull.XCB",
+          "0.1808*skull.GOL",
+          "0.3466*skull.GOL"
+         ]
+        },
+        {
+         "bone": "temporal",
+         "local": [
+          "0.3821*skull.XCB",
+          "0.1808*skull.GOL",
+          "0.2798*skull.GOL"
+         ]
+        },
+        {
+         "bone": "temporal",
+         "local": [
+          "0.3965*skull.XCB",
+          "0.1808*skull.GOL",
+          "0.2129*skull.GOL"
+         ]
+        },
+        {
+         "bone": "temporal",
+         "local": [
+          "0.4110*skull.XCB",
+          "0.1920*skull.GOL",
+          "0.1684*skull.GOL"
+         ]
+        },
+        {
+         "bone": "temporal",
+         "local": [
+          "0.4182*skull.XCB",
+          "0.2031*skull.GOL",
+          "0.1350*skull.GOL"
+         ]
+        }
+       ]
+      }
+     ],
+     "insertion": {
+      "point": {
+       "bone": "mandible",
+       "local": [
+        "0.2884*skull.XCB",
+        "-0.0388*skull.GOL",
+        "0.1684*skull.GOL"
+       ]
+      }
+     },
+     "belly": {
+      "max_pos": 0.4,
+      "taper": [
+       0.8,
+       1.4
+      ]
+     },
+     "tendon_mm": {
+      "prox": 2,
+      "dist": {
+       "both": [
+        25,
+        6
+       ],
+       "scale": "L",
+       "unverified": true,
+       "note": "the tendon to the coronoid, ≈ 2–3 cm (R)"
+      }
+     },
+     "section": {
+      "aspect": 6.0,
+      "up": "normal"
+     },
+     "strands": 5
+    }
+   ]
+  },
+  {
+   "id": "buccinator",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "cheek_compressor",
+   "group": "face",
+   "layer": 1,
+   "type": "sheet",
+   "volume": {
+    "mass": {
+     "F": [
+      4,
+      1.0
+     ],
+     "M": [
+      5,
+      1.25
+     ],
+     "scale": "V",
+     "unverified": true,
+     "note": "facial muscle masses are not in the spec (spec/head.md §4 gives attachments only); a measured MRI/CT facial-muscle volume series would verify"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.3
+   },
+   "note": "the cheek's deep sheet: from the alveolar processes over the molars and the pterygomandibular raphe forward, lateral to the teeth, into the modiolus and the lips, ≈ 3 cm tall. Gray's Anatomy 42nd ed. ch. 29 (face and scalp) and ch. 30 (masticatory muscles); facial muscle sizes as in Standring and in Freilinger et al. 1987 (lengths and widths of the mimic muscles)",
+   "sheet": {
+    "fibres": 7,
+    "hug": false
+   },
+   "heads": [
+    {
+     "id": "sheet",
+     "origin": {
+      "line": [
+       {
+        "bone": "maxilla",
+        "local": [
+         "0.0543*skull.XCB",
+         "-0.1707*skull.GOL",
+         "-0.0815*skull.GOL"
+        ]
+       },
+       {
+        "bone": "mandible",
+        "local": [
+         "0.2956*skull.XCB",
+         "-0.2058*skull.GOL",
+         "0.2575*skull.GOL"
+        ]
+       },
+       {
+        "bone": "mandible",
+        "local": [
+         "0.2401*skull.XCB",
+         "-0.3133*skull.GOL",
+         "0.2748*skull.GOL"
+        ]
+       }
+      ]
+     },
+     "insertion": {
+      "line": [
+       {
+        "bone": "maxilla",
+        "local": [
+         "0.0139*skull.XCB",
+         "-0.2392*skull.GOL",
+         "-0.0052*skull.GOL"
+        ]
+       },
+       {
+        "bone": "maxilla",
+        "local": [
+         "0.0139*skull.XCB",
+         "-0.2894*skull.GOL",
+         "-0.0107*skull.GOL"
+        ]
+       },
+       {
+        "bone": "mandible",
+        "local": [
+         "0.2163*skull.XCB",
+         "-0.2949*skull.GOL",
+         "0.3689*skull.GOL"
+        ]
+       }
+      ]
+     },
+     "belly": {
+      "max_pos": 0.5,
+      "taper": [
+       1.0,
+       1.0
+      ],
+      "length_frac": 0.9
+     },
+     "section": {
+      "aspect": 8.0,
+      "up": "normal"
+     },
+     "strands": 3
+    }
+   ]
+  },
+  {
+   "id": "orbicularis_oris",
+   "homology": "mouth_sphincter",
+   "group": "face",
+   "layer": 3,
+   "type": "sphincter",
+   "volume": {
+    "mass": {
+     "F": [
+      7,
+      1.75
+     ],
+     "M": [
+      9,
+      2.25
+     ],
+     "scale": "V",
+     "unverified": true,
+     "note": "a band ≈ 17 cm² about the mouth, 4–6 mm thick in the lips (R); facial muscle masses are not in the spec (spec/head.md §4 gives attachments only)"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.3
+   },
+   "note": "the ring of the lips: from the red margin out to the base of the nose above and the mentolabial sulcus below, through both modioli, 4–6 mm thick in the lips; a closed band between an inner rim about the mouth and an outer one, unsided (its points on the left and right maxillae and the mandible). Gray's Anatomy 42nd ed. ch. 29 (face and scalp) and ch. 30 (masticatory muscles); facial muscle sizes as in Standring and in Freilinger et al. 1987 (lengths and widths of the mimic muscles)",
+   "sheet": {
+    "fibres": 7,
+    "hug": false
+   },
+   "heads": [
+    {
+     "id": "ring",
+     "origin": {
+      "line": [
+       {
+        "bone": "maxilla_L",
+        "local": [
+         "-0.1203*thorax.cage_breadth",
+         "-0.2883*thorax.cage_depth",
+         "0.1196*thorax.cage_depth"
+        ]
+       },
+       {
+        "bone": "maxilla_L",
+        "local": [
+         "-0.1203*thorax.cage_breadth",
+         "-0.1942*thorax.cage_depth",
+         "0.1071*thorax.cage_depth"
+        ]
+       }
+      ]
+     },
+     "via": [
+      {
+       "line": [
+        {
+         "bone": "maxilla_R",
+         "local": [
+          "0.0506*thorax.cage_breadth",
+          "-0.2975*thorax.cage_depth",
+          "0.1014*thorax.cage_depth"
+         ]
+        },
+        {
+         "bone": "maxilla_R",
+         "local": [
+          "0.0143*thorax.cage_breadth",
+          "-0.2310*thorax.cage_depth",
+          "0.0648*thorax.cage_depth"
+         ]
+        }
+       ]
+      },
+      {
+       "line": [
+        {
+         "bone": "maxilla_R",
+         "local": [
+          "0.0218*thorax.cage_breadth",
+          "-0.3197*thorax.cage_depth",
+          "0.0831*thorax.cage_depth"
+         ]
+        },
+        {
+         "bone": "maxilla_R",
+         "local": [
+          "-0.0297*thorax.cage_breadth",
+          "-0.3197*thorax.cage_depth",
+          "0.0226*thorax.cage_depth"
+         ]
+        }
+       ]
+      },
+      {
+       "line": [
+        {
+         "bone": "mandible",
+         "local": [
+          "-0.1173*skull.XCB",
+          "-0.2629*skull.GOL",
+          "0.4640*skull.GOL"
+         ]
+        },
+        {
+         "bone": "mandible",
+         "local": [
+          "-0.1784*skull.XCB",
+          "-0.3141*skull.GOL",
+          "0.4316*skull.GOL"
+         ]
+        }
+       ]
+      },
+      {
+       "line": [
+        {
+         "bone": "mandible",
+         "local": [
+          0,
+          "-0.2726*skull.GOL",
+          "0.4802*skull.GOL"
+         ]
+        },
+        {
+         "bone": "mandible",
+         "local": [
+          0,
+          "-0.3450*skull.GOL",
+          "0.4691*skull.GOL"
+         ]
+        }
+       ]
+      },
+      {
+       "line": [
+        {
+         "bone": "mandible",
+         "local": [
+          "0.1173*skull.XCB",
+          "-0.2629*skull.GOL",
+          "0.4640*skull.GOL"
+         ]
+        },
+        {
+         "bone": "mandible",
+         "local": [
+          "0.1784*skull.XCB",
+          "-0.3141*skull.GOL",
+          "0.4316*skull.GOL"
+         ]
+        }
+       ]
+      },
+      {
+       "line": [
+        {
+         "bone": "maxilla_L",
+         "local": [
+          "-0.0218*thorax.cage_breadth",
+          "-0.3197*thorax.cage_depth",
+          "0.0831*thorax.cage_depth"
+         ]
+        },
+        {
+         "bone": "maxilla_L",
+         "local": [
+          "0.0297*thorax.cage_breadth",
+          "-0.3197*thorax.cage_depth",
+          "0.0226*thorax.cage_depth"
+         ]
+        }
+       ]
+      },
+      {
+       "line": [
+        {
+         "bone": "maxilla_L",
+         "local": [
+          "-0.0506*thorax.cage_breadth",
+          "-0.2975*thorax.cage_depth",
+          "0.1014*thorax.cage_depth"
+         ]
+        },
+        {
+         "bone": "maxilla_L",
+         "local": [
+          "-0.0143*thorax.cage_breadth",
+          "-0.2310*thorax.cage_depth",
+          "0.0648*thorax.cage_depth"
+         ]
+        }
+       ]
+      }
+     ],
+     "insertion": {
+      "line": [
+       {
+        "bone": "maxilla_L",
+        "local": [
+         "-0.1203*thorax.cage_breadth",
+         "-0.2883*thorax.cage_depth",
+         "0.1196*thorax.cage_depth"
+        ]
+       },
+       {
+        "bone": "maxilla_L",
+        "local": [
+         "-0.1203*thorax.cage_breadth",
+         "-0.1942*thorax.cage_depth",
+         "0.1071*thorax.cage_depth"
+        ]
+       }
+      ]
+     },
+     "closed": true,
+     "section": {
+      "aspect": 6.0,
+      "up": "normal"
+     },
+     "strands": 2
+    }
+   ]
+  },
+  {
+   "id": "orbicularis_oculi",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "eye_sphincter",
+   "group": "face",
+   "layer": 3,
+   "type": "sphincter",
+   "volume": {
+    "mass": {
+     "F": [
+      3,
+      0.75
+     ],
+     "M": [
+      4,
+      1.0
+     ],
+     "scale": "V",
+     "unverified": true,
+     "note": "facial muscle masses are not in the spec (spec/head.md §4 gives attachments only); a measured MRI/CT facial-muscle volume series would verify"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.3
+   },
+   "note": "a flat ring band round the eye: its palpebral part over the lids, its orbital part over the orbital margin onto the forehead, temple and cheek, ≈ 2 cm wide and 1–2 mm thick, from the medial palpebral ligament on the anterior lacrimal crest round and back to it (a closed ring between an inner rim about the lids and an outer rim beyond the margin). Gray's Anatomy 42nd ed. ch. 29 (face and scalp) and ch. 30 (masticatory muscles); facial muscle sizes as in Standring and in Freilinger et al. 1987 (lengths and widths of the mimic muscles)",
+   "sheet": {
+    "fibres": 7,
+    "hug": false
+   },
+   "heads": [
+    {
+     "id": "ring",
+     "origin": {
+      "line": [
+       {
+        "bone": "maxilla",
+        "local": [
+         "-0.1173*skull.XCB",
+         "0.1099*skull.GOL",
+         "0.0622*skull.GOL"
+        ]
+       },
+       {
+        "bone": "maxilla",
+        "local": [
+         "-0.2154*skull.XCB",
+         "0.1121*skull.GOL",
+         "0.0878*skull.GOL"
+        ]
+       }
+      ]
+     },
+     "via": [
+      {
+       "line": [
+        {
+         "bone": "frontal",
+         "local": [
+          "0.1283*skull.XCB",
+          "0.2983*skull.GOL",
+          "0.5615*skull.GOL"
+         ]
+        },
+        {
+         "bone": "frontal",
+         "local": [
+          "0.0620*skull.XCB",
+          "0.3546*skull.GOL",
+          "0.5961*skull.GOL"
+         ]
+        }
+       ]
+      },
+      {
+       "line": [
+        {
+         "bone": "frontal",
+         "local": [
+          "0.2156*skull.XCB",
+          "0.3100*skull.GOL",
+          "0.5443*skull.GOL"
+         ]
+        },
+        {
+         "bone": "frontal",
+         "local": [
+          "0.2127*skull.XCB",
+          "0.3674*skull.GOL",
+          "0.5582*skull.GOL"
+         ]
+        }
+       ]
+      },
+      {
+       "line": [
+        {
+         "bone": "frontal",
+         "local": [
+          "0.2949*skull.XCB",
+          "0.2794*skull.GOL",
+          "0.5287*skull.GOL"
+         ]
+        },
+        {
+         "bone": "frontal",
+         "local": [
+          "0.3562*skull.XCB",
+          "0.3106*skull.GOL",
+          "0.5114*skull.GOL"
+         ]
+        }
+       ]
+      },
+      {
+       "line": [
+        {
+         "bone": "zygomatic",
+         "local": [
+          "-0.0288*skull.XCB",
+          "-0.0466*skull.GOL",
+          "0.0481*skull.GOL"
+         ]
+        },
+        {
+         "bone": "zygomatic",
+         "local": [
+          "0.0353*skull.XCB",
+          "-0.0627*skull.GOL",
+          "0.0247*skull.GOL"
+         ]
+        }
+       ]
+      },
+      {
+       "line": [
+        {
+         "bone": "zygomatic",
+         "local": [
+          "-0.0721*skull.XCB",
+          "-0.0934*skull.GOL",
+          "0.0564*skull.GOL"
+         ]
+        },
+        {
+         "bone": "zygomatic",
+         "local": [
+          "-0.0310*skull.XCB",
+          "-0.1407*skull.GOL",
+          "0.0319*skull.GOL"
+         ]
+        }
+       ]
+      },
+      {
+       "line": [
+        {
+         "bone": "zygomatic",
+         "local": [
+          "-0.1593*skull.XCB",
+          "-0.1051*skull.GOL",
+          "0.0737*skull.GOL"
+         ]
+        },
+        {
+         "bone": "zygomatic",
+         "local": [
+          "-0.1968*skull.XCB",
+          "-0.1780*skull.GOL",
+          "0.0809*skull.GOL"
+         ]
+        }
+       ]
+      },
+      {
+       "line": [
+        {
+         "bone": "maxilla",
+         "local": [
+          "-0.0921*skull.XCB",
+          "0.0553*skull.GOL",
+          "0.0578*skull.GOL"
+         ]
+        },
+        {
+         "bone": "maxilla",
+         "local": [
+          "-0.1729*skull.XCB",
+          "0.0175*skull.GOL",
+          "0.1151*skull.GOL"
+         ]
+        }
+       ]
+      }
+     ],
+     "insertion": {
+      "line": [
+       {
+        "bone": "maxilla",
+        "local": [
+         "-0.1173*skull.XCB",
+         "0.1099*skull.GOL",
+         "0.0622*skull.GOL"
+        ]
+       },
+       {
+        "bone": "maxilla",
+        "local": [
+         "-0.2154*skull.XCB",
+         "0.1121*skull.GOL",
+         "0.0878*skull.GOL"
+        ]
+       }
+      ]
+     },
+     "closed": true,
+     "section": {
+      "aspect": 10.0,
+      "up": "normal"
+     },
+     "strands": 2
+    }
+   ]
+  },
+  {
+   "id": "zygomaticus_major",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "mouth_corner_elevator",
+   "group": "face",
+   "layer": 3,
+   "type": "fusiform",
+   "volume": {
+    "mass": {
+     "F": [
+      1.6,
+      0.4
+     ],
+     "M": [
+      2.0,
+      0.5
+     ],
+     "scale": "V",
+     "unverified": true,
+     "note": "facial muscle masses are not in the spec (spec/head.md §4 gives attachments only); a measured MRI/CT facial-muscle volume series would verify"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.3
+   },
+   "note": "from the zygomatic bone in front of the zygomaticotemporal suture down and forward over the cheek to the modiolus at the mouth's corner: a strap ≈ 7 cm long, 1 cm wide. Gray's Anatomy 42nd ed. ch. 29 (face and scalp) and ch. 30 (masticatory muscles); facial muscle sizes as in Standring and in Freilinger et al. 1987 (lengths and widths of the mimic muscles)",
+   "heads": [
+    {
+     "id": "belly",
+     "origin": {
+      "point": {
+       "bone": "zygomatic",
+       "local": [
+        "0.0303*skull.XCB",
+        "-0.1819*skull.GOL",
+        "-0.0956*skull.GOL"
+       ]
+      }
+     },
+     "via": [
+      {
+       "point": {
+        "bone": "zygomatic",
+        "local": [
+         "-0.0187*skull.XCB",
+         "-0.2699*skull.GOL",
+         "0.0191*skull.GOL"
+        ]
+       }
+      }
+     ],
+     "insertion": {
+      "point": {
+       "bone": "maxilla",
+       "local": [
+        "0.0427*skull.XCB",
+        "-0.2838*skull.GOL",
+        "0.0282*skull.GOL"
+       ]
+      }
+     },
+     "belly": {
+      "max_pos": 0.5,
+      "taper": [
+       1.0,
+       1.0
+      ],
+      "length_frac": 0.85
+     },
+     "section": {
+      "aspect": 2.5,
+      "up": "normal"
+     },
+     "strands": 1
+    }
+   ]
+  },
+  {
+   "id": "zygomaticus_minor",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "upper_lip_elevator",
+   "group": "face",
+   "layer": 3,
+   "type": "fusiform",
+   "volume": {
+    "mass": {
+     "F": [
+      0.6,
+      0.15
+     ],
+     "M": [
+      0.8,
+      0.2
+     ],
+     "scale": "V",
+     "unverified": true,
+     "note": "facial muscle masses are not in the spec (spec/head.md §4 gives attachments only); a measured MRI/CT facial-muscle volume series would verify"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.3
+   },
+   "note": "from the zygomatic bone's malar surface, medial to zygomaticus major, down and in to the upper lip's lateral part. Gray's Anatomy 42nd ed. ch. 29 (face and scalp) and ch. 30 (masticatory muscles); facial muscle sizes as in Standring and in Freilinger et al. 1987 (lengths and widths of the mimic muscles)",
+   "heads": [
+    {
+     "id": "belly",
+     "origin": {
+      "point": {
+       "bone": "zygomatic",
+       "local": [
+        "-0.0397*skull.XCB",
+        "-0.1457*skull.GOL",
+        "0.0175*skull.GOL"
+       ]
+      }
+     },
+     "insertion": {
+      "point": {
+       "bone": "maxilla",
+       "local": [
+        "-0.0943*skull.XCB",
+        "-0.2170*skull.GOL",
+        "0.0980*skull.GOL"
+       ]
+      }
+     },
+     "belly": {
+      "max_pos": 0.5,
+      "taper": [
+       1.0,
+       1.0
+      ],
+      "length_frac": 0.85
+     },
+     "section": {
+      "aspect": 2.5,
+      "up": "normal"
+     },
+     "strands": 1
+    }
+   ]
+  },
+  {
+   "id": "levator_labii_superioris",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "upper_lip_elevator",
+   "group": "face",
+   "layer": 3,
+   "type": "sheet",
+   "volume": {
+    "mass": {
+     "F": [
+      1.0,
+      0.25
+     ],
+     "M": [
+      1.2,
+      0.3
+     ],
+     "scale": "V",
+     "unverified": true,
+     "note": "facial muscle masses are not in the spec (spec/head.md §4 gives attachments only); a measured MRI/CT facial-muscle volume series would verify"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.3
+   },
+   "note": "a flat sheet from the infraorbital margin above the infraorbital foramen, ≈ 2.5 cm wide there, down to the upper lip between the levator of the nose's wing and zygomaticus minor. Gray's Anatomy 42nd ed. ch. 29 (face and scalp) and ch. 30 (masticatory muscles); facial muscle sizes as in Standring and in Freilinger et al. 1987 (lengths and widths of the mimic muscles)",
+   "sheet": {
+    "fibres": 5,
+    "hug": false
+   },
+   "heads": [
+    {
+     "id": "belly",
+     "origin": {
+      "line": [
+       {
+        "bone": "maxilla",
+        "local": [
+         "-0.0640*skull.XCB",
+         "0.0269*skull.GOL",
+         "0.0327*skull.GOL"
+        ]
+       },
+       {
+        "bone": "zygomatic",
+        "local": [
+         "-0.1118*skull.XCB",
+         "-0.1251*skull.GOL",
+         "0.0498*skull.GOL"
+        ]
+       }
+      ]
+     },
+     "insertion": {
+      "line": [
+       {
+        "bone": "maxilla",
+        "local": [
+         "-0.1664*skull.XCB",
+         "-0.2058*skull.GOL",
+         "0.1102*skull.GOL"
+        ]
+       },
+       {
+        "bone": "maxilla",
+        "local": [
+         "-0.1015*skull.XCB",
+         "-0.2114*skull.GOL",
+         "0.0998*skull.GOL"
+        ]
+       }
+      ]
+     },
+     "belly": {
+      "max_pos": 0.5,
+      "taper": [
+       1.0,
+       1.0
+      ],
+      "length_frac": 0.85
+     },
+     "section": {
+      "aspect": 4.0,
+      "up": "normal"
+     },
+     "strands": 2
+    }
+   ]
+  },
+  {
+   "id": "levator_labii_superioris_alaeque_nasi",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "upper_lip_elevator",
+   "group": "face",
+   "layer": 3,
+   "type": "sheet",
+   "volume": {
+    "mass": {
+     "F": [
+      0.6,
+      0.15
+     ],
+     "M": [
+      0.8,
+      0.2
+     ],
+     "scale": "V",
+     "unverified": true,
+     "note": "facial muscle masses are not in the spec (spec/head.md §4 gives attachments only); a measured MRI/CT facial-muscle volume series would verify"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.3
+   },
+   "note": "from the frontal process of the maxilla down the side of the nose, splitting into a slip to the wing's cartilage and a slip to the upper lip. Gray's Anatomy 42nd ed. ch. 29 (face and scalp) and ch. 30 (masticatory muscles); facial muscle sizes as in Standring and in Freilinger et al. 1987 (lengths and widths of the mimic muscles)",
+   "sheet": {
+    "fibres": 5,
+    "hug": false
+   },
+   "heads": [
+    {
+     "id": "belly",
+     "origin": {
+      "point": {
+       "bone": "maxilla",
+       "local": [
+        "-0.1224*skull.XCB",
+        "0.1021*skull.GOL",
+        "0.0405*skull.GOL"
+       ]
+      }
+     },
+     "insertion": {
+      "line": [
+       {
+        "bone": "maxilla",
+        "local": [
+         "-0.1015*skull.XCB",
+         "-0.0605*skull.GOL",
+         "0.0656*skull.GOL"
+        ]
+       },
+       {
+        "bone": "maxilla",
+        "local": [
+         "-0.1447*skull.XCB",
+         "-0.2003*skull.GOL",
+         "0.1023*skull.GOL"
+        ]
+       }
+      ]
+     },
+     "belly": {
+      "max_pos": 0.5,
+      "taper": [
+       1.0,
+       1.0
+      ],
+      "length_frac": 0.85
+     },
+     "section": {
+      "aspect": 3.0,
+      "up": "normal"
+     },
+     "strands": 2
+    }
+   ]
+  },
+  {
+   "id": "levator_anguli_oris",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "mouth_corner_elevator",
+   "group": "face",
+   "layer": 1,
+   "type": "fusiform",
+   "volume": {
+    "mass": {
+     "F": [
+      0.6,
+      0.15
+     ],
+     "M": [
+      0.8,
+      0.2
+     ],
+     "scale": "V",
+     "unverified": true,
+     "note": "facial muscle masses are not in the spec (spec/head.md §4 gives attachments only); a measured MRI/CT facial-muscle volume series would verify"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.3
+   },
+   "note": "from the canine fossa below the infraorbital foramen down to the modiolus, deep to the lip's levators. Gray's Anatomy 42nd ed. ch. 29 (face and scalp) and ch. 30 (masticatory muscles); facial muscle sizes as in Standring and in Freilinger et al. 1987 (lengths and widths of the mimic muscles)",
+   "heads": [
+    {
+     "id": "belly",
+     "origin": {
+      "point": {
+       "bone": "maxilla",
+       "local": [
+        "-0.0258*skull.XCB",
+        "-0.1067*skull.GOL",
+        "0.0115*skull.GOL"
+       ]
+      }
+     },
+     "insertion": {
+      "point": {
+       "bone": "maxilla",
+       "local": [
+        "0.0283*skull.XCB",
+        "-0.2782*skull.GOL",
+        "0.0004*skull.GOL"
+       ]
+      }
+     },
+     "belly": {
+      "max_pos": 0.5,
+      "taper": [
+       1.0,
+       1.0
+      ],
+      "length_frac": 0.85
+     },
+     "section": {
+      "aspect": 2.5,
+      "up": "normal"
+     },
+     "strands": 1
+    }
+   ]
+  },
+  {
+   "id": "risorius",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "mouth_corner_retractor",
+   "group": "face",
+   "layer": 3,
+   "type": "fusiform",
+   "volume": {
+    "mass": {
+     "F": [
+      0.4,
+      0.1
+     ],
+     "M": [
+      0.5,
+      0.12
+     ],
+     "scale": "V",
+     "unverified": true,
+     "note": "facial muscle masses are not in the spec (spec/head.md §4 gives attachments only); a measured MRI/CT facial-muscle volume series would verify"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.3
+   },
+   "note": "from the parotid fascia over the masseter forward, nearly horizontal, to the modiolus. Gray's Anatomy 42nd ed. ch. 29 (face and scalp) and ch. 30 (masticatory muscles); facial muscle sizes as in Standring and in Freilinger et al. 1987 (lengths and widths of the mimic muscles)",
+   "heads": [
+    {
+     "id": "belly",
+     "origin": {
+      "point": {
+       "bone": "mandible",
+       "local": [
+        "0.4758*skull.XCB",
+        "-0.2058*skull.GOL",
+        "0.1907*skull.GOL"
+       ]
+      }
+     },
+     "insertion": {
+      "point": {
+       "bone": "maxilla",
+       "local": [
+        "0.0427*skull.XCB",
+        "-0.2894*skull.GOL",
+        "0.0338*skull.GOL"
+       ]
+      }
+     },
+     "belly": {
+      "max_pos": 0.5,
+      "taper": [
+       1.0,
+       1.0
+      ],
+      "length_frac": 0.85
+     },
+     "section": {
+      "aspect": 3.0,
+      "up": "normal"
+     },
+     "strands": 1
+    }
+   ]
+  },
+  {
+   "id": "depressor_anguli_oris",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "mouth_corner_depressor",
+   "group": "face",
+   "layer": 3,
+   "type": "sheet",
+   "volume": {
+    "mass": {
+     "F": [
+      1.0,
+      0.25
+     ],
+     "M": [
+      1.2,
+      0.3
+     ],
+     "scale": "V",
+     "unverified": true,
+     "note": "facial muscle masses are not in the spec (spec/head.md §4 gives attachments only); a measured MRI/CT facial-muscle volume series would verify"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.3
+   },
+   "note": "a triangle from the mandible's oblique line, ≈ 3.5 cm long, from the mental tubercle back to below the first molar, converging up on the modiolus. Gray's Anatomy 42nd ed. ch. 29 (face and scalp) and ch. 30 (masticatory muscles); facial muscle sizes as in Standring and in Freilinger et al. 1987 (lengths and widths of the mimic muscles)",
+   "sheet": {
+    "fibres": 7,
+    "hug": false
+   },
+   "heads": [
+    {
+     "id": "belly",
+     "origin": {
+      "line": [
+       {
+        "bone": "mandible",
+        "local": [
+         "0.1190*skull.XCB",
+         "-0.4380*skull.GOL",
+         "0.4240*skull.GOL"
+        ]
+       },
+       {
+        "bone": "mandible",
+        "local": [
+         "0.1802*skull.XCB",
+         "-0.4224*skull.GOL",
+         "0.3678*skull.GOL"
+        ]
+       },
+       {
+        "bone": "mandible",
+        "local": [
+         "0.2293*skull.XCB",
+         "-0.3879*skull.GOL",
+         "0.2720*skull.GOL"
+        ]
+       }
+      ]
+     },
+     "insertion": {
+      "point": {
+       "bone": "mandible",
+       "local": [
+        "0.2379*skull.XCB",
+        "-0.2559*skull.GOL",
+        "0.4023*skull.GOL"
+       ]
+      }
+     },
+     "belly": {
+      "max_pos": 0.5,
+      "taper": [
+       1.0,
+       1.0
+      ],
+      "length_frac": 0.88
+     },
+     "section": {
+      "aspect": 4.0,
+      "up": "normal"
+     },
+     "strands": 3
+    }
+   ]
+  },
+  {
+   "id": "depressor_labii_inferioris",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "lower_lip_depressor",
+   "group": "face",
+   "layer": 2,
+   "type": "sheet",
+   "volume": {
+    "mass": {
+     "F": [
+      0.8,
+      0.2
+     ],
+     "M": [
+      1.0,
+      0.25
+     ],
+     "scale": "V",
+     "unverified": true,
+     "note": "facial muscle masses are not in the spec (spec/head.md §4 gives attachments only); a measured MRI/CT facial-muscle volume series would verify"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.3
+   },
+   "note": "a quadrilateral sheet from the oblique line between the symphysis and the mental foramen up and in to the lower lip, deep to the depressor of the angle laterally. Gray's Anatomy 42nd ed. ch. 29 (face and scalp) and ch. 30 (masticatory muscles); facial muscle sizes as in Standring and in Freilinger et al. 1987 (lengths and widths of the mimic muscles)",
+   "sheet": {
+    "fibres": 5,
+    "hug": false
+   },
+   "heads": [
+    {
+     "id": "belly",
+     "origin": {
+      "line": [
+       {
+        "bone": "mandible",
+        "local": [
+         "0.0281*skull.XCB",
+         "-0.4241*skull.GOL",
+         "0.4635*skull.GOL"
+        ]
+       },
+       {
+        "bone": "mandible",
+        "local": [
+         "0.1608*skull.XCB",
+         "-0.4057*skull.GOL",
+         "0.4123*skull.GOL"
+        ]
+       }
+      ]
+     },
+     "insertion": {
+      "line": [
+       {
+        "bone": "mandible",
+        "local": [
+         "0.0216*skull.XCB",
+         "-0.2949*skull.GOL",
+         "0.4741*skull.GOL"
+        ]
+       },
+       {
+        "bone": "mandible",
+        "local": [
+         "0.1081*skull.XCB",
+         "-0.2894*skull.GOL",
+         "0.4609*skull.GOL"
+        ]
+       }
+      ]
+     },
+     "belly": {
+      "max_pos": 0.5,
+      "taper": [
+       1.0,
+       1.0
+      ],
+      "length_frac": 0.85
+     },
+     "section": {
+      "aspect": 4.0,
+      "up": "normal"
+     },
+     "strands": 2
+    }
+   ]
+  },
+  {
+   "id": "mentalis",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "chin_elevator",
+   "group": "face",
+   "layer": 1,
+   "type": "fusiform",
+   "volume": {
+    "mass": {
+     "F": [
+      0.8,
+      0.2
+     ],
+     "M": [
+      1.0,
+      0.25
+     ],
+     "scale": "V",
+     "unverified": true,
+     "note": "facial muscle masses are not in the spec (spec/head.md §4 gives attachments only); a measured MRI/CT facial-muscle volume series would verify"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.3
+   },
+   "note": "a cone from the incisive fossa below the lower incisors down into the skin of the chin, the two side by side at the midline. Gray's Anatomy 42nd ed. ch. 29 (face and scalp) and ch. 30 (masticatory muscles); facial muscle sizes as in Standring and in Freilinger et al. 1987 (lengths and widths of the mimic muscles)",
+   "heads": [
+    {
+     "id": "belly",
+     "origin": {
+      "point": {
+       "bone": "mandible",
+       "local": [
+        "0.0469*skull.XCB",
+        "-0.3278*skull.GOL",
+        "0.4491*skull.GOL"
+       ]
+      }
+     },
+     "insertion": {
+      "point": {
+       "bone": "mandible",
+       "local": [
+        "0.0505*skull.XCB",
+        "-0.4492*skull.GOL",
+        "0.4791*skull.GOL"
+       ]
+      }
+     },
+     "belly": {
+      "max_pos": 0.5,
+      "taper": [
+       1.0,
+       1.0
+      ],
+      "length_frac": 0.85
+     },
+     "section": {
+      "aspect": 1.6,
+      "up": "normal"
+     },
+     "strands": 1
+    }
+   ]
+  },
+  {
+   "id": "frontalis",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "brow_elevator",
+   "group": "face",
+   "layer": 3,
+   "type": "sheet",
+   "volume": {
+    "mass": {
+     "F": [
+      4.5,
+      1.12
+     ],
+     "M": [
+      6,
+      1.5
+     ],
+     "scale": "V",
+     "unverified": true,
+     "note": "facial muscle masses are not in the spec (spec/head.md §4 gives attachments only); a measured MRI/CT facial-muscle volume series would verify"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.3
+   },
+   "note": "the frontal belly of occipitofrontalis: a thin quadrilateral sheet from the galea aponeurotica at about the hairline down over the forehead to the skin of the eyebrow, where it blends with orbicularis oculi, corrugator and procerus; 5–6 cm wide and ≈ 5 cm tall each side, 1–2 mm thick, the two bellies apart above and meeting over the glabella. Gray's Anatomy 42nd ed. ch. 29 (face and scalp) and ch. 30 (masticatory muscles); facial muscle sizes as in Standring and in Freilinger et al. 1987 (lengths and widths of the mimic muscles)",
+   "sheet": {
+    "fibres": 11,
+    "hug": false
+   },
+   "heads": [
+    {
+     "id": "sheet",
+     "origin": {
+      "line": [
+       {
+        "bone": "frontal",
+        "local": [
+         "0.0642*skull.XCB",
+         "0.6375*skull.GOL",
+         "0.4234*skull.GOL"
+        ]
+       },
+       {
+        "bone": "frontal",
+        "local": [
+         "0.1954*skull.XCB",
+         "0.6280*skull.GOL",
+         "0.3822*skull.GOL"
+        ]
+       },
+       {
+        "bone": "frontal",
+        "local": [
+         "0.3244*skull.XCB",
+         "0.5762*skull.GOL",
+         "0.3215*skull.GOL"
+        ]
+       },
+       {
+        "bone": "frontal",
+        "local": [
+         "0.4088*skull.XCB",
+         "0.5166*skull.GOL",
+         "0.2441*skull.GOL"
+        ]
+       }
+      ]
+     },
+     "via": [
+      {
+       "line": [
+        {
+         "bone": "frontal",
+         "local": [
+          "0.0613*skull.XCB",
+          "0.5144*skull.GOL",
+          "0.5582*skull.GOL"
+         ]
+        },
+        {
+         "bone": "frontal",
+         "local": [
+          "0.1730*skull.XCB",
+          "0.4988*skull.GOL",
+          "0.5409*skull.GOL"
+         ]
+        },
+        {
+         "bone": "frontal",
+         "local": [
+          "0.2963*skull.XCB",
+          "0.4743*skull.GOL",
+          "0.4791*skull.GOL"
+         ]
+        },
+        {
+         "bone": "frontal",
+         "local": [
+          "0.4167*skull.XCB",
+          "0.4515*skull.GOL",
+          "0.3644*skull.GOL"
+         ]
+        }
+       ]
+      }
+     ],
+     "insertion": {
+      "line": [
+       {
+        "bone": "frontal",
+        "local": [
+         "0.0281*skull.XCB",
+         "0.3746*skull.GOL",
+         "0.6050*skull.GOL"
+        ]
+       },
+       {
+        "bone": "frontal",
+        "local": [
+         "0.1406*skull.XCB",
+         "0.3652*skull.GOL",
+         "0.5810*skull.GOL"
+        ]
+       },
+       {
+        "bone": "frontal",
+        "local": [
+         "0.2358*skull.XCB",
+         "0.3674*skull.GOL",
+         "0.5537*skull.GOL"
+        ]
+       },
+       {
+        "bone": "frontal",
+        "local": [
+         "0.3677*skull.XCB",
+         "0.3657*skull.GOL",
+         "0.4630*skull.GOL"
+        ]
+       }
+      ]
+     },
+     "belly": {
+      "max_pos": 0.5,
+      "taper": [
+       0.6,
+       0.6
+      ],
+      "length_frac": 0.94
+     },
+     "section": {
+      "aspect": 10.0,
+      "up": "normal"
+     },
+     "strands": 4
+    }
+   ]
+  },
+  {
+   "id": "corrugator_supercilii",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "brow_depressor_medial",
+   "group": "face",
+   "layer": 1,
+   "type": "fusiform",
+   "heads": [
+    {
+     "id": "belly",
+     "origin": {
+      "landmark": "frontal.glabella",
+      "offset_mm": 1
+     },
+     "insertion": {
+      "landmark": "frontal.mid_supraorbital",
+      "offset_mm": 5
+     },
+     "belly": {
+      "max_pos": 0.5,
+      "taper": [
+       1.3,
+       1.3
+      ],
+      "length_frac": 0.85
+     },
+     "section": {
+      "aspect": 2.0,
+      "up": "normal"
+     },
+     "strands": 1
+    }
+   ],
+   "volume": {
+    "mass": {
+     "F": [
+      0.4,
+      0.1
+     ],
+     "M": [
+      0.5,
+      0.12
+     ],
+     "scale": "V",
+     "unverified": true,
+     "note": "facial muscle masses are not in the spec (spec/head.md §4 gives attachments only); a measured MRI/CT facial-muscle volume series would verify"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.3
+   }
+  },
+  {
+   "id": "procerus",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "nasal_root_depressor",
+   "group": "face",
+   "layer": 3,
+   "type": "fusiform",
+   "heads": [
+    {
+     "id": "belly",
+     "origin": {
+      "landmark": "nasal.mid_nasal",
+      "offset_mm": 1
+     },
+     "insertion": {
+      "landmark": "skull.glabella",
+      "offset_mm": 4
+     },
+     "belly": {
+      "max_pos": 0.5,
+      "taper": [
+       1.3,
+       1.3
+      ],
+      "length_frac": 0.85
+     },
+     "section": {
+      "aspect": 2.0,
+      "up": "normal"
+     },
+     "strands": 1
+    }
+   ],
+   "volume": {
+    "mass": {
+     "F": [
+      0.25,
+      0.06
+     ],
+     "M": [
+      0.3,
+      0.07
+     ],
+     "scale": "V",
+     "unverified": true,
+     "note": "facial muscle masses are not in the spec (spec/head.md §4 gives attachments only); a measured MRI/CT facial-muscle volume series would verify"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.3
+   }
+  },
+  {
+   "id": "nasalis",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "nasal_compressor",
+   "group": "face",
+   "layer": 2,
+   "type": "sheet",
+   "volume": {
+    "mass": {
+     "F": [
+      0.5,
+      0.12
+     ],
+     "M": [
+      0.6,
+      0.15
+     ],
+     "scale": "V",
+     "unverified": true,
+     "note": "facial muscle masses are not in the spec (spec/head.md §4 gives attachments only); a measured MRI/CT facial-muscle volume series would verify"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.3
+   },
+   "note": "its transverse part from the maxilla above the canine and lateral incisor up and in over the nose's side to the aponeurosis over the bridge. Gray's Anatomy 42nd ed. ch. 29 (face and scalp) and ch. 30 (masticatory muscles); facial muscle sizes as in Standring and in Freilinger et al. 1987 (lengths and widths of the mimic muscles)",
+   "sheet": {
+    "fibres": 5,
+    "hug": false
+   },
+   "heads": [
+    {
+     "id": "transverse",
+     "origin": {
+      "line": [
+       {
+        "bone": "maxilla",
+        "local": [
+         "-0.0561*skull.XCB",
+         "-0.0755*skull.GOL",
+         "0.0344*skull.GOL"
+        ]
+       },
+       {
+        "bone": "maxilla",
+        "local": [
+         "-0.1173*skull.XCB",
+         "-0.0477*skull.GOL",
+         "0.0555*skull.GOL"
+        ]
+       }
+      ]
+     },
+     "insertion": {
+      "line": [
+       {
+        "bone": "nasal",
+        "local": [
+         "0.0072*skull.XCB",
+         "-0.1437*skull.GOL",
+         "0.0858*skull.GOL"
+        ]
+       },
+       {
+        "bone": "nasal",
+        "local": [
+         "0.0072*skull.XCB",
+         "-0.1882*skull.GOL",
+         "0.0969*skull.GOL"
+        ]
+       }
+      ]
+     },
+     "belly": {
+      "max_pos": 0.5,
+      "taper": [
+       1.0,
+       1.0
+      ],
+      "length_frac": 0.85
+     },
+     "section": {
+      "aspect": 4.0,
+      "up": "normal"
+     },
+     "strands": 2
+    }
+   ]
+  },
+  {
+   "id": "levator_palpebrae_superioris",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "upper_lid_elevator",
+   "group": "face",
+   "layer": 1,
+   "type": "fusiform",
+   "heads": [
+    {
+     "id": "belly",
+     "origin": {
+      "landmark": "sphenoid.lesser_wing_tip",
+      "offset_mm": 1
+     },
+     "insertion": {
+      "landmark": "frontal.mid_supraorbital",
+      "offset_mm": 4
+     },
+     "belly": {
+      "max_pos": 0.5,
+      "taper": [
+       1.3,
+       1.3
+      ],
+      "length_frac": 0.8
+     },
+     "section": {
+      "aspect": 3.0,
+      "up": "normal"
+     },
+     "strands": 1
+    }
+   ],
+   "volume": {
+    "mass": {
+     "F": [
+      0.5,
+      0.12
+     ],
+     "M": [
+      0.6,
+      0.15
+     ],
+     "scale": "V",
+     "unverified": true,
+     "note": "facial muscle masses are not in the spec (spec/head.md §4 gives attachments only); a measured MRI/CT facial-muscle volume series would verify"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.3
+   },
+   "note": "from the lesser wing above the optic canal forward under the orbital roof to the upper lid's tarsus and skin; the insertion stands for the lid, which no bone landmark marks"
+  },
+  {
+   "id": "depressor_septi_nasi",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "nasal_septum_depressor",
+   "group": "face",
+   "layer": 2,
+   "type": "fusiform",
+   "heads": [
+    {
+     "id": "belly",
+     "origin": {
+      "landmark": "maxilla.subspinale",
+      "offset_mm": 1
+     },
+     "insertion": {
+      "landmark": "maxilla.nasospinale",
+      "offset_mm": 10
+     },
+     "belly": {
+      "max_pos": 0.5,
+      "taper": [
+       1.3,
+       1.3
+      ],
+      "length_frac": 0.8
+     },
+     "section": {
+      "aspect": 2.0,
+      "up": "normal"
+     },
+     "strands": 1
+    }
+   ],
+   "volume": {
+    "mass": {
+     "F": [
+      0.2,
+      0.05
+     ],
+     "M": [
+      0.25,
+      0.06
+     ],
+     "scale": "V",
+     "unverified": true,
+     "note": "facial muscle masses are not in the spec (spec/head.md §4 gives attachments only); a measured MRI/CT facial-muscle volume series would verify"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.3
+   },
+   "note": "from the incisive fossa above the central incisor up into the columella and the septum's mobile part"
+  },
+  {
+   "id": "medial_pterygoid",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "jaw_elevator",
+   "group": "face",
+   "layer": 1,
+   "type": "fusiform",
+   "heads": [
+    {
+     "id": "belly",
+     "origin": {
+      "landmark": "sphenoid.pterygoid_hamulus",
+      "offset_mm": 1
+     },
+     "insertion": {
+      "landmark": "mandible.gonion",
+      "offset_mm": 1
+     },
+     "belly": {
+      "max_pos": 0.45,
+      "taper": [
+       1.3,
+       1.3
+      ],
+      "length_frac": 0.8
+     },
+     "section": {
+      "aspect": 2.5,
+      "up": "normal"
+     },
+     "strands": 1
+    }
+   ],
+   "volume": {
+    "mass": {
+     "F": [
+      8,
+      2
+     ],
+     "M": [
+      11,
+      2.75
+     ],
+     "scale": "V",
+     "unverified": true,
+     "note": "facial muscle masses are not in the spec (spec/head.md §4 gives attachments only); a measured MRI/CT facial-muscle volume series would verify"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.25
+   },
+   "note": "from the pterygoid fossa (the hamulus stands for the plates) down, back and out to the medial surface of the ramus at the angle"
+  },
+  {
+   "id": "lateral_pterygoid",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "jaw_protractor",
+   "group": "face",
+   "layer": 1,
+   "type": "multi_head",
+   "heads": [
+    {
+     "id": "superior",
+     "origin": {
+      "landmark": "sphenoid.foramen_ovale",
+      "offset_mm": 1
+     },
+     "insertion": {
+      "landmark": "mandible.condyle",
+      "offset_mm": 1
+     },
+     "belly": {
+      "max_pos": 0.5,
+      "taper": [
+       1.3,
+       1.3
+      ],
+      "length_frac": 0.8
+     },
+     "section": {
+      "aspect": 2.0,
+      "up": "normal"
+     },
+     "strands": 1,
+     "share": 0.35
+    },
+    {
+     "id": "inferior",
+     "origin": {
+      "landmark": "sphenoid.pterygoid_hamulus",
+      "offset_mm": 2
+     },
+     "insertion": {
+      "landmark": "mandible.condyle",
+      "offset_mm": 1
+     },
+     "belly": {
+      "max_pos": 0.5,
+      "taper": [
+       1.3,
+       1.3
+      ],
+      "length_frac": 0.8
+     },
+     "section": {
+      "aspect": 2.0,
+      "up": "normal"
+     },
+     "strands": 1,
+     "share": 0.65
+    }
+   ],
+   "volume": {
+    "mass": {
+     "F": [
+      6,
+      1.5
+     ],
+     "M": [
+      8,
+      2
+     ],
+     "scale": "V",
+     "unverified": true,
+     "note": "facial muscle masses are not in the spec (spec/head.md §4 gives attachments only); a measured MRI/CT facial-muscle volume series would verify"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.25
+   },
+   "note": "superior head from the greater wing's infratemporal surface (foramen ovale stands for it), inferior head from the lateral pterygoid plate, both forward of the condylar neck and the disc: they pull the condyle forward (protrusion, opening, the opposite side's lateral excursion)"
+  },
+  {
+   "id": "occipitalis",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "scalp_retractor",
+   "group": "face",
+   "layer": 3,
+   "type": "sheet",
+   "sheet": {
+    "fibres": 7,
+    "hug": false
+   },
+   "heads": [
+    {
+     "id": "sheet",
+     "origin": {
+      "line": [
+       {
+        "bone": "occipital",
+        "local": [
+         "0.1197*skull.XCB",
+         "0.2510*skull.GOL",
+         "-0.3907*skull.GOL"
+        ]
+       },
+       {
+        "bone": "occipital",
+        "local": [
+         "0.2221*skull.XCB",
+         "0.2326*skull.GOL",
+         "-0.3428*skull.GOL"
+        ]
+       },
+       {
+        "bone": "temporal",
+        "local": [
+         "0.3345*skull.XCB",
+         "0.2137*skull.GOL",
+         "-0.2470*skull.GOL"
+        ]
+       }
+      ]
+     },
+     "insertion": {
+      "line": [
+       {
+        "bone": "occipital",
+        "local": [
+         "0.1420*skull.XCB",
+         "0.4114*skull.GOL",
+         "-0.4052*skull.GOL"
+        ]
+       },
+       {
+        "bone": "parietal",
+        "local": [
+         "0.2660*skull.XCB",
+         "0.4142*skull.GOL",
+         "-0.3495*skull.GOL"
+        ]
+       },
+       {
+        "bone": "parietal",
+        "local": [
+         "0.3836*skull.XCB",
+         "0.3819*skull.GOL",
+         "-0.2593*skull.GOL"
+        ]
+       }
+      ]
+     },
+     "belly": {
+      "max_pos": 0.5,
+      "taper": [
+       0.6,
+       0.6
+      ],
+      "length_frac": 0.95
+     },
+     "section": {
+      "aspect": 10.0,
+      "up": "normal"
+     },
+     "strands": 3
+    }
+   ],
+   "volume": {
+    "mass": {
+     "F": [
+      2.0,
+      0.5
+     ],
+     "M": [
+      2.5,
+      0.6
+     ],
+     "scale": "V",
+     "unverified": true,
+     "note": "a sheet ≈ 4 × 3 cm, 1–2 mm thick (R); facial muscle masses are not in the spec"
+    }
+   },
+   "activation": {
+    "rest": 0.0
+   },
+   "limits": {
+    "max_length_factor": 1.3
+   },
+   "note": "the occipital belly of occipitofrontalis: from the lateral two thirds of the superior nuchal line and the mastoid's base up to the galea aponeurotica, ≈ 4 cm wide and 3 cm tall each side. Gray's Anatomy 42nd ed. ch. 29 (face and scalp) and ch. 30 (masticatory muscles); facial muscle sizes as in Standring and in Freilinger et al. 1987 (lengths and widths of the mimic muscles)"
+  }
+ ]
+}

@@ -1,0 +1,255 @@
+{
+  "items": [
+    {
+      "id": 78605,
+      "name": "Ink scenery | \u6c34\u58a8\u5c71\u6c34",
+      "description": "<p>Short description.</p>",
+      "allowNoCredit": true,
+      "allowCommercialUse": [
+        "Image",
+        "RentCivit",
+        "Rent",
+        "Sell",
+        "SellMerge"
+      ],
+      "allowDerivatives": true,
+      "allowDifferentLicense": true,
+      "type": "LORA",
+      "minor": false,
+      "sfwOnly": false,
+      "poi": false,
+      "nsfw": false,
+      "nsfwLevel": 1,
+      "availability": "Public",
+      "userId": 110483,
+      "hasActivePaidAccess": false,
+      "baseModels": [
+        "SD 1.5"
+      ],
+      "cosmetic": null,
+      "supportsGeneration": true,
+      "stats": {
+        "downloadCount": 38864,
+        "thumbsUpCount": 3968,
+        "thumbsDownCount": 3,
+        "commentCount": 0,
+        "tippedAmountCount": 558
+      },
+      "creator": {
+        "username": "silvermoong",
+        "image": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/b8de1970-7db1-43b2-9429-c7f3bfdee8f6/width=96/silvermoong.jpeg"
+      },
+      "tags": [
+        "background",
+        "water",
+        "scenery",
+        "tree",
+        "ink",
+        "mountain"
+      ],
+      "modelVersions": [
+        {
+          "id": 83390,
+          "index": 0,
+          "name": "v1.0",
+          "baseModel": "SD 1.5",
+          "baseModelType": "Standard",
+          "publishedAt": "2023-05-28T06:28:50.938Z",
+          "flags": 0,
+          "availability": "Public",
+          "nsfwLevel": 1,
+          "description": null,
+          "trainedWords": [
+            "white background, scenery, ink, mountains, water, trees"
+          ],
+          "vaeId": null,
+          "coveredNext": true,
+          "paidAccess": null,
+          "stats": {
+            "downloadCount": 38864,
+            "thumbsUpCount": 3968,
+            "thumbsDownCount": 3
+          },
+          "supportsGeneration": true,
+          "files": [
+            {
+              "id": 57029,
+              "sizeKB": 147571.7880859375,
+              "name": "Ink scenery.safetensors",
+              "overrideName": null,
+              "type": "Model",
+              "pickleScanResult": "Success",
+              "pickleScanMessage": "No Pickle imports",
+              "virusScanResult": "Success",
+              "virusScanMessage": null,
+              "scannedAt": "2023-05-28T06:26:32.604Z",
+              "metadata": {
+                "format": "SafeTensor",
+                "size": null,
+                "fp": null
+              },
+              "hashes": {
+                "AutoV1": "FFEE28FB",
+                "AutoV2": "9581B6265F",
+                "SHA256": "9581B6265F384B64D13FD8805665614ABE9B9C0EC6488838FDFAD7E4C05F4122",
+                "CRC32": "FD108A37",
+                "BLAKE3": "56C1E1D34B4B988A35112D4FA9F70504AAED0181DECDBE63DB12714A10DED37D",
+                "AutoV3": "26343A3A36A0",
+                "SHA256_12": "9581B6265F38"
+              },
+              "downloadUrl": "https://civitai.com/api/download/models/83390",
+              "primary": true
+            }
+          ],
+          "images": [
+            {
+              "id": 940385,
+              "url": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/d875eaca-d51d-4f74-9e4c-a942ee10cc69/original=true/940385.jpeg",
+              "nsfwLevel": 1,
+              "width": 1024,
+              "height": 1536,
+              "hash": "UXK^]Et7%goL-;WBs:t6~pjZWBofIpofxYNH",
+              "type": "image",
+              "minor": false,
+              "poi": false,
+              "hasMeta": true,
+              "hasPositivePrompt": true,
+              "onSite": false,
+              "remixOfId": null
+            }
+          ],
+          "downloadUrl": "https://civitai.com/api/download/models/83390"
+        }
+      ]
+    },
+    {
+      "id": 135366,
+      "name": "InkPunk XL",
+      "description": "<p>Short description.</p>",
+      "allowNoCredit": true,
+      "allowCommercialUse": [
+        "Image",
+        "RentCivit"
+      ],
+      "allowDerivatives": false,
+      "allowDifferentLicense": false,
+      "type": "LORA",
+      "minor": false,
+      "sfwOnly": false,
+      "poi": false,
+      "nsfw": false,
+      "nsfwLevel": 7,
+      "availability": "Public",
+      "userId": 71387,
+      "hasActivePaidAccess": false,
+      "baseModels": [
+        "Other",
+        "SDXL 1.0"
+      ],
+      "cosmetic": null,
+      "supportsGeneration": true,
+      "stats": {
+        "downloadCount": 15531,
+        "thumbsUpCount": 1738,
+        "thumbsDownCount": 1,
+        "commentCount": 5,
+        "tippedAmountCount": 5255
+      },
+      "creator": {
+        "username": "Neural",
+        "image": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/26b4ec55-96af-4686-b6c7-9647f8f3730b/width=96/Neural.jpeg"
+      },
+      "tags": [
+        "style art",
+        "inkpunk",
+        "illustration",
+        "style",
+        "lora"
+      ],
+      "modelVersions": [
+        {
+          "id": 201552,
+          "index": 0,
+          "name": "Inkpunk XL v8.0",
+          "baseModel": "Other",
+          "baseModelType": "Standard",
+          "publishedAt": "2023-10-27T21:47:27.664Z",
+          "flags": 0,
+          "availability": "Public",
+          "nsfwLevel": 5,
+          "description": "<p>Trained on SoCalGuitarist's NightVision XL model, additional images added to the training set (total of around 110 images for the training), and trained with filewords.<br />Pros: a bit more coherency across a wider variety of subjects/topics.  Likes the 0.8 range usually</p><p>Cons: tends to get weaker with longer prompts.  Combat this by increasing the weight over 1.0 and describe the overall image as an \"illustration\".<br /><br />Other notes: Responds pretty well to basic hair color and style suggestions.  Avoid using \"photo\" or \"photograph\" if your prompt is longer than about 10 (not including the LoRA name).  Also does pretty well with telling it you want color or monochrome etc. (see trigger words for list of potential options that can help guide results)</p>",
+          "trainedWords": [
+            "inkpunk",
+            "inkpunk style",
+            "illustration",
+            "color",
+            "monochrome",
+            "grayscale",
+            "black and white"
+          ],
+          "vaeId": null,
+          "coveredNext": false,
+          "paidAccess": null,
+          "stats": {
+            "downloadCount": 5145,
+            "thumbsUpCount": 645,
+            "thumbsDownCount": 0
+          },
+          "supportsGeneration": false,
+          "files": [
+            {
+              "id": 154377,
+              "sizeKB": 111749.55859375,
+              "name": "IPXL_v8.safetensors",
+              "overrideName": null,
+              "type": "Model",
+              "pickleScanResult": "Success",
+              "pickleScanMessage": "No Pickle imports",
+              "virusScanResult": "Success",
+              "virusScanMessage": null,
+              "scannedAt": "2023-10-27T21:40:44.855Z",
+              "metadata": {
+                "format": "SafeTensor",
+                "size": null,
+                "fp": null
+              },
+              "hashes": {
+                "AutoV1": "9EC7F2D2",
+                "AutoV2": "6BD1A90A93",
+                "SHA256": "6BD1A90A93AE288D959B6A90738EB2DB79EC26936F460750D8379C78554A8D53",
+                "CRC32": "7A579F95",
+                "BLAKE3": "B1D156DB9F68FF87F476B252EE02DD5DBCE1B042B7635F2B14609AE938F2D8E0",
+                "AutoV3": "BDAACCBAE4C9",
+                "SHA256_12": "6BD1A90A93AE"
+              },
+              "downloadUrl": "https://civitai.com/api/download/models/201552",
+              "primary": true
+            }
+          ],
+          "images": [
+            {
+              "id": 3208979,
+              "url": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/8869c56b-84a8-4e6d-818c-523a67b19128/original=true/3208979.jpeg",
+              "nsfwLevel": 1,
+              "width": 1024,
+              "height": 1024,
+              "hash": "ULHwr=+ZEl#W{Mx[Eft70gM#ad^PISKOcFrt",
+              "type": "image",
+              "minor": false,
+              "poi": false,
+              "hasMeta": true,
+              "hasPositivePrompt": true,
+              "onSite": false,
+              "remixOfId": null
+            }
+          ],
+          "downloadUrl": "https://civitai.com/api/download/models/201552"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "nextCursor": "2",
+    "nextPage": "https://civitai.com/api/v1/models?limit=2&query=ink&types=LORA&cursor=2"
+  }
+}

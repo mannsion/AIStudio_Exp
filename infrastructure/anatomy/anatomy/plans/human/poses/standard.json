@@ -1,0 +1,284 @@
+{
+  "schema": "aistudio.bodyplan.poses/1",
+  "records": [
+    {
+      "id": "reference",
+      "label": "Anatomical position",
+      "joints": {},
+      "note": "standing, arms at the sides, palms forward: every DOF 0"
+    },
+    {
+      "id": "A",
+      "label": "A pose",
+      "joints": {
+        "glenohumeral_L": {
+          "flexion": 5,
+          "abduction": 45
+        },
+        "glenohumeral_R": {
+          "flexion": 5,
+          "abduction": 45
+        },
+        "humeroulnar_L": {
+          "flexion": 15
+        },
+        "humeroulnar_R": {
+          "flexion": 15
+        },
+        "radioulnar_L": {
+          "pronation": 75
+        },
+        "radioulnar_R": {
+          "pronation": 75
+        },
+        "cmc1_L": {
+          "abduction": 25
+        },
+        "cmc1_R": {
+          "abduction": 25
+        },
+        "mcp2_L": {
+          "flexion": 8,
+          "abduction": 8
+        },
+        "mcp2_R": {
+          "flexion": 8,
+          "abduction": 8
+        },
+        "mcp3_L": {
+          "flexion": 8,
+          "abduction": 0
+        },
+        "mcp3_R": {
+          "flexion": 8,
+          "abduction": 0
+        },
+        "mcp4_L": {
+          "flexion": 8,
+          "abduction": 6
+        },
+        "mcp4_R": {
+          "flexion": 8,
+          "abduction": 6
+        },
+        "mcp5_L": {
+          "flexion": 8,
+          "abduction": 10
+        },
+        "mcp5_R": {
+          "flexion": 8,
+          "abduction": 10
+        },
+        "pip2_L": {
+          "flexion": 10
+        },
+        "pip2_R": {
+          "flexion": 10
+        },
+        "pip3_L": {
+          "flexion": 10
+        },
+        "pip3_R": {
+          "flexion": 10
+        },
+        "pip4_L": {
+          "flexion": 10
+        },
+        "pip4_R": {
+          "flexion": 10
+        },
+        "pip5_L": {
+          "flexion": 10
+        },
+        "pip5_R": {
+          "flexion": 10
+        },
+        "dip2_L": {
+          "flexion": 5
+        },
+        "dip2_R": {
+          "flexion": 5
+        },
+        "dip3_L": {
+          "flexion": 5
+        },
+        "dip3_R": {
+          "flexion": 5
+        },
+        "dip4_L": {
+          "flexion": 5
+        },
+        "dip4_R": {
+          "flexion": 5
+        },
+        "dip5_L": {
+          "flexion": 5
+        },
+        "dip5_R": {
+          "flexion": 5
+        },
+        "hip_L": {
+          "abduction": 7
+        },
+        "hip_R": {
+          "abduction": 7
+        },
+        "knee_L": {
+          "flexion": 2
+        },
+        "knee_R": {
+          "flexion": 2
+        },
+        "mtp1_L": {
+          "abduction": 2
+        },
+        "mtp1_R": {
+          "abduction": 2
+        },
+        "mtp3_L": {
+          "abduction": 2
+        },
+        "mtp3_R": {
+          "abduction": 2
+        },
+        "mtp4_L": {
+          "abduction": 3
+        },
+        "mtp4_R": {
+          "abduction": 3
+        },
+        "mtp5_L": {
+          "abduction": 3
+        },
+        "mtp5_R": {
+          "abduction": 3
+        }
+      },
+      "unverified": true,
+      "note": "bind pose of every exported body: arms 45° out, elbows soft, palms toward the thighs, fingers 2, 4, 5 spread 6–10° from the middle finger, toes parted; design values, verify by eye against the rig's deformation"
+    },
+    {
+      "id": "T",
+      "label": "T pose",
+      "joints": {
+        "glenohumeral_L": {
+          "abduction": 90
+        },
+        "glenohumeral_R": {
+          "abduction": 90
+        },
+        "radioulnar_L": {
+          "pronation": 80
+        },
+        "radioulnar_R": {
+          "pronation": 80
+        }
+      },
+      "unverified": true,
+      "note": "arms horizontal, palms down; design values"
+    },
+    {
+      "id": "sitting",
+      "label": "Sitting",
+      "joints": {
+        "hip_L": {
+          "flexion": 90
+        },
+        "hip_R": {
+          "flexion": 90
+        },
+        "knee_L": {
+          "flexion": 90
+        },
+        "knee_R": {
+          "flexion": 90
+        },
+        "glenohumeral_L": {
+          "flexion": 15
+        },
+        "glenohumeral_R": {
+          "flexion": 15
+        },
+        "humeroulnar_L": {
+          "flexion": 60
+        },
+        "humeroulnar_R": {
+          "flexion": 60
+        },
+        "radioulnar_L": {
+          "pronation": 70
+        },
+        "radioulnar_R": {
+          "pronation": 70
+        }
+      },
+      "unverified": true,
+      "note": "on a chair, thighs level, shins vertical, hands on the thighs; design values"
+    },
+    {
+      "id": "squat",
+      "label": "Squat",
+      "joints": {
+        "hip_L": {
+          "flexion": 115,
+          "abduction": 20,
+          "rotation": -20
+        },
+        "hip_R": {
+          "flexion": 115,
+          "abduction": 20,
+          "rotation": -20
+        },
+        "knee_L": {
+          "flexion": 130
+        },
+        "knee_R": {
+          "flexion": 130
+        },
+        "ankle_L": {
+          "dorsiflexion": 30
+        },
+        "ankle_R": {
+          "dorsiflexion": 30
+        },
+        "glenohumeral_L": {
+          "flexion": 80
+        },
+        "glenohumeral_R": {
+          "flexion": 80
+        }
+      },
+      "unverified": true,
+      "note": "deep squat, feet turned out, arms forward for balance; design values"
+    },
+    {
+      "id": "split_middle",
+      "label": "Middle split",
+      "joints": {
+        "hip_L": {
+          "abduction": 90
+        },
+        "hip_R": {
+          "abduction": 90
+        }
+      },
+      "unverified": true,
+      "note": "legs 180° apart sideways; the solver clamps it to the body's derived range"
+    },
+    {
+      "id": "split_front_left",
+      "label": "Front split, left leg forward",
+      "joints": {
+        "hip_L": {
+          "flexion": 120
+        },
+        "hip_R": {
+          "flexion": -60
+        }
+      },
+      "unverified": true,
+      "note": "180° between the legs as front flexion 120 and rear extension 60 (spec/joints.md §4 trained column); the solver clamps it"
+    },
+    {"id": "arms_up", "label": "Arms overhead", "joints": {"glenohumeral_L": {"flexion": 170}, "glenohumeral_R": {"flexion": 170}}, "unverified": true, "note": "arms raised overhead: 170 of whole-arm flexion; the glenohumeral joint turns its 2.38/3.38 share (about 120) and the coupling turns the scapula (about 50) and the clavicle (elevation 12, joints.md §1, §6); design values"}
+  ]
+}

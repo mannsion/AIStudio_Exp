@@ -1,0 +1,3526 @@
+{
+ "schema": "aistudio.bodyplan.muscles/1",
+ "records": [
+  {
+   "id": "gluteus_maximus",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "gluteus_maximus",
+   "group": "glutes",
+   "layer": 4,
+   "type": "fan",
+   "note": "thick multi-strand fan from the posterior iliac crest, sacrum and coccyx, oblique down and out: ≈ 75 % into the iliotibial band over the greater trochanter, ≈ 25 % deep to the gluteal tuberosity (spec/muscles.md §6); it shapes the buttock and its lower border the gluteal fold",
+   "sheet": {
+    "fibres": 15,
+    "across_heads": true
+   },
+   "heads": [
+    {
+     "id": "iliac",
+     "origin": {
+      "line": [
+       "hip_bone.iliac_crest_top",
+       "hip_bone.psis"
+      ],
+      "offset_mm": 6
+     },
+     "via": [
+      {
+       "line": [
+        "hip_bone.psis",
+        "hip_bone.piis"
+       ],
+       "offset_mm": 12
+      },
+      {
+       "line": [
+        "femur.greater_trochanter",
+        "femur.gluteal_tuberosity"
+       ],
+       "offset_mm": 14
+      }
+     ],
+     "insertion": {
+      "point": {
+       "bone": "femur",
+       "local": [
+        "58*stature_ratio",
+        "-0.18*femur.max_length",
+        "-10*stature_ratio"
+       ]
+      },
+      "offset_mm": 3
+     },
+     "belly": {
+      "max_pos": 0.42,
+      "taper": [
+       1.1,
+       1.3
+      ],
+      "length_frac": 0.86
+     },
+     "section": {
+      "aspect": 2.6,
+      "up": [
+       0.40,
+       -0.12,
+       -0.90
+      ]
+     },
+     "strands": 3,
+     "share": 0.30
+    },
+    {
+     "id": "iliotibial",
+     "origin": {
+      "line": [
+       "hip_bone.psis",
+       "hip_bone.piis",
+       "sacrum.s3_lateral",
+       "sacrum.apex"
+      ],
+      "offset_mm": 4
+     },
+     "via": [
+      {
+       "line": [
+        "hip_bone.piis",
+        "hip_bone.ischial_tuberosity"
+       ]
+      },
+      {
+       "line": [
+        "femur.greater_trochanter",
+        "femur.gluteal_tuberosity"
+       ],
+       "offset_mm": 10
+      }
+     ],
+     "insertion": {
+      "point": {
+       "bone": "femur",
+       "local": [
+        "58*stature_ratio",
+        "-0.22*femur.max_length",
+        "-12*stature_ratio"
+       ]
+      },
+      "offset_mm": 2
+     },
+     "belly": {
+      "max_pos": 0.48,
+      "taper": [
+       1.2,
+       1.4
+      ],
+      "length_frac": 0.84
+     },
+     "section": {
+      "aspect": 2.4,
+      "up": [
+       0.35,
+       -0.15,
+       -0.92
+      ]
+     },
+     "strands": 4,
+     "share": 0.45
+    },
+    {
+     "id": "femoral",
+     "origin": {
+      "line": [
+       "sacrum.apex",
+       "coccyx.tip"
+      ],
+      "offset_mm": 3
+     },
+     "via": [
+      {
+       "landmark": "hip_bone.ischial_tuberosity",
+       "offset_mm": 8
+      }
+     ],
+     "insertion": {
+      "landmark": "femur.gluteal_tuberosity",
+      "offset_mm": 2
+     },
+     "belly": {
+      "max_pos": 0.5,
+      "taper": [
+       1.1,
+       1.3
+      ],
+      "length_frac": 0.88
+     },
+     "section": {
+      "aspect": 2.2,
+      "up": [
+       0.25,
+       -0.2,
+       -0.95
+      ]
+     },
+     "strands": 2,
+     "share": 0.25
+    }
+   ],
+   "architecture": {
+    "mass_g": {
+     "F": [
+      478.8,
+      141.9
+     ],
+     "M": [
+      638.4,
+      189.2
+     ],
+     "scale": "V",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled mean (SD) 547.2 (162.2) g of 12 F / 9 M elderly limbs split at F = 0.75 M (spec/muscles.md §4, R): F 0.875, M 1.167 x pooled; Handsfield 2014 MRI volumes would verify young adults"
+    },
+    "fiber_length_cm": {
+     "both": [
+      15.69,
+      2.57
+     ],
+     "scale": "L",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pennation_deg": {
+     "both": [
+      21.9
+     ],
+     "scale": "A",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pcsa_cm2": {
+     "F": [
+      29.2
+     ],
+     "M": [
+      39.0
+     ],
+     "scale": "M",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 33.4 cm² split as mass_g"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.558,
+    "note": "the femoral head stretches ≈ 31 % at 112° hip flexion (estimated geometry); 1.35 lets the bent-knee hip reach ≈ 120°"
+   }
+  },
+  {
+   "id": "gluteus_medius",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "hip_abductor",
+   "group": "glutes",
+   "layer": 2,
+   "type": "fan",
+   "note": "outer ilium between the anterior and posterior gluteal lines, under the crest, converging on the lateral greater trochanter; its anterior third is uncovered above the trochanter",
+   "sheet": {
+    "fibres": 15,
+    "hug": true
+   },
+   "heads": [
+    {
+     "id": "main",
+     "origin": {
+      "line": [
+       "hip_bone.iliac_tubercle",
+       "hip_bone.iliac_crest_top",
+       "hip_bone.piis"
+      ],
+      "offset_mm": 1
+     },
+     "insertion": {
+      "landmark": "femur.greater_trochanter",
+      "offset_mm": 3
+     },
+     "belly": {
+      "max_pos": 0.45,
+      "taper": [
+       1.3,
+       1.6
+      ],
+      "length_frac": 0.85
+     },
+     "section": {
+      "aspect": 3.8,
+      "up": "normal"
+     },
+     "strands": 3
+    }
+   ],
+   "architecture": {
+    "mass_g": {
+     "F": [
+      239.3,
+      67.3
+     ],
+     "M": [
+      319.1,
+      89.7
+     ],
+     "scale": "V",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 273.5 (76.9) g split at F = 0.75 M (spec/muscles.md §4, R): F 0.875, M 1.167 x pooled"
+    },
+    "fiber_length_cm": {
+     "both": [
+      7.33,
+      1.57
+     ],
+     "scale": "L",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pennation_deg": {
+     "both": [
+      20.5
+     ],
+     "scale": "A",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pcsa_cm2": {
+     "F": [
+      29.6
+     ],
+     "M": [
+      39.4
+     ],
+     "scale": "M",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 33.8 cm² split as mass_g"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.32
+   }
+  },
+  {
+   "id": "gluteus_minimus",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "hip_abductor_deep",
+   "group": "glutes",
+   "layer": 1,
+   "type": "fan",
+   "note": "outer ilium between the anterior and inferior gluteal lines, under the medius, to the anterior facet of the greater trochanter; the section aspect spreads it into its fan",
+   "sheet": {
+    "fibres": 9,
+    "hug": true
+   },
+   "heads": [
+    {
+     "id": "main",
+     "origin": {
+      "line": [
+       "hip_bone.asis",
+       "hip_bone.acetabular_rim_superior",
+       "hip_bone.piis"
+      ],
+      "offset_mm": 1
+     },
+     "insertion": {
+      "landmark": "femur.greater_trochanter",
+      "offset_mm": 2
+     },
+     "belly": {
+      "max_pos": 0.45,
+      "taper": [
+       1.3,
+       1.6
+      ],
+      "length_frac": 0.85
+     },
+     "section": {
+      "aspect": 3.5,
+      "up": "normal"
+     },
+     "strands": 3
+    }
+   ],
+   "architecture": {
+    "mass_g": {
+     "F": [
+      87.5,
+      25
+     ],
+     "M": [
+      116.7,
+      33
+     ],
+     "scale": "V",
+     "unverified": true,
+     "note": "not in Ward 2009; ≈ 100 g pooled on Ward's scale, ≈ 0.37 of gluteus medius as in OpenSim gait models (R); split F 0.875, M 1.167; Handsfield 2014 MRI volumes would verify"
+    },
+    "pennation_deg": {
+     "both": [
+      20
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "taken like gluteus medius (R)"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.45,
+    "note": "short path: ≈ 40 % stretch at 30° adduction (estimated geometry)"
+   }
+  },
+  {
+   "id": "tensor_fasciae_latae",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "hip_flexor_abductor",
+   "group": "glutes",
+   "layer": 3,
+   "type": "fusiform",
+   "note": "ASIS to the iliotibial band at the upper third of the thigh (the band itself is fascia, fascia.json); the bulge in front of the trochanter",
+   "heads": [
+    {
+     "id": "main",
+     "origin": {
+      "landmark": "hip_bone.asis",
+      "offset_mm": 2
+     },
+     "insertion": {
+      "point": {
+       "bone": "femur",
+       "local": [
+        "58*stature_ratio",
+        "-0.30*femur.max_length",
+        "12*stature_ratio"
+       ]
+      },
+      "offset_mm": 2
+     },
+     "belly": {
+      "max_pos": 0.45,
+      "taper": [
+       1.2,
+       1.4
+      ],
+      "length_frac": 0.9
+     },
+     "section": {
+      "aspect": 2.0,
+      "up": "normal"
+     },
+     "strands": 1
+    }
+   ],
+   "architecture": {
+    "mass_g": {
+     "F": [
+      30.6,
+      10
+     ],
+     "M": [
+      40.8,
+      13
+     ],
+     "scale": "V",
+     "unverified": true,
+     "note": "not in Ward 2009; ≈ 35 g pooled on Ward's scale (cadaver literature, R); split F 0.875, M 1.167; Handsfield 2014 would verify"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.12
+   }
+  },
+  {
+   "id": "deep_hip_rotators",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "hip_external_rotator",
+   "group": "glutes",
+   "layer": 1,
+   "type": "multi_head",
+   "note": "piriformis, the obturators with the gemelli, and quadratus femoris as one grouped volume under gluteus maximus (spec/muscles.md §2)",
+   "heads": [
+    {
+     "id": "piriformis",
+     "origin": {
+      "landmark": "sacrum.s3_lateral",
+      "offset_mm": 4
+     },
+     "insertion": {
+      "landmark": "femur.greater_trochanter",
+      "offset_mm": 2
+     },
+     "belly": {
+      "max_pos": 0.45,
+      "taper": [
+       1.2,
+       1.4
+      ]
+     },
+     "tendon_mm": {
+      "prox": 0,
+      "dist": 25
+     },
+     "section": {
+      "aspect": 2.0,
+      "up": "normal"
+     },
+     "strands": 1,
+     "share": 0.33
+    },
+    {
+     "id": "obturator_gemelli",
+     "origin": {
+      "landmark": "hip_bone.obturator_center",
+      "offset_mm": 3
+     },
+     "via": [
+      {
+       "landmark": "hip_bone.ischial_spine",
+       "offset_mm": 5
+      }
+     ],
+     "insertion": {
+      "landmark": "femur.greater_trochanter",
+      "offset_mm": 2
+     },
+     "belly": {
+      "max_pos": 0.4,
+      "taper": [
+       1.2,
+       1.4
+      ],
+      "length_frac": 0.7
+     },
+     "section": {
+      "aspect": 2.0,
+      "up": "normal"
+     },
+     "strands": 1,
+     "share": 0.45
+    },
+    {
+     "id": "quadratus_femoris",
+     "origin": {
+      "landmark": "hip_bone.ischial_tuberosity",
+      "offset_mm": 4
+     },
+     "insertion": {
+      "landmark": "femur.quadrate_tubercle",
+      "offset_mm": 2
+     },
+     "belly": {
+      "max_pos": 0.5,
+      "taper": [
+       1.1,
+       1.1
+      ],
+      "length_frac": 0.9
+     },
+     "section": {
+      "aspect": 2.5,
+      "up": "normal"
+     },
+     "strands": 1,
+     "share": 0.22
+    }
+   ],
+   "volume": {
+    "mass": {
+     "F": [
+      78.8,
+      25
+     ],
+     "M": [
+      105.0,
+      33
+     ],
+     "scale": "V",
+     "unverified": true,
+     "note": "not in Ward 2009; ≈ 90 g pooled on Ward's scale (piriformis ≈ 30, obturators and gemelli ≈ 40, quadratus femoris ≈ 20; R); split F 0.875, M 1.167"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.65,
+    "note": "quadratus femoris has the shortest path: ≈ 60 % stretch at 125° hip flexion (estimated geometry)"
+   }
+  },
+  {
+   "id": "iliacus",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "iliopsoas",
+   "group": "thighs",
+   "layer": 1,
+   "type": "fan",
+   "note": "the iliac fossa and the inner lip of the crest, over the pelvic brim in front of the hip joint, to the lesser trochanter; a limiter of hip extension (spec/joints.md §4)",
+   "heads": [
+    {
+     "id": "main",
+     "origin": {
+      "line": [
+       "hip_bone.asis",
+       "hip_bone.iliac_tubercle",
+       "hip_bone.iliac_crest_top"
+      ]
+     },
+     "via": [
+      {
+       "point": {
+        "bone": "hip_bone",
+        "local": [
+         "-12*stature_ratio*dial.hips",
+         "6*stature_ratio",
+         "34*stature_ratio"
+        ]
+       },
+       "offset_mm": 3
+      }
+     ],
+     "insertion": {
+      "landmark": "femur.lesser_trochanter",
+      "offset_mm": 2
+     },
+     "belly": {
+      "max_pos": 0.4,
+      "taper": [
+       1.0,
+       1.6
+      ]
+     },
+     "tendon_mm": {
+      "prox": 0,
+      "dist": 30
+     },
+     "section": {
+      "aspect": 2.5,
+      "up": "normal"
+     },
+     "strands": 3
+    }
+   ],
+   "architecture": {
+    "mass_g": {
+     "F": [
+      99.5,
+      32.4
+     ],
+     "M": [
+      132.7,
+      43.2
+     ],
+     "scale": "V",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 113.7 (37.0) g split at F = 0.75 M (spec/muscles.md §4, R): F 0.875, M 1.167 x pooled"
+    },
+    "fiber_length_cm": {
+     "both": [
+      10.66,
+      1.86
+     ],
+     "scale": "L",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pennation_deg": {
+     "both": [
+      14.3
+     ],
+     "scale": "A",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pcsa_cm2": {
+     "F": [
+      8.7
+     ],
+     "M": [
+      11.6
+     ],
+     "scale": "M",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 9.9 cm² split as mass_g"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.025,
+    "note": "ends hip extension at ≈ 20° (estimated geometry: 3.8 % stretch at 20°); spec/joints.md §4 rear split 10-15° with the iliofemoral ligament"
+   }
+  },
+  {
+   "id": "psoas_major",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "iliopsoas",
+   "group": "thighs",
+   "layer": 1,
+   "type": "pennate",
+   "note": "beside the T12-L4 bodies and in front of their transverse processes, over the pelvic brim medial to the iliacus, to the lesser trochanter",
+   "heads": [
+    {
+     "id": "main",
+     "origin": {
+      "line": [
+       "l1.pedicle",
+       "l4.pedicle"
+      ],
+      "offset_mm": 10
+     },
+     "via": [
+      {
+       "point": {
+        "bone": "hip_bone",
+        "local": [
+         "-20*stature_ratio*dial.hips",
+         "8*stature_ratio",
+         "32*stature_ratio"
+        ]
+       },
+       "offset_mm": 3
+      }
+     ],
+     "insertion": {
+      "landmark": "femur.lesser_trochanter",
+      "offset_mm": 2
+     },
+     "belly": {
+      "max_pos": 0.4,
+      "taper": [
+       1.3,
+       1.6
+      ]
+     },
+     "tendon_mm": {
+      "prox": 0,
+      "dist": 40
+     },
+     "section": {
+      "aspect": 1.3,
+      "up": "normal"
+     },
+     "strands": 2
+    }
+   ],
+   "architecture": {
+    "mass_g": {
+     "F": [
+      85.5,
+      29.4
+     ],
+     "M": [
+      114.0,
+      39.2
+     ],
+     "scale": "V",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 97.7 (33.6) g split at F = 0.75 M (spec/muscles.md §4, R): F 0.875, M 1.167 x pooled"
+    },
+    "fiber_length_cm": {
+     "both": [
+      11.69,
+      1.66
+     ],
+     "scale": "L",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pennation_deg": {
+     "both": [
+      10.6
+     ],
+     "scale": "A",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pcsa_cm2": {
+     "F": [
+      6.7
+     ],
+     "M": [
+      9.0
+     ],
+     "scale": "M",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 7.7 cm² split as mass_g"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.08,
+    "note": "it also crosses the lumbar joints, so it is looser than the iliacus (≈ 2 % stretch at 20° hip extension) and leaves lumbar extension and side bending to the facets and ligaments"
+   }
+  },
+  {
+   "id": "sartorius",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "hip_flexor_knee_flexor_strap",
+   "group": "thighs",
+   "layer": 4,
+   "type": "fusiform",
+   "note": "ASIS spiralling across the front of the thigh, behind the medial epicondyle, to the medial tibia (pes anserinus)",
+   "heads": [
+    {
+     "id": "main",
+     "origin": {
+      "landmark": "hip_bone.asis",
+      "offset_mm": 2
+     },
+     "via": [
+      {
+       "point": {
+        "bone": "femur",
+        "local": [
+         "-18*stature_ratio",
+         "-0.5*femur.max_length",
+         "34*stature_ratio"
+        ]
+       }
+      },
+      {
+       "landmark": "femur.medial_epicondyle",
+       "offset_mm": 12
+      }
+     ],
+     "insertion": {
+      "point": {
+       "bone": "tibia",
+       "local": [
+        "-22*stature_ratio",
+        "-0.14*tibia.max_length",
+        "12*stature_ratio"
+       ]
+      },
+      "offset_mm": 1
+     },
+     "belly": {
+      "k": 3.0
+     },
+     "tendon_mm": {
+      "prox": 15,
+      "dist": {
+       "both": [
+        80,
+        20
+       ],
+       "scale": "L",
+       "unverified": true,
+       "note": "so the belly is Ward's 44.8 cm muscle length of a ≈ 57 cm path; an atlas would verify"
+      }
+     },
+     "section": {
+      "aspect": 3.0,
+      "up": "normal"
+     },
+     "strands": 1
+    }
+   ],
+   "architecture": {
+    "mass_g": {
+     "F": [
+      68.7,
+      27.2
+     ],
+     "M": [
+      91.6,
+      36.3
+     ],
+     "scale": "V",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 78.5 (31.1) g split at F = 0.75 M (spec/muscles.md §4, R): F 0.875, M 1.167 x pooled"
+    },
+    "fiber_length_cm": {
+     "both": [
+      40.3,
+      4.63
+     ],
+     "scale": "L",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pennation_deg": {
+     "both": [
+      1.3
+     ],
+     "scale": "A",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pcsa_cm2": {
+     "F": [
+      1.7
+     ],
+     "M": [
+      2.2
+     ],
+     "scale": "M",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 1.9 cm² split as mass_g"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.12
+   }
+  },
+  {
+   "id": "rectus_femoris",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "knee_extensor_biarticular",
+   "group": "thighs",
+   "layer": 3,
+   "type": "pennate",
+   "note": "AIIS to the patella base, over the patella and the patellar tendon to the tibial tuberosity",
+   "heads": [
+    {
+     "id": "main",
+     "origin": {
+      "landmark": "hip_bone.aiis",
+      "offset_mm": 2
+     },
+     "via": [
+      {
+       "landmark": "patella.base",
+       "offset_mm": 3
+      },
+      {
+       "landmark": "patella.apex",
+       "offset_mm": 2
+      }
+     ],
+     "insertion": {
+      "landmark": "tibia.tuberosity",
+      "offset_mm": 2
+     },
+     "belly": {
+      "k": 2.5
+     },
+     "tendon_mm": {
+      "prox": {
+       "both": [
+        50,
+        10
+       ],
+       "scale": "L",
+       "unverified": true,
+       "note": "direct and reflected heads with the proximal aponeurosis; an atlas would verify"
+      },
+      "dist": {
+       "both": [
+        135,
+        15
+       ],
+       "scale": "L",
+       "unverified": true,
+       "note": "quadriceps tendon ≈ 40 + patella ≈ 45 + patellar tendon ≈ 50 mm (spec/muscles.md §7, R)"
+      }
+     },
+     "section": {
+      "aspect": 1.5,
+      "up": "normal"
+     },
+     "strands": 1
+    }
+   ],
+   "architecture": {
+    "mass_g": {
+     "F": [
+      96.8,
+      37.9
+     ],
+     "M": [
+      129.0,
+      50.5
+     ],
+     "scale": "V",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 110.6 (43.3) g split at F = 0.75 M (spec/muscles.md §4, R): F 0.875, M 1.167 x pooled"
+    },
+    "fiber_length_cm": {
+     "both": [
+      7.59,
+      1.28
+     ],
+     "scale": "L",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pennation_deg": {
+     "both": [
+      13.9
+     ],
+     "scale": "A",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pcsa_cm2": {
+     "F": [
+      11.8
+     ],
+     "M": [
+      15.8
+     ],
+     "scale": "M",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 13.5 cm² split as mass_g"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.15
+   }
+  },
+  {
+   "id": "vastus_lateralis",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "knee_extensor_lateral",
+   "group": "thighs",
+   "layer": 2,
+   "type": "pennate",
+   "note": "greater trochanter, gluteal tuberosity and the lateral lip of the linea aspera to the lateral patella base, on through the patellar tendon; the outer thigh under the iliotibial band",
+   "heads": [
+    {
+     "id": "main",
+     "origin": {
+      "line": [
+       "femur.greater_trochanter",
+       "femur.gluteal_tuberosity"
+      ],
+      "offset_mm": 3
+     },
+     "via": [
+      {
+       "landmark": "patella.base",
+       "offset_mm": 3
+      },
+      {
+       "landmark": "patella.apex",
+       "offset_mm": 2
+      }
+     ],
+     "insertion": {
+      "landmark": "tibia.tuberosity",
+      "offset_mm": 2
+     },
+     "belly": {
+      "max_pos": 0.42,
+      "taper": [
+       1.2,
+       1.6
+      ]
+     },
+     "tendon_mm": {
+      "prox": 15,
+      "dist": {
+       "both": [
+        140,
+        15
+       ],
+       "scale": "L",
+       "unverified": true,
+       "note": "quadriceps tendon, patella and patellar tendon (R)"
+      }
+     },
+     "section": {
+      "aspect": 3.0,
+      "up": "normal"
+     },
+     "strands": 3
+    }
+   ],
+   "architecture": {
+    "mass_g": {
+     "F": [
+      328.9,
+      120.0
+     ],
+     "M": [
+      438.6,
+      160.1
+     ],
+     "scale": "V",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 375.9 (137.2) g split at F = 0.75 M (spec/muscles.md §4, R): F 0.875, M 1.167 x pooled"
+    },
+    "fiber_length_cm": {
+     "both": [
+      9.94,
+      1.76
+     ],
+     "scale": "L",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pennation_deg": {
+     "both": [
+      18.4
+     ],
+     "scale": "A",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pcsa_cm2": {
+     "F": [
+      30.7
+     ],
+     "M": [
+      41.0
+     ],
+     "scale": "M",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 35.1 cm² split as mass_g"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.2
+   }
+  },
+  {
+   "id": "vastus_medialis",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "knee_extensor_medial",
+   "group": "thighs",
+   "layer": 2,
+   "type": "pennate",
+   "note": "long part from the spiral line and medial lip of the linea aspera; the oblique part (VMO) from the adductor magnus tendon above the adductor tubercle to the medial patella border, the teardrop above the medial knee",
+   "heads": [
+    {
+     "id": "longus",
+     "origin": {
+      "landmark": "femur.lesser_trochanter",
+      "offset_mm": 3
+     },
+     "via": [
+      {
+       "landmark": "patella.base",
+       "offset_mm": 3
+      },
+      {
+       "landmark": "patella.apex",
+       "offset_mm": 2
+      }
+     ],
+     "insertion": {
+      "landmark": "tibia.tuberosity",
+      "offset_mm": 2
+     },
+     "belly": {
+      "max_pos": 0.55,
+      "taper": [
+       1.4,
+       1.3
+      ]
+     },
+     "tendon_mm": {
+      "prox": 30,
+      "dist": {
+       "both": [
+        120,
+        15
+       ],
+       "scale": "L",
+       "unverified": true,
+       "note": "the medial quadriceps tendon, patella and patellar tendon (R)"
+      }
+     },
+     "section": {
+      "aspect": 2.4,
+      "up": "normal"
+     },
+     "strands": 2,
+     "share": 0.82
+    },
+    {
+     "id": "obliquus",
+     "origin": {
+      "point": {
+       "bone": "femur",
+       "local": [
+        "-26*stature_ratio",
+        "-0.7*femur.max_length",
+        "-6*stature_ratio"
+       ]
+      },
+      "offset_mm": 4,
+      "note": "the adductor magnus tendon and the distal medial intermuscular septum: the fibres run down and out to the patella, a flat teardrop above the medial knee, never a ball"
+     },
+     "insertion": {
+      "landmark": "patella.center",
+      "offset_mm": 4
+     },
+     "belly": {
+      "max_pos": 0.55,
+      "taper": [
+       1.3,
+       1.5
+      ],
+      "length_frac": 0.9
+     },
+     "section": {
+      "aspect": 3.0,
+      "up": "normal"
+     },
+     "strands": 1,
+     "share": 0.18
+    }
+   ],
+   "architecture": {
+    "mass_g": {
+     "F": [
+      209.5,
+      83.0
+     ],
+     "M": [
+      279.3,
+      110.6
+     ],
+     "scale": "V",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 239.4 (94.8) g split at F = 0.75 M (spec/muscles.md §4, R): F 0.875, M 1.167 x pooled; the 0.35 VMO share is R"
+    },
+    "fiber_length_cm": {
+     "both": [
+      9.68,
+      2.3
+     ],
+     "scale": "L",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pennation_deg": {
+     "both": [
+      29.6
+     ],
+     "scale": "A",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pcsa_cm2": {
+     "F": [
+      18.0
+     ],
+     "M": [
+      24.0
+     ],
+     "scale": "M",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 20.6 cm² split as mass_g"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.214,
+    "note": "calibrated with tests/test_plan_ligaments.py: knee flexion with the hip flexed reaches its norm before it (estimated geometry)"
+   }
+  },
+  {
+   "id": "vastus_intermedius",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "knee_extensor_deep",
+   "group": "thighs",
+   "layer": 1,
+   "type": "pennate",
+   "note": "the anterior and lateral femoral shaft under the rectus femoris, to the deep quadriceps tendon and through the patella",
+   "heads": [
+    {
+     "id": "main",
+     "origin": {
+      "point": {
+       "bone": "femur",
+       "local": [
+        "22*stature_ratio",
+        "-0.28*femur.max_length",
+        "14*stature_ratio"
+       ]
+      }
+     },
+     "via": [
+      {
+       "landmark": "patella.base",
+       "offset_mm": 2
+      },
+      {
+       "landmark": "patella.apex",
+       "offset_mm": 2
+      }
+     ],
+     "insertion": {
+      "landmark": "tibia.tuberosity",
+      "offset_mm": 2
+     },
+     "belly": {
+      "max_pos": 0.45,
+      "taper": [
+       1.2,
+       1.4
+      ]
+     },
+     "tendon_mm": {
+      "prox": 0,
+      "dist": {
+       "both": [
+        150,
+        15
+       ],
+       "scale": "L",
+       "unverified": true,
+       "note": "the deep quadriceps tendon, patella and patellar tendon (R)"
+      }
+     },
+     "section": {
+      "aspect": 2.5,
+      "up": "normal"
+     },
+     "strands": 1
+    }
+   ],
+   "architecture": {
+    "mass_g": {
+     "F": [
+      150.4,
+      63.8
+     ],
+     "M": [
+      200.6,
+      85.1
+     ],
+     "scale": "V",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 171.9 (72.9) g split at F = 0.75 M (spec/muscles.md §4, R): F 0.875, M 1.167 x pooled"
+    },
+    "fiber_length_cm": {
+     "both": [
+      9.93,
+      2.03
+     ],
+     "scale": "L",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pennation_deg": {
+     "both": [
+      4.5
+     ],
+     "scale": "A",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pcsa_cm2": {
+     "F": [
+      14.6
+     ],
+     "M": [
+      19.5
+     ],
+     "scale": "M",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 16.7 cm² split as mass_g"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.225
+   }
+  },
+  {
+   "id": "adductor_longus",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "adductors",
+   "group": "thighs",
+   "layer": 3,
+   "type": "pennate",
+   "note": "the pubic body below the tubercle (a strong rounded proximal tendon) to the middle third of the linea aspera; the upper inner-thigh cord; a limiter of abduction (spec/joints.md §4)",
+   "heads": [
+    {
+     "id": "main",
+     "origin": {
+      "landmark": "hip_bone.pubic_tubercle",
+      "offset_mm": 3
+     },
+     "insertion": {
+      "landmark": "femur.linea_aspera_mid",
+      "offset_mm": 2
+     },
+     "belly": {
+      "max_pos": 0.55,
+      "taper": [
+       1.4,
+       1.1
+      ]
+     },
+     "tendon_mm": {
+      "prox": 30,
+      "dist": 10
+     },
+     "section": {
+      "aspect": 2.0,
+      "up": "normal"
+     },
+     "strands": 1
+    }
+   ],
+   "architecture": {
+    "mass_g": {
+     "F": [
+      65.4,
+      24.8
+     ],
+     "M": [
+      87.2,
+      33.1
+     ],
+     "scale": "V",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 74.7 (28.4) g split at F = 0.75 M (spec/muscles.md §4, R): F 0.875, M 1.167 x pooled"
+    },
+    "fiber_length_cm": {
+     "both": [
+      10.82,
+      2.02
+     ],
+     "scale": "L",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pennation_deg": {
+     "both": [
+      7.1
+     ],
+     "scale": "A",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pcsa_cm2": {
+     "F": [
+      5.7
+     ],
+     "M": [
+      7.6
+     ],
+     "scale": "M",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 6.5 cm² split as mass_g"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.2,
+    "note": "ends abduction at ≈ 49° a side, ≈ 98° total (estimated geometry; spec/joints.md §4 average middle split 80-100°)"
+   }
+  },
+  {
+   "id": "adductor_brevis",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "adductors",
+   "group": "thighs",
+   "layer": 2,
+   "type": "pennate",
+   "note": "the pubic body and inferior ramus to the pectineal line and upper linea aspera, between the longus and the magnus",
+   "heads": [
+    {
+     "id": "main",
+     "origin": {
+      "line": [
+       "hip_bone.pubic_tubercle",
+       "hip_bone.symphysis_bottom"
+      ],
+      "offset_mm": 3
+     },
+     "insertion": {
+      "line": [
+       "femur.lesser_trochanter",
+       "femur.linea_aspera_mid"
+      ],
+      "offset_mm": 2
+     },
+     "belly": {
+      "max_pos": 0.5,
+      "taper": [
+       1.2,
+       1.2
+      ],
+      "length_frac": 0.9
+     },
+     "section": {
+      "aspect": 2.0,
+      "up": "normal"
+     },
+     "strands": 1
+    }
+   ],
+   "architecture": {
+    "mass_g": {
+     "F": [
+      47.8,
+      21.7
+     ],
+     "M": [
+      63.7,
+      28.9
+     ],
+     "scale": "V",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 54.6 (24.8) g split at F = 0.75 M (spec/muscles.md §4, R): F 0.875, M 1.167 x pooled"
+    },
+    "fiber_length_cm": {
+     "both": [
+      10.31,
+      1.42
+     ],
+     "scale": "L",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pennation_deg": {
+     "both": [
+      6.1
+     ],
+     "scale": "A",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pcsa_cm2": {
+     "F": [
+      4.4
+     ],
+     "M": [
+      5.8
+     ],
+     "scale": "M",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 5.0 cm² split as mass_g"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.4,
+    "note": "short path: ends abduction at ≈ 50° a side (estimated geometry)"
+   }
+  },
+  {
+   "id": "adductor_magnus",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "adductors",
+   "group": "thighs",
+   "layer": 1,
+   "type": "multi_head",
+   "note": "adductor part: the ischiopubic ramus fanning to the gluteal tuberosity and the linea aspera; ischiocondylar (hamstring) part: the ischial tuberosity to the adductor tubercle",
+   "heads": [
+    {
+     "id": "adductor",
+     "origin": {
+      "line": [
+       "hip_bone.symphysis_bottom",
+       "hip_bone.ischial_tuberosity"
+      ],
+      "offset_mm": 3
+     },
+     "insertion": {
+      "line": [
+       "femur.gluteal_tuberosity",
+       "femur.linea_aspera_mid"
+      ],
+      "offset_mm": 2
+     },
+     "belly": {
+      "max_pos": 0.5,
+      "taper": [
+       1.1,
+       1.3
+      ],
+      "length_frac": 0.9
+     },
+     "section": {
+      "aspect": 3.0,
+      "up": "normal"
+     },
+     "strands": 3,
+     "share": 0.6
+    },
+    {
+     "id": "ischiocondylar",
+     "origin": {
+      "landmark": "hip_bone.ischial_tuberosity",
+      "offset_mm": 4
+     },
+     "insertion": {
+      "landmark": "femur.adductor_tubercle",
+      "offset_mm": 2
+     },
+     "belly": {
+      "max_pos": 0.45,
+      "taper": [
+       1.2,
+       1.6
+      ]
+     },
+     "tendon_mm": {
+      "prox": 10,
+      "dist": 60
+     },
+     "section": {
+      "aspect": 1.5,
+      "up": "normal"
+     },
+     "strands": 1,
+     "share": 0.4
+    }
+   ],
+   "architecture": {
+    "mass_g": {
+     "F": [
+      284.1,
+      111.8
+     ],
+     "M": [
+      378.8,
+      149.1
+     ],
+     "scale": "V",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 324.7 (127.8) g split at F = 0.75 M (spec/muscles.md §4, R): F 0.875, M 1.167 x pooled; the 0.6 / 0.4 head shares are R"
+    },
+    "fiber_length_cm": {
+     "both": [
+      14.44,
+      2.74
+     ],
+     "scale": "L",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pennation_deg": {
+     "both": [
+      15.5
+     ],
+     "scale": "A",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pcsa_cm2": {
+     "F": [
+      17.9
+     ],
+     "M": [
+      23.9
+     ],
+     "scale": "M",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 20.5 cm² split as mass_g"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.66,
+    "note": "both heads are hip extensors and lengthen ≈ 35-65 % at 125° hip flexion (estimated geometry), so the magnus leaves abduction to the longus, brevis, pectineus and gracilis"
+   }
+  },
+  {
+   "id": "pectineus",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "adductors",
+   "group": "thighs",
+   "layer": 3,
+   "type": "fusiform",
+   "note": "the pecten pubis to the pectineal line below the lesser trochanter; the floor of the femoral triangle beside adductor longus",
+   "heads": [
+    {
+     "id": "main",
+     "origin": {
+      "point": {
+       "bone": "hip_bone",
+       "local": [
+        "-38*stature_ratio*dial.hips",
+        "0",
+        "26*stature_ratio"
+       ]
+      },
+      "offset_mm": 2
+     },
+     "insertion": {
+      "point": {
+       "bone": "femur",
+       "local": [
+        "22*stature_ratio",
+        "-0.17*femur.max_length",
+        "-6*stature_ratio"
+       ]
+      },
+      "offset_mm": 2
+     },
+     "belly": {
+      "max_pos": 0.5,
+      "taper": [
+       1.2,
+       1.2
+      ],
+      "length_frac": 0.9
+     },
+     "section": {
+      "aspect": 2.5,
+      "up": "normal"
+     },
+     "strands": 1
+    }
+   ],
+   "architecture": {
+    "mass_g": {
+     "F": [
+      26.3,
+      8
+     ],
+     "M": [
+      35.0,
+      11
+     ],
+     "scale": "V",
+     "unverified": true,
+     "note": "not in Ward 2009; ≈ 30 g pooled on Ward's scale (R); split F 0.875, M 1.167; Handsfield 2014 would verify"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.207,
+    "note": "ends abduction at ≈ 48° a side (estimated geometry)"
+   }
+  },
+  {
+   "id": "gracilis",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "adductors",
+   "group": "thighs",
+   "layer": 3,
+   "type": "fusiform",
+   "note": "the inferior pubic ramus beside the symphysis, down the inner thigh, behind the medial condyle to the pes anserinus",
+   "heads": [
+    {
+     "id": "main",
+     "origin": {
+      "landmark": "hip_bone.symphysis_bottom",
+      "offset_mm": 4
+     },
+     "via": [
+      {
+       "landmark": "femur.medial_condyle_posterior",
+       "offset_mm": 14,
+       "around": "knee"
+      }
+     ],
+     "insertion": {
+      "point": {
+       "bone": "tibia",
+       "local": [
+        "-20*stature_ratio",
+        "-0.15*tibia.max_length",
+        "8*stature_ratio"
+       ]
+      },
+      "offset_mm": 1
+     },
+     "belly": {
+      "max_pos": 0.4,
+      "taper": [
+       1.1,
+       1.4
+      ]
+     },
+     "tendon_mm": {
+      "prox": 20,
+      "dist": {
+       "both": [
+        150,
+        20
+       ],
+       "scale": "L",
+       "unverified": true,
+       "note": "so the belly is Ward's 28.7 cm muscle length; an atlas would verify"
+      }
+     },
+     "section": {
+      "aspect": 3.0,
+      "up": "normal"
+     },
+     "strands": 1
+    }
+   ],
+   "architecture": {
+    "mass_g": {
+     "F": [
+      45.9,
+      14.6
+     ],
+     "M": [
+      61.3,
+      19.5
+     ],
+     "scale": "V",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 52.5 (16.7) g split at F = 0.75 M (spec/muscles.md §4, R): F 0.875, M 1.167 x pooled"
+    },
+    "fiber_length_cm": {
+     "both": [
+      22.78,
+      4.38
+     ],
+     "scale": "L",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pennation_deg": {
+     "both": [
+      8.2
+     ],
+     "scale": "A",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pcsa_cm2": {
+     "F": [
+      1.9
+     ],
+     "M": [
+      2.6
+     ],
+     "scale": "M",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 2.2 cm² split as mass_g"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.187,
+    "note": "ends abduction at ≈ 49° a side with the knee straight (estimated geometry)"
+   }
+  },
+  {
+   "id": "biceps_femoris_long",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "hamstrings",
+   "group": "thighs",
+   "layer": 3,
+   "type": "pennate",
+   "note": "the ischial tuberosity (common tendon with semitendinosus), behind the lateral condyle, to the fibular head; a limiter of the straight-leg raise (spec/joints.md §4)",
+   "heads": [
+    {
+     "id": "main",
+     "origin": {
+      "landmark": "hip_bone.ischial_tuberosity",
+      "offset_mm": 4
+     },
+     "via": [
+      {
+       "landmark": "femur.lateral_condyle_posterior",
+       "offset_mm": 10,
+       "around": "knee"
+      }
+     ],
+     "insertion": {
+      "landmark": "fibula.head",
+      "offset_mm": 2
+     },
+     "belly": {
+      "k": 2.5
+     },
+     "tendon_mm": {
+      "prox": {
+       "both": [
+        50,
+        10
+       ],
+       "scale": "L",
+       "unverified": true,
+       "note": "so the belly is Ward's 34.7 cm muscle length; MRI would verify"
+      },
+      "dist": 40
+     },
+     "section": {
+      "aspect": 1.6,
+      "up": "normal"
+     },
+     "strands": 1
+    }
+   ],
+   "architecture": {
+    "mass_g": {
+     "F": [
+      99.2
+     ],
+     "M": [
+      132.3
+     ],
+     "scale": "V",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 113.4 g (SD not tabulated in the spec) split at F = 0.75 M (spec/muscles.md §4, R): F 0.875, M 1.167 x pooled"
+    },
+    "fiber_length_cm": {
+     "both": [
+      9.76
+     ],
+     "scale": "L",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pennation_deg": {
+     "both": [
+      11.6
+     ],
+     "scale": "A",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pcsa_cm2": {
+     "F": [
+      9.9
+     ],
+     "M": [
+      13.2
+     ],
+     "scale": "M",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 11.3 cm² split as mass_g"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.22,
+    "note": "ends the straight-leg raise at ≈ 83° (estimated geometry; spec/joints.md §4 average 70-90°)"
+   }
+  },
+  {
+   "id": "biceps_femoris_short",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "knee_flexor_monoarticular",
+   "group": "thighs",
+   "layer": 2,
+   "type": "pennate",
+   "note": "the lower lateral lip of the linea aspera and the lateral supracondylar line, joining the long head's tendon to the fibular head",
+   "heads": [
+    {
+     "id": "main",
+     "origin": {
+      "line": [
+       "femur.gluteal_tuberosity",
+       "femur.linea_aspera_mid"
+      ],
+      "offset_mm": 2
+     },
+     "via": [
+      {
+       "landmark": "femur.lateral_condyle_posterior",
+       "offset_mm": 8,
+       "around": "knee"
+      }
+     ],
+     "insertion": {
+      "landmark": "fibula.head",
+      "offset_mm": 2
+     },
+     "belly": {
+      "max_pos": 0.45,
+      "taper": [
+       1.3,
+       1.6
+      ],
+      "length_frac": 0.78
+     },
+     "section": {
+      "aspect": 2.6,
+      "up": "normal"
+     },
+     "strands": 2
+    }
+   ],
+   "architecture": {
+    "mass_g": {
+     "F": [
+      52.3
+     ],
+     "M": [
+      69.8
+     ],
+     "scale": "V",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 59.8 g (SD not tabulated in the spec) split at F = 0.75 M (spec/muscles.md §4, R): F 0.875, M 1.167 x pooled"
+    },
+    "fiber_length_cm": {
+     "both": [
+      11.03
+     ],
+     "scale": "L",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pennation_deg": {
+     "both": [
+      12.3
+     ],
+     "scale": "A",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pcsa_cm2": {
+     "F": [
+      4.5
+     ],
+     "M": [
+      6.0
+     ],
+     "scale": "M",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 5.1 cm² split as mass_g"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.2
+   }
+  },
+  {
+   "id": "semitendinosus",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "hamstrings",
+   "group": "thighs",
+   "layer": 3,
+   "type": "pennate",
+   "note": "the ischial tuberosity, a long round tendon behind the medial condyle, to the pes anserinus below gracilis",
+   "heads": [
+    {
+     "id": "main",
+     "origin": {
+      "landmark": "hip_bone.ischial_tuberosity",
+      "offset_mm": 6
+     },
+     "via": [
+      {
+       "landmark": "femur.medial_condyle_posterior",
+       "offset_mm": 10,
+       "around": "knee"
+      }
+     ],
+     "insertion": {
+      "point": {
+       "bone": "tibia",
+       "local": [
+        "-20*stature_ratio",
+        "-0.16*tibia.max_length",
+        "4*stature_ratio"
+       ]
+      },
+      "offset_mm": 1
+     },
+     "belly": {
+      "max_pos": 0.4,
+      "taper": [
+       1.2,
+       1.4
+      ]
+     },
+     "tendon_mm": {
+      "prox": 20,
+      "dist": {
+       "both": [
+        140,
+        20
+       ],
+       "scale": "L",
+       "unverified": true,
+       "note": "so the belly is Ward's 29.7 cm muscle length; MRI would verify"
+      }
+     },
+     "section": {
+      "aspect": 1.5,
+      "up": "normal"
+     },
+     "strands": 1
+    }
+   ],
+   "architecture": {
+    "mass_g": {
+     "F": [
+      87.2,
+      33.1
+     ],
+     "M": [
+      116.3,
+      44.1
+     ],
+     "scale": "V",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 99.7 (37.8) g split at F = 0.75 M (spec/muscles.md §4, R): F 0.875, M 1.167 x pooled"
+    },
+    "fiber_length_cm": {
+     "both": [
+      19.3,
+      4.12
+     ],
+     "scale": "L",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pennation_deg": {
+     "both": [
+      12.9
+     ],
+     "scale": "A",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pcsa_cm2": {
+     "F": [
+      4.2
+     ],
+     "M": [
+      5.6
+     ],
+     "scale": "M",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 4.8 cm² split as mass_g"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.2,
+    "note": "ends the straight-leg raise at ≈ 80° (estimated geometry)"
+   }
+  },
+  {
+   "id": "semimembranosus",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "hamstrings",
+   "group": "thighs",
+   "layer": 2,
+   "type": "pennate",
+   "note": "the ischial tuberosity by a long membranous tendon, its belly low under semitendinosus, to the posteromedial tibial condyle",
+   "heads": [
+    {
+     "id": "main",
+     "origin": {
+      "landmark": "hip_bone.ischial_tuberosity",
+      "offset_mm": 3
+     },
+     "via": [
+      {
+       "landmark": "femur.medial_condyle_posterior",
+       "offset_mm": 5,
+       "around": "knee"
+      }
+     ],
+     "insertion": {
+      "point": {
+       "bone": "tibia",
+       "local": [
+        "-21*stature_ratio",
+        "-0.11*tibia.max_length",
+        "-22*stature_ratio"
+       ]
+      },
+      "offset_mm": 2,
+      "note": "the groove on the posteromedial tibial condyle, behind the knee axis (tibia.medial_condyle is the condyle's center, 6 mm in front of the axis, which turned the muscle into a knee extensor); OpenSim gait2392's insertion is 19 mm medial, 24 mm posterior"
+     },
+     "belly": {
+      "max_pos": 0.62,
+      "taper": [
+       1.3,
+       1.1
+      ]
+     },
+     "tendon_mm": {
+      "prox": {
+       "both": [
+        75,
+        15
+       ],
+       "scale": "L",
+       "unverified": true,
+       "note": "the membranous proximal tendon, so the belly is Ward's 29.3 cm muscle length; MRI would verify"
+      },
+      "dist": 30
+     },
+     "section": {
+      "aspect": 1.8,
+      "up": "normal"
+     },
+     "strands": 1
+    }
+   ],
+   "architecture": {
+    "mass_g": {
+     "F": [
+      117.5,
+      50.4
+     ],
+     "M": [
+      156.7,
+      67.2
+     ],
+     "scale": "V",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 134.3 (57.6) g split at F = 0.75 M (spec/muscles.md §4, R): F 0.875, M 1.167 x pooled"
+    },
+    "fiber_length_cm": {
+     "both": [
+      6.9,
+      1.83
+     ],
+     "scale": "L",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pennation_deg": {
+     "both": [
+      15.1
+     ],
+     "scale": "A",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pcsa_cm2": {
+     "F": [
+      16.1
+     ],
+     "M": [
+      21.5
+     ],
+     "scale": "M",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 18.4 cm² split as mass_g"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.225,
+    "note": "ends the straight-leg raise at ≈ 80° (estimated geometry)"
+   }
+  },
+  {
+   "id": "gastrocnemius",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "ankle_plantarflexor_biarticular",
+   "group": "calves",
+   "layer": 4,
+   "type": "multi_head",
+   "note": "medial and lateral heads from above the femoral condyles to the calcaneus by the Achilles tendon (≈ 15 cm, spec/muscles.md §6-7); the medial head is larger and lower",
+   "heads": [
+    {
+     "id": "medial",
+     "origin": {
+      "landmark": "femur.medial_condyle_posterior",
+      "offset_mm": 3
+     },
+     "insertion": {
+      "landmark": "calcaneus.heel_posterior",
+      "offset_mm": 2
+     },
+     "belly": {
+      "max_pos": 0.35,
+      "taper": [
+       1.3,
+       1.6
+      ]
+     },
+     "tendon_mm": {
+      "prox": 25,
+      "dist": {
+       "both": [
+        150,
+        25
+       ],
+       "scale": "L",
+       "unverified": true,
+       "note": "Achilles ≈ 15 cm (spec/muscles.md §6, R)"
+      }
+     },
+     "section": {
+      "aspect": 2.2,
+      "up": "normal"
+     },
+     "strands": 1,
+     "share": 113.5
+    },
+    {
+     "id": "lateral",
+     "origin": {
+      "landmark": "femur.lateral_condyle_posterior",
+      "offset_mm": 3
+     },
+     "insertion": {
+      "landmark": "calcaneus.heel_posterior",
+      "offset_mm": 2
+     },
+     "belly": {
+      "max_pos": 0.3,
+      "taper": [
+       1.3,
+       1.6
+      ]
+     },
+     "tendon_mm": {
+      "prox": 25,
+      "dist": {
+       "both": [
+        190,
+        25
+       ],
+       "scale": "L",
+       "unverified": true,
+       "note": "the lateral head ends higher on the aponeurosis, so its belly is Ward's 22.4 cm muscle length (R)"
+      }
+     },
+     "section": {
+      "aspect": 2.0,
+      "up": "normal"
+     },
+     "strands": 1,
+     "share": 62.2
+    }
+   ],
+   "architecture": {
+    "mass_g": {
+     "F": [
+      153.7
+     ],
+     "M": [
+      205.0
+     ],
+     "scale": "V",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "medial 113.5 + lateral 62.2 g pooled split at F = 0.75 M (spec/muscles.md §4, R): F 0.875, M 1.167 x pooled; head shares by mass"
+    },
+    "fiber_length_cm": {
+     "both": [
+      5.38
+     ],
+     "scale": "L",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "note": "mass-weighted mean of 5.10 and 5.88"
+    },
+    "pennation_deg": {
+     "both": [
+      10.6
+     ],
+     "scale": "A",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "note": "mass-weighted mean of 9.9 and 12.0"
+    },
+    "pcsa_cm2": {
+     "F": [
+      27.0
+     ],
+     "M": [
+      35.9
+     ],
+     "scale": "M",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "21.1 + 9.7 cm² pooled split as mass_g"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.024,
+    "note": "ends dorsiflexion with the knee straight at ≈ 15-20° (estimated 50 mm Achilles moment arm)"
+   }
+  },
+  {
+   "id": "soleus",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "ankle_plantarflexor_monoarticular",
+   "group": "calves",
+   "layer": 2,
+   "type": "pennate",
+   "note": "broad and flat under the gastrocnemius, from the fibular head, upper posterior fibula and the soleal line to the Achilles tendon; it shows either side below the gastrocnemius bellies",
+   "heads": [
+    {
+     "id": "main",
+     "origin": {
+      "line": [
+       "fibula.head",
+       "tibia.soleal_line_mid"
+      ],
+      "offset_mm": 3
+     },
+     "insertion": {
+      "landmark": "calcaneus.heel_posterior",
+      "offset_mm": 2
+     },
+     "belly": {
+      "max_pos": 0.55,
+      "taper": [
+       1.2,
+       1.8
+      ]
+     },
+     "tendon_mm": {
+      "prox": 5,
+      "dist": 50
+     },
+     "section": {
+      "aspect": 3.0,
+      "up": "normal"
+     },
+     "strands": 3
+    }
+   ],
+   "architecture": {
+    "mass_g": {
+     "F": [
+      241.3,
+      86.2
+     ],
+     "M": [
+      321.8,
+      114.9
+     ],
+     "scale": "V",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 275.8 (98.5) g split at F = 0.75 M (spec/muscles.md §4, R): F 0.875, M 1.167 x pooled"
+    },
+    "fiber_length_cm": {
+     "both": [
+      4.4,
+      0.99
+     ],
+     "scale": "L",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pennation_deg": {
+     "both": [
+      28.3
+     ],
+     "scale": "A",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pcsa_cm2": {
+     "F": [
+      45.3
+     ],
+     "M": [
+      60.4
+     ],
+     "scale": "M",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 51.8 cm² split as mass_g"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.029,
+    "note": "ends dorsiflexion with the knee bent at ≈ 20° (estimated 50 mm moment arm)"
+   }
+  },
+  {
+   "id": "plantaris",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "ankle_plantarflexor_accessory",
+   "group": "calves",
+   "layer": 3,
+   "type": "fusiform",
+   "note": "a small belly above the lateral condyle and a long thin tendon between gastrocnemius and soleus to the medial calcaneus; absent in some people",
+   "heads": [
+    {
+     "id": "main",
+     "origin": {
+      "landmark": "femur.lateral_condyle_posterior",
+      "offset_mm": 6
+     },
+     "insertion": {
+      "landmark": "calcaneus.heel_posterior",
+      "offset_mm": 4
+     },
+     "belly": {
+      "max_pos": 0.5,
+      "taper": [
+       1.3,
+       1.3
+      ]
+     },
+     "tendon_mm": {
+      "prox": 5,
+      "dist": {
+       "both": [
+        330,
+        30
+       ],
+       "scale": "L",
+       "unverified": true,
+       "note": "a 7-10 cm belly on a ≈ 43 cm path (R)"
+      }
+     },
+     "section": {
+      "aspect": 1.5,
+      "up": "normal"
+     },
+     "strands": 1
+    }
+   ],
+   "architecture": {
+    "mass_g": {
+     "F": [
+      7.0,
+      3
+     ],
+     "M": [
+      9.3,
+      4
+     ],
+     "scale": "V",
+     "unverified": true,
+     "note": "not in Ward 2009; ≈ 8 g pooled on Ward's scale (R); split F 0.875, M 1.167"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.08
+   }
+  },
+  {
+   "id": "popliteus",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "knee_internal_rotator",
+   "group": "calves",
+   "layer": 1,
+   "type": "fusiform",
+   "note": "the popliteal groove below the lateral epicondyle, obliquely across the back of the knee to the posterior tibia above the soleal line",
+   "heads": [
+    {
+     "id": "main",
+     "origin": {
+      "landmark": "femur.lateral_epicondyle",
+      "offset_mm": 2
+     },
+     "insertion": {
+      "point": {
+       "bone": "tibia",
+       "local": [
+        "-12*stature_ratio",
+        "-0.12*tibia.max_length",
+        "-18*stature_ratio"
+       ]
+      },
+      "offset_mm": 2
+     },
+     "belly": {
+      "max_pos": 0.6,
+      "taper": [
+       1.2,
+       1.2
+      ]
+     },
+     "tendon_mm": {
+      "prox": 20,
+      "dist": 0
+     },
+     "section": {
+      "aspect": 2.5,
+      "up": "normal"
+     },
+     "strands": 1
+    }
+   ],
+   "architecture": {
+    "mass_g": {
+     "F": [
+      17.5,
+      5
+     ],
+     "M": [
+      23.3,
+      7
+     ],
+     "scale": "V",
+     "unverified": true,
+     "note": "not in Ward 2009; ≈ 20 g pooled on Ward's scale (R); split F 0.875, M 1.167"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.25
+   }
+  },
+  {
+   "id": "tibialis_anterior",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "ankle_dorsiflexor_invertor",
+   "group": "calves",
+   "layer": 3,
+   "type": "pennate",
+   "note": "the lateral tibial condyle and upper lateral shaft beside the crest, under the extensor retinaculum, to the medial cuneiform and first metatarsal base",
+   "heads": [
+    {
+     "id": "main",
+     "origin": {
+      "landmark": "tibia.lateral_condyle",
+      "offset_mm": 3
+     },
+     "via": [
+      {
+       "point": {
+        "bone": "tibia",
+        "local": [
+         "-6*stature_ratio",
+         "10*stature_ratio - tibia.max_length",
+         "14*stature_ratio"
+        ]
+       }
+      },
+      {
+       "landmark": "talus.head",
+       "offset_mm": 3
+      }
+     ],
+     "insertion": {
+      "point": {
+       "bone": "cuneiform_medial",
+       "local": [
+        "-10*stature_ratio*dial.feet",
+        "-10*stature_ratio*dial.feet",
+        "8*stature_ratio*dial.feet"
+       ]
+      }
+     },
+     "belly": {
+      "max_pos": 0.4,
+      "taper": [
+       1.3,
+       1.4
+      ]
+     },
+     "tendon_mm": {
+      "prox": 10,
+      "dist": {
+       "both": [
+        135,
+        15
+       ],
+       "scale": "L",
+       "unverified": true,
+       "note": "so the belly is Ward's 26.0 cm muscle length (R)"
+      }
+     },
+     "section": {
+      "aspect": 1.5,
+      "up": "normal"
+     },
+     "strands": 1
+    }
+   ],
+   "architecture": {
+    "mass_g": {
+     "F": [
+      70.1,
+      23.3
+     ],
+     "M": [
+      93.5,
+      31.0
+     ],
+     "scale": "V",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 80.1 (26.6) g split at F = 0.75 M (spec/muscles.md §4, R): F 0.875, M 1.167 x pooled"
+    },
+    "fiber_length_cm": {
+     "both": [
+      6.83,
+      0.79
+     ],
+     "scale": "L",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pennation_deg": {
+     "both": [
+      9.6
+     ],
+     "scale": "A",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pcsa_cm2": {
+     "F": [
+      9.5
+     ],
+     "M": [
+      12.7
+     ],
+     "scale": "M",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 10.9 cm² split as mass_g"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.15
+   }
+  },
+  {
+   "id": "extensor_digitorum_longus",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "toe_extensor",
+   "group": "calves",
+   "layer": 3,
+   "type": "pennate",
+   "note": "the lateral tibial condyle and anterior fibula, under the retinaculum, fanning into four tendons to the middle and distal phalanges of toes 2-5",
+   "heads": [
+    {
+     "id": "main",
+     "origin": {
+      "line": [
+       "tibia.lateral_condyle",
+       "fibula.head"
+      ],
+      "offset_mm": 3
+     },
+     "via": [
+      {
+       "point": {
+        "bone": "tibia",
+        "local": [
+         "10*stature_ratio",
+         "10*stature_ratio - tibia.max_length",
+         "14*stature_ratio"
+        ]
+       }
+      },
+      {
+       "line": [
+        "talus.head",
+        "calcaneus.calcaneocuboid"
+       ],
+       "offset_mm": 4
+      },
+      {
+       "line": [
+        "metatarsal2.mt2_base",
+        "metatarsal3.mt3_base",
+        "metatarsal4.mt4_base",
+        "metatarsal5.mt5_base"
+       ],
+       "offset_mm": 3
+      },
+      {
+       "line": [
+        "toe2_proximal.base",
+        "toe3_proximal.base",
+        "toe4_proximal.base",
+        "toe5_proximal.base"
+       ],
+       "offset_mm": 2
+      }
+     ],
+     "insertion": {
+      "line": [
+       "toe2_middle.origin",
+       "toe3_middle.origin",
+       "toe4_middle.origin",
+       "toe5_middle.origin"
+      ]
+     },
+     "belly": {
+      "max_pos": 0.45,
+      "taper": [
+       1.2,
+       1.4
+      ]
+     },
+     "tendon_mm": {
+      "prox": 10,
+      "dist": {
+       "both": [
+        255,
+        25
+       ],
+       "scale": "L",
+       "unverified": true,
+       "note": "so the belly is Ward's 29.0 cm muscle length on a ≈ 55 cm path (R)"
+      }
+     },
+     "section": {
+      "aspect": 1.5,
+      "up": "normal"
+     },
+     "strands": 4
+    }
+   ],
+   "architecture": {
+    "mass_g": {
+     "F": [
+      35.9
+     ],
+     "M": [
+      47.8
+     ],
+     "scale": "V",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 41.0 g (SD not tabulated in the spec) split at F = 0.75 M (spec/muscles.md §4, R): F 0.875, M 1.167 x pooled"
+    },
+    "fiber_length_cm": {
+     "both": [
+      6.93
+     ],
+     "scale": "L",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pennation_deg": {
+     "both": [
+      10.8
+     ],
+     "scale": "A",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pcsa_cm2": {
+     "F": [
+      4.9
+     ],
+     "M": [
+      6.5
+     ],
+     "scale": "M",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 5.6 cm² split as mass_g"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.15
+   }
+  },
+  {
+   "id": "extensor_hallucis_longus",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "hallux_extensor",
+   "group": "calves",
+   "layer": 2,
+   "type": "pennate",
+   "note": "the middle anterior fibula between tibialis anterior and the long extensor, under the retinaculum, to the base of the great toe's distal phalanx",
+   "heads": [
+    {
+     "id": "main",
+     "origin": {
+      "point": {
+       "bone": "fibula",
+       "local": [
+        "-2*stature_ratio",
+        "-0.5*fibula.max_length",
+        "6*stature_ratio"
+       ]
+      }
+     },
+     "via": [
+      {
+       "point": {
+        "bone": "tibia",
+        "local": [
+         "0*stature_ratio",
+         "10*stature_ratio - tibia.max_length",
+         "15*stature_ratio"
+        ]
+       }
+      },
+      {
+       "landmark": "talus.head",
+       "offset_mm": 4
+      },
+      {
+       "landmark": "metatarsal1.mt1_base",
+       "offset_mm": 3
+      },
+      {
+       "landmark": "toe1_proximal.base",
+       "offset_mm": 2
+      }
+     ],
+     "insertion": {
+      "point": {
+       "bone": "toe1_distal",
+       "local": [
+        0,
+        "5*stature_ratio*dial.feet",
+        "2*stature_ratio*dial.feet"
+       ]
+      }
+     },
+     "belly": {
+      "max_pos": 0.5,
+      "taper": [
+       1.2,
+       1.4
+      ]
+     },
+     "tendon_mm": {
+      "prox": 0,
+      "dist": {
+       "both": [
+        155,
+        20
+       ],
+       "scale": "L",
+       "unverified": true,
+       "note": "so the belly is Ward's 24.3 cm muscle length (R)"
+      }
+     },
+     "section": {
+      "aspect": 1.5,
+      "up": "normal"
+     },
+     "strands": 1
+    }
+   ],
+   "architecture": {
+    "mass_g": {
+     "F": [
+      18.3
+     ],
+     "M": [
+      24.4
+     ],
+     "scale": "V",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 20.9 g (SD not tabulated in the spec) split at F = 0.75 M (spec/muscles.md §4, R): F 0.875, M 1.167 x pooled"
+    },
+    "fiber_length_cm": {
+     "both": [
+      7.48
+     ],
+     "scale": "L",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pennation_deg": {
+     "both": [
+      9.4
+     ],
+     "scale": "A",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pcsa_cm2": {
+     "F": [
+      2.4
+     ],
+     "M": [
+      3.2
+     ],
+     "scale": "M",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 2.7 cm² split as mass_g"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.192,
+    "note": "calibrated with tests/test_plan_ligaments.py: plantarflexion reaches its norm (≈ 62°) before it stops the ankle (estimated geometry)"
+   }
+  },
+  {
+   "id": "peroneus_longus",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "ankle_evertor_long",
+   "group": "calves",
+   "layer": 3,
+   "type": "pennate",
+   "note": "the fibular head and upper lateral fibula, behind the lateral malleolus, along the lateral calcaneus and under the cuboid to the first metatarsal base and medial cuneiform",
+   "heads": [
+    {
+     "id": "main",
+     "origin": {
+      "landmark": "fibula.head",
+      "offset_mm": 3
+     },
+     "via": [
+      {
+       "landmark": "fibula.lateral_malleolus",
+       "offset_mm": 3
+      },
+      {
+       "landmark": "calcaneus.peroneal_trochlea",
+       "offset_mm": 2
+      },
+      {
+       "point": {
+        "bone": "cuboid",
+        "local": [
+         "8*stature_ratio*dial.feet",
+         "-12*stature_ratio*dial.feet",
+         "10*stature_ratio*dial.feet"
+        ]
+       }
+      }
+     ],
+     "insertion": {
+      "point": {
+       "bone": "metatarsal1",
+       "local": [
+        "5*stature_ratio*dial.feet",
+        "-8*stature_ratio*dial.feet",
+        "4*stature_ratio*dial.feet"
+       ]
+      }
+     },
+     "belly": {
+      "max_pos": 0.4,
+      "taper": [
+       1.2,
+       1.5
+      ]
+     },
+     "tendon_mm": {
+      "prox": 10,
+      "dist": {
+       "both": [
+        230,
+        25
+       ],
+       "scale": "L",
+       "unverified": true,
+       "note": "so the belly is Ward's 27.1 cm muscle length on a ≈ 51 cm path (R)"
+      }
+     },
+     "section": {
+      "aspect": 1.5,
+      "up": "normal"
+     },
+     "strands": 1
+    }
+   ],
+   "architecture": {
+    "mass_g": {
+     "F": [
+      50.5
+     ],
+     "M": [
+      67.3
+     ],
+     "scale": "V",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 57.7 g (SD not tabulated in the spec) split at F = 0.75 M (spec/muscles.md §4, R): F 0.875, M 1.167 x pooled"
+    },
+    "fiber_length_cm": {
+     "both": [
+      5.08
+     ],
+     "scale": "L",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pennation_deg": {
+     "both": [
+      14.1
+     ],
+     "scale": "A",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pcsa_cm2": {
+     "F": [
+      9.1
+     ],
+     "M": [
+      12.1
+     ],
+     "scale": "M",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 10.4 cm² split as mass_g"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.15
+   }
+  },
+  {
+   "id": "peroneus_brevis",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "ankle_evertor_short",
+   "group": "calves",
+   "layer": 2,
+   "type": "pennate",
+   "note": "the lower lateral fibula under the longus, in the groove behind the lateral malleolus, to the fifth metatarsal tuberosity",
+   "heads": [
+    {
+     "id": "main",
+     "origin": {
+      "point": {
+       "bone": "fibula",
+       "local": [
+        "4*stature_ratio",
+        "-0.5*fibula.max_length",
+        0
+       ]
+      }
+     },
+     "via": [
+      {
+       "landmark": "fibula.lateral_malleolus",
+       "offset_mm": 2
+      },
+      {
+       "landmark": "calcaneus.peroneal_trochlea",
+       "offset_mm": 2
+      }
+     ],
+     "insertion": {
+      "point": {
+       "bone": "metatarsal5",
+       "local": [
+        "10*stature_ratio*dial.feet",
+        "-6*stature_ratio*dial.feet",
+        "-4*stature_ratio*dial.feet"
+       ]
+      }
+     },
+     "belly": {
+      "max_pos": 0.55,
+      "taper": [
+       1.2,
+       1.4
+      ],
+      "length_frac": 0.75
+     },
+     "section": {
+      "aspect": 1.8,
+      "up": "normal"
+     },
+     "strands": 1
+    }
+   ],
+   "architecture": {
+    "mass_g": {
+     "F": [
+      21.2
+     ],
+     "M": [
+      28.2
+     ],
+     "scale": "V",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 24.2 g (SD not tabulated in the spec) split at F = 0.75 M (spec/muscles.md §4, R): F 0.875, M 1.167 x pooled"
+    },
+    "fiber_length_cm": {
+     "both": [
+      4.54
+     ],
+     "scale": "L",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pennation_deg": {
+     "both": [
+      11.5
+     ],
+     "scale": "A",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)"
+    },
+    "pcsa_cm2": {
+     "F": [
+      4.3
+     ],
+     "M": [
+      5.7
+     ],
+     "scale": "M",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "pooled 4.9 cm² split as mass_g"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.15
+   }
+  },
+  {
+   "id": "deep_posterior_leg",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "homology": "ankle_invertor_toe_flexor",
+   "group": "calves",
+   "layer": 1,
+   "type": "multi_head",
+   "note": "tibialis posterior, flexor digitorum longus and flexor hallucis longus grouped under the soleus (spec/muscles.md §2): behind the medial malleolus (tibialis posterior and the toe flexor) and behind the talus under the sustentaculum (the hallux flexor)",
+   "heads": [
+    {
+     "id": "tibialis_posterior",
+     "origin": {
+      "point": {
+       "bone": "tibia",
+       "local": [
+        "8*stature_ratio",
+        "-0.3*tibia.max_length",
+        "-16*stature_ratio"
+       ]
+      }
+     },
+     "via": [
+      {
+       "point": {
+        "bone": "tibia",
+        "local": [
+         "-18*stature_ratio",
+         "20*stature_ratio - tibia.max_length",
+         "-12*stature_ratio"
+        ]
+       }
+      }
+     ],
+     "insertion": {
+      "landmark": "navicular.tuberosity",
+      "offset_mm": 2
+     },
+     "belly": {
+      "max_pos": 0.45,
+      "taper": [
+       1.2,
+       1.4
+      ]
+     },
+     "tendon_mm": {
+      "prox": 0,
+      "dist": {
+       "both": [
+        110,
+        15
+       ],
+       "scale": "L",
+       "unverified": true,
+       "note": "so the belly is Ward's 31.0 cm muscle length (R)"
+      }
+     },
+     "section": {
+      "aspect": 1.8,
+      "up": "normal"
+     },
+     "strands": 1,
+     "share": 58.4
+    },
+    {
+     "id": "flexor_digitorum_longus",
+     "origin": {
+      "point": {
+       "bone": "tibia",
+       "local": [
+        "-10*stature_ratio",
+        "-0.4*tibia.max_length",
+        "-14*stature_ratio"
+       ]
+      }
+     },
+     "via": [
+      {
+       "point": {
+        "bone": "tibia",
+        "local": [
+         "-20*stature_ratio",
+         "20*stature_ratio - tibia.max_length",
+         "-16*stature_ratio"
+        ]
+       }
+      },
+      {
+       "landmark": "calcaneus.sustentaculum",
+       "offset_mm": 6
+      }
+     ],
+     "insertion": {
+      "line": [
+       "toe2_distal.origin",
+       "toe3_distal.origin",
+       "toe4_distal.origin",
+       "toe5_distal.origin"
+      ]
+     },
+     "belly": {
+      "max_pos": 0.5,
+      "taper": [
+       1.2,
+       1.4
+      ]
+     },
+     "tendon_mm": {
+      "prox": 0,
+      "dist": {
+       "both": [
+        130,
+        20
+       ],
+       "scale": "L",
+       "unverified": true,
+       "note": "so the belly is Ward's 27.3 cm muscle length (R)"
+      }
+     },
+     "section": {
+      "aspect": 1.6,
+      "up": "normal"
+     },
+     "strands": 4,
+     "share": 20.3
+    },
+    {
+     "id": "flexor_hallucis_longus",
+     "origin": {
+      "point": {
+       "bone": "fibula",
+       "local": [
+        0,
+        "-0.45*fibula.max_length",
+        "-8*stature_ratio"
+       ]
+      }
+     },
+     "via": [
+      {
+       "point": {
+        "bone": "tibia",
+        "local": [
+         "-6*stature_ratio",
+         "5*stature_ratio - tibia.max_length",
+         "-22*stature_ratio"
+        ]
+       }
+      },
+      {
+       "landmark": "calcaneus.sustentaculum",
+       "offset_mm": 3
+      }
+     ],
+     "insertion": {
+      "landmark": "toe1_distal.origin"
+     },
+     "belly": {
+      "max_pos": 0.55,
+      "taper": [
+       1.2,
+       1.4
+      ]
+     },
+     "tendon_mm": {
+      "prox": 0,
+      "dist": {
+       "both": [
+        120,
+        20
+       ],
+       "scale": "L",
+       "unverified": true,
+       "note": "so the belly is Ward's 26.9 cm muscle length (R)"
+      }
+     },
+     "section": {
+      "aspect": 1.6,
+      "up": "normal"
+     },
+     "strands": 1,
+     "share": 38.9
+    }
+   ],
+   "architecture": {
+    "mass_g": {
+     "F": [
+      102.9
+     ],
+     "M": [
+      137.2
+     ],
+     "scale": "V",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "tibialis posterior 58.4 + flexor digitorum longus 20.3 + flexor hallucis longus 38.9 g pooled split at F = 0.75 M (spec/muscles.md §4, R): F 0.875, M 1.167 x pooled; head shares by mass"
+    },
+    "fiber_length_cm": {
+     "both": [
+      4.39
+     ],
+     "scale": "L",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "note": "mass-weighted mean of 3.78, 4.46 and 5.27"
+    },
+    "pennation_deg": {
+     "both": [
+      14.7
+     ],
+     "scale": "A",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "note": "mass-weighted mean of 13.7, 13.6 and 16.9"
+    },
+    "pcsa_cm2": {
+     "F": [
+      22.5
+     ],
+     "M": [
+      30.0
+     ],
+     "scale": "M",
+     "src": "Ward 2009 CORR 467:1074 (spec/muscles.md §3)",
+     "unverified": true,
+     "note": "14.4 + 4.4 + 6.9 cm² pooled split as mass_g"
+    }
+   },
+   "activation": {
+    "rest": 0.03
+   },
+   "limits": {
+    "max_length_factor": 1.15
+   }
+  }
+ ]
+}

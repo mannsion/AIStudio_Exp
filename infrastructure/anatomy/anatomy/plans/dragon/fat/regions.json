@@ -1,0 +1,10 @@
+{
+  "schema": "aistudio.bodyplan.fat/1",
+  "law": {"bf_floor": 2, "bf_ref": {"F": 12, "M": 12}, "definition_threshold_mm": 4, "age_ref": 30, "age_trunk_shift": 0.05, "age_limb_shift": 0.0, "unverified": true, "note": "a reptile stores fat in the tail base and the abdomen, little under the skin: design law (no dragon data); bf in %"},
+  "records": [
+    {"id": "belly", "sex": "both", "at": {"segment": ["d15_sacrum", "d6_d7"], "t": 0.5, "around": 180, "from": "outside", "reach": 900}, "dims": {"t_ref_mm": {"both": [10, 3], "scale": "A", "unverified": true, "note": "subcutaneous fat at the reference body fat; design value (reptiles store little subcutaneous fat, R)"}}, "bf_slope": null, "sigma_mm": 250, "dial": "dial.fat_belly", "trunk": true},
+    {"id": "tail_base", "sex": "both", "at": {"segment": ["sacrocaudal", "ca5_ca6"], "t": 0.5, "around": 90, "from": "outside", "reach": 500}, "dims": {"t_ref_mm": {"both": [14, 4], "scale": "A", "unverified": true, "note": "subcutaneous fat at the reference body fat; design value (reptiles store little subcutaneous fat, R)"}}, "bf_slope": null, "sigma_mm": 200, "trunk": true},
+    {"id": "neck", "sex": "both", "at": {"segment": ["c9_d1", "c4_c5"], "t": 0.5, "around": 180, "from": "outside", "reach": 400}, "dims": {"t_ref_mm": {"both": [5, 2], "scale": "A", "unverified": true, "note": "subcutaneous fat at the reference body fat; design value (reptiles store little subcutaneous fat, R)"}}, "bf_slope": null, "sigma_mm": 200, "trunk": false},
+    {"id": "thigh", "sides": ["L", "R"], "sex": "both", "at": {"segment": ["hip", "knee"], "t": 0.4, "around": 90, "from": "axis", "reach": 400}, "dims": {"t_ref_mm": {"both": [6, 2], "scale": "A", "unverified": true, "note": "subcutaneous fat at the reference body fat; design value (reptiles store little subcutaneous fat, R)"}}, "bf_slope": null, "sigma_mm": 180, "trunk": false}
+  ]
+}

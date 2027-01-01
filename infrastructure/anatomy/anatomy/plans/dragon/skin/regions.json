@@ -1,0 +1,9 @@
+{
+  "schema": "aistudio.bodyplan.skin/1",
+  "defaults": {"thickness_mm": 5.0, "unverified": true, "note": "skin under the scales where no region reaches; design value"},
+  "records": [
+    {"id": "dorsal", "at": {"segment": ["d15_sacrum", "c9_d1"], "t": 0.5, "around": 0, "from": "outside", "reach": 900}, "dims": {"thickness_mm": {"both": [9, 2], "scale": "A", "unverified": true, "note": "epidermis + dermis under the scales; design value (crocodylian dorsal skin with osteoderms is thick, R)"}}, "sigma_mm": 400},
+    {"id": "ventral", "at": {"segment": ["d15_sacrum", "c9_d1"], "t": 0.5, "around": 180, "from": "outside", "reach": 900}, "dims": {"thickness_mm": {"both": [4, 1], "scale": "A", "unverified": true, "note": "epidermis + dermis under the scales; design value (crocodylian dorsal skin with osteoderms is thick, R)"}}, "sigma_mm": 350},
+    {"id": "tail", "at": {"segment": ["ca5_ca6", "ca20_ca21"], "t": 0.5, "around": 0, "from": "outside", "reach": 500}, "dims": {"thickness_mm": {"both": [7, 2], "scale": "A", "unverified": true, "note": "epidermis + dermis under the scales; design value (crocodylian dorsal skin with osteoderms is thick, R)"}}, "sigma_mm": 400}
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "description": "Ideogram 4.0 text-to-image from a JSON caption (ComfyUI's Ideogram 4 template, flattened: the INT8 DiTs by default, the fp8 files through the same graph). Two DiTs run together: model draws the conditional pass and uncond, the unconditional twin, is the negative pass of asymmetric guidance, so there is no negative prompt; the prompt is one JSON caption (scene summary, style block, background, elements with bounding boxes), read by the Qwen3-VL 8B text encoder (CLIPLoader type ideogram4). cfg (7 by default) guides the conditional pass; CFGOverride drops it to 3 over the late steps (sigma in [0, 0.3], start_percent 0.7, as the template wires it), so the window follows the steps the run takes. Ideogram4Scheduler builds the sigmas from steps, mu and std (the presets: Quality 48 steps with std 1.5; Default 20 steps; Turbo 12 steps with mu 0.5), sampled with euler. The VAE is FLUX.2's (flux2-vae). loras (optional) chain on the conditional model only. One image out.",
+  "parameters": {
+    "prompt": { "type": "string", "required": true },
+    "width": { "type": "integer", "default": 1024, "min": 256, "max": 4096, "multiple": 16 },
+    "height": { "type": "integer", "default": 1024, "min": 256, "max": 4096, "multiple": 16 },
+    "steps": { "type": "integer", "default": 20, "min": 1, "max": 100 },
+    "cfg": { "type": "number", "default": 7.0, "min": 0, "max": 10 },
+    "mu": { "type": "number", "default": 0.0, "min": -10, "max": 10 },
+    "std": { "type": "number", "default": 1.75, "min": 0.1, "max": 5 },
+    "seed": { "type": "seed" },
+    "model": { "type": "string", "default": "ideogram4_int8_convrot.safetensors" },
+    "uncond": { "type": "string", "default": "ideogram4_unconditional_int8_convrot.safetensors" },
+    "weight_dtype": { "type": "string", "default": "default" },
+    "text_encoder": { "type": "string", "default": "qwen3vl_8b_fp8_scaled.safetensors" },
+    "vae": { "type": "string", "default": "flux2-vae.safetensors" },
+    "loras": { "type": "loras", "default": [] }
+  },
+  "outputs": {
+    "image": { "node": "16", "kind": "images" }
+  },
+  "graph": {
+    "1": { "class_type": "UNETLoader", "inputs": { "unet_name": "{{model}}", "weight_dtype": "{{weight_dtype}}" }, "_meta": { "title": "Loading Ideogram 4" } },
+    "2": { "class_type": "LoraLoaderModelOnly", "inputs": { "model": ["1", 0], "lora_name": "{{item.name}}", "strength_model": "{{item.strength}}" }, "_each": "loras", "_chain": { "model": 0 }, "_otherwise": ["model"], "_meta": { "title": "Applying the LoRA stack" } },
+    "3": { "class_type": "CFGOverride", "inputs": { "model": ["2", 0], "cfg": 3, "start_percent": 0.7, "end_percent": 1 }, "_meta": { "title": "Setting the late low-cfg steps" } },
+    "4": { "class_type": "UNETLoader", "inputs": { "unet_name": "{{uncond}}", "weight_dtype": "{{weight_dtype}}" }, "_meta": { "title": "Loading the unconditional twin" } },
+    "5": { "class_type": "CLIPLoader", "inputs": { "clip_name": "{{text_encoder}}", "type": "ideogram4", "device": "default" }, "_meta": { "title": "Loading the Qwen3-VL text encoder" } },
+    "6": { "class_type": "VAELoader", "inputs": { "vae_name": "{{vae}}" }, "_meta": { "title": "Loading the VAE" } },
+    "7": { "class_type": "CLIPTextEncode", "inputs": { "clip": ["5", 0], "text": "{{prompt}}" }, "_meta": { "title": "Encoding the prompt" } },
+    "8": { "class_type": "ConditioningZeroOut", "inputs": { "conditioning": ["7", 0] }, "_meta": { "title": "Zeroing the prompt for the unconditional pass" } },
+    "9": { "class_type": "EmptyFlux2LatentImage", "inputs": { "width": "{{width}}", "height": "{{height}}", "batch_size": 1 }, "_meta": { "title": "Making the empty latent" } },
+    "10": { "class_type": "Ideogram4Scheduler", "inputs": { "steps": "{{steps}}", "width": "{{width}}", "height": "{{height}}", "mu": "{{mu}}", "std": "{{std}}" }, "_meta": { "title": "Scheduling the steps" } },
+    "11": { "class_type": "RandomNoise", "inputs": { "noise_seed": "{{seed}}" }, "_meta": { "title": "Making the noise" } },
+    "12": { "class_type": "KSamplerSelect", "inputs": { "sampler_name": "euler" }, "_meta": { "title": "Choosing the sampler" } },
+    "13": { "class_type": "DualModelGuider", "inputs": { "model": ["3", 0], "model_negative": ["4", 0], "positive": ["7", 0], "negative": ["8", 0], "cfg": "{{cfg}}" }, "_meta": { "title": "Guiding with both models" } },
+    "14": { "class_type": "SamplerCustomAdvanced", "inputs": { "noise": ["11", 0], "guider": ["13", 0], "sampler": ["12", 0], "sigmas": ["10", 0], "latent_image": ["9", 0] }, "_meta": { "title": "Sampling" } },
+    "15": { "class_type": "VAEDecode", "inputs": { "samples": ["14", 0], "vae": ["6", 0] }, "_meta": { "title": "Decoding the image" } },
+    "16": { "class_type": "PreviewImage", "inputs": { "images": ["15", 0] } }
+  }
+}

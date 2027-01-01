@@ -1,0 +1,398 @@
+@import 'tailwindcss' source('../');
+@import 'tw-animate-css';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+@source '../../../../infrastructure/weightroom/packages/ui/src';
+@source '../../../../infrastructure/weightroom/packages/react/src';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --radius: 0.5rem;
+
+  --font-sans-family: 'Geist Variable', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
+  /* headings use the same face as the UI */
+  --font-serif-family: 'Geist Variable', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-mono-family: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-base-size: 15px;
+  --text-heading-size: 19px;
+  --text-ui-size: 13px;
+  --text-mono-size: 12.5px;
+  --text-small-size: 12px;
+  --text-micro-size: 10px;
+
+  --background: #f9f9fb;
+  --foreground: #23272d;
+  --card: #fcfcfd;
+  --card-foreground: #23272d;
+  --popover: #ffffff;
+  --popover-foreground: #23272d;
+  --primary: #3e63dd;
+  --primary-foreground: #ffffff;
+  --secondary: #e8e8ec;
+  --secondary-foreground: #23272d;
+  --muted: #f0f0f3;
+  --muted-foreground: #60646c;
+  --accent: #e8e8ec;
+  --accent-foreground: #1c2024;
+  --destructive: #dc3e42;
+  --border: #e0e1e6;
+  --input: #d9d9e0;
+  --ring: #3e63dd;
+
+  --sidebar: #f0f0f3;
+  --sidebar-foreground: #23272d;
+  --sidebar-primary: #3e63dd;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e1e9ff;
+  --sidebar-accent-foreground: #1f2d5c;
+  --sidebar-border: #e0e1e6;
+  --sidebar-ring: #3e63dd;
+
+  color-scheme: light;
+}
+
+/* Dark: Radix Slate neutrals and Indigo accent (https://www.radix-ui.com/colors). */
+.dark {
+  /* neutral greys (no blue cast), clear layer steps, bright text, one vivid accent */
+  --background: #111113;
+  --foreground: #edeef0;
+  --card: #18191b;
+  --card-foreground: #edeef0;
+  --popover: #212225;
+  --popover-foreground: #edeef0;
+  --primary: #5472e4;
+  --primary-foreground: #ffffff;
+  --secondary: #272a2d;
+  --secondary-foreground: #edeef0;
+  --muted: #212225;
+  --muted-foreground: #b0b4ba;
+  --accent: #2e3135;
+  --accent-foreground: #edeef0;
+  --destructive: #ec5d5e;
+  --border: #2e3135;
+  --input: #363a3f;
+  --ring: #5472e4;
+
+  --sidebar: #151618;
+  --sidebar-foreground: #edeef0;
+  --sidebar-primary: #5472e4;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1d2e62;
+  --sidebar-accent-foreground: #d4dcff;
+  --sidebar-border: #2e3135;
+  --sidebar-ring: #5472e4;
+
+  color-scheme: dark;
+}
+
+
+@theme inline {
+  --font-sans: var(--font-sans-family);
+  --font-serif: var(--font-serif-family);
+  --font-mono: var(--font-mono-family);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body {
+    height: 100%;
+    margin: 0;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans-family);
+    font-size: var(--text-base-size);
+    line-height: 1.5;
+    /* sharp, native-looking text: no synthetic weights, no smoothing blur */
+    font-synthesis: none;
+    font-kerning: normal;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: auto;
+    -moz-osx-font-smoothing: auto;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif-family);
+    font-size: var(--text-heading-size);
+    letter-spacing: -0.01em;
+  }
+
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--font-mono-family);
+  }
+
+  button:not(:disabled),
+  a[href],
+  summary,
+  label[for],
+  [role='button']:not([aria-disabled='true']),
+  [role='menuitem'],
+  [role='tab'],
+  [role='option'],
+  [role='treeitem'] {
+    cursor: pointer;
+  }
+
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@utility text-ui {
+  font-size: var(--text-ui-size);
+}
+
+@utility text-tree {
+  font-size: var(--text-mono-size);
+}
+
+@utility text-small {
+  font-size: var(--text-small-size);
+}
+
+@utility text-micro {
+  font-size: var(--text-micro-size);
+}
+
+@utility text-heading {
+  font-size: var(--text-heading-size);
+}
+
+@keyframes ghost-word {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+@utility animate-ghost-word {
+  display: inline-block;
+  animation: ghost-word 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: opacity, filter, transform;
+}
+
+@keyframes speaker-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@utility animate-speaker-pop {
+  animation: speaker-pop 260ms cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted-foreground) 35%, transparent) transparent;
+  &::-webkit-scrollbar {
+    height: 6px;
+    width: 6px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--muted-foreground) 35%, transparent);
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--muted-foreground) 60%, transparent);
+  }
+}
+
+/* A picture card's space while its picture is made (src/components/studio-kit/making-fill.tsx): a slow light sweeping across. */
+.making-fill {
+  background-color: var(--muted);
+}
+.making-fill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, color-mix(in srgb, var(--primary) 16%, transparent) 50%, transparent 70%);
+  background-size: 250% 100%;
+  animation: making-sweep 2.2s linear infinite;
+}
+.making-fill-queued::before {
+  background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, var(--foreground) 7%, transparent) 50%, transparent 65%);
+  background-size: 250% 100%;
+  animation-duration: 3.6s;
+}
+@keyframes making-sweep {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -150% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .making-fill::before {
+    animation: none;
+  }
+}
+
+/* Indeterminate bar for image runs whose step count is not known yet. */
+@keyframes indeterminate-progress {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(320%);
+  }
+}
+
+/* Agent docs editor: occurrences of the searched text (src/components/code/code-editor.tsx `highlight`). */
+.agent-doc-match {
+  background-color: color-mix(in oklab, var(--color-primary) 30%, transparent);
+  border-radius: 2px;
+}
+
+/* Tab text: an ellipsis at rest; on hover/focus of its tab the full text slides to its end and snaps back when the pointer leaves. */
+.tab-text {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.tab-text-inner {
+  display: inline-block;
+  position: relative;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: top;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* left:100% with translateX(-100%) puts the text's end at the container's end; text that fits does not move (min-width:100%) */
+  .group\/tab:is(:hover, :focus-visible) .tab-text-inner {
+    max-width: none;
+    min-width: 100%;
+    overflow: visible;
+    text-overflow: clip;
+    left: 100%;
+    transform: translateX(-100%);
+    transition: left 3s ease-in-out 0.4s, transform 3s ease-in-out 0.4s;
+  }
+}
+
+/* Gallery tiles (image-scratchpad image-grid.tsx, image-edit stack-tile.tsx and version-tile.tsx). A tile is open (its
+   buttons shown) while hovered or holding focus, or while it is the keyboard cursor and no other tile is hovered: one open
+   tile at a time. */
+.gallery-tile .tile-reveal {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease-out;
+}
+.gallery-tile .tile-conceal {
+  transition: opacity 120ms ease-out;
+}
+.gallery-tile:is(:hover, :focus-within) .tile-reveal,
+.gallery-grid:not(:has(.gallery-tile:hover)) .gallery-tile[data-cursor="true"] .tile-reveal {
+  opacity: 1;
+  pointer-events: auto;
+}
+.gallery-tile:is(:hover, :focus-within) .tile-conceal,
+.gallery-grid:not(:has(.gallery-tile:hover)) .gallery-tile[data-cursor="true"] .tile-conceal {
+  opacity: 0;
+}
+/* A tile's title (components/gallery/tile-title.tsx): one line cut with an ellipsis that never moves by itself. A Ctrl-drag
+   shows it whole (data-scrub) and slides it sideways. */
+.tile-title {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.tile-title-inner {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: top;
+}
+.tile-title[data-scrub] .tile-title-inner {
+  max-width: none;
+  overflow: visible;
+  text-overflow: clip;
+}
+.tile-title[data-scrub="drag"] {
+  cursor: ew-resize;
+  user-select: none;
+}
+
+/* A split pane's inset 3D edge (sidebar, center, assistant, every split inside a page): dark above and left, lit below and
+   right, drawn over the pane's contents by a pseudo-element so a child's own background never hides it. */
+.inset-3d { position: relative; }
+:root:not(.dark) .inset-3d::after { box-shadow: inset 1px 1px 0 rgb(28 32 36 / 0.10), inset 0 1px 2px rgb(28 32 36 / 0.05), inset -1px -1px 0 rgb(255 255 255 / 0.9); }
+.inset-3d::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  box-shadow: inset 2px 2px 0 rgb(0 0 0 / 0.75), inset -1px -1px 0 rgb(255 255 255 / 0.05);
+}
+

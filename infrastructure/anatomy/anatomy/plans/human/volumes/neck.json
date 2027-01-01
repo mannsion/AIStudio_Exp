@@ -1,0 +1,64 @@
+{
+  "schema": "aistudio.bodyplan.volumes/1",
+  "records": [
+    {"id": "cervical_viscera", "generator": "tube_stations", "tags": ["organ", "neck"],
+     "dims": {
+       "larynx_half_width_mm": {"F": [18.5, 1.5], "M": [20.5, 1.8], "scale": "B", "unverified": true, "note": "half the thyroid cartilage's breadth (F 28-32, M 35-40 mm), recalled from laryngeal CT morphometry (R); a laryngeal CT series would verify"},
+       "larynx_half_depth_mm": {"F": [17.5, 1.5], "M": [19.5, 1.8], "scale": "B", "unverified": true, "note": "half the visceral column's depth at the larynx: the thyroid cartilage (F ~25, M ~32 mm), the collapsed oesophagus behind it and the prevertebral layer (R); unverified"},
+       "thyroid_half_width_mm": {"F": [21.0, 2.0], "M": [22.5, 2.2], "scale": "B", "unverified": true, "note": "half the thyroid gland's breadth across both lobes and the trachea (36-42 mm), recalled from thyroid ultrasound norms (R); unverified"},
+       "trachea_half_width_mm": {"F": [15.5, 1.0], "M": [16.5, 1.2], "scale": "B", "unverified": true, "note": "half the trachea's coronal diameter (F 13-18, M 16-22 mm) with the strap muscles over it (R); unverified"},
+       "trachea_half_depth_mm": {"F": [16.5, 1.2], "M": [17.5, 1.4], "scale": "B", "unverified": true, "note": "half the column's depth below the larynx: trachea (AP F ~14, M ~17 mm), oesophagus and prevertebral layer (R); unverified"},
+       "prevertebral_mm": {"both": [3.5, 1.0], "scale": "A", "unverified": true, "note": "the longus colli and prevertebral fascia between the vertebral bodies and the oesophagus at C4-T1 (normal lateral radiograph soft tissue 3-7 mm, R)"}
+     },
+     "shape": {
+       "up": [1, 0, 0],
+       "power": 2.0,
+       "cap": 1.0,
+       "density": 1.05,
+       "stations": [
+         {"at": {"segment": ["hyoid.body_center", "hyoid.body_center"], "t": 0, "offset": [0, -18, 2]}, "rx": "0.95*cervical_viscera.larynx_half_width_mm", "ry": "0.95*cervical_viscera.larynx_half_depth_mm"},
+         {"at": {"segment": ["c4.body_anterior", "c4.body_anterior"], "t": 0, "offset": [0, 0, "cervical_viscera.prevertebral_mm + cervical_viscera.larynx_half_depth_mm"]}, "rx": "cervical_viscera.larynx_half_width_mm", "ry": "cervical_viscera.larynx_half_depth_mm"},
+         {"at": {"segment": ["c5.body_anterior", "c5.body_anterior"], "t": 0, "offset": [0, 0, "cervical_viscera.prevertebral_mm + 0.92*cervical_viscera.larynx_half_depth_mm"]}, "rx": "0.9*cervical_viscera.larynx_half_width_mm", "ry": "0.92*cervical_viscera.larynx_half_depth_mm"},
+         {"at": {"segment": ["c6.body_anterior", "c6.body_anterior"], "t": 0, "offset": [0, 0, "cervical_viscera.prevertebral_mm + cervical_viscera.trachea_half_depth_mm"]}, "rx": "cervical_viscera.thyroid_half_width_mm", "ry": "cervical_viscera.trachea_half_depth_mm"},
+         {"at": {"segment": ["c7.body_anterior", "c7.body_anterior"], "t": 0, "offset": [0, 0, "cervical_viscera.prevertebral_mm + cervical_viscera.trachea_half_depth_mm"]}, "rx": "0.9*cervical_viscera.thyroid_half_width_mm", "ry": "cervical_viscera.trachea_half_depth_mm"},
+         {"at": {"segment": ["t1.body_anterior", "t1.body_anterior"], "t": 0, "offset": [0, 0, "cervical_viscera.prevertebral_mm + 0.95*cervical_viscera.trachea_half_depth_mm"]}, "rx": "cervical_viscera.trachea_half_width_mm", "ry": "0.95*cervical_viscera.trachea_half_depth_mm"},
+         {"at": {"segment": ["t2.body_anterior", "t2.body_anterior"], "t": 0, "offset": [0, 0, "cervical_viscera.prevertebral_mm + 0.9*cervical_viscera.trachea_half_depth_mm"]}, "rx": "0.95*cervical_viscera.trachea_half_width_mm", "ry": "0.9*cervical_viscera.trachea_half_depth_mm"}
+       ]
+     },
+     "unverified": true,
+     "note": "the neck's visceral column as one tube in front of the cervical bodies: larynx (C3-C5, the thyroid cartilage), the thyroid gland's lobes either side of the trachea (C6-C7), trachea and oesophagus down behind the manubrium (T2), the strap muscles over them; without it the front of the neck between the sternocleidomastoids is empty and the throat falls in. Stations and widths are design values over recalled norms"},
+
+    {"id": "floor_of_mouth", "generator": "fold", "tags": ["neck"],
+     "dims": {
+       "thickness_mm": {"both": [14.0, 1.5], "scale": "A", "unverified": true, "note": "the floor of the mouth below the tongue: mylohyoid, geniohyoid and the anterior digastric bellies (MRI 7-11 mm, R); unverified"},
+       "span_mm": {"F": [52.0, 4.0], "M": [56.0, 4.5], "scale": "B", "unverified": true, "note": "the mylohyoid's span between the mylohyoid lines at the first molars (R); unverified"}
+     },
+     "shape": {
+       "up": [1, 0, 0],
+       "power": 2.5,
+       "density": 1.06,
+       "stations": [
+         {"at": {"segment": ["mandible.menton", "mandible.infradentale"], "t": 0.15, "offset": [0, 2, -10]}, "width": "0.65*floor_of_mouth.span_mm", "thickness": "floor_of_mouth.thickness_mm"},
+         {"at": {"segment": ["mandible.menton", "hyoid.body_center"], "t": 0.45, "offset": [0, -10, -2]}, "width": "floor_of_mouth.span_mm", "thickness": "1.15*floor_of_mouth.thickness_mm"},
+         {"at": {"segment": ["hyoid.body_center", "hyoid.body_center"], "t": 0, "offset": [0, -22, 6]}, "width": "0.85*floor_of_mouth.span_mm", "thickness": "1.1*floor_of_mouth.thickness_mm"}
+       ]
+     },
+     "unverified": true,
+     "note": "the submental floor from behind the chin to the hyoid: the suprahyoid muscles as one flattened tube; it gives the line under the chin its support (the cervicomental angle), where the face's envelope ends at the jaw's border"},
+
+    {"id": "submandibular_gland", "sides": ["L", "R"], "generator": "ellipsoid", "tags": ["organ", "neck"],
+     "at": {"segment": ["mandible.gonion", "mandible.menton"], "t": 0.35},
+     "dims": {
+       "length_mm": {"both": [26.0, 3.0], "scale": "L", "unverified": true, "note": "the gland's long axis along the jaw (ultrasound 24-30 mm, R); unverified"},
+       "height_mm": {"both": [12.0, 2.0], "scale": "A", "unverified": true, "note": "craniocaudal (ultrasound 10-14 mm, R); unverified"},
+       "width_mm": {"both": [11.0, 2.0], "scale": "A", "unverified": true, "note": "mediolateral (R); unverified"}
+     },
+     "shape": {
+       "radii": ["0.5*submandibular_gland.width_mm", "0.5*submandibular_gland.length_mm", "0.5*submandibular_gland.height_mm"],
+       "shift": [-12, 2, -6],
+       "density": 1.05
+     },
+     "unverified": true,
+     "note": "in the submandibular triangle under the jaw's body, medial to it and below the mylohyoid line: the segment's frame (lateral, along the jaw, its anterior), shifted in and down; it fills the hollow between the jaw's angle and the floor of the mouth"}
+  ]
+}

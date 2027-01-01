@@ -1,0 +1,46 @@
+{
+  "description": "FLUX.1 [dev] text-to-image from a natural-language prompt. One image out. Guidance-distilled: cfg 1 with FluxGuidance (guidance 3.5 by default; lower looks more natural, higher follows the prompt more literally), so negative prompts do nothing. model defaults to the official bf16 weights; vae to the standard FLUX VAE; clip_l and t5xxl are its two text encoders; loras (optional) applies a list of LoRAs, in order, to the model.",
+  "parameters": {
+    "prompt": { "type": "string", "required": true },
+    "width": { "type": "integer", "default": 1024, "min": 256, "max": 4096, "multiple": 16 },
+    "height": { "type": "integer", "default": 1024, "min": 256, "max": 4096, "multiple": 16 },
+    "steps": { "type": "integer", "default": 28, "min": 1, "max": 100 },
+    "cfg": { "type": "number", "default": 1.0, "min": 0, "max": 10 },
+    "guidance": { "type": "number", "default": 3.5, "min": 0, "max": 10 },
+    "sampler": { "type": "string", "default": "euler" },
+    "scheduler": { "type": "string", "default": "simple" },
+    "seed": { "type": "seed" },
+    "model": { "type": "string", "default": "flux1/flux1-dev.safetensors" },
+    "weight_dtype": { "type": "string", "default": "default" },
+    "attention": { "type": "string", "default": "pytorch attention" },
+    "clip_l": { "type": "string", "default": "clip_l.safetensors" },
+    "t5xxl": { "type": "string", "default": "t5xxl_fp16.safetensors" },
+    "vae": { "type": "string", "default": "flux1/ae.safetensors" },
+    "loras": { "type": "loras", "default": [] },
+    "merge": { "type": "string" },
+    "trace": { "type": "boolean", "default": false },
+    "trace_spec": { "type": "string", "default": "{}" },
+    "trace_name": { "type": "string", "default": "trace" }
+  },
+  "outputs": {
+    "image": { "node": "16", "kind": "images" },
+    "trace": { "node": "ts", "kind": "traces" }
+  },
+  "graph": {
+    "1": { "class_type": "UNETLoader", "inputs": { "unet_name": "{{model}}", "weight_dtype": "{{weight_dtype}}" }, "_meta": { "title": "Loading FLUX.1 [dev]" } },
+    "2": { "class_type": "LoraLoaderModelOnly", "inputs": { "model": ["mg", 0], "lora_name": "{{item.name}}", "strength_model": "{{item.strength}}" }, "_each": "loras", "_chain": { "model": 0 }, "_otherwise": ["model"], "_meta": { "title": "Applying the LoRA stack" } },
+    "2a": { "class_type": "ModelAttentionBackend", "inputs": { "model": ["2", 0], "attention": "{{attention}}" }, "_meta": { "title": "Choosing the attention kernel" } },
+    "tr": { "class_type": "AIStudioMergeTrace", "inputs": { "model": ["2a", 0], "spec": "{{trace_spec}}" }, "_when": "trace", "_otherwise": ["model"], "_meta": { "title": "Tracing the activations" } },
+    "3": { "class_type": "DualCLIPLoader", "inputs": { "clip_name1": "{{clip_l}}", "clip_name2": "{{t5xxl}}", "type": "flux", "device": "default" }, "_meta": { "title": "Loading the text encoders" } },
+    "4": { "class_type": "VAELoader", "inputs": { "vae_name": "{{vae}}" } },
+    "mg": { "class_type": "AIStudioMerge", "inputs": { "recipe": "{{merge}}", "model": ["1", 0], "clip": ["3", 0], "vae": ["4", 0] }, "_when": "merge", "_otherwise": ["model", "clip", "vae"], "_meta": { "title": "Merging models" } },
+    "10": { "class_type": "CLIPTextEncode", "inputs": { "clip": ["mg", 1], "text": "{{prompt}}" }, "_meta": { "title": "Encoding the prompt" } },
+    "11": { "class_type": "FluxGuidance", "inputs": { "conditioning": ["10", 0], "guidance": "{{guidance}}" } },
+    "12": { "class_type": "ConditioningZeroOut", "inputs": { "conditioning": ["10", 0] } },
+    "13": { "class_type": "EmptySD3LatentImage", "inputs": { "width": "{{width}}", "height": "{{height}}", "batch_size": 1 } },
+    "14": { "class_type": "KSampler", "inputs": { "model": ["tr", 0], "positive": ["11", 0], "negative": ["12", 0], "latent_image": ["13", 0], "seed": "{{seed}}", "steps": "{{steps}}", "cfg": "{{cfg}}", "sampler_name": "{{sampler}}", "scheduler": "{{scheduler}}", "denoise": 1.0 }, "_meta": { "title": "Generating" } },
+    "15": { "class_type": "VAEDecode", "inputs": { "samples": ["14", 0], "vae": ["mg", 2] }, "_meta": { "title": "Decoding the image" } },
+    "ts": { "class_type": "AIStudioMergeTraceSave", "inputs": { "model": ["tr", 0], "image": ["15", 0], "filename_prefix": "{{trace_name}}", "render": "{{trace_name}}", "arch": "flux1" }, "_when": "trace", "_meta": { "title": "Saving the trace" } },
+    "16": { "class_type": "PreviewImage", "inputs": { "images": ["15", 0] } }
+  }
+}

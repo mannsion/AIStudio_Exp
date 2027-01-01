@@ -1,0 +1,14 @@
+{
+  "schema": "aistudio.bodyplan.dials/1",
+  "records": [
+    {"id": "style", "group": "aesthetics", "label": "Style", "kind": "choice", "options": ["none", "natural", "athletic", "hourglass", "v_taper", "classical"], "default": "natural", "note": "which set of proportion bands the design aims at: none = no aim, natural = average young adults, athletic, hourglass (women), v_taper (men), classical = old art canons (not measured norms)", "read_by": "anatomy/plan/fit.py (design solve) and anatomy/plan/aesthetics.py"},
+    {"id": "whr", "group": "aesthetics", "label": "Waist-to-hip ratio", "kind": "number", "min": 0.55, "max": 1.1, "step": 0.01, "auto": true, "note": "natural waist over hip girth; unset = the style's band", "read_by": "anatomy/plan/fit.py (design solve) and anatomy/plan/aesthetics.py"},
+    {"id": "shoulder_hip", "group": "aesthetics", "label": "Shoulder-to-hip", "kind": "number", "min": 1.0, "max": 2.0, "step": 0.01, "auto": true, "note": "shoulder breadth over hip breadth; unset = the style's band", "read_by": "anatomy/plan/fit.py (design solve) and anatomy/plan/aesthetics.py"},
+    {"id": "leg_ratio", "group": "aesthetics", "label": "Leg length", "kind": "number", "min": 0.42, "max": 0.56, "step": 0.005, "auto": true, "note": "crotch height over stature; unset = the style's band", "read_by": "anatomy/plan/fit.py (design solve) and anatomy/plan/aesthetics.py"},
+    {"id": "head_units", "group": "aesthetics", "label": "Heads tall", "kind": "number", "unit": "heads", "min": 6, "max": 9, "step": 0.05, "auto": true, "note": "stature in head heights; unset = the style's band", "read_by": "anatomy/plan/fit.py (design solve) and anatomy/plan/aesthetics.py"},
+    {"id": "navel_ratio", "group": "aesthetics", "label": "Navel height", "kind": "number", "min": 0.55, "max": 0.66, "step": 0.005, "auto": true, "note": "navel height over stature; unset = the style's band", "read_by": "anatomy/plan/fit.py (design solve) and anatomy/plan/aesthetics.py"},
+    {"id": "bust_drop_cm", "group": "aesthetics", "label": "Bust drop", "kind": "number", "unit": "cm", "min": 0, "max": 25, "step": 0.5, "auto": true, "note": "bust girth minus underbust girth, women only; unset = the style's band", "read_by": "anatomy/plan/fit.py (design solve) and anatomy/plan/aesthetics.py"},
+    {"id": "beauty_weight", "group": "aesthetics", "label": "Body proportion weight", "kind": "number", "min": 0, "max": 5, "step": 0.1, "default": 1, "note": "how hard the design pulls the body into the bands; 0 ignores them", "read_by": "anatomy/plan/fit.py (design solve) and anatomy/plan/aesthetics.py"},
+    {"id": "face_weight", "group": "aesthetics", "label": "Face proportion weight", "kind": "number", "min": 0, "max": 5, "step": 0.1, "default": 1, "note": "how hard the head's landmarks are pulled into the face bands; 0 ignores them", "read_by": "anatomy/plan/fit.py (design solve) and anatomy/plan/aesthetics.py"}
+  ]
+}

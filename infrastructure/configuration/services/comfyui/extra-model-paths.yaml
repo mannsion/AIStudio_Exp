@@ -1,0 +1,7 @@
+aistudio_plugins:
+  base_path: /opt/aistudio-plugins
+  custom_nodes: .
+# Hi3D 1.0 (T8 pack) reads its root (hi3d/, dino/, clip/) from the `hi3d` key: Weightroom's stage "hi3d".
+aistudio_hi3d:
+  base_path: /models
+  hi3d: Hi3D/v1.0

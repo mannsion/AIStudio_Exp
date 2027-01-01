@@ -1,0 +1,47 @@
+{
+  "description": "Z-Image text-to-image from a natural-language prompt (Tongyi-MAI's single-stream diffusion transformer, read by a Qwen3-4B text encoder; the Turbo checkpoint by default, the base checkpoint through the same graph). One image out. Turbo is distilled to draw in 8 steps at cfg 1 with no guidance, so the negative pass is skipped and a Turbo run sends no negative: with an empty negative the workflow feeds the positive prompt's zeroed conditioning (ConditioningZeroOut, as Comfy-Org's template wires it); the base checkpoint takes a typed negative at cfg 3 to 5. model is the DiT checkpoint (diffusion-model only); text_encoder is Qwen3-4B (CLIPLoader type lumina2); vae is the FLUX.1 VAE, the same ae.safetensors Z-Image's template uses. shift is ModelSamplingAuraFlow's shift (3, as the templates set it). loras (optional) applies a list of LoRAs, in order, to the model.",
+  "parameters": {
+    "prompt": { "type": "string", "required": true },
+    "negative": { "type": "string", "default": "" },
+    "width": { "type": "integer", "default": 1024, "min": 256, "max": 4096, "multiple": 16 },
+    "height": { "type": "integer", "default": 1024, "min": 256, "max": 4096, "multiple": 16 },
+    "steps": { "type": "integer", "default": 8, "min": 1, "max": 100 },
+    "cfg": { "type": "number", "default": 1.0, "min": 0, "max": 10 },
+    "sampler": { "type": "string", "default": "res_multistep" },
+    "scheduler": { "type": "string", "default": "simple" },
+    "shift": { "type": "number", "default": 3.0, "min": 0, "max": 100 },
+    "seed": { "type": "seed" },
+    "model": { "type": "string", "default": "z-image/z_image_turbo_int8_convrot.safetensors" },
+    "weight_dtype": { "type": "string", "default": "default" },
+    "attention": { "type": "string", "default": "pytorch attention" },
+    "text_encoder": { "type": "string", "default": "qwen_3_4b.safetensors" },
+    "vae": { "type": "string", "default": "flux1/ae.safetensors" },
+    "loras": { "type": "loras", "default": [] },
+    "merge": { "type": "string" },
+    "trace": { "type": "boolean", "default": false },
+    "trace_spec": { "type": "string", "default": "{}" },
+    "trace_name": { "type": "string", "default": "trace" }
+  },
+  "outputs": {
+    "image": { "node": "16", "kind": "images" },
+    "trace": { "node": "ts", "kind": "traces" }
+  },
+  "graph": {
+    "1": { "class_type": "UNETLoader", "inputs": { "unet_name": "{{model}}", "weight_dtype": "{{weight_dtype}}" }, "_meta": { "title": "Loading Z-Image" } },
+    "2": { "class_type": "LoraLoaderModelOnly", "inputs": { "model": ["mg", 0], "lora_name": "{{item.name}}", "strength_model": "{{item.strength}}" }, "_each": "loras", "_chain": { "model": 0 }, "_otherwise": ["model"], "_meta": { "title": "Applying the LoRA stack" } },
+    "2a": { "class_type": "ModelAttentionBackend", "inputs": { "model": ["2", 0], "attention": "{{attention}}" }, "_meta": { "title": "Choosing the attention kernel" } },
+    "ms": { "class_type": "ModelSamplingAuraFlow", "inputs": { "model": ["2a", 0], "shift": "{{shift}}" }, "_meta": { "title": "Setting the flow shift" } },
+    "tr": { "class_type": "AIStudioMergeTrace", "inputs": { "model": ["ms", 0], "spec": "{{trace_spec}}" }, "_when": "trace", "_otherwise": ["model"], "_meta": { "title": "Tracing the activations" } },
+    "3": { "class_type": "CLIPLoader", "inputs": { "clip_name": "{{text_encoder}}", "type": "lumina2", "device": "default" }, "_meta": { "title": "Loading the Qwen3-4B text encoder" } },
+    "4": { "class_type": "VAELoader", "inputs": { "vae_name": "{{vae}}" }, "_meta": { "title": "Loading the VAE" } },
+    "mg": { "class_type": "AIStudioMerge", "inputs": { "recipe": "{{merge}}", "model": ["1", 0], "clip": ["3", 0], "vae": ["4", 0] }, "_when": "merge", "_otherwise": ["model", "clip", "vae"], "_meta": { "title": "Merging models" } },
+    "10": { "class_type": "CLIPTextEncode", "inputs": { "clip": ["mg", 1], "text": "{{prompt}}" }, "_meta": { "title": "Encoding the prompt" } },
+    "11": { "class_type": "CLIPTextEncode", "inputs": { "clip": ["mg", 1], "text": "{{negative}}" }, "_when": "negative", "_otherwise": [["12", 0]], "_meta": { "title": "Encoding the negative prompt" } },
+    "12": { "class_type": "ConditioningZeroOut", "inputs": { "conditioning": ["10", 0] }, "_meta": { "title": "Zeroing the negative (no negative prompt)" } },
+    "13": { "class_type": "EmptySD3LatentImage", "inputs": { "width": "{{width}}", "height": "{{height}}", "batch_size": 1 } },
+    "14": { "class_type": "KSampler", "inputs": { "model": ["tr", 0], "positive": ["10", 0], "negative": ["11", 0], "latent_image": ["13", 0], "seed": "{{seed}}", "steps": "{{steps}}", "cfg": "{{cfg}}", "sampler_name": "{{sampler}}", "scheduler": "{{scheduler}}", "denoise": 1.0 }, "_meta": { "title": "Generating" } },
+    "15": { "class_type": "VAEDecode", "inputs": { "samples": ["14", 0], "vae": ["mg", 2] }, "_meta": { "title": "Decoding the image" } },
+    "ts": { "class_type": "AIStudioMergeTraceSave", "inputs": { "model": ["tr", 0], "image": ["15", 0], "filename_prefix": "{{trace_name}}", "render": "{{trace_name}}", "arch": "z-image" }, "_when": "trace", "_meta": { "title": "Saving the trace" } },
+    "16": { "class_type": "PreviewImage", "inputs": { "images": ["15", 0] } }
+  }
+}

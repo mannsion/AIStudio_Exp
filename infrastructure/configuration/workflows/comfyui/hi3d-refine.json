@@ -1,0 +1,25 @@
+{
+  "description": "Hi3D 1.0 (T8 pack, its Hi3D-Refine canvas workflow): refine a coarse mesh of an object against one picture of the same object. BiRefNet finds the object in the picture (a drawn picture is opaque on its backdrop), and its mask, inverted, is the alpha Hi3D reads. Sparse-voxel passes at 64^3 (512), then 128^3 (1024) and 192^3 (1536) on the same model; geometry only (no UVs or materials), centred with its largest radius 1, about 1M faces (2M at 1536). With a snapshot_prefix, the mesh of each pass (512, 1024, 1536) is written to a file the moment it exists, scaled to snapshot_height_m, so it can be watched live; empty means no snapshots. The coarse mesh comes from elsewhere and travels in the job like a picture; a bad coarse shape survives.",
+  "parameters": {
+    "image": {"type": "image", "required": true},
+    "mesh": {"type": "mesh", "required": true},
+    "resolution": {"type": "integer", "default": 512, "min": 512, "max": 1536, "multiple": 512},
+    "steps": {"type": "integer", "default": 25, "min": 1, "max": 100},
+    "seed": {"type": "seed"},
+    "cpu_offload": {"type": "boolean", "default": true},
+    "background_removal": {"type": "string", "default": "birefnet.safetensors"},
+    "snapshot_prefix": {"type": "string", "default": ""},
+    "snapshot_height_m": {"type": "number", "default": 1.63, "min": 0.1, "max": 10}
+  },
+  "outputs": {"mesh": {"node": "9", "kind": "3d"}},
+  "graph": {
+    "1": {"class_type": "LoadImage", "inputs": {"image": "{{image}}"}, "_meta": {"title": "Loading the picture"}},
+    "2": {"class_type": "LoadBackgroundRemovalModel", "inputs": {"bg_removal_name": "{{background_removal}}"}},
+    "3": {"class_type": "RemoveBackground", "inputs": {"bg_removal_model": ["2", 0], "image": ["1", 0]}, "_meta": {"title": "Finding the object"}},
+    "4": {"class_type": "InvertMask", "inputs": {"mask": ["3", 0]}},
+    "5": {"class_type": "AIStudioLoadMeshFile", "inputs": {"file": "{{mesh}}"}, "_meta": {"title": "Loading the coarse mesh"}},
+    "6": {"class_type": "Hi3DModelLoader", "inputs": {"model_root": "", "cpu_offload": "{{cpu_offload}}", "attention": "sdpa", "keep_model_loaded": false, "download_missing": false}},
+    "7": {"class_type": "AIStudioHi3DRefine", "inputs": {"model": ["6", 0], "image": ["1", 0], "mesh": ["5", 0], "resolution": "{{resolution}}", "steps": "{{steps}}", "seed": "{{seed}}", "mask": ["4", 0], "snapshot_prefix": "{{snapshot_prefix}}", "snapshot_height_m": "{{snapshot_height_m}}"}, "_meta": {"title": "Refining the mesh"}},
+    "9": {"class_type": "SaveGLB", "inputs": {"mesh": ["7", 0], "filename_prefix": "aistudio/hi3d"}}
+  }
+}

@@ -1,0 +1,56 @@
+services:
+  vision:
+    profiles: [managed]
+    image: aistudio-vision:local
+    build:
+      context: ../../../vision
+    init: true
+    restart: unless-stopped
+    user: "${VISION_UID:-1000}:${VISION_GID:-1000}"
+    # No published port: private behind the Traefik gateway (infrastructure/traefik), reached at <gateway>/vision.
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.aistudio-vision.rule: "Path(`/vision`) || PathPrefix(`/vision/`)"
+      traefik.http.routers.aistudio-vision.entrypoints: web
+      traefik.http.routers.aistudio-vision.priority: "10"
+      traefik.http.routers.aistudio-vision.middlewares: aistudio-vision-stripprefix
+      traefik.http.middlewares.aistudio-vision-stripprefix.stripprefix.prefixes: /vision
+      traefik.http.services.aistudio-vision.loadbalancer.server.port: "${VISION_PORT:-8792}"
+    volumes:
+      # weightroom's ComfyUI view (the vision/ folder holds the weights), read-only.
+      - type: bind
+        source: ${WEIGHTROOM_HOME:?Set WEIGHTROOM_HOME in infrastructure/weightroom/configuration/local.env}/views/comfyui
+        target: /models
+        read_only: true
+        bind:
+          create_host_path: false
+      # Converted ONNX files and the persisted pipeline.
+      - type: bind
+        source: ../../../vision/data/cache
+        target: /cache
+    environment:
+      VISION_PORT: "${VISION_PORT:-8792}"
+      VISION_BIND: "0.0.0.0"
+      VISION_MODELS: /models
+      VISION_CACHE: /cache
+      # Conductor's device assignment writes this (empty = CPU).
+      VISION_GPU: ""
+      VISION_THREADS: "${VISION_THREADS:-}"
+      HOME: /tmp
+      YOLO_CONFIG_DIR: /cache/ultralytics
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8792/health', timeout=4)"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: "3"

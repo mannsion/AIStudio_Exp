@@ -1,0 +1,131 @@
+{
+  "401": {
+    "class_type": "UNETLoader",
+    "inputs": { "unet_name": null, "weight_dtype": "default" },
+    "_meta": { "title": "Local Qwen Image Edit 2511 FP8" }
+  },
+  "402": {
+    "class_type": "CLIPLoader",
+    "inputs": { "clip_name": null, "type": "qwen_image", "device": "default" }
+  },
+  "403": {
+    "class_type": "VAELoader",
+    "inputs": { "vae_name": null }
+  },
+  "404": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": { "model": ["401", 0], "lora_name": null, "strength_model": null },
+    "_meta": { "title": "Qwen 2511 multiple-angle camera control" }
+  },
+  "405": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": { "model": ["404", 0], "lora_name": null, "strength_model": 1.0 },
+    "_meta": { "title": "Qwen 2511 four-step Lightning" }
+  },
+  "406": {
+    "class_type": "ModelSamplingAuraFlow",
+    "inputs": { "model": ["405", 0], "shift": null }
+  },
+  "407": {
+    "class_type": "CFGNorm",
+    "inputs": { "model": ["406", 0], "strength": 1.0 }
+  },
+  "408": {
+    "class_type": "ImageScale",
+    "inputs": { "image": null, "upscale_method": "lanczos", "width": null, "height": null, "crop": "disabled" },
+    "_meta": { "title": "One original reference at the shared output dimensions" }
+  },
+  "409": {
+    "class_type": "VAEEncode",
+    "inputs": { "pixels": ["408", 0], "vae": ["403", 0] }
+  },
+  "410": {
+    "class_type": "TextEncodeQwenImageEditPlus",
+    "inputs": { "clip": ["402", 0], "prompt": null, "vae": ["403", 0], "image1": ["408", 0] },
+    "_meta": { "title": "Shared negative and original reference for every camera" }
+  },
+  "411": {
+    "class_type": "TextEncodeQwenImageEditPlus",
+    "inputs": { "clip": ["402", 0], "prompt": null, "vae": ["403", 0], "image1": ["408", 0] },
+    "_meta": { "title": "Front camera from the original reference" }
+  },
+  "412": {
+    "class_type": "KSampler",
+    "inputs": { "model": ["407", 0], "positive": ["411", 0], "negative": ["410", 0], "latent_image": ["409", 0], "seed": null, "steps": null, "cfg": null, "sampler_name": null, "scheduler": null, "denoise": 1.0 }
+  },
+  "413": {
+    "class_type": "VAEDecode",
+    "inputs": { "samples": ["412", 0], "vae": ["403", 0] }
+  },
+  "414": {
+    "class_type": "RemoveBackground",
+    "inputs": { "bg_removal_model": null, "image": ["413", 0] }
+  },
+  "415": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": { "destination": null, "source": ["413", 0], "mask": ["414", 0], "x": 0, "y": 0, "resize_source": false }
+  },
+  "421": {
+    "class_type": "TextEncodeQwenImageEditPlus",
+    "inputs": { "clip": ["402", 0], "prompt": null, "vae": ["403", 0], "image1": ["408", 0] },
+    "_meta": { "title": "Character left camera from the original reference" }
+  },
+  "422": {
+    "class_type": "KSampler",
+    "inputs": { "model": ["407", 0], "positive": ["421", 0], "negative": ["410", 0], "latent_image": ["409", 0], "seed": null, "steps": null, "cfg": null, "sampler_name": null, "scheduler": null, "denoise": 1.0 }
+  },
+  "423": {
+    "class_type": "VAEDecode",
+    "inputs": { "samples": ["422", 0], "vae": ["403", 0] }
+  },
+  "424": {
+    "class_type": "RemoveBackground",
+    "inputs": { "bg_removal_model": null, "image": ["423", 0] }
+  },
+  "425": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": { "destination": null, "source": ["423", 0], "mask": ["424", 0], "x": 0, "y": 0, "resize_source": false }
+  },
+  "431": {
+    "class_type": "TextEncodeQwenImageEditPlus",
+    "inputs": { "clip": ["402", 0], "prompt": null, "vae": ["403", 0], "image1": ["408", 0] },
+    "_meta": { "title": "Back camera from the original reference" }
+  },
+  "432": {
+    "class_type": "KSampler",
+    "inputs": { "model": ["407", 0], "positive": ["431", 0], "negative": ["410", 0], "latent_image": ["409", 0], "seed": null, "steps": null, "cfg": null, "sampler_name": null, "scheduler": null, "denoise": 1.0 }
+  },
+  "433": {
+    "class_type": "VAEDecode",
+    "inputs": { "samples": ["432", 0], "vae": ["403", 0] }
+  },
+  "434": {
+    "class_type": "RemoveBackground",
+    "inputs": { "bg_removal_model": null, "image": ["433", 0] }
+  },
+  "435": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": { "destination": null, "source": ["433", 0], "mask": ["434", 0], "x": 0, "y": 0, "resize_source": false }
+  },
+  "441": {
+    "class_type": "TextEncodeQwenImageEditPlus",
+    "inputs": { "clip": ["402", 0], "prompt": null, "vae": ["403", 0], "image1": ["408", 0] },
+    "_meta": { "title": "Character right camera from the original reference" }
+  },
+  "442": {
+    "class_type": "KSampler",
+    "inputs": { "model": ["407", 0], "positive": ["441", 0], "negative": ["410", 0], "latent_image": ["409", 0], "seed": null, "steps": null, "cfg": null, "sampler_name": null, "scheduler": null, "denoise": 1.0 }
+  },
+  "443": {
+    "class_type": "VAEDecode",
+    "inputs": { "samples": ["442", 0], "vae": ["403", 0] }
+  },
+  "444": {
+    "class_type": "RemoveBackground",
+    "inputs": { "bg_removal_model": null, "image": ["443", 0] }
+  },
+  "445": {
+    "class_type": "ImageCompositeMasked",
+    "inputs": { "destination": null, "source": ["443", 0], "mask": ["444", 0], "x": 0, "y": 0, "resize_source": false }
+  }
+}

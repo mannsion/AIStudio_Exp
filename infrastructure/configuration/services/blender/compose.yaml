@@ -1,0 +1,44 @@
+services:
+  blender:
+    profiles: [managed]
+    image: aistudio-blender:local
+    build:
+      context: ../../../blender
+      dockerfile: container/Dockerfile
+    init: true
+    restart: unless-stopped
+    user: "${BLENDER_UID:-1000}:${BLENDER_GID:-1000}"
+    read_only: true
+    tmpfs:
+      - /tmp:size=4g,mode=1777
+      - /work:size=16g,mode=1777
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    labels:
+      io.aistudio.compute.backend: "cpu"
+      traefik.enable: "true"
+      traefik.http.routers.aistudio-blender.rule: "Path(`/blender`) || PathPrefix(`/blender/`)"
+      traefik.http.routers.aistudio-blender.entrypoints: web
+      traefik.http.routers.aistudio-blender.priority: "10"
+      traefik.http.routers.aistudio-blender.middlewares: aistudio-blender-stripprefix
+      traefik.http.middlewares.aistudio-blender-stripprefix.stripprefix.prefixes: /blender
+      traefik.http.services.aistudio-blender.loadbalancer.server.port: "${BLENDER_PORT:-8766}"
+    environment:
+      BLENDER_BIND: "0.0.0.0"
+      BLENDER_PORT: "${BLENDER_PORT:-8766}"
+      BLENDER_ALLOWED_HOSTS: "127.0.0.1,localhost,blender,traefik"
+      HOME: /tmp
+      BLENDER_USER_CONFIG: /tmp/blender/config
+      BLENDER_USER_SCRIPTS: /tmp/blender/scripts
+      BLENDER_USER_DATAFILES: /tmp/blender/datafiles
+      BLENDER_USER_EXTENSIONS: /tmp/blender/extensions
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:${BLENDER_PORT:-8766}/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: "3"

@@ -1,0 +1,209 @@
+{
+ "schema": "aistudio.bodyplan.fascia/1",
+ "records": [
+  {
+   "id": "iliotibial_band",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "path": [
+    {
+     "segment": [
+      "hip",
+      "knee"
+     ],
+     "t": 0.12,
+     "around": 98
+    },
+    {
+     "segment": [
+      "hip",
+      "knee"
+     ],
+     "t": 0.4,
+     "around": 93
+    },
+    {
+     "segment": [
+      "hip",
+      "knee"
+     ],
+     "t": 0.7,
+     "around": 88
+    },
+    {
+     "segment": [
+      "hip",
+      "knee"
+     ],
+     "t": 0.98,
+     "around": 72
+    }
+   ],
+   "width_mm": 40,
+   "unverified": true,
+   "note": "lateral thigh from below the greater trochanter to Gerdy's tubercle (spec/muscles.md §7, R); width a design value",
+   "keep": {
+    "F": 0.85,
+    "M": 0.55
+   }
+  },
+  {
+   "id": "linea_alba",
+   "path": [
+    {
+     "segment": [
+      "hip_L",
+      "hip_R"
+     ],
+     "t": 0.5,
+     "around": 0,
+     "from": "outside",
+     "reach": 250
+    },
+    {
+     "segment": [
+      "lumbosacral",
+      "t12_l1"
+     ],
+     "t": 0.15,
+     "around": 0,
+     "from": "outside",
+     "reach": 400
+    },
+    {
+     "segment": [
+      "t12_l1",
+      "c7_t1"
+     ],
+     "t": 0.15,
+     "around": 0,
+     "from": "outside",
+     "reach": 400
+    }
+   ],
+   "width_mm": 14,
+   "unverified": true,
+   "note": "pubis to xiphoid on the midline, 1–2 cm wide above the navel (R); the navel crease sits on it",
+   "keep": {
+    "F": 0.75,
+    "M": 0.5
+   }
+  },
+  {
+   "id": "thoracolumbar_fascia",
+   "path": [
+    {
+     "segment": [
+      "lumbosacral",
+      "t12_l1"
+     ],
+     "t": -0.3,
+     "around": 180,
+     "from": "outside",
+     "reach": 250
+    },
+    {
+     "segment": [
+      "lumbosacral",
+      "t12_l1"
+     ],
+     "t": 0.5,
+     "around": 180,
+     "from": "outside",
+     "reach": 250
+    },
+    {
+     "segment": [
+      "lumbosacral",
+      "t12_l1"
+     ],
+     "t": 1.0,
+     "around": 180,
+     "from": "outside",
+     "reach": 250
+    }
+   ],
+   "width_mm": 40,
+   "unverified": true,
+   "note": "the low back's midline from the sacrum to L1: the lumbar furrow and sacral dimples (spec/muscles.md §7, R); width a design value",
+   "keep": {
+    "F": 0.6,
+    "M": 0.45
+   }
+  },
+  {
+   "id": "achilles",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "path": [
+    {
+     "segment": [
+      "knee",
+      "ankle"
+     ],
+     "t": 0.72,
+     "around": 180
+    },
+    {
+     "segment": [
+      "knee",
+      "ankle"
+     ],
+     "t": 0.9,
+     "around": 180
+    },
+    {
+     "segment": [
+      "knee",
+      "ankle"
+     ],
+     "t": 1.06,
+     "around": 185
+    }
+   ],
+   "width_mm": 18,
+   "unverified": true,
+   "note": "the calcaneal tendon, about 15 cm long, narrows the ankle (spec/muscles.md §7, R)",
+   "keep": {
+    "F": 0.5,
+    "M": 0.4
+   }
+  },
+  {
+   "id": "patellar_tendon",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "path": [
+    {
+     "segment": [
+      "knee",
+      "ankle"
+     ],
+     "t": -0.03,
+     "around": 0
+    },
+    {
+     "segment": [
+      "knee",
+      "ankle"
+     ],
+     "t": 0.13,
+     "around": 0
+    }
+   ],
+   "width_mm": 28,
+   "unverified": true,
+   "note": "patellar apex to the tibial tuberosity, 5–6 cm (spec/muscles.md §7, R); width a design value",
+   "keep": {
+    "F": 0.45,
+    "M": 0.35
+   }
+  }
+ ]
+}

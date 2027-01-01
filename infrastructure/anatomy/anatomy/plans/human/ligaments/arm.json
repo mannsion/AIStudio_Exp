@@ -1,0 +1,74 @@
+{
+  "schema": "aistudio.bodyplan.ligaments/1",
+  "records": [
+    {
+      "id": "glenohumeral_ligaments", "sides": ["L", "R"], "joint": "glenohumeral",
+      "bundles": [
+        {"name": "superior", "from": "scapula.supraglenoid_tubercle", "to": "humerus.lesser_tubercle", "strain_rest": 0.0095, "strain_limit": 0.05},
+        {"name": "middle", "from": "scapula.glenoid_center", "to": "humerus.lesser_tubercle", "strain_rest": 0.0404, "strain_limit": 0.05},
+        {"name": "inferior_anterior", "from": "scapula.infraglenoid_tubercle", "to": "humerus.lesser_tubercle", "strain_rest": 0.1965, "strain_limit": 0.05},
+        {"name": "inferior_posterior", "from": "scapula.infraglenoid_tubercle", "to": "humerus.greater_tubercle", "strain_rest": 0.0667, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "SGHL, MGHL and the IGHL's anterior and posterior bands (spec/joints.md §5). The glenoid rim and the humeral anatomical neck are not declared; the glenoid tubercles and centre and the humeral tubercles stand in. Straight lines through these points do not wrap the humeral head, so each band's length peaks inside the range (the inferior bands near 90-120° of elevation, the superior and middle near 45° of external rotation): the limits sit just above those peaks, ceilings for combined poses rather than single-DOF limiters. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "coracohumeral", "sides": ["L", "R"], "joint": "glenohumeral",
+      "bundles": [
+        {"name": "anterior", "from": "scapula.coracoid_tip", "to": "humerus.lesser_tubercle", "strain_rest": 0.2421, "strain_limit": 0.05},
+        {"name": "posterior", "from": "scapula.coracoid_tip", "to": "humerus.greater_tubercle", "strain_rest": 0.0, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Coracohumeral ligament of the rotator interval (spec/joints.md §5, with the anterior capsule): the anterior band ends external rotation in adduction near 80-85°, where its length peaks. The coracoid base is not declared; the tip stands in. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "coracoacromial", "sides": ["L", "R"], "joint": "glenohumeral",
+      "bundles": [
+        {"name": "arch", "from": "scapula.coracoid_tip", "to": "scapula.acromion_tip", "strain_rest": 0.0, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Coracoacromial ligament (spec/joints.md §5): both ends on the scapula, so its length never changes and it never limits; the record holds the subacromial arch's attachments. The arch's effect on elevation is bony contact (rom.py)."
+    },
+    {
+      "id": "coracoclavicular", "sides": ["L", "R"], "joint": "acromioclavicular",
+      "bundles": [
+        {"name": "conoid", "from": "clavicle.conoid_tubercle", "to": "scapula.coracoid_tip", "strain_rest": 1.4762, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Conoid part of the coracoclavicular ligament (spec/joints.md §5). The AC joint carries the whole scapular upward rotation here (no scapulothoracic joint), up to 60° with the scapulohumeral rhythm, so the conoid's limit sits just past that (about 62°); in life clavicular axial rotation takes most of it. The trapezoid line on the clavicle is not declared and the clavicle's acromial_end is the AC centre (no length change), so the trapezoid part is left out. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "acromioclavicular_ligament", "sides": ["L", "R"], "joint": "acromioclavicular",
+      "bundles": [
+        {"name": "superior", "from": "clavicle.acromial_end", "to": "scapula.acromion_tip", "strain_rest": 0.0, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Acromioclavicular ligament (spec/joints.md §5). clavicle.acromial_end is the AC joint centre, so the bundle keeps its length under AC rotation and records the attachments only; a capsule margin landmark on the acromial facet is missing."
+    },
+    {
+      "id": "ulnar_collateral", "sides": ["L", "R"], "joint": "humeroulnar",
+      "bundles": [
+        {"name": "anterior", "from": "humerus.medial_epicondyle", "to": "ulna.coronoid", "strain_rest": -0.0381, "strain_limit": 0.05},
+        {"name": "posterior", "from": "humerus.medial_epicondyle", "to": "ulna.olecranon_tip", "strain_rest": 0.6676, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Ulnar collateral ligament (spec/joints.md §5: the anterior bundle resists valgus, which is not a DOF here, so it is a ceiling in extension). The posterior bundle tightens with flexion and ends it near 140°, before the 150° norm. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "radial_collateral", "sides": ["L", "R"], "joint": "humeroulnar",
+      "bundles": [
+        {"name": "main", "from": "humerus.lateral_epicondyle", "to": "radius.radial_head", "strain_rest": -0.019, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Radial collateral (spec/joints.md §5: varus, posterolateral rotation, neither a DOF): blends into the annular ligament; its length peaks near 30° of flexion, so it is a ceiling. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "annular", "sides": ["L", "R"], "joint": "radioulnar",
+      "bundles": [
+        {"name": "ring", "from": "ulna.coronoid", "to": "radius.radial_head", "strain_rest": 0.0, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Annular ligament (spec/joints.md §5): the radial head lies on the pronation axis, so the ring keeps its length and holds the head against the ulna; the attachment record of the proximal radioulnar joint, never a limiter."
+    }
+  ]
+}

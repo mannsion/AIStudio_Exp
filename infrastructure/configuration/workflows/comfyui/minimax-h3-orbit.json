@@ -1,0 +1,348 @@
+{
+  "description": "Silent frozen orbit experiment on MiniMax H3 FL2VA. Same first and last image; video encoded at CRF 0. Camera parameters must be estimated independently.",
+  "parameters": {
+    "prompt": {
+      "type": "string",
+      "required": true
+    },
+    "width": {
+      "type": "integer",
+      "default": 832,
+      "min": 32,
+      "max": 2048,
+      "multiple": 32
+    },
+    "height": {
+      "type": "integer",
+      "default": 480,
+      "min": 32,
+      "max": 2048,
+      "multiple": 32
+    },
+    "length": {
+      "type": "integer",
+      "default": 124,
+      "min": 5,
+      "max": 3600
+    },
+    "fps": {
+      "type": "number",
+      "default": 24,
+      "min": 1,
+      "max": 120
+    },
+    "steps": {
+      "type": "integer",
+      "default": 20,
+      "min": 2,
+      "max": 60
+    },
+    "sampler": {
+      "type": "string",
+      "default": "res_multistep"
+    },
+    "scheduler": {
+      "type": "string",
+      "default": "simple"
+    },
+    "seed": {
+      "type": "seed"
+    },
+    "model": {
+      "type": "string",
+      "default": "minimax_h3_fl2va_pruned_int8_convrot.safetensors"
+    },
+    "text_encoder": {
+      "type": "string",
+      "default": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors"
+    },
+    "vae": {
+      "type": "string",
+      "default": "minimax_h3_video_vae_int8_convrot.safetensors"
+    },
+    "crf": {
+      "type": "integer",
+      "default": 18,
+      "min": 0,
+      "max": 51
+    },
+    "first": {
+      "type": "image"
+    },
+    "last": {
+      "type": "image"
+    },
+    "loras": {
+      "type": "loras",
+      "default": []
+    },
+    "attention": {
+      "type": "string",
+      "default": "pytorch attention"
+    }
+  },
+  "outputs": {
+    "video": {
+      "node": "18",
+      "kind": "images"
+    },
+    "frames": {
+      "node": "frames",
+      "kind": "images"
+    }
+  },
+  "graph": {
+    "1": {
+      "class_type": "UNETLoader",
+      "inputs": {
+        "unet_name": "{{model}}",
+        "weight_dtype": "default"
+      },
+      "_meta": {
+        "title": "Loading MiniMax H3 (FL2VA)"
+      }
+    },
+    "2": {
+      "class_type": "LoraLoaderModelOnly",
+      "inputs": {
+        "model": [
+          "1",
+          0
+        ],
+        "lora_name": "{{item.name}}",
+        "strength_model": "{{item.strength}}"
+      },
+      "_each": "loras",
+      "_chain": {
+        "model": 0
+      },
+      "_meta": {
+        "title": "Applying the LoRA stack"
+      }
+    },
+    "2a": {
+      "class_type": "ModelAttentionBackend",
+      "inputs": {
+        "model": [
+          "2",
+          0
+        ],
+        "attention": "{{attention}}"
+      },
+      "_meta": {
+        "title": "Choosing the attention kernel"
+      }
+    },
+    "2f": {
+      "class_type": "MiniMaxChunkFeedForward",
+      "inputs": {
+        "model": [
+          "2a",
+          0
+        ],
+        "chunks": 2,
+        "seq_threshold": 4096
+      },
+      "_meta": {
+        "title": "Chunking the feed-forward (exact, less VRAM)"
+      }
+    },
+    "2h": {
+      "class_type": "MiniMaxLowVRAMAttention",
+      "inputs": {
+        "model": [
+          "2f",
+          0
+        ],
+        "head_chunks": 4
+      },
+      "_meta": {
+        "title": "Splitting attention by heads (exact, less VRAM)"
+      }
+    },
+    "3": {
+      "class_type": "CLIPLoader",
+      "inputs": {
+        "clip_name": "{{text_encoder}}",
+        "type": "minimax",
+        "device": "default"
+      },
+      "_meta": {
+        "title": "Loading the Qwen3-VL-32B encoder"
+      }
+    },
+    "4": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "{{vae}}"
+      },
+      "_meta": {
+        "title": "Loading the video VAE"
+      }
+    },
+    "f1": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{first}}"
+      },
+      "_meta": {
+        "title": "Loading the first picture"
+      }
+    },
+    "f2": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{last}}"
+      },
+      "_meta": {
+        "title": "Loading the last picture"
+      }
+    },
+    "8": {
+      "class_type": "MiniMaxH3ImageToVideo",
+      "inputs": {
+        "clip": [
+          "3",
+          0
+        ],
+        "vae": [
+          "4",
+          0
+        ],
+        "prompt": "{{prompt}}",
+        "width": "{{width}}",
+        "height": "{{height}}",
+        "length": "{{length}}",
+        "first_frame": [
+          "f1",
+          0
+        ],
+        "last_frame": [
+          "f2",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Conditioning on the prompt and any first or last picture"
+      }
+    },
+    "9": {
+      "class_type": "RandomNoise",
+      "inputs": {
+        "noise_seed": "{{seed}}"
+      }
+    },
+    "10": {
+      "class_type": "BasicGuider",
+      "inputs": {
+        "model": [
+          "2h",
+          0
+        ],
+        "conditioning": [
+          "8",
+          0
+        ]
+      }
+    },
+    "11": {
+      "class_type": "KSamplerSelect",
+      "inputs": {
+        "sampler_name": "{{sampler}}"
+      }
+    },
+    "12": {
+      "class_type": "BasicScheduler",
+      "inputs": {
+        "model": [
+          "2h",
+          0
+        ],
+        "scheduler": "{{scheduler}}",
+        "steps": "{{steps}}",
+        "denoise": 1.0
+      }
+    },
+    "13": {
+      "class_type": "SamplerCustomAdvanced",
+      "inputs": {
+        "noise": [
+          "9",
+          0
+        ],
+        "guider": [
+          "10",
+          0
+        ],
+        "sampler": [
+          "11",
+          0
+        ],
+        "sigmas": [
+          "12",
+          0
+        ],
+        "latent_image": [
+          "8",
+          1
+        ]
+      },
+      "_meta": {
+        "title": "Sampling video and audio"
+      }
+    },
+    "14": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "13",
+          0
+        ],
+        "vae": [
+          "4",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Decoding frames"
+      }
+    },
+    "17": {
+      "class_type": "CreateVideo",
+      "inputs": {
+        "images": [
+          "14",
+          0
+        ],
+        "fps": "{{fps}}"
+      }
+    },
+    "18": {
+      "class_type": "SaveVideo",
+      "inputs": {
+        "video": [
+          "17",
+          0
+        ],
+        "filename_prefix": "aistudio/video",
+        "format": "mp4",
+        "format.codec": "h264",
+        "format.codec.encoding": "re-encode",
+        "format.codec.encoding.crf": "{{crf}}"
+      },
+      "_meta": {
+        "title": "Saving the mp4"
+      }
+    },
+    "frames": {
+      "class_type": "SaveImage",
+      "inputs": {
+        "images": [
+          "14",
+          0
+        ],
+        "filename_prefix": "aistudio/orbit-frame"
+      }
+    }
+  }
+}

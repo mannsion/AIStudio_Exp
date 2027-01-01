@@ -1,0 +1,147 @@
+{
+  "seed": null,
+  "hero": {
+    "image": "",
+    "prompt": "A natural photorealistic photograph of a strikingly attractive 18-year-old white Caucasian woman with long messy honey-blonde hair, lying on an unmade bed in a dim bedroom, sexually frustrated and desperate, tugging at a locked chastity belt she cannot get off. She is short, about five feet tall, with a very short neck, short correctly proportioned arms, a skinny almost unnatural narrow torso and cinched waist, small thighs, a full round ass, and very large natural breasts. Her face is flushed, brows drawn, lips parted, eyes half-lidded and needy, jaw tense. She wears no makeup. Her skin is fair, warm, slightly damp. She is on her back, knees bent, both hands pulling at the belt at her hips, failing to remove it. The chastity belt is a single thick tight-fitting futuristic polished-steel piece: a wide waist band cinched to her waist, a solid front shield, and a solid rear plate over the ass, closed with one digital lock at the hip, no chains, no thigh straps, no thigh bands. The chastity bra is a matching thick metal bra, two solid cups fully covering her breasts, an underband, and one digital lock at the sternum, tight and secure. Soft warm lamp light, real bedroom, rumpled sheets, no studio, no gray backdrop.",
+    "negative": "",
+    "width": 896,
+    "height": 1344
+  },
+  "base": {
+    "prompt": "Turn the person in the image into a clean 3D character base reference: remove all clothing, hair, makeup, jewelry and accessories, leaving a completely bald, smooth scalp and bare skin over the whole body. Where clothing covered the body, show exactly the body shape the clothing outlined: the chest keeps the same size, height and round, symmetric shape it had under the clothing, covered in smooth, featureless skin like a mannequin, and the groin is smooth and featureless like a mannequin. The skin is one even, matte tone everywhere, with no tan lines, seams, straps or fabric marks. Keep the face, identity, body proportions, height, skin tone, the neutral A-pose with the arms angled away from the body and the open hands, the full body from head to feet in the same framing, the plain medium-gray backdrop and the soft, even lighting exactly as they are in the image."
+  },
+  "shots": [
+    {
+      "name": "front",
+      "azimuth": 0,
+      "source": "base",
+      "prompt": ""
+    },
+    {
+      "name": "front-left",
+      "azimuth": 45,
+      "source": "base",
+      "prompt": "Show the same person from a three-quarter front view on their left side, as if the camera has moved one eighth of the way around them toward their left. The face and chest still mostly face the camera, the person's left shoulder, left arm and left leg are nearer to the camera, and the nose points toward the left part of the image. From this angle the chest shows the same medium-sized, round, symmetric breasts, the near breast seen in three-quarter profile. Keep the same person with the same identity, bald head, skin tone, body proportions and height, the same neutral A-pose, the full body from head to feet centred in the frame at the same scale, the plain medium-gray backdrop and the soft, even lighting."
+    },
+    {
+      "name": "left",
+      "azimuth": 90,
+      "source": "base",
+      "prompt": "Show the same person in a full left-side profile, seen exactly side-on from their left. The nose points toward the left edge of the image, only the left arm and left leg are in front, and the right arm and right leg are hidden behind the body. In profile, the breasts project forward from the chest in one smooth, round curve of the same medium size, the stomach is flat, and the buttocks are rounded. Keep the same person with the same identity, bald head, skin tone, body proportions and height, the same neutral A-pose, the full body from head to feet centred in the frame at the same scale, the plain medium-gray backdrop and the soft, even lighting."
+    },
+    {
+      "name": "back-left",
+      "azimuth": 135,
+      "source": "base",
+      "prompt": "Show the same person from a three-quarter back view on their left side, as if the camera has moved three eighths of the way around them toward their left. The back, the back of the bald head and the left shoulder blade face the camera, the left arm and left leg are nearer to the camera, and the face is hidden apart from the outline of the left cheek; the edge of the left breast shows in profile beyond the arm. Keep the same person with the same identity, bald head, skin tone, body proportions and height, the same neutral A-pose, the full body from head to feet centred in the frame at the same scale, the plain medium-gray backdrop and the soft, even lighting."
+    },
+    {
+      "name": "back",
+      "azimuth": 180,
+      "source": "base",
+      "prompt": "Show the same person seen from directly behind. The back of the bald head, the shoulder blades, the spine, the waist, the rounded buttocks, the backs of the legs and the heels face the camera, the face is not visible, and the arms hang angled down and away from the body. Keep the same person with the same identity, bald head, skin tone, body proportions and height, the same neutral A-pose, the full body from head to feet centred in the frame at the same scale, the plain medium-gray backdrop and the soft, even lighting."
+    },
+    {
+      "name": "back-right",
+      "azimuth": 225,
+      "source": "base",
+      "prompt": "Show the same person from a three-quarter back view on their right side, as if the camera has moved three eighths of the way around them toward their right. The back, the back of the bald head and the right shoulder blade face the camera, the right arm and right leg are nearer to the camera, and the face is hidden apart from the outline of the right cheek; the edge of the right breast shows in profile beyond the arm. Keep the same person with the same identity, bald head, skin tone, body proportions and height, the same neutral A-pose, the full body from head to feet centred in the frame at the same scale, the plain medium-gray backdrop and the soft, even lighting."
+    },
+    {
+      "name": "right",
+      "azimuth": 270,
+      "source": "base",
+      "prompt": "Show the same person in a full right-side profile, seen exactly side-on from their right. The nose points toward the right edge of the image, only the right arm and right leg are in front, and the left arm and left leg are hidden behind the body. In profile, the breasts project forward from the chest in one smooth, round curve of the same medium size, the stomach is flat, and the buttocks are rounded. Keep the same person with the same identity, bald head, skin tone, body proportions and height, the same neutral A-pose, the full body from head to feet centred in the frame at the same scale, the plain medium-gray backdrop and the soft, even lighting."
+    },
+    {
+      "name": "front-right",
+      "azimuth": 315,
+      "source": "base",
+      "prompt": "Show the same person from a three-quarter front view on their right side, as if the camera has moved one eighth of the way around them toward their right. The face and chest still mostly face the camera, the person's right shoulder, right arm and right leg are nearer to the camera, and the nose points toward the right part of the image. From this angle the chest shows the same medium-sized, round, symmetric breasts, the near breast seen in three-quarter profile. Keep the same person with the same identity, bald head, skin tone, body proportions and height, the same neutral A-pose, the full body from head to feet centred in the frame at the same scale, the plain medium-gray backdrop and the soft, even lighting."
+    },
+    {
+      "name": "face-front",
+      "source": "front",
+      "prompt": "Zoom in to a close-up portrait of the head, neck and the tops of the shoulders, seen straight on, with the head level, centred and filling most of the image; the eyes are open and look into the camera and the lips are closed. Keep the same person, face, bald scalp and skin, the plain medium-gray backdrop and the soft, even lighting."
+    },
+    {
+      "name": "face-front-left",
+      "source": "front-left",
+      "prompt": "Zoom in to a close-up portrait of the head, neck and the tops of the shoulders in the same three-quarter view, with the head level, centred and filling most of the image; the eyes are open and the lips are closed. Keep the same person, face, bald scalp and skin, the plain medium-gray backdrop and the soft, even lighting."
+    },
+    {
+      "name": "face-left",
+      "source": "left",
+      "prompt": "Zoom in to a close-up of the head, neck and the tops of the shoulders in the same exact left-side profile, the nose pointing toward the left edge, the head level, centred and filling most of the image, with the whole ear visible. Keep the same person, face, bald scalp and skin, the plain medium-gray backdrop and the soft, even lighting."
+    },
+    {
+      "name": "face-front-right",
+      "source": "front-right",
+      "prompt": "Zoom in to a close-up portrait of the head, neck and the tops of the shoulders in the same three-quarter view, with the head level, centred and filling most of the image; the eyes are open and the lips are closed. Keep the same person, face, bald scalp and skin, the plain medium-gray backdrop and the soft, even lighting."
+    },
+    {
+      "name": "face-right",
+      "source": "right",
+      "prompt": "Zoom in to a close-up of the head, neck and the tops of the shoulders in the same exact right-side profile, the nose pointing toward the right edge, the head level, centred and filling most of the image, with the whole ear visible. Keep the same person, face, bald scalp and skin, the plain medium-gray backdrop and the soft, even lighting."
+    },
+    {
+      "name": "hand-left",
+      "source": "front",
+      "prompt": "Zoom in to a close-up of the person's left hand only, the hand on the right side of the image, with the back of the hand facing the camera and the fingers straight and slightly spread, filling most of the image: five clearly separated fingers with natural joints, knuckles and short, natural fingernails. Keep the same skin tone and hand shape, the plain medium-gray backdrop and the soft, even lighting."
+    },
+    {
+      "name": "hand-right",
+      "source": "front",
+      "prompt": "Zoom in to a close-up of the person's right hand only, the hand on the left side of the image, with the back of the hand facing the camera and the fingers straight and slightly spread, filling most of the image: five clearly separated fingers with natural joints, knuckles and short, natural fingernails. Keep the same skin tone and hand shape, the plain medium-gray backdrop and the soft, even lighting."
+    }
+  ],
+  "consistency": {
+    "enabled": true,
+    "prompt": "Clean up the image: make the backdrop one plain, seamless, uniform medium gray, make the lighting soft, even and shadowless, and make the scalp smooth and completely bald. Keep the person, the pose, the body shape, the camera angle and the framing exactly as they are."
+  },
+  "mesh": {
+    "height_m": 1.68,
+    "background_removal": "birefnet.safetensors",
+    "model": "pixal3d_multiview_bf16.safetensors",
+    "vision": "dino_v3_L_naf_fp32.safetensors",
+    "shape_vae": "trellis_2_shape_vae_bf16.safetensors",
+    "resolution": 1536,
+    "view_resolution": 1024,
+    "fov": 20.0,
+    "structure": {
+      "steps": 12,
+      "cfg": 7.5,
+      "sampler": "euler",
+      "scheduler": "normal"
+    },
+    "shape": {
+      "steps": 20,
+      "cfg": 7.5,
+      "sampler": "euler",
+      "scheduler": "normal"
+    },
+    "refine": {
+      "steps": 12,
+      "cfg": 7.5,
+      "sampler": "euler",
+      "scheduler": "simple"
+    },
+    "remesh": {
+      "resolution": 1024,
+      "band": 1.0,
+      "project_back": 0.4,
+      "smooth_iters": 3,
+      "drop_small_components": 0.01
+    },
+    "target_faces": 1000000
+  },
+  "sharp": {
+    "checkpoint": "ultrashape_v1.safetensors",
+    "steps": 50,
+    "guidance": 5.0,
+    "num_latents": 32768,
+    "octree_resolution": 1024,
+    "num_chunks": 8000,
+    "normalize_scale": 0.99
+  }
+}

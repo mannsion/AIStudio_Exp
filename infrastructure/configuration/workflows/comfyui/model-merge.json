@@ -1,0 +1,15 @@
+{
+  "description": "Merge Exp (Model Studio): builds one merge candidate in the image engine's RAM from its recipe (AIStudioMerge, the model_merge node pack) and writes its report (AIStudioMergeReport: seconds, bytes, tensors merged and copied, warnings, dequantized sources). merge is the recipe JSON. model (optional) is the engine's diffusion model, loaded only for a recipe that passes it through. The candidate stays cached under its recipe key until the node pack drops it for RAM; nothing is written to the model library.",
+  "parameters": {
+    "merge": { "type": "string", "required": true },
+    "model": { "type": "string" }
+  },
+  "outputs": {
+    "report": { "node": "2", "kind": "files" }
+  },
+  "graph": {
+    "3": { "class_type": "UNETLoader", "inputs": { "unet_name": "{{model}}", "weight_dtype": "default" }, "_when": "model", "_meta": { "title": "Loading the engine's model" } },
+    "1": { "class_type": "AIStudioMerge", "inputs": { "recipe": "{{merge}}", "model": ["3", 0] }, "_meta": { "title": "Merging the models" } },
+    "2": { "class_type": "AIStudioMergeReport", "inputs": { "recipe": "{{merge}}", "model": ["1", 0], "clip": ["1", 1], "vae": ["1", 2] }, "_meta": { "title": "Reporting the merge" } }
+  }
+}

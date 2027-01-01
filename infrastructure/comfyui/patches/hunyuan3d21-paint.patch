@@ -1,0 +1,119 @@
+diff --git a/hy3dpaint/textureGenPipeline.py b/hy3dpaint/textureGenPipeline.py
+index 0092b03..49dde77 100644
+--- a/hy3dpaint/textureGenPipeline.py
++++ b/hy3dpaint/textureGenPipeline.py
+@@ -56,8 +56,9 @@ class Hunyuan3DPaintConfig:
+ 
+         self.multiview_cfg_path = cfg_path
+         self.custom_pipeline = "hunyuanpaintpbr"
+-        self.multiview_pretrained_path = "tencent/Hunyuan3D-2.1"
+-        self.dino_ckpt_path = "facebook/dinov2-giant"
++        # AIStudio: offline weights from the Weightroom view (stage paint21), never a Hub download
++        self.multiview_pretrained_path = os.path.join(folder_paths.models_dir, "diffusers", "hunyuan3d-paintpbr-v2-1")
++        self.dino_ckpt_path = os.path.join(folder_paths.models_dir, "diffusers", "dinov2-giant")
+         self.realesrgan_ckpt_path = "ckpt/RealESRGAN_x4plus.pth"
+ 
+         self.raster_mode = "cr"
+diff --git a/hy3dpaint/utils/multiview_utils.py b/hy3dpaint/utils/multiview_utils.py
+index b1bf46f..e1d157a 100644
+--- a/hy3dpaint/utils/multiview_utils.py
++++ b/hy3dpaint/utils/multiview_utils.py
+@@ -35,12 +35,9 @@ class multiviewDiffusionNet:
+         self.cfg = cfg
+         self.mode = self.cfg.model.params.stable_diffusion_config.custom_pipeline[2:]
+ 
+-        model_path = huggingface_hub.snapshot_download(
+-            repo_id=config.multiview_pretrained_path,
+-            allow_patterns=["hunyuan3d-paintpbr-v2-1/*"],
+-        )
+-
+-        model_path = os.path.join(model_path, "hunyuan3d-paintpbr-v2-1")
++        model_path = config.multiview_pretrained_path
++        if not os.path.isfile(os.path.join(model_path, "model_index.json")):
++            raise FileNotFoundError(f"Missing Hunyuan3D-2.1 paint model: {model_path} (Weightroom stage paint21)")
+                 
+         pipeline = HunyuanPaintPipeline.from_pretrained(
+             model_path,
+@@ -59,6 +56,8 @@ class multiviewDiffusionNet:
+ 
+         if hasattr(self.pipeline.unet, "use_dino") and self.pipeline.unet.use_dino:
+             from ..hunyuanpaintpbr.unet.modules import Dino_v2
++            if not os.path.isfile(os.path.join(config.dino_ckpt_path, "config.json")):
++                raise FileNotFoundError(f"Missing DINOv2-giant: {config.dino_ckpt_path} (Weightroom stage paint21)")
+             self.dino_v2 = Dino_v2(config.dino_ckpt_path).to(torch.float16)
+             self.dino_v2 = self.dino_v2.to(self.device)
+ 
+diff --git a/nodes.py b/nodes.py
+index 6185f70..fc20036 100644
+--- a/nodes.py
++++ b/nodes.py
+@@ -451,6 +451,9 @@ class Hy3DMultiViewsGenerator:
+     def genmultiviews(self, trimesh, camera_config, view_size, image, steps, guidance_scale, texture_size, unwrap_mesh, seed):
+         device = mm.get_torch_device()
+         offload_device=mm.unet_offload_device()
++        # AIStudio: the paint pipeline (about 21 GB) lives outside ComfyUI's model management; free the card first
++        mm.unload_all_models()
++        mm.soft_empty_cache()
+         
+         seed = seed % (2**32)
+         
+@@ -459,7 +462,7 @@ class Hy3DMultiViewsGenerator:
+         
+         image = tensor2pil(image)
+         
+-        temp_folder_path = os.path.join(comfy_path, "temp")
++        temp_folder_path = folder_paths.get_temp_directory()
+         os.makedirs(temp_folder_path, exist_ok=True)        
+         temp_output_path = os.path.join(temp_folder_path, "textured_mesh.obj")
+         
+@@ -542,12 +545,16 @@ class Hy3DInPaint:
+         pipeline.set_texture_albedo(albedo)
+         pipeline.set_texture_mr(mr)
+ 
+-        temp_folder_path = os.path.join(comfy_path, "temp")
++        temp_folder_path = folder_paths.get_temp_directory()
+         os.makedirs(temp_folder_path, exist_ok=True)        
+-        output_mesh_path = os.path.join(temp_folder_path, f"{output_mesh_name}.obj")
++        output_mesh_path = os.path.join(temp_folder_path, f"{os.path.basename(output_mesh_name)}.obj")
+         output_temp_path = pipeline.save_mesh(output_mesh_path)
+         
+-        output_glb_path = os.path.join(comfy_path, "output", f"{output_mesh_name}.glb")
++        # AIStudio: a numbered file in ComfyUI's output folder, listed under the `3d` history key like SaveGLB
++        full_output_folder, filename, counter, subfolder, _ = folder_paths.get_save_image_path(output_mesh_name, folder_paths.get_output_directory())
++        saved_name = f"{filename}_{counter:05}_.glb"
++        output_glb_path = os.path.join(full_output_folder, saved_name)
++        os.makedirs(full_output_folder, exist_ok=True)
+         shutil.copyfile(output_temp_path, output_glb_path)
+         
+         trimesh = Trimesh.load(output_glb_path, force="mesh")
+@@ -557,7 +564,7 @@ class Hy3DInPaint:
+         texture_tensor = pil2tensor(texture_pil)
+         texture_mr_tensor = pil2tensor(texture_mr_pil)
+         
+-        output_glb_path = f"{output_mesh_name}.glb"
++        relative_glb_path = os.path.join(subfolder, saved_name)
+         
+         pipeline.clean_memory()
+         
+@@ -567,7 +574,10 @@ class Hy3DInPaint:
+         torch.cuda.empty_cache()
+         gc.collect()        
+         
+-        return (texture_tensor, texture_mr_tensor, trimesh, output_glb_path)         
++        return {
++            "ui": {"3d": [{"filename": saved_name, "subfolder": subfolder, "type": "output"}]},
++            "result": (texture_tensor, texture_mr_tensor, trimesh, relative_glb_path),
++        }         
+         
+ class Hy3D21CameraConfig:
+     @classmethod
+@@ -1019,7 +1029,8 @@ class Hy3D21LoadMesh:
+     def load(self, glb_path):
+ 
+         if not os.path.exists(glb_path):
+-            glb_path = os.path.join(folder_paths.get_input_directory(), glb_path)
++            # AIStudio: also a mesh a job uploaded (`aistudio/<name>.glb [temp]`), as LoadImage reads pictures
++            glb_path = folder_paths.get_annotated_filepath(glb_path)
+         
+         trimesh = Trimesh.load(glb_path, force="mesh")
+         

@@ -1,0 +1,89 @@
+{
+  "$schema": "aistudio.settings/v1",
+  "id": "app/services",
+  "version": 19,
+  "value": {
+    "connections": {
+      "traefik": {
+        "mode": "local",
+        "url": "",
+        "device": null,
+        "computeBackend": null,
+        "configuration": {}
+      },
+      "conductor": {
+        "mode": "local",
+        "url": "",
+        "device": null,
+        "computeBackend": null,
+        "configuration": {}
+      },
+      "app": {
+        "mode": "local",
+        "url": "",
+        "device": null,
+        "computeBackend": null,
+        "configuration": {}
+      },
+      "weightroom": {
+        "mode": "local",
+        "url": "",
+        "device": null,
+        "computeBackend": null,
+        "configuration": {
+          "home": ""
+        }
+      },
+      "browser": {
+        "mode": "local",
+        "url": "",
+        "device": null,
+        "computeBackend": null,
+        "configuration": {}
+      },
+      "comfyui": {
+        "mode": "local",
+        "url": "",
+        "device": null,
+        "computeBackend": "cuda",
+        "configuration": {
+          "performance": ""
+        }
+      },
+      "comfyui-video": {
+        "mode": "disabled",
+        "url": "",
+        "device": null,
+        "computeBackend": null,
+        "configuration": {
+          "performance": ""
+        }
+      },
+      "media": {
+        "mode": "local",
+        "url": "",
+        "device": null,
+        "computeBackend": null,
+        "configuration": {}
+      },
+      "vision": {
+        "mode": "local",
+        "url": "",
+        "device": {
+          "kind": "cpu"
+        },
+        "computeBackend": "cpu",
+        "configuration": {}
+      },
+      "anatomy": {
+        "mode": "local",
+        "url": "",
+        "device": {
+          "kind": "cpu"
+        },
+        "computeBackend": "cpu",
+        "configuration": {}
+      }
+    }
+  }
+}

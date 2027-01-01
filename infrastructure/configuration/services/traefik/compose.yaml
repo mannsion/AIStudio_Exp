@@ -1,0 +1,63 @@
+services:
+  traefik:
+    # Pinned by digest, like the other services' base images (v3.7.13, the current stable release).
+    image: traefik:v3.7.13@sha256:24841fe2de7304c149343d877d2923b4c8800a38ba015dea9174c23b20e344a0
+    init: true
+    restart: unless-stopped
+    # The only published host port; every backend stays on the private Docker networks. It listens on loopback, and also on
+    # this machine's LAN address when local.env sets AISTUDIO_LAN_ADDRESS, so other computers reach AIStudio (dev and release
+    # alike); unset, the second line puts loopback on a port Docker picks, which nothing uses.
+    ports:
+      - "127.0.0.1:${AISTUDIO_PORT:-3000}:3000"
+      - "${AISTUDIO_LAN_ADDRESS:-127.0.0.1}:${AISTUDIO_LAN_ADDRESS:+${AISTUDIO_PORT:-3000}}:3000"
+    networks: [default, egress]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # Needs the Docker socket to discover containers (read-only; it only ever lists/inspects).
+    # Kept as the image's default root user: that is what can read a root-owned docker.sock on
+    # most hosts. Capabilities are dropped and privilege escalation is blocked instead.
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs:
+      - /tmp
+    volumes:
+      - type: bind
+        source: ./dynamic
+        target: /config/dynamic
+        read_only: true
+      - type: bind
+        source: /var/run/docker.sock
+        target: /var/run/docker.sock
+        read_only: true
+    command:
+      - --entrypoints.web.address=:3000
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false
+      # No allowemptyservices: Traefik answers a starting (not yet healthy) container's route with a bare 500.
+      # Without the route, the request reaches the app, whose namespace guard returns JSON 503 service_unavailable.
+      - --providers.docker.endpoint=unix:///var/run/docker.sock
+      - --providers.file.directory=/config/dynamic
+      - --providers.file.watch=true
+      - --ping=true
+      # /ping on the one entrypoint; otherwise Traefik creates a separate :8080 listener
+      - --ping.entrypoint=web
+      - --log.level=INFO
+      - --accesslog=false
+      - --api=false
+      - --global.checknewversion=false
+      - --global.sendanonymoususage=false
+    healthcheck:
+      test: ["CMD", "traefik", "healthcheck", "--ping", "--ping.entrypoint=web", "--entrypoints.web.address=:3000"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: "3"
+
+networks:
+  default: {}
+  egress: {}

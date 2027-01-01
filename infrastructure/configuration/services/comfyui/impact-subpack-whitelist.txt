@@ -1,0 +1,3 @@
+# Base names of the pickled detector models Impact Subpack may load with weights_only=False (newer PyTorch refuses their ultralytics classes).
+# Each one is pinned by SHA-256 in infrastructure/configuration/models/comfyui.json (stage face-detail); add a file only from that manifest.
+face_yolov8m.pt

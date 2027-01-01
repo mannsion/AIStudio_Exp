@@ -1,0 +1,7 @@
+{
+  "schema": "aistudio.bodyplan.volumes/1",
+  "records": [
+    {"id": "brachiopatagium", "sides": ["L", "R"], "generator": "membrane", "tags": ["membrane", "airfoil"], "path": [{"landmark": "finger4_p4.tip"}, {"joint": "ip4_3"}, {"joint": "ip4_2"}, {"joint": "ip4_1"}, {"joint": "mcp4"}, {"joint": "wrist"}, {"joint": "elbow"}, {"joint": "glenohumeral"}, {"landmark": "rib9.flank"}, {"joint": "ankle"}], "dims": {"thickness_mm": {"both": [4, 1], "scale": "A", "unverified": true, "note": "membrane thickness: bat wing membranes are tenths of a millimetre; scaled to a 400 kg flier as a design value"}}, "shape": {"blend": 1.0}, "unverified": true, "note": "the main wing membrane: from the wing tip along the wing finger, hand and arm to the shoulder, down the flank to the ankle and back to the tip along the trailing edge (spec/body-plan-schema.md §5 boundary digit_IV.tip, digit_IV.base, body.flank, hind.ankle)"},
+    {"id": "propatagium", "sides": ["L", "R"], "generator": "membrane", "tags": ["membrane", "airfoil"], "path": [{"landmark": "pteroid.tip"}, {"joint": "wrist"}, {"joint": "elbow"}, {"joint": "glenohumeral"}], "dims": {"thickness_mm": {"both": [3, 1], "scale": "A", "unverified": true, "note": "membrane thickness: bat wing membranes are tenths of a millimetre; scaled to a 400 kg flier as a design value"}}, "shape": {"blend": 1.0}, "unverified": true, "note": "the leading-edge membrane from the pteroid's tip to the wrist and back along the arm to the shoulder (spec §5 boundary pteroid.tip, wrist, shoulder)"}
+  ]
+}

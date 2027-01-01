@@ -1,0 +1,166 @@
+{
+  "schema": "aistudio.bodyplan.ligaments/1",
+  "records": [
+    {
+      "id": "deltoid", "sides": ["L", "R"], "joint": "ankle",
+      "bundles": [
+        {"name": "tibionavicular", "from": "tibia.medial_malleolus", "to": "navicular.tuberosity", "strain_rest": 0.0362, "strain_limit": 0.05},
+        {"name": "anterior_tibiotalar", "from": "tibia.medial_malleolus", "to": "talus.head", "strain_rest": 0.0238, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Deltoid, its talocrural parts (spec/joints.md §5): the tibionavicular part ends plantarflexion near 70° (the trained column; average plantarflexion is left to the anterior muscles). The posterior tibiotalar part needs the talus' medial tubercle, which is not declared, and is left out. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "deltoid_tibiocalcaneal", "sides": ["L", "R"], "joint": "subtalar",
+      "bundles": [
+        {"name": "main", "from": "tibia.medial_malleolus", "to": "calcaneus.sustentaculum", "strain_rest": 0.1095, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Deltoid, its tibiocalcaneal part on the subtalar joint (spec/joints.md §5: eversion): ends eversion near 22°. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "anterior_talofibular", "sides": ["L", "R"], "joint": "ankle",
+      "bundles": [
+        {"name": "main", "from": "fibula.lateral_malleolus", "to": "talus.head", "strain_rest": -0.0286, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "ATFL (spec/joints.md §5: inversion, anterior drawer). The talar neck's lateral face is not declared; the talar head is the nearest. With these points it tightens only in dorsiflexion, past the sweep's cap: a ceiling. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "calcaneofibular", "sides": ["L", "R"], "joint": "subtalar",
+      "bundles": [
+        {"name": "main", "from": "fibula.lateral_malleolus", "to": "calcaneus.peroneal_trochlea", "strain_rest": 0.2657, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "CFL on the subtalar joint (spec/joints.md §5: inversion): ends inversion near 37°. It crosses the ankle too; one record binds one joint, and its role is inversion. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "posterior_talofibular", "sides": ["L", "R"], "joint": "ankle",
+      "bundles": [
+        {"name": "main", "from": "fibula.lateral_malleolus", "to": "calcaneus.heel_posterior", "strain_rest": 0.0286, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "PTFL (spec/joints.md §5). The talus' posterior process is not declared (the talus has only head and trochlea_center, the latter on the ankle axis); the calcaneus' posterior point is the nearest posterior point below the ankle. A ceiling for plantarflexion past the deltoid. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "syndesmosis", "sides": ["L", "R"], "joint": "tibiofibular",
+      "bundles": [
+        {"name": "anterior_inferior", "from": "tibia.fibular_notch", "to": "fibula.lateral_malleolus", "strain_rest": 0.0, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Distal tibiofibular syndesmosis on the fixed tibiofibular joint (spec/joints.md §5): an attachment record, never swept. Design values, not a limiter."
+    },
+    {
+      "id": "mtp1_collateral", "sides": ["L", "R"], "joint": "mtp1",
+      "bundles": [
+        {"name": "medial", "from": "metatarsal1.mt1_head", "to": "toe1_proximal.base", "strain_rest": 0.0143, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Collateral ligament of a toe joint (the brief's collaterals; the volar plates need plantar landmarks no toe bone declares and are left out). The first metatarsal declares its medial head prominence, which lies on the flexion axis: the bundle limits hallux adduction (valgus) near 10° and leaves flexion to the flexor and extensor tendons. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "mtp2_collateral", "sides": ["L", "R"], "joint": "mtp2",
+      "bundles": [
+        {"name": "dorsal", "from": "metatarsal2.mt2_head", "to": "toe2_proximal.base", "strain_rest": 0.4, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Collateral ligament of a toe joint (the brief's collaterals; the volar plates need plantar landmarks no toe bone declares and are left out). Dorsal head prominence to the dorsal base: ends flexion near 40°. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "mtp3_collateral", "sides": ["L", "R"], "joint": "mtp3",
+      "bundles": [
+        {"name": "dorsal", "from": "metatarsal3.mt3_head", "to": "toe3_proximal.base", "strain_rest": 0.4, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Collateral ligament of a toe joint (the brief's collaterals; the volar plates need plantar landmarks no toe bone declares and are left out). Dorsal head prominence to the dorsal base: ends flexion near 40°. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "mtp4_collateral", "sides": ["L", "R"], "joint": "mtp4",
+      "bundles": [
+        {"name": "dorsal", "from": "metatarsal4.mt4_head", "to": "toe4_proximal.base", "strain_rest": 0.4, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Collateral ligament of a toe joint (the brief's collaterals; the volar plates need plantar landmarks no toe bone declares and are left out). Dorsal head prominence to the dorsal base: ends flexion near 40°. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "mtp5_collateral", "sides": ["L", "R"], "joint": "mtp5",
+      "bundles": [
+        {"name": "lateral", "from": "metatarsal5.mt5_head", "to": "toe5_proximal.base", "strain_rest": 0.019, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Collateral ligament of a toe joint (the brief's collaterals; the volar plates need plantar landmarks no toe bone declares and are left out). The fifth metatarsal declares its lateral head prominence, on the flexion axis: the bundle limits medial deviation (adduction) near 10°. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "ip_toe1_collateral", "sides": ["L", "R"], "joint": "ip_toe1",
+      "bundles": [
+        {"name": "dorsal", "from": "toe1_proximal.head", "to": "toe1_distal.base", "strain_rest": 0.8095, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Collateral ligament of a toe joint (the brief's collaterals; the volar plates need plantar landmarks no toe bone declares and are left out). Dorsal head to dorsal base: ends flexion near 80°. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "pip_toe2_collateral", "sides": ["L", "R"], "joint": "pip_toe2",
+      "bundles": [
+        {"name": "dorsal", "from": "toe2_proximal.head", "to": "toe2_middle.base", "strain_rest": 0.6286, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Collateral ligament of a toe joint (the brief's collaterals; the volar plates need plantar landmarks no toe bone declares and are left out). Dorsal head to dorsal base: ends flexion near 60°. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "pip_toe3_collateral", "sides": ["L", "R"], "joint": "pip_toe3",
+      "bundles": [
+        {"name": "dorsal", "from": "toe3_proximal.head", "to": "toe3_middle.base", "strain_rest": 0.6286, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Collateral ligament of a toe joint (the brief's collaterals; the volar plates need plantar landmarks no toe bone declares and are left out). Dorsal head to dorsal base: ends flexion near 60°. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "pip_toe4_collateral", "sides": ["L", "R"], "joint": "pip_toe4",
+      "bundles": [
+        {"name": "dorsal", "from": "toe4_proximal.head", "to": "toe4_middle.base", "strain_rest": 0.6286, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Collateral ligament of a toe joint (the brief's collaterals; the volar plates need plantar landmarks no toe bone declares and are left out). Dorsal head to dorsal base: ends flexion near 60°. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "pip_toe5_collateral", "sides": ["L", "R"], "joint": "pip_toe5",
+      "bundles": [
+        {"name": "dorsal", "from": "toe5_proximal.head", "to": "toe5_middle.base", "strain_rest": 0.6286, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Collateral ligament of a toe joint (the brief's collaterals; the volar plates need plantar landmarks no toe bone declares and are left out). Dorsal head to dorsal base: ends flexion near 60°. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "dip_toe2_collateral", "sides": ["L", "R"], "joint": "dip_toe2",
+      "bundles": [
+        {"name": "dorsal", "from": "toe2_middle.head", "to": "toe2_distal.base", "strain_rest": 0.5429, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Collateral ligament of a toe joint (the brief's collaterals; the volar plates need plantar landmarks no toe bone declares and are left out). Dorsal head to dorsal base: ends flexion near 50°. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "dip_toe3_collateral", "sides": ["L", "R"], "joint": "dip_toe3",
+      "bundles": [
+        {"name": "dorsal", "from": "toe3_middle.head", "to": "toe3_distal.base", "strain_rest": 0.5429, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Collateral ligament of a toe joint (the brief's collaterals; the volar plates need plantar landmarks no toe bone declares and are left out). Dorsal head to dorsal base: ends flexion near 50°. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "dip_toe4_collateral", "sides": ["L", "R"], "joint": "dip_toe4",
+      "bundles": [
+        {"name": "dorsal", "from": "toe4_middle.head", "to": "toe4_distal.base", "strain_rest": 0.5429, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Collateral ligament of a toe joint (the brief's collaterals; the volar plates need plantar landmarks no toe bone declares and are left out). Dorsal head to dorsal base: ends flexion near 50°. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "dip_toe5_collateral", "sides": ["L", "R"], "joint": "dip_toe5",
+      "bundles": [
+        {"name": "dorsal", "from": "toe5_middle.head", "to": "toe5_distal.base", "strain_rest": 0.5429, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Collateral ligament of a toe joint (the brief's collaterals; the volar plates need plantar landmarks no toe bone declares and are left out). Dorsal head to dorsal base: ends flexion near 50°. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    }
+  ]
+}

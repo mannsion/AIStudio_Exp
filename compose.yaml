@@ -1,0 +1,7 @@
+name: aistudio
+
+# The machine profile is inherited before service includes are interpolated.
+include:
+  - path: ./infrastructure/configuration/stack.yaml
+    project_directory: .
+    env_file: ./infrastructure/configuration/bootstrap/local.env

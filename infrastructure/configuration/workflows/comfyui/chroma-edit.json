@@ -1,0 +1,53 @@
+{
+  "description": "Chroma1-HD img2img: re-draws the source image from a full prose prompt; denoise sets how much may change (about 0.3 keeps the composition and fixes details, 0.6 changes clothing, hair or expression, 0.8 allows a new pose; 0.6 by default). The beta schedule runs over the full step count and SplitSigmasDenoise keeps the last denoise share of its steps, so the sampler starts from the encoded source. The output keeps the source's size; with scale, the source is resized to width x height before it is encoded (crop center crops it to the new shape first). Same model, text encoder, vae, sampling and loras options as chroma-generate, with the flow shift as shift.",
+  "parameters": {
+    "image": { "type": "image", "required": true },
+    "width": { "type": "integer", "default": 1152, "min": 256, "max": 4096, "multiple": 16 },
+    "height": { "type": "integer", "default": 1152, "min": 256, "max": 4096, "multiple": 16 },
+    "scale": { "type": "boolean", "default": false },
+    "crop": { "type": "string", "default": "disabled" },
+    "prompt": { "type": "string", "required": true },
+    "negative": { "type": "string", "default": "" },
+    "denoise": { "type": "number", "default": 0.6, "min": 0.05, "max": 1 },
+    "steps": { "type": "integer", "default": 26, "min": 1, "max": 100 },
+    "cfg": { "type": "number", "default": 3.8, "min": 0, "max": 10 },
+    "sampler": { "type": "string", "default": "euler" },
+    "beta_alpha": { "type": "number", "default": 0.45, "min": 0, "max": 50 },
+    "beta_beta": { "type": "number", "default": 0.45, "min": 0, "max": 50 },
+    "shift": { "type": "number", "default": 1.0, "min": 0, "max": 10 },
+    "seed": { "type": "seed" },
+    "model": { "type": "string", "default": "chroma/Chroma1-HD-fp8mixed.safetensors" },
+    "weight_dtype": { "type": "string", "default": "default" },
+    "attention": { "type": "string", "default": "pytorch attention" },
+    "text_encoder": { "type": "string", "default": "t5xxl_fp16.safetensors" },
+    "vae": { "type": "string", "default": "flux1/ae.safetensors" },
+    "loras": { "type": "loras", "default": [] },
+    "merge": { "type": "string" }
+  },
+  "outputs": {
+    "image": { "node": "16", "kind": "images" }
+  },
+  "graph": {
+    "1": { "class_type": "UNETLoader", "inputs": { "unet_name": "{{model}}", "weight_dtype": "{{weight_dtype}}" }, "_meta": { "title": "Loading Chroma1-HD" } },
+    "2": { "class_type": "LoraLoaderModelOnly", "inputs": { "model": ["mg", 0], "lora_name": "{{item.name}}", "strength_model": "{{item.strength}}" }, "_each": "loras", "_chain": { "model": 0 }, "_otherwise": ["model"], "_meta": { "title": "Applying the LoRA stack" } },
+    "2a": { "class_type": "ModelAttentionBackend", "inputs": { "model": ["2", 0], "attention": "{{attention}}" }, "_meta": { "title": "Choosing the attention kernel" } },
+    "2b": { "class_type": "ModelSamplingAuraFlow", "inputs": { "model": ["2a", 0], "shift": "{{shift}}" }, "_meta": { "title": "Setting the flow shift" } },
+    "3": { "class_type": "CLIPLoader", "inputs": { "clip_name": "{{text_encoder}}", "type": "chroma", "device": "default" }, "_meta": { "title": "Loading the T5-XXL text encoder" } },
+    "3a": { "class_type": "T5TokenizerOptions", "inputs": { "clip": ["mg", 1], "min_padding": 1, "min_length": 0 }, "_meta": { "title": "Setting the T5 padding" } },
+    "4": { "class_type": "VAELoader", "inputs": { "vae_name": "{{vae}}" }, "_meta": { "title": "Loading the VAE" } },
+    "mg": { "class_type": "AIStudioMerge", "inputs": { "recipe": "{{merge}}", "model": ["1", 0], "clip": ["3", 0], "vae": ["4", 0] }, "_when": "merge", "_otherwise": ["model", "clip", "vae"], "_meta": { "title": "Merging models" } },
+    "5": { "class_type": "LoadImage", "inputs": { "image": "{{image}}" }, "_meta": { "title": "Loading source image" } },
+    "18": { "class_type": "ImageScale", "inputs": { "image": ["5", 0], "upscale_method": "lanczos", "width": "{{width}}", "height": "{{height}}", "crop": "{{crop}}" }, "_when": "scale", "_otherwise": ["image"], "_meta": { "title": "Resizing the source" } },
+    "6": { "class_type": "VAEEncode", "inputs": { "pixels": ["18", 0], "vae": ["mg", 2] }, "_meta": { "title": "Encoding the source" } },
+    "10": { "class_type": "CLIPTextEncode", "inputs": { "clip": ["3a", 0], "text": "{{prompt}}" }, "_meta": { "title": "Encoding the prompt" } },
+    "11": { "class_type": "CLIPTextEncode", "inputs": { "clip": ["3a", 0], "text": "{{negative}}" }, "_meta": { "title": "Encoding the negative prompt" } },
+    "12a": { "class_type": "RandomNoise", "inputs": { "noise_seed": "{{seed}}" }, "_meta": { "title": "Noise" } },
+    "12b": { "class_type": "KSamplerSelect", "inputs": { "sampler_name": "{{sampler}}" }, "_meta": { "title": "Sampler" } },
+    "12c": { "class_type": "CFGGuider", "inputs": { "model": ["2b", 0], "positive": ["10", 0], "negative": ["11", 0], "cfg": "{{cfg}}" }, "_meta": { "title": "Guiding (negative prompt on)" } },
+    "12d": { "class_type": "BetaSamplingScheduler", "inputs": { "model": ["2b", 0], "steps": "{{steps}}", "alpha": "{{beta_alpha}}", "beta": "{{beta_beta}}" }, "_meta": { "title": "Beta schedule" } },
+    "12e": { "class_type": "SplitSigmasDenoise", "inputs": { "sigmas": ["12d", 0], "denoise": "{{denoise}}" }, "_meta": { "title": "Keeping the denoise share of the schedule (low_sigmas)" } },
+    "14": { "class_type": "SamplerCustomAdvanced", "inputs": { "noise": ["12a", 0], "guider": ["12c", 0], "sampler": ["12b", 0], "sigmas": ["12e", 1], "latent_image": ["6", 0] }, "_meta": { "title": "Re-drawing" } },
+    "15": { "class_type": "VAEDecode", "inputs": { "samples": ["14", 0], "vae": ["mg", 2] }, "_meta": { "title": "Decoding the image" } },
+    "16": { "class_type": "PreviewImage", "inputs": { "images": ["15", 0] } }
+  }
+}

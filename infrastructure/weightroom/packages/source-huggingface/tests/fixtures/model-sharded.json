@@ -1,0 +1,152 @@
+{
+  "_id": "6abd7bf73b342d55f8776279",
+  "id": "Cloudflare/clef",
+  "private": false,
+  "pipeline_tag": "image-text-to-text",
+  "library_name": "transformers",
+  "tags": [
+    "transformers",
+    "safetensors",
+    "qwen3_5",
+    "image-text-to-text",
+    "clef",
+    "cloudflare",
+    "systemone",
+    "qwen3.8",
+    "post-train",
+    "image-text-to-typed-output",
+    "multimodal",
+    "structured-output",
+    "classification",
+    "custom-code",
+    "conversational",
+    "base_model:Qwen/Qwen3.8-27B",
+    "base_model:finetune:Qwen/Qwen3.8-27B",
+    "license:apache-2.0",
+    "endpoints_compatible",
+    "region:us"
+  ],
+  "downloads": 5416,
+  "likes": 1439,
+  "modelId": "Cloudflare/clef",
+  "author": "Cloudflare",
+  "sha": "2f3de3dd85f379784083b0814d997ab627200f0c",
+  "lastModified": "2026-10-01T15:23:46.000Z",
+  "gated": false,
+  "cardData": {
+    "license": "apache-2.0",
+    "library_name": "transformers",
+    "pipeline_tag": "image-text-to-text",
+    "base_model": "Qwen/Qwen3.8-27B",
+    "base_model_relation": "finetune",
+    "tags": [
+      "clef",
+      "cloudflare",
+      "systemone",
+      "qwen3.8",
+      "post-train",
+      "image-text-to-typed-output",
+      "multimodal",
+      "structured-output",
+      "classification",
+      "custom-code"
+    ]
+  },
+  "disabled": false,
+  "siblings": [
+    {
+      "rfilename": ".gitattributes"
+    },
+    {
+      "rfilename": "LICENSE"
+    },
+    {
+      "rfilename": "README.md"
+    },
+    {
+      "rfilename": "chat_template.jinja"
+    },
+    {
+      "rfilename": "config.json"
+    },
+    {
+      "rfilename": "generation_config.json"
+    },
+    {
+      "rfilename": "joint_head.safetensors"
+    },
+    {
+      "rfilename": "joint_head_config.json"
+    },
+    {
+      "rfilename": "joint_schema_model.py"
+    },
+    {
+      "rfilename": "model-00001-of-00012.safetensors"
+    },
+    {
+      "rfilename": "model-00002-of-00012.safetensors"
+    },
+    {
+      "rfilename": "model-00003-of-00012.safetensors"
+    },
+    {
+      "rfilename": "model-00004-of-00012.safetensors"
+    },
+    {
+      "rfilename": "model-00005-of-00012.safetensors"
+    },
+    {
+      "rfilename": "model-00006-of-00012.safetensors"
+    },
+    {
+      "rfilename": "model-00007-of-00012.safetensors"
+    },
+    {
+      "rfilename": "model-00008-of-00012.safetensors"
+    },
+    {
+      "rfilename": "model-00009-of-00012.safetensors"
+    },
+    {
+      "rfilename": "model-00010-of-00012.safetensors"
+    },
+    {
+      "rfilename": "model-00011-of-00012.safetensors"
+    },
+    {
+      "rfilename": "model-00012-of-00012.safetensors"
+    },
+    {
+      "rfilename": "model.safetensors.index.json"
+    },
+    {
+      "rfilename": "processor_config.json"
+    },
+    {
+      "rfilename": "tokenizer.json"
+    },
+    {
+      "rfilename": "tokenizer_config.json"
+    }
+  ],
+  "spaces": [
+    "tardellirs/model-pulse",
+    "embedl/hfviewer",
+    "hugging-apps/clef-decision-model",
+    "benchmarkheaven/JevBench",
+    "burhanyilmaz/clef-playground",
+    "akhaliq/clef-decision-workflow",
+    "lucataco/decision-index-clef-preview",
+    "mrfakename/clef",
+    "Tijo2000/clef-decision-demo"
+  ],
+  "createdAt": "2026-09-30T21:15:35.000Z",
+  "safetensors": {
+    "parameters": {
+      "BF16": 27356728560
+    },
+    "total": 27356728560
+  },
+  "usedStorage": 54989721117
+}

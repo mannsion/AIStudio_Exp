@@ -1,0 +1,71 @@
+# AIStudio Traefik routing for the monorepo weightroom service (infrastructure/weightroom), merged
+# onto its compose.yaml by root compose.yaml's `include:`:
+#
+#   include:
+#     - path:
+#         - ./infrastructure/weightroom/compose.yaml
+#         - ./infrastructure/configuration/services/weightroom/traefik.yaml
+#       env_file: ./infrastructure/weightroom/configuration/local.env
+#
+# `ports: !reset []` drops weightroom's own published port (compose merges lists by
+# concatenation by default; `!reset` is needed to clear it instead). Traefik reaches the
+# container directly on its bridge IP, port 8793.
+services:
+  weightroom:
+    profiles: [managed]
+    init: false
+    healthcheck:
+      start_period: 60s
+      start_interval: 1s
+    user: "${WEIGHTROOM_UID:-1000}:${WEIGHTROOM_GID:-1000}"
+    ports: !reset []
+    command: ["bun", "run", "/opt/aistudio/adapters/weightroom/entrypoint.ts"]
+    environment:
+      # Server-side requests arrive through the gateway using its Docker DNS name; LAN browsers use the
+      # gateway's LAN address or the host names in traefik/local.env (AISTUDIO_LAN_ADDRESS / AISTUDIO_LAN_HOSTS).
+      WEIGHTROOM_ALLOWED_HOSTS: "weightroom,traefik,${AISTUDIO_LAN_ADDRESS:-},${AISTUDIO_LAN_HOSTS:-}"
+      # Source keys arrive only through a private RAM handoff after the global vault unlocks.
+      HF_TOKEN: ""
+      HUGGING_FACE_HUB_TOKEN: ""
+      CIVITAI_API_KEY: ""
+      CIVITAI_TOKEN: ""
+    tmpfs:
+      - "/run/aistudio:mode=0700,uid=${WEIGHTROOM_UID:-1000},gid=${WEIGHTROOM_GID:-1000}"
+    volumes:
+      - type: bind
+        source: ../conductor/adapters/weightroom
+        target: /opt/aistudio/adapters/weightroom
+        read_only: true
+        bind: { create_host_path: false }
+      - type: bind
+        source: ../conductor/contracts/weightroom.ts
+        target: /opt/aistudio/contracts/weightroom.ts
+        read_only: true
+        bind: { create_host_path: false }
+      - type: bind
+        source: ../configuration/services/weightroom/policy.json
+        target: /config/aistudio/weightroom.json
+        read_only: true
+        bind: { create_host_path: false }
+    labels:
+      traefik.enable: "true"
+      # Exact "/weightroom" (no trailing slash) redirects to "/weightroom/" first: weightroom's
+      # own cookie path (set from X-Forwarded-Prefix below) assumes the trailing slash, and the
+      # redirect router's higher priority wins over the prefix router on that one exact path.
+      traefik.http.routers.aistudio-weightroom-redirect.rule: "Path(`/weightroom`)"
+      traefik.http.routers.aistudio-weightroom-redirect.entrypoints: web
+      traefik.http.routers.aistudio-weightroom-redirect.priority: "11"
+      traefik.http.routers.aistudio-weightroom-redirect.middlewares: aistudio-weightroom-add-slash
+      traefik.http.routers.aistudio-weightroom-redirect.service: aistudio-weightroom
+      traefik.http.middlewares.aistudio-weightroom-add-slash.redirectregex.regex: "^(.*)/weightroom$$"
+      traefik.http.middlewares.aistudio-weightroom-add-slash.redirectregex.replacement: "$${1}/weightroom/"
+      traefik.http.routers.aistudio-weightroom.rule: "PathPrefix(`/weightroom`)"
+      traefik.http.routers.aistudio-weightroom.entrypoints: web
+      traefik.http.routers.aistudio-weightroom.priority: "10"
+      # StripPrefix sets X-Forwarded-Prefix to the stripped prefix, which weightroom reads for
+      # its cookie path. Host header passes through (Traefik's default); weightroom's own Host
+      # guard already accepts loopback names.
+      traefik.http.routers.aistudio-weightroom.middlewares: aistudio-weightroom-stripprefix
+      traefik.http.routers.aistudio-weightroom.service: aistudio-weightroom
+      traefik.http.middlewares.aistudio-weightroom-stripprefix.stripprefix.prefixes: /weightroom
+      traefik.http.services.aistudio-weightroom.loadbalancer.server.port: "8793"

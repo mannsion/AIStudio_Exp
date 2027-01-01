@@ -1,0 +1,81 @@
+{
+  "schema": "aistudio.bodyplan.states/1",
+  "note": "Bake state presets (anatomy/plan/sim/bake.py). Activation keys name muscles by id, base id or group; pose keys name joints by id or base id, `root` every root bone; dofs are the joint's named axes, rx/ry/rz degrees about world axes, tx/ty/tz millimetres. Timings and amplitudes are design values: no spec sheet sources them yet.",
+  "records": [
+    {
+      "id": "relax",
+      "label": "Relax",
+      "seconds": 2.0,
+      "activation": {},
+      "pose": [],
+      "unverified": true,
+      "note": "rest pose under gravity, no activation: the settled sag and its jiggle"
+    },
+    {
+      "id": "breathe",
+      "label": "Breathe",
+      "seconds": 8.0,
+      "period": 4.0,
+      "activation": {
+        "diaphragm": [[0.0, 0.0], [1.6, 0.6], [4.0, 0.0]],
+        "external_intercostals": [[0.0, 0.0], [1.6, 0.4], [4.0, 0.0]],
+        "rectus_abdominis": [[0.0, 0.1], [1.6, 0.0], [3.4, 0.15], [4.0, 0.1]],
+        "transversus_abdominis": [[0.0, 0.1], [1.6, 0.0], [3.4, 0.2], [4.0, 0.1]]
+      },
+      "pose": [],
+      "unverified": true,
+      "note": "15 breaths/min with inhalation 40 % of the cycle (resting adults breathe 12-20/min, I:E about 1:1.5; general physiology, not in the spec sheets); levels are design values; muscle ids follow the muscles fragments once written"
+    },
+    {
+      "id": "flex_arm",
+      "label": "Flex arms",
+      "seconds": 4.0,
+      "activation": {
+        "biceps_brachii": [[0.0, 0.0], [1.0, 1.0], [2.5, 1.0], [3.5, 0.0]],
+        "brachialis": [[0.0, 0.0], [1.0, 1.0], [2.5, 1.0], [3.5, 0.0]]
+      },
+      "pose": [
+        { "t": 0.0, "joints": { "elbow": { "flexion": 0 } } },
+        { "t": 1.0, "joints": { "elbow": { "flexion": 90 } } },
+        { "t": 2.5, "joints": { "elbow": { "flexion": 90 } } },
+        { "t": 3.5, "joints": { "elbow": { "flexion": 0 } } }
+      ],
+      "unverified": true,
+      "note": "full activation ramp with 90 degrees of elbow flexion (inside the 0-150 range of spec/joints.md); joint id `elbow` until the joints fragments name it"
+    },
+    {
+      "id": "hop",
+      "label": "Hop",
+      "seconds": 2.0,
+      "activation": {},
+      "pose": [
+        { "t": 0.0, "joints": { "root": { "ty": 0 } } },
+        { "t": 0.15, "joints": { "root": { "ty": -40 } } },
+        { "t": 0.3, "joints": { "root": { "ty": 60 } } },
+        { "t": 0.45, "joints": { "root": { "ty": 0 } } },
+        { "t": 0.55, "joints": { "root": { "ty": -25 } } },
+        { "t": 0.7, "joints": { "root": { "ty": 0 } } }
+      ],
+      "unverified": true,
+      "note": "one small hop of the pelvis (crouch 40 mm, rise 60 mm, land, absorb 25 mm), then 1.3 s of jiggle; design values"
+    },
+    {
+      "id": "sway",
+      "label": "Sway",
+      "seconds": 4.0,
+      "period": 2.0,
+      "activation": {},
+      "pose": [
+        { "t": 0.0, "joints": { "root": { "tx": 0, "rz": 0 } } },
+        { "t": 0.5, "joints": { "root": { "tx": 30, "rz": 2 } } },
+        { "t": 1.5, "joints": { "root": { "tx": -30, "rz": -2 } } },
+        { "t": 2.0, "joints": { "root": { "tx": 0, "rz": 0 } } }
+      ],
+      "unverified": true,
+      "note": "side-to-side sway of 30 mm and 2 degrees at 0.5 Hz; design values"
+    },
+    {"id": "bounce", "label": "Bounce", "seconds": 4.5, "activation": {}, "pose": [{"t": 0.0, "joints": {"root": {"ty": 0}}}, {"t": 0.2273, "joints": {"root": {"ty": 60}}}, {"t": 0.4546, "joints": {"root": {"ty": 0}}}, {"t": 0.6819, "joints": {"root": {"ty": 60}}}, {"t": 0.9092, "joints": {"root": {"ty": 0}}}, {"t": 1.1365, "joints": {"root": {"ty": 60}}}, {"t": 1.3638, "joints": {"root": {"ty": 0}}}, {"t": 1.5911, "joints": {"root": {"ty": 60}}}, {"t": 1.8184, "joints": {"root": {"ty": 0}}}], "unverified": true, "note": "four vertical bounces of the pelvis (60 mm up and back) at 2.2 Hz, about 1.8 s, then still: the breast and buttock jiggle and settle; design values"},
+    {"id": "turn", "label": "Turn", "seconds": 3.0, "activation": {}, "pose": [{"t": 0.0, "joints": {"root": {"ry": 0}}}, {"t": 0.25, "joints": {"root": {"ry": 40}}}, {"t": 0.5, "joints": {"root": {"ry": 0}}}], "unverified": true, "note": "a quick 40 degree yaw of the root and back in half a second, then still; design values"},
+    {"id": "walk", "label": "Walk", "seconds": 3.3, "period": 1.1, "activation": {}, "pose": [{"t": 0.0, "joints": {"root": {"ty": 0, "rz": 0}, "hip_L": {"flexion": 30}, "hip_R": {"flexion": -12}, "knee_L": {"flexion": 5}, "knee_R": {"flexion": 8}, "glenohumeral_L": {"flexion": -15}, "glenohumeral_R": {"flexion": 15}}}, {"t": 0.1375, "joints": {"root": {"ty": -12, "rz": 1.5}, "hip_L": {"flexion": 15}, "hip_R": {"flexion": 0}, "knee_L": {"flexion": 15}, "knee_R": {"flexion": 25}, "glenohumeral_L": {"flexion": -8}, "glenohumeral_R": {"flexion": 8}}}, {"t": 0.275, "joints": {"root": {"ty": 10, "rz": 0}, "hip_L": {"flexion": 0}, "hip_R": {"flexion": 15}, "knee_L": {"flexion": 12}, "knee_R": {"flexion": 45}, "glenohumeral_L": {"flexion": 0}, "glenohumeral_R": {"flexion": 0}}}, {"t": 0.4125, "joints": {"root": {"ty": -3, "rz": -1.5}, "hip_L": {"flexion": -12}, "hip_R": {"flexion": 28}, "knee_L": {"flexion": 5}, "knee_R": {"flexion": 60}, "glenohumeral_L": {"flexion": 8}, "glenohumeral_R": {"flexion": -8}}}, {"t": 0.55, "joints": {"root": {"ty": 0, "rz": 0}, "hip_L": {"flexion": -12}, "hip_R": {"flexion": 30}, "knee_L": {"flexion": 8}, "knee_R": {"flexion": 5}, "glenohumeral_L": {"flexion": 15}, "glenohumeral_R": {"flexion": -15}}}, {"t": 0.6875, "joints": {"root": {"ty": -12, "rz": -1.5}, "hip_L": {"flexion": 0}, "hip_R": {"flexion": 15}, "knee_L": {"flexion": 25}, "knee_R": {"flexion": 15}, "glenohumeral_L": {"flexion": 8}, "glenohumeral_R": {"flexion": -8}}}, {"t": 0.825, "joints": {"root": {"ty": 10, "rz": 0}, "hip_L": {"flexion": 15}, "hip_R": {"flexion": 0}, "knee_L": {"flexion": 45}, "knee_R": {"flexion": 12}, "glenohumeral_L": {"flexion": 0}, "glenohumeral_R": {"flexion": 0}}}, {"t": 0.9625, "joints": {"root": {"ty": -3, "rz": 1.5}, "hip_L": {"flexion": 28}, "hip_R": {"flexion": -12}, "knee_L": {"flexion": 60}, "knee_R": {"flexion": 5}, "glenohumeral_L": {"flexion": -8}, "glenohumeral_R": {"flexion": 8}}}, {"t": 1.1, "joints": {"root": {"ty": 0, "rz": 0}, "hip_L": {"flexion": 30}, "hip_R": {"flexion": -12}, "knee_L": {"flexion": 5}, "knee_R": {"flexion": 8}, "glenohumeral_L": {"flexion": -15}, "glenohumeral_R": {"flexion": 15}}}], "unverified": true, "note": "a walk cycle at one step per 0.55 s: hips swing -12 to 30 degrees, knees flex to 60 in swing, the pelvis bobs 22 mm and rolls 1.5 degrees, arms swing 15 degrees against the legs; design values (gait ranges from general biomechanics, not the spec sheets)"}
+  ]
+}

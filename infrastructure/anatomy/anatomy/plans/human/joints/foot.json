@@ -1,0 +1,778 @@
+{
+ "schema": "aistudio.bodyplan.joints/1",
+ "records": [
+  {
+   "id": "ankle",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "type": "hinge",
+   "parent": "tibia",
+   "child": "talus",
+   "at": "ankle",
+   "rest_world": [
+    0,
+    "foot.toe_out_deg",
+    0
+   ],
+   "dofs": [
+    {
+     "name": "dorsiflexion",
+     "axis": [
+      "cos(8)",
+      "-sin(8)",
+      "-sin(8)"
+     ],
+     "sign": -1,
+     "norm": {
+      "F": [
+       -62.1,
+       13.8
+      ],
+      "M": [
+       -54.6,
+       12.7
+      ]
+     },
+     "trained": {
+      "both": [
+       -70.1,
+       23.6
+      ]
+     },
+     "src": "norm: Soucie / CDC 20-44 band (spec/joints.md §3.1); trained: ballet students PMC12054260 (§3.2); axis 80-84 deg to sagittal, tilted down laterally (R, §2)"
+    }
+   ],
+   "ligaments": [],
+   "muscles_limiting": [
+    "gastrocnemius",
+    "soleus",
+    "tibialis_anterior"
+   ],
+   "note": "talocrural hinge at tibia.ankle; the foot is oriented in world (toe-out about +Y, foot.toe_out_deg) whatever the leg does. Plantarflexion is negative."
+  },
+  {
+   "id": "subtalar",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "type": "hinge",
+   "parent": "talus",
+   "child": "calcaneus",
+   "at": "subtalar",
+   "dofs": [
+    {
+     "name": "inversion",
+     "axis": [
+      "-sin(16)*cos(42)",
+      "sin(42)",
+      "cos(16)*cos(42)"
+     ],
+     "sign": -1,
+     "norm": {
+      "both": [
+       -15,
+       35
+      ]
+     },
+     "trained": {
+      "both": [
+       -22,
+       37
+      ]
+     },
+     "src": "AAOS / Boone & Azen inversion 35 / eversion 15 (37 / 22) (R, spec/joints.md §3.3); axis ~42 deg from horizontal, 16 deg medial (R, §2)"
+    }
+   ],
+   "ligaments": [],
+   "muscles_limiting": [
+    "peroneus_longus",
+    "peroneus_brevis",
+    "tibialis_posterior"
+   ],
+   "note": "oblique hinge rising anteromedially: inversion couples supination, adduction and plantarflexion"
+  },
+  {
+   "id": "talonavicular",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "type": "ball",
+   "parent": "talus",
+   "child": "navicular",
+   "at": "talonavicular",
+   "dofs": [
+    {
+     "name": "inversion",
+     "axis": "Z",
+     "sign": -1,
+     "norm": {
+      "both": [
+       -5,
+       10
+      ]
+     },
+     "unverified": true,
+     "note": "small midtarsal inversion; the rig couples it to the subtalar joint"
+    }
+   ],
+   "ligaments": [],
+   "muscles_limiting": []
+  },
+  {
+   "id": "calcaneocuboid",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "type": "saddle",
+   "parent": "calcaneus",
+   "child": "cuboid",
+   "at": "calcaneocuboid",
+   "dofs": [
+    {
+     "name": "inversion",
+     "axis": "Z",
+     "sign": -1,
+     "norm": {
+      "both": [
+       -5,
+       10
+      ]
+     },
+     "unverified": true,
+     "note": "small midtarsal inversion; the rig couples it to the subtalar joint"
+    }
+   ],
+   "ligaments": [],
+   "muscles_limiting": []
+  },
+  {
+   "id": "cuneonavicular_medial",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "type": "fixed",
+   "parent": "navicular",
+   "child": "cuneiform_medial",
+   "at": "cuneonavicular_medial",
+   "dofs": [],
+   "ligaments": [],
+   "muscles_limiting": [],
+   "note": "≈1 deg gliding, held rigid (spec/joints.md §2)"
+  },
+  {
+   "id": "cuneonavicular_intermediate",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "type": "fixed",
+   "parent": "navicular",
+   "child": "cuneiform_intermediate",
+   "at": "cuneonavicular_intermediate",
+   "dofs": [],
+   "ligaments": [],
+   "muscles_limiting": [],
+   "note": "≈1 deg gliding, held rigid"
+  },
+  {
+   "id": "cuneonavicular_lateral",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "type": "fixed",
+   "parent": "navicular",
+   "child": "cuneiform_lateral",
+   "at": "cuneonavicular_lateral",
+   "dofs": [],
+   "ligaments": [],
+   "muscles_limiting": [],
+   "note": "≈1 deg gliding, held rigid"
+  },
+  {
+   "id": "tmt1",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "type": "plane",
+   "parent": "cuneiform_medial",
+   "child": "metatarsal1",
+   "at": "tmt1",
+   "dofs": [
+    {
+     "name": "flexion",
+     "axis": "X",
+     "sign": 1,
+     "norm": {
+      "both": [
+       -5,
+       5
+      ]
+     },
+     "unverified": true,
+     "note": "first ray plantar/dorsal flexion of a few degrees"
+    }
+   ],
+   "ligaments": [],
+   "muscles_limiting": []
+  },
+  {
+   "id": "tmt2",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "type": "fixed",
+   "parent": "cuneiform_intermediate",
+   "child": "metatarsal2",
+   "at": "tmt2",
+   "dofs": [],
+   "ligaments": [],
+   "muscles_limiting": [],
+   "note": "the keyed 2nd ray is the rigid axis of the forefoot"
+  },
+  {
+   "id": "tmt3",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "type": "fixed",
+   "parent": "cuneiform_lateral",
+   "child": "metatarsal3",
+   "at": "tmt3",
+   "dofs": [],
+   "ligaments": [],
+   "muscles_limiting": [],
+   "note": "≈1 deg gliding, held rigid"
+  },
+  {
+   "id": "tmt4",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "type": "plane",
+   "parent": "cuboid",
+   "child": "metatarsal4",
+   "at": "tmt4",
+   "dofs": [
+    {
+     "name": "flexion",
+     "axis": "X",
+     "sign": 1,
+     "norm": {
+      "both": [
+       -8,
+       8
+      ]
+     },
+     "unverified": true,
+     "note": "the lateral rays are the mobile ones"
+    }
+   ],
+   "ligaments": [],
+   "muscles_limiting": []
+  },
+  {
+   "id": "tmt5",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "type": "plane",
+   "parent": "cuboid",
+   "child": "metatarsal5",
+   "at": "tmt5",
+   "dofs": [
+    {
+     "name": "flexion",
+     "axis": "X",
+     "sign": 1,
+     "norm": {
+      "both": [
+       -10,
+       10
+      ]
+     },
+     "unverified": true,
+     "note": "the lateral rays are the mobile ones"
+    }
+   ],
+   "ligaments": [],
+   "muscles_limiting": []
+  },
+  {
+   "id": "mtp1",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "type": "condyloid",
+   "parent": "metatarsal1",
+   "child": "toe1_proximal",
+   "at": "mtp",
+   "dofs": [
+    {
+     "name": "flexion",
+     "axis": "X",
+     "sign": 1,
+     "norm": {
+      "both": [
+       -70,
+       45
+      ]
+     },
+     "trained": {
+      "both": [
+       -88.9,
+       62.3
+      ]
+     },
+     "src": "norm: AAOS first MTP extension 70 / flexion 45 (R, spec/joints.md §3.3); trained: ballet big-toe MTP DF / PF PMC12054260 (§3.2)"
+    },
+    {
+     "name": "abduction",
+     "axis": "Y",
+     "sign": -1,
+     "norm": {
+      "both": [
+       -10,
+       15
+      ]
+     },
+     "unverified": true,
+     "note": "hallux abduction is medial, away from the 2nd toe"
+    }
+   ],
+   "ligaments": [],
+   "muscles_limiting": [
+    "flexor_hallucis_longus",
+    "extensor_hallucis_longus"
+   ]
+  },
+  {
+   "id": "mtp2",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "type": "condyloid",
+   "parent": "metatarsal2",
+   "child": "toe2_proximal",
+   "at": "mtp",
+   "dofs": [
+    {
+     "name": "flexion",
+     "axis": "X",
+     "sign": 1,
+     "norm": {
+      "both": [
+       -60,
+       40
+      ]
+     },
+     "unverified": true,
+     "note": "lesser MTP extension ~60, flexion ~40 (R)"
+    },
+    {
+     "name": "abduction",
+     "axis": "Y",
+     "sign": 1,
+     "norm": {
+      "both": [
+       -10,
+       10
+      ]
+     },
+     "unverified": true,
+     "note": "the 2nd toe is the axis digit: lateral is positive"
+    }
+   ],
+   "ligaments": [],
+   "muscles_limiting": []
+  },
+  {
+   "id": "mtp3",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "type": "condyloid",
+   "parent": "metatarsal3",
+   "child": "toe3_proximal",
+   "at": "mtp",
+   "dofs": [
+    {
+     "name": "flexion",
+     "axis": "X",
+     "sign": 1,
+     "norm": {
+      "both": [
+       -60,
+       40
+      ]
+     },
+     "unverified": true,
+     "note": "lesser MTP extension ~60, flexion ~40 (R)"
+    },
+    {
+     "name": "abduction",
+     "axis": "Y",
+     "sign": 1,
+     "norm": {
+      "both": [
+       -10,
+       10
+      ]
+     },
+     "unverified": true,
+     "note": "lateral, away from the 2nd toe"
+    }
+   ],
+   "ligaments": [],
+   "muscles_limiting": []
+  },
+  {
+   "id": "mtp4",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "type": "condyloid",
+   "parent": "metatarsal4",
+   "child": "toe4_proximal",
+   "at": "mtp",
+   "dofs": [
+    {
+     "name": "flexion",
+     "axis": "X",
+     "sign": 1,
+     "norm": {
+      "both": [
+       -60,
+       40
+      ]
+     },
+     "unverified": true,
+     "note": "lesser MTP extension ~60, flexion ~40 (R)"
+    },
+    {
+     "name": "abduction",
+     "axis": "Y",
+     "sign": 1,
+     "norm": {
+      "both": [
+       -10,
+       10
+      ]
+     },
+     "unverified": true,
+     "note": "lateral, away from the 2nd toe"
+    }
+   ],
+   "ligaments": [],
+   "muscles_limiting": []
+  },
+  {
+   "id": "mtp5",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "type": "condyloid",
+   "parent": "metatarsal5",
+   "child": "toe5_proximal",
+   "at": "mtp",
+   "dofs": [
+    {
+     "name": "flexion",
+     "axis": "X",
+     "sign": 1,
+     "norm": {
+      "both": [
+       -60,
+       40
+      ]
+     },
+     "unverified": true,
+     "note": "lesser MTP extension ~60, flexion ~40 (R)"
+    },
+    {
+     "name": "abduction",
+     "axis": "Y",
+     "sign": 1,
+     "norm": {
+      "both": [
+       -10,
+       15
+      ]
+     },
+     "unverified": true,
+     "note": "lateral, away from the 2nd toe"
+    }
+   ],
+   "ligaments": [],
+   "muscles_limiting": []
+  },
+  {
+   "id": "ip_toe1",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "type": "hinge",
+   "parent": "toe1_proximal",
+   "child": "toe1_distal",
+   "at": "ip",
+   "dofs": [
+    {
+     "name": "flexion",
+     "axis": "X",
+     "sign": 1,
+     "norm": {
+      "both": [
+       0,
+       80
+      ]
+     },
+     "unverified": true,
+     "note": "hallux IP flexion (R)"
+    }
+   ],
+   "ligaments": [],
+   "muscles_limiting": []
+  },
+  {
+   "id": "pip_toe2",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "type": "hinge",
+   "parent": "toe2_proximal",
+   "child": "toe2_middle",
+   "at": "pip",
+   "dofs": [
+    {
+     "name": "flexion",
+     "axis": "X",
+     "sign": 1,
+     "norm": {
+      "both": [
+       0,
+       60
+      ]
+     },
+     "unverified": true,
+     "note": "lesser PIP flexion (R)"
+    }
+   ],
+   "ligaments": [],
+   "muscles_limiting": []
+  },
+  {
+   "id": "pip_toe3",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "type": "hinge",
+   "parent": "toe3_proximal",
+   "child": "toe3_middle",
+   "at": "pip",
+   "dofs": [
+    {
+     "name": "flexion",
+     "axis": "X",
+     "sign": 1,
+     "norm": {
+      "both": [
+       0,
+       60
+      ]
+     },
+     "unverified": true,
+     "note": "lesser PIP flexion (R)"
+    }
+   ],
+   "ligaments": [],
+   "muscles_limiting": []
+  },
+  {
+   "id": "pip_toe4",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "type": "hinge",
+   "parent": "toe4_proximal",
+   "child": "toe4_middle",
+   "at": "pip",
+   "dofs": [
+    {
+     "name": "flexion",
+     "axis": "X",
+     "sign": 1,
+     "norm": {
+      "both": [
+       0,
+       60
+      ]
+     },
+     "unverified": true,
+     "note": "lesser PIP flexion (R)"
+    }
+   ],
+   "ligaments": [],
+   "muscles_limiting": []
+  },
+  {
+   "id": "pip_toe5",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "type": "hinge",
+   "parent": "toe5_proximal",
+   "child": "toe5_middle",
+   "at": "pip",
+   "dofs": [
+    {
+     "name": "flexion",
+     "axis": "X",
+     "sign": 1,
+     "norm": {
+      "both": [
+       0,
+       60
+      ]
+     },
+     "unverified": true,
+     "note": "lesser PIP flexion (R)"
+    }
+   ],
+   "ligaments": [],
+   "muscles_limiting": []
+  },
+  {
+   "id": "dip_toe2",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "type": "hinge",
+   "parent": "toe2_middle",
+   "child": "toe2_distal",
+   "at": "dip",
+   "dofs": [
+    {
+     "name": "flexion",
+     "axis": "X",
+     "sign": 1,
+     "norm": {
+      "both": [
+       0,
+       50
+      ]
+     },
+     "unverified": true,
+     "note": "lesser DIP flexion (R)"
+    }
+   ],
+   "ligaments": [],
+   "muscles_limiting": []
+  },
+  {
+   "id": "dip_toe3",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "type": "hinge",
+   "parent": "toe3_middle",
+   "child": "toe3_distal",
+   "at": "dip",
+   "dofs": [
+    {
+     "name": "flexion",
+     "axis": "X",
+     "sign": 1,
+     "norm": {
+      "both": [
+       0,
+       50
+      ]
+     },
+     "unverified": true,
+     "note": "lesser DIP flexion (R)"
+    }
+   ],
+   "ligaments": [],
+   "muscles_limiting": []
+  },
+  {
+   "id": "dip_toe4",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "type": "hinge",
+   "parent": "toe4_middle",
+   "child": "toe4_distal",
+   "at": "dip",
+   "dofs": [
+    {
+     "name": "flexion",
+     "axis": "X",
+     "sign": 1,
+     "norm": {
+      "both": [
+       0,
+       50
+      ]
+     },
+     "unverified": true,
+     "note": "lesser DIP flexion (R)"
+    }
+   ],
+   "ligaments": [],
+   "muscles_limiting": []
+  },
+  {
+   "id": "dip_toe5",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "type": "hinge",
+   "parent": "toe5_middle",
+   "child": "toe5_distal",
+   "at": "dip",
+   "dofs": [
+    {
+     "name": "flexion",
+     "axis": "X",
+     "sign": 1,
+     "norm": {
+      "both": [
+       0,
+       50
+      ]
+     },
+     "unverified": true,
+     "note": "lesser DIP flexion (R)"
+    }
+   ],
+   "ligaments": [],
+   "muscles_limiting": []
+  }
+ ]
+}

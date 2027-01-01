@@ -1,0 +1,1319 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": null
+    },
+    "_meta": {
+      "title": "Photorealistic Illustrious checkpoint"
+    }
+  },
+  "2": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": null,
+      "height": null,
+      "batch_size": 1
+    },
+    "_meta": {
+      "title": "Shared framing: portrait 832 by 1216, one person"
+    }
+  },
+  "3": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": null
+    },
+    "_meta": {
+      "title": "Shared exclusions: clothed adult, clean separated silhouette"
+    }
+  },
+  "4": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": null
+    },
+    "_meta": {
+      "title": "Photorealistic adult reference: neutral standing pose"
+    }
+  },
+  "5": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "43",
+        0
+      ],
+      "negative": [
+        "43",
+        1
+      ],
+      "latent_image": [
+        "2",
+        0
+      ],
+      "seed": null,
+      "steps": null,
+      "cfg": null,
+      "sampler_name": null,
+      "scheduler": null,
+      "denoise": null
+    },
+    "_meta": {
+      "title": "Generate the reference before adapter conditioning"
+    }
+  },
+  "6": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "5",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    },
+    "_meta": {
+      "title": "Decode reference"
+    }
+  },
+  "7": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "204",
+        0
+      ],
+      "filename_prefix": "reference"
+    },
+    "_meta": {
+      "title": "Save source character"
+    }
+  },
+  "8": {
+    "class_type": "IPAdapterModelLoader",
+    "inputs": {
+      "ipadapter_file": "noobIPAMARK1_mark1.safetensors"
+    },
+    "_meta": {
+      "title": "NoobIPAMARK1: Illustrious-compatible reference adapter"
+    }
+  },
+  "9": {
+    "class_type": "CLIPVisionLoader",
+    "inputs": {
+      "clip_name": "CLIP-ViT-bigG-14-laion2B-39B-b160k.safetensors"
+    },
+    "_meta": {
+      "title": "CLIP Vision bigG: match MARK1, not ViT-H"
+    }
+  },
+  "10": {
+    "class_type": "PrepImageForClipVision",
+    "inputs": {
+      "image": [
+        "37",
+        0
+      ],
+      "interpolation": "LANCZOS",
+      "crop_position": "pad",
+      "sharpening": 0
+    },
+    "_meta": {
+      "title": "Prepare cropped face reference"
+    }
+  },
+  "11": {
+    "class_type": "IPAdapterAdvanced",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "ipadapter": [
+        "8",
+        0
+      ],
+      "clip_vision": [
+        "9",
+        0
+      ],
+      "image": [
+        "10",
+        0
+      ],
+      "weight": 0.45,
+      "weight_type": "linear",
+      "combine_embeds": "concat",
+      "start_at": 0.15,
+      "end_at": 0.75,
+      "embeds_scaling": "V only"
+    },
+    "_meta": {
+      "title": "Noob appearance reference; depth controls pose"
+    }
+  },
+  "12": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": null
+    },
+    "_meta": {
+      "title": "Front view: prompted angle, inspect result"
+    }
+  },
+  "13": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "11",
+        0
+      ],
+      "positive": [
+        "33",
+        0
+      ],
+      "negative": [
+        "33",
+        1
+      ],
+      "latent_image": [
+        "2",
+        0
+      ],
+      "seed": null,
+      "steps": null,
+      "cfg": null,
+      "sampler_name": null,
+      "scheduler": null,
+      "denoise": null
+    },
+    "_meta": {
+      "title": "Generate front from original reference"
+    }
+  },
+  "14": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "13",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "15": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "206",
+        0
+      ],
+      "filename_prefix": "front"
+    }
+  },
+  "16": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": null
+    },
+    "_meta": {
+      "title": "Left-facing profile: prompted angle, inspect result"
+    }
+  },
+  "17": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "11",
+        0
+      ],
+      "positive": [
+        "34",
+        0
+      ],
+      "negative": [
+        "34",
+        1
+      ],
+      "latent_image": [
+        "2",
+        0
+      ],
+      "seed": null,
+      "steps": null,
+      "cfg": null,
+      "sampler_name": null,
+      "scheduler": null,
+      "denoise": null
+    },
+    "_meta": {
+      "title": "Generate left profile from original reference"
+    }
+  },
+  "18": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "17",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "19": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "208",
+        0
+      ],
+      "filename_prefix": "left"
+    }
+  },
+  "20": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": null
+    },
+    "_meta": {
+      "title": "Back view: prompted angle, inspect result"
+    }
+  },
+  "21": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "35",
+        0
+      ],
+      "negative": [
+        "35",
+        1
+      ],
+      "latent_image": [
+        "2",
+        0
+      ],
+      "seed": null,
+      "steps": null,
+      "cfg": null,
+      "sampler_name": null,
+      "scheduler": null,
+      "denoise": null
+    },
+    "_meta": {
+      "title": "Rear view: depth and appearance prompt without frontal face conditioning"
+    }
+  },
+  "22": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "21",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "23": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "210",
+        0
+      ],
+      "filename_prefix": "back"
+    }
+  },
+  "24": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": null
+    },
+    "_meta": {
+      "title": "Right-facing profile: prompted angle, inspect result"
+    }
+  },
+  "25": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "11",
+        0
+      ],
+      "positive": [
+        "36",
+        0
+      ],
+      "negative": [
+        "36",
+        1
+      ],
+      "latent_image": [
+        "2",
+        0
+      ],
+      "seed": null,
+      "steps": null,
+      "cfg": null,
+      "sampler_name": null,
+      "scheduler": null,
+      "denoise": null
+    },
+    "_meta": {
+      "title": "Generate right profile from original reference"
+    }
+  },
+  "26": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "25",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "27": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "212",
+        0
+      ],
+      "filename_prefix": "right"
+    }
+  },
+  "28": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": null
+    },
+    "_meta": {
+      "title": "View-specific stance and orientation exclusions"
+    }
+  },
+  "29": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": null
+    },
+    "_meta": {
+      "title": "View-specific stance and orientation exclusions"
+    }
+  },
+  "30": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": null
+    },
+    "_meta": {
+      "title": "View-specific stance and orientation exclusions"
+    }
+  },
+  "31": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": null
+    },
+    "_meta": {
+      "title": "View-specific stance and orientation exclusions"
+    }
+  },
+  "101": {
+    "class_type": "Load3DAdvanced",
+    "inputs": {
+      "model_file": "pose-guides/makehuman-body.obj",
+      "viewport_state": {},
+      "width": null,
+      "height": null
+    },
+    "_meta": {
+      "title": "One static MakeHuman body for every view"
+    }
+  },
+  "102": {
+    "class_type": "Get3DComponents",
+    "inputs": {
+      "model_3d": [
+        "101",
+        0
+      ]
+    }
+  },
+  "103": {
+    "class_type": "CreateCameraInfo",
+    "inputs": {
+      "mode": "orbit",
+      "mode.yaw": 0.0,
+      "mode.pitch": 0.0,
+      "mode.distance": 12.650861968714942,
+      "target_x": 0.0,
+      "target_y": 0.85,
+      "target_z": 0.0,
+      "roll": 0.0,
+      "fov": 10.0,
+      "zoom": 1.0,
+      "camera_type": "perspective"
+    },
+    "_meta": {
+      "title": "Front camera"
+    }
+  },
+  "104": {
+    "class_type": "RenderMesh",
+    "inputs": {
+      "mesh": [
+        "102",
+        0
+      ],
+      "camera_info": [
+        "103",
+        0
+      ],
+      "mode": "depth",
+      "width": null,
+      "height": null,
+      "background": "#000000"
+    }
+  },
+  "105": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "104",
+        0
+      ],
+      "filename_prefix": "pose-guides/front-depth"
+    }
+  },
+  "108": {
+    "class_type": "CreateCameraInfo",
+    "inputs": {
+      "mode": "orbit",
+      "mode.yaw": 90.0,
+      "mode.pitch": 0.0,
+      "mode.distance": 12.650861968714942,
+      "target_x": 0.0,
+      "target_y": 0.85,
+      "target_z": 0.0,
+      "roll": 0.0,
+      "fov": 10.0,
+      "zoom": 1.0,
+      "camera_type": "perspective"
+    },
+    "_meta": {
+      "title": "Character left camera"
+    }
+  },
+  "109": {
+    "class_type": "RenderMesh",
+    "inputs": {
+      "mesh": [
+        "102",
+        0
+      ],
+      "camera_info": [
+        "108",
+        0
+      ],
+      "mode": "depth",
+      "width": null,
+      "height": null,
+      "background": "#000000"
+    }
+  },
+  "110": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "109",
+        0
+      ],
+      "filename_prefix": "pose-guides/left-depth"
+    }
+  },
+  "113": {
+    "class_type": "CreateCameraInfo",
+    "inputs": {
+      "mode": "orbit",
+      "mode.yaw": 180.0,
+      "mode.pitch": 0.0,
+      "mode.distance": 12.650861968714942,
+      "target_x": 0.0,
+      "target_y": 0.85,
+      "target_z": 0.0,
+      "roll": 0.0,
+      "fov": 10.0,
+      "zoom": 1.0,
+      "camera_type": "perspective"
+    },
+    "_meta": {
+      "title": "Back camera"
+    }
+  },
+  "114": {
+    "class_type": "RenderMesh",
+    "inputs": {
+      "mesh": [
+        "102",
+        0
+      ],
+      "camera_info": [
+        "113",
+        0
+      ],
+      "mode": "depth",
+      "width": null,
+      "height": null,
+      "background": "#000000"
+    }
+  },
+  "115": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "114",
+        0
+      ],
+      "filename_prefix": "pose-guides/back-depth"
+    }
+  },
+  "118": {
+    "class_type": "CreateCameraInfo",
+    "inputs": {
+      "mode": "orbit",
+      "mode.yaw": -90.0,
+      "mode.pitch": 0.0,
+      "mode.distance": 12.650861968714942,
+      "target_x": 0.0,
+      "target_y": 0.85,
+      "target_z": 0.0,
+      "roll": 0.0,
+      "fov": 10.0,
+      "zoom": 1.0,
+      "camera_type": "perspective"
+    },
+    "_meta": {
+      "title": "Character right camera"
+    }
+  },
+  "119": {
+    "class_type": "RenderMesh",
+    "inputs": {
+      "mesh": [
+        "102",
+        0
+      ],
+      "camera_info": [
+        "118",
+        0
+      ],
+      "mode": "depth",
+      "width": null,
+      "height": null,
+      "background": "#000000"
+    }
+  },
+  "120": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "119",
+        0
+      ],
+      "filename_prefix": "pose-guides/right-depth"
+    }
+  },
+  "32": {
+    "inputs": {
+      "control_net_name": "noob-sdxl-controlnet-depth_midas-v1-1.fp16.safetensors"
+    },
+    "_meta": {
+      "title": "Illustrious depth ControlNet: 3D camera and body structure"
+    },
+    "class_type": "ControlNetLoader"
+  },
+  "33": {
+    "inputs": {
+      "negative": [
+        "28",
+        0
+      ],
+      "start_percent": 0.0,
+      "vae": [
+        "1",
+        2
+      ],
+      "strength": 0.95,
+      "control_net": [
+        "32",
+        0
+      ],
+      "positive": [
+        "12",
+        0
+      ],
+      "end_percent": 0.9,
+      "image": [
+        "104",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Match the actual front camera depth"
+    },
+    "class_type": "ControlNetApplyAdvanced"
+  },
+  "34": {
+    "inputs": {
+      "negative": [
+        "29",
+        0
+      ],
+      "start_percent": 0.0,
+      "vae": [
+        "1",
+        2
+      ],
+      "strength": 0.95,
+      "control_net": [
+        "32",
+        0
+      ],
+      "positive": [
+        "16",
+        0
+      ],
+      "end_percent": 0.9,
+      "image": [
+        "109",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Match the actual left camera depth"
+    },
+    "class_type": "ControlNetApplyAdvanced"
+  },
+  "35": {
+    "inputs": {
+      "negative": [
+        "30",
+        0
+      ],
+      "start_percent": 0.0,
+      "vae": [
+        "1",
+        2
+      ],
+      "strength": 0.95,
+      "control_net": [
+        "32",
+        0
+      ],
+      "positive": [
+        "20",
+        0
+      ],
+      "end_percent": 0.9,
+      "image": [
+        "114",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Match the actual back camera depth"
+    },
+    "class_type": "ControlNetApplyAdvanced"
+  },
+  "36": {
+    "inputs": {
+      "negative": [
+        "31",
+        0
+      ],
+      "start_percent": 0.0,
+      "vae": [
+        "1",
+        2
+      ],
+      "strength": 0.95,
+      "control_net": [
+        "32",
+        0
+      ],
+      "positive": [
+        "24",
+        0
+      ],
+      "end_percent": 0.9,
+      "image": [
+        "119",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Match the actual right camera depth"
+    },
+    "class_type": "ControlNetApplyAdvanced"
+  },
+  "37": {
+    "inputs": {
+      "image": [
+        "204",
+        0
+      ],
+      "width": null,
+      "x": null,
+      "height": null,
+      "y": null
+    },
+    "_meta": {
+      "title": "Character face reference: reduce body-pose transfer"
+    },
+    "class_type": "ImageCrop"
+  },
+  "201": {
+    "_meta": {
+      "title": "Shared BiRefNet foreground extraction"
+    },
+    "inputs": {
+      "bg_removal_name": "birefnet.safetensors"
+    },
+    "class_type": "LoadBackgroundRemovalModel"
+  },
+  "202": {
+    "_meta": {
+      "title": "Fixed neutral gray background: #e0e0e0"
+    },
+    "inputs": {
+      "height": null,
+      "batch_size": 1,
+      "width": null,
+      "color": 14737632
+    },
+    "class_type": "EmptyImage"
+  },
+  "203": {
+    "_meta": {
+      "title": "Extract reference subject with soft hair edges"
+    },
+    "inputs": {
+      "bg_removal_model": [
+        "201",
+        0
+      ],
+      "image": [
+        "6",
+        0
+      ]
+    },
+    "class_type": "RemoveBackground"
+  },
+  "204": {
+    "_meta": {
+      "title": "Composite reference onto the fixed background"
+    },
+    "inputs": {
+      "destination": [
+        "202",
+        0
+      ],
+      "mask": [
+        "203",
+        0
+      ],
+      "source": [
+        "6",
+        0
+      ],
+      "y": 0,
+      "x": 0,
+      "resize_source": false
+    },
+    "class_type": "ImageCompositeMasked"
+  },
+  "205": {
+    "_meta": {
+      "title": "Extract front subject with soft hair edges"
+    },
+    "inputs": {
+      "bg_removal_model": [
+        "201",
+        0
+      ],
+      "image": [
+        "14",
+        0
+      ]
+    },
+    "class_type": "RemoveBackground"
+  },
+  "206": {
+    "_meta": {
+      "title": "Composite front onto the fixed background"
+    },
+    "inputs": {
+      "destination": [
+        "202",
+        0
+      ],
+      "mask": [
+        "205",
+        0
+      ],
+      "source": [
+        "14",
+        0
+      ],
+      "y": 0,
+      "x": 0,
+      "resize_source": false
+    },
+    "class_type": "ImageCompositeMasked"
+  },
+  "207": {
+    "_meta": {
+      "title": "Extract left subject with soft hair edges"
+    },
+    "inputs": {
+      "bg_removal_model": [
+        "201",
+        0
+      ],
+      "image": [
+        "18",
+        0
+      ]
+    },
+    "class_type": "RemoveBackground"
+  },
+  "208": {
+    "_meta": {
+      "title": "Composite left onto the fixed background"
+    },
+    "inputs": {
+      "destination": [
+        "202",
+        0
+      ],
+      "mask": [
+        "207",
+        0
+      ],
+      "source": [
+        "18",
+        0
+      ],
+      "y": 0,
+      "x": 0,
+      "resize_source": false
+    },
+    "class_type": "ImageCompositeMasked"
+  },
+  "209": {
+    "_meta": {
+      "title": "Extract back subject with soft hair edges"
+    },
+    "inputs": {
+      "bg_removal_model": [
+        "201",
+        0
+      ],
+      "image": [
+        "22",
+        0
+      ]
+    },
+    "class_type": "RemoveBackground"
+  },
+  "210": {
+    "_meta": {
+      "title": "Composite back onto the fixed background"
+    },
+    "inputs": {
+      "destination": [
+        "202",
+        0
+      ],
+      "mask": [
+        "209",
+        0
+      ],
+      "source": [
+        "22",
+        0
+      ],
+      "y": 0,
+      "x": 0,
+      "resize_source": false
+    },
+    "class_type": "ImageCompositeMasked"
+  },
+  "211": {
+    "_meta": {
+      "title": "Extract right subject with soft hair edges"
+    },
+    "inputs": {
+      "bg_removal_model": [
+        "201",
+        0
+      ],
+      "image": [
+        "26",
+        0
+      ]
+    },
+    "class_type": "RemoveBackground"
+  },
+  "212": {
+    "_meta": {
+      "title": "Composite right onto the fixed background"
+    },
+    "inputs": {
+      "destination": [
+        "202",
+        0
+      ],
+      "mask": [
+        "211",
+        0
+      ],
+      "source": [
+        "26",
+        0
+      ],
+      "y": 0,
+      "x": 0,
+      "resize_source": false
+    },
+    "class_type": "ImageCompositeMasked"
+  },
+  "38": {
+    "_meta": {
+      "title": "Keep the reference head and feet inside the same full-body framing"
+    },
+    "class_type": "ControlNetApplyAdvanced",
+    "inputs": {
+      "strength": 0.8,
+      "end_percent": 0.9,
+      "start_percent": 0.0,
+      "control_net": [
+        "32",
+        0
+      ],
+      "positive": [
+        "4",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "image": [
+        "104",
+        0
+      ],
+      "negative": [
+        "3",
+        0
+      ]
+    }
+  },
+  "40": {
+    "inputs": {
+      "control_net_name": "noobaiXLControlnet_openposeModel.safetensors"
+    },
+    "_meta": {
+      "title": "Illustrious OpenPose control"
+    },
+    "class_type": "ControlNetLoader"
+  },
+  "41": {
+    "class_type": "AIStudioPoseGuide",
+    "_meta": {
+      "title": "Project the full-body reference pose from the same 3D camera"
+    },
+    "inputs": {
+      "width": null,
+      "camera_info": [
+        "103",
+        0
+      ],
+      "joints_file": "pose-guides/makehuman-joints.json",
+      "height": null
+    }
+  },
+  "43": {
+    "inputs": {
+      "start_percent": 0.0,
+      "positive": [
+        "38",
+        0
+      ],
+      "strength": 0.9,
+      "vae": [
+        "1",
+        2
+      ],
+      "end_percent": 0.85,
+      "control_net": [
+        "40",
+        0
+      ],
+      "negative": [
+        "38",
+        1
+      ],
+      "image": [
+        "41",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Lock the reference pose with depth and OpenPose"
+    },
+    "class_type": "ControlNetApplyAdvanced"
+  },
+  "44": {
+    "inputs": {
+      "filename_prefix": "front-openpose",
+      "images": [
+        "41",
+        0
+      ]
+    },
+    "class_type": "SaveImage"
+  },
+  "300": {
+    "inputs": {
+      "adapter": null,
+      "negative_prompt": null,
+      "reference_strength": null,
+      "width": null,
+      "base_model": null,
+      "checkpoint": null,
+      "reference": [
+        "204",
+        0
+      ],
+      "height": null,
+      "cfg": null,
+      "method": null,
+      "reference_mask": [
+        "203",
+        0
+      ],
+      "prompt": null,
+      "seed": null,
+      "steps": null
+    },
+    "_meta": {
+      "title": "Generate consistent character views together"
+    },
+    "class_type": "AIStudioMultiView"
+  },
+  "301": {
+    "inputs": {
+      "batch_index": 0,
+      "image": [
+        "300",
+        0
+      ],
+      "length": 1
+    },
+    "class_type": "ImageFromBatch"
+  },
+  "302": {
+    "inputs": {
+      "batch_index": 1,
+      "image": [
+        "300",
+        0
+      ],
+      "length": 1
+    },
+    "class_type": "ImageFromBatch"
+  },
+  "303": {
+    "inputs": {
+      "batch_index": 2,
+      "image": [
+        "300",
+        0
+      ],
+      "length": 1
+    },
+    "class_type": "ImageFromBatch"
+  },
+  "304": {
+    "inputs": {
+      "batch_index": 3,
+      "image": [
+        "300",
+        0
+      ],
+      "length": 1
+    },
+    "class_type": "ImageFromBatch"
+  },
+  "313": {
+    "inputs": {
+      "width": null,
+      "height": null,
+      "batch_size": 1,
+      "color": 14737632
+    },
+    "class_type": "EmptyImage"
+  },
+  "350": {
+    "inputs": {
+      "sam_bbox_expansion": 0,
+      "steps": null,
+      "clip": [
+        "1",
+        1
+      ],
+      "sam_detection_hint": "center-1",
+      "cfg": null,
+      "bbox_threshold": 0.5,
+      "guide_size": null,
+      "image": [
+        "6",
+        0
+      ],
+      "sam_dilation": 0,
+      "positive": [
+        "352",
+        0
+      ],
+      "sam_threshold": 0.93,
+      "denoise": null,
+      "sam_mask_hint_threshold": 0.7,
+      "feather": 10,
+      "bbox_dilation": 10,
+      "bbox_detector": [
+        "351",
+        0
+      ],
+      "wildcard": "",
+      "force_inpaint": true,
+      "guide_size_for": true,
+      "bbox_crop_factor": 2.0,
+      "vae": [
+        "1",
+        2
+      ],
+      "model": [
+        "1",
+        0
+      ],
+      "cycle": 1,
+      "scheduler": null,
+      "sampler_name": null,
+      "drop_size": 10,
+      "sam_mask_hint_use_negative": "False",
+      "seed": null,
+      "max_size": null,
+      "noise_mask": true,
+      "negative": [
+        "353",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Refine the reference face before generating views"
+    },
+    "class_type": "FaceDetailer"
+  },
+  "351": {
+    "inputs": {
+      "model_name": null
+    },
+    "class_type": "UltralyticsDetectorProvider"
+  },
+  "352": {
+    "inputs": {
+      "text": null,
+      "clip": [
+        "1",
+        1
+      ]
+    },
+    "class_type": "CLIPTextEncode"
+  },
+  "353": {
+    "inputs": {
+      "text": null,
+      "clip": [
+        "1",
+        1
+      ]
+    },
+    "class_type": "CLIPTextEncode"
+  }
+}

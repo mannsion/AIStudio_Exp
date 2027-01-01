@@ -1,0 +1,84 @@
+{
+  "schema": "aistudio.bodyplan.table/1",
+  "note": "Measured tables for the hand and foot zones (anatomy/human/hand.py, foot.py). Every row says where it comes from: ANSUR = ANSUR II public set (army adults, mean age 29-30, computed from the published CSVs), CT = adult CT series, US = ultrasound series; 'inferred' rows are not measurements and carry the rule that makes them; 'design' rows are calibration values of the zone solve. Sexes: F, M. [mean, sd] where a spread is known.",
+  "hand": {
+    "ansur": {
+      "length_mm": {"F": [181.1, 10.1], "M": [193.3, 9.9], "src": "ANSUR II, wrist crease to the middle fingertip"},
+      "breadth_mm": {"F": [78.2, 3.8], "M": [88.3, 4.4], "src": "ANSUR II, across the metacarpal heads"},
+      "palm_length_mm": {"F": [108.7, 5.9], "M": [116.5, 6.2], "src": "ANSUR II"},
+      "circumference_mm": {"F": [186.6, 8.8], "M": [212.3, 10.2], "src": "ANSUR II, around the metacarpal heads"},
+      "wrist_circumference_mm": {"F": [154.8, 7.8], "M": [175.9, 9.0], "src": "ANSUR II"},
+      "breadth_over_length": {"F": [0.432, 0.021], "M": [0.457, 0.021], "src": "ANSUR II"},
+      "palm_over_length": {"F": [0.601, 0.019], "M": [0.603, 0.020], "src": "ANSUR II"},
+      "length_over_stature": {"F": [0.111, 0.005], "M": [0.110, 0.004], "src": "ANSUR II"}
+    },
+    "metacarpal_length_mm": {
+      "M": {"1": 47.5, "2": 68.8, "3": 66.6, "4": 59.2, "5": 53.5},
+      "F": {"1": 42.8, "2": 63.1, "3": 60.4, "4": 52.9, "5": 48.4},
+      "src": "CT, 100 hands (50 M, 50 F), PMC11436343; ratios to the third: 1.03, 1, 0.89, 0.80 (little), 0.71 (thumb) in men"
+    },
+    "digit_joint_breadth_mm": {
+      "M": {"1": 19.7, "2": 15.4, "3": 15.6},
+      "F": {"1": 17.5, "2": 13.8, "3": 14.0},
+      "src": "Shirato 2017 (18 M, 20 F), 'distal-joint width': across the distal interphalangeal joint (the thumb's interphalangeal); ring and little are not measured, they take the middle's by the factors in `ring_little_factor`"
+    },
+    "ring_little_factor": {"ring": 0.95, "little": 0.82, "tag": "inferred: ratio of ring and little to middle finger widths in photographed adult hands, to be replaced by a measured row"},
+    "finger_length_ratio": {
+      "M": {"thumb": 0.621, "index": 0.878}, "F": {"thumb": 0.598, "index": 0.876},
+      "src": "Shirato 2017: thumb and index over middle finger length (66.0/93.2/106.2 men, 59.4/87.1/99.4 women); the paper's finger length runs from the palm, so only the ratios are used"
+    },
+    "nail": {
+      "length_mm": {"M": {"1": [13.7, 1.2], "2": [12.3, 1.1], "3": [13.4, 1.3]}, "F": {"1": [13.5, 0.9], "2": [11.8, 1.1], "3": [12.6, 0.8]}, "src": "Shirato 2017, visible plate"},
+      "width_mm": {"M": {"1": [13.6, 0.5], "2": [10.6, 0.6], "3": [11.4, 0.8]}, "F": {"1": [12.1, 1.1], "2": [9.1, 0.5], "3": [10.0, 1.1]}, "src": "Shirato 2017"},
+      "ring_little_factor": {"ring_width": 0.92, "little_width": 0.72, "ring_length": 0.93, "little_length": 0.78, "tag": "inferred from the middle finger; no measured row for the fourth and fifth"},
+      "thickness_mm": {"mean": 0.36, "range": [0.30, 0.65], "thumb_over_little": 1.4, "src": "high-frequency ultrasound, nail plate 0.3-0.65 mm, thickest on the thumb (skin_and_appearance research note); mean of a 2,800-nail survey 0.34-0.38"},
+      "free_edge_mm": {"mean": 1.2, "tag": "design: the white margin past the nail bed (no measured table)"},
+      "fold_groove_mm": {"depth": 0.6, "width": 1.2, "tag": "design: lateral and proximal nail folds"}
+    },
+    "crease_offset_mm": {
+      "distal_digital_proximal_of_dip": [7.0, 8.0],
+      "middle_digital_proximal_of_pip": [2.0, 3.0],
+      "proximal_digital_distal_of_mcp": [14.0, 20.0],
+      "distal_palmar_proximal_of_mcp": [6.8, 10.3],
+      "proximal_palmar_proximal_of_mcp": [9.1, 22.1],
+      "src": "Surg Radiol Anat 1993 / PubMed 8222413 (summary); the creases do not lie over the joints"
+    },
+    "joint_wrinkle_half_mm": {"mcp": 7.0, "pip": 6.0, "dip": 4.5, "ip1": 5.5, "tag": "design: the dorsal skin that folds when the joint flexes, a band each side of the joint centre"},
+    "tissue_mm": {
+      "dorsum_fat": {"F": [2.0, 0.6], "M": [1.5, 0.4], "src": "plans/human/fat/regions.json hand_dorsum (modelling table, unverified)"},
+      "skin": {"dorsal": 1.2, "palmar": 1.7, "fingertip": 1.5, "src": "dorsal hand dermis+epidermis about 1.1-1.3 mm (full-body ultrasound), palm and fingertip thicker (Lintzeri 2022 abstract); design values"},
+      "pulp_thickness": {"F": 5.0, "M": 5.5, "src": "plans/human/volumes/hands_feet.json (recalled fingertip ultrasound 4-7 mm, unverified)"},
+      "digit_lateral": {"tag": "design", "value": 1.0, "note": "collateral ligaments, extensor expansion and tendon sheath around the phalanges; fat and skin come on top (the distal joint's width is checked against Shirato)"},
+      "digit_palmar_extra": {"tag": "design", "value": 2.2},
+      "thenar_depth": {"tag": "design", "value": 8.0, "note": "the thenar eminence: the thumb's metacarpal and carpal bones swept palmar and toward the palm"},
+      "hypothenar_depth": {"tag": "design", "value": 5.0},
+      "palm_depth": {"tag": "design", "value": 5.0, "note": "palmar growth of the metacarpals; checked against the emergent hand thickness"}
+    },
+    "web": {"reach_over_proximal_phalanx": 0.45, "half_thickness_mm": 4.5, "palmar_shift_mm": 1.5, "tag": "design: the interdigital fold reaches under half the proximal phalanx; a thin slab, which the closing and fairing round"}
+  },
+  "foot": {
+    "ansur": {
+      "length_mm": {"F": [246.3, 12.4], "M": [271.2, 13.1], "src": "ANSUR II"},
+      "breadth_mm": {"F": [92.7, 4.8], "M": [101.9, 5.2], "src": "ANSUR II, horizontal"},
+      "ball_length_mm": {"F": [182.1, 9.6], "M": [200.9, 10.5], "src": "ANSUR II, heel to the ball"},
+      "ball_circumference_mm": {"F": [228.1, 11.8], "M": [252.0, 12.9], "src": "ANSUR II"},
+      "heel_breadth_mm": {"F": [67.2, 5.2], "M": [72.5, 5.5], "src": "ANSUR II"},
+      "bimalleolar_breadth_mm": {"F": [67.0, 3.5], "M": [74.8, 4.1], "src": "ANSUR II"},
+      "breadth_over_length": {"F": [0.377, 0.018], "M": [0.376, 0.017], "src": "ANSUR II"},
+      "length_over_stature": {"F": [0.151, 0.005], "M": [0.154, 0.005], "src": "ANSUR II"},
+      "length_over_hand_length": {"F": [1.361, 0.046], "M": [1.404, 0.046], "src": "ANSUR II"}
+    },
+    "heel_pad_mm": {"value": [13.4, 2.1], "src": "US, subcalcaneal fat pad, healthy adults (Cureus 2025)"},
+    "plantar_skin_mm": {
+      "toe1": 1.77, "toe3": 1.71, "toe5": 1.57, "mt1_head": 1.75, "mt2_head": 1.88, "mt5_head": 1.77, "arch_lateral": 1.41, "arch_medial": 1.48, "midfoot": 1.66, "navicular": 1.51, "mt5_base": 1.63, "heel_centre": 2.06, "heel_tuberosity": 2.19,
+      "src": "US validated by dissection, 35 feet, Clin Anat 2025: full skin thickness by site (the medial arch thinnest, the heel thickest)"
+    },
+    "dorsal_skin_mm": {"M": 1.34, "F": 1.17, "src": "50 MHz, 74 volunteers, QIMS 2025"},
+    "navicular_drop_mm": {"M": [6.74, 2.38], "F": [8.29, 2.29], "src": "North India 300 M, 300 F (Cureus 2026)"},
+    "plantar_fascia_mm": {"value": [2.56, 0.48], "src": "US at the calcaneus (Cureus 2025)"},
+    "soft_mm": {"metatarsal_plantar": 9.0, "tarsal_plantar": 14.0, "ball_side": 4.0, "sweep_radius": 1.8, "toe_lateral": {"1": 2.2, "2": 1.4, "3": 1.2, "4": 0.5, "5": 0.3}, "toe_plantar_extra": 2.4, "dorsal": 3.0, "tag": "design: the plantar tissue under each bone group (the heel takes the measured pad) and the dorsal layer over it; the sole's depth under the arch is what the bones leave"},
+    "web": {"reach_over_proximal_phalanx": 0.3, "half_thickness_mm": 2.5, "tag": "design: the toes' webs"},
+    "nail": {"tag": "inferred: toenail width about 0.78 of the toe's width over the nail bed, thickness twice a fingernail's (0.7 mm: toenails are thicker); no measured table was found", "thickness_mm": 0.7, "free_edge_mm": 1.5},
+    "toe_over_foot": {"tag": "design", "note": "the toes come from the bones; nothing here scales them"}
+  }
+}

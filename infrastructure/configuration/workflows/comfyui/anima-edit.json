@@ -1,0 +1,44 @@
+{
+  "description": "Anima image-to-image: re-draws the source image from a full prompt (tags, natural language or both); denoise sets how much may change (about 0.3 keeps the composition and fixes details, 0.6 changes clothing, hair or expression, 0.8 allows a new pose). The output keeps the source's size. With scale, the source is resized to width x height before it is encoded (crop 'center' crops it to a new shape first). Same model, text_encoder, vae, attention, sampling and loras options as anima-generate; loras applies a list of LoRAs, in order, to the model only. Edits have no second or face pass.",
+  "parameters": {
+    "image": { "type": "image", "required": true },
+    "width": { "type": "integer", "default": 1024, "min": 64, "max": 4096, "multiple": 16 },
+    "height": { "type": "integer", "default": 1024, "min": 64, "max": 4096, "multiple": 16 },
+    "scale": { "type": "boolean", "default": false },
+    "crop": { "type": "string", "default": "disabled" },
+    "prompt": { "type": "string", "required": true },
+    "negative": { "type": "string", "default": "" },
+    "denoise": { "type": "number", "default": 0.55, "min": 0.05, "max": 1 },
+    "steps": { "type": "integer", "default": 30, "min": 1, "max": 200 },
+    "cfg": { "type": "number", "default": 4.5, "min": 0, "max": 30 },
+    "sampler": { "type": "string", "default": "er_sde" },
+    "scheduler": { "type": "string", "default": "simple" },
+    "seed": { "type": "seed" },
+    "model": { "type": "string", "default": "anima/anima-aesthetic-v1.1.safetensors" },
+    "weight_dtype": { "type": "string", "default": "default" },
+    "attention": { "type": "string", "default": "pytorch attention" },
+    "text_encoder": { "type": "string", "default": "qwen_3_06b_base.safetensors" },
+    "vae": { "type": "string", "default": "qwen_image_vae.safetensors" },
+    "loras": { "type": "loras", "default": [] },
+    "merge": { "type": "string" }
+  },
+  "outputs": {
+    "image": { "node": "15", "kind": "images" }
+  },
+  "graph": {
+    "1": { "class_type": "UNETLoader", "inputs": { "unet_name": "{{model}}", "weight_dtype": "{{weight_dtype}}" }, "_meta": { "title": "Loading Anima" } },
+    "2": { "class_type": "LoraLoaderModelOnly", "inputs": { "model": ["mg", 0], "lora_name": "{{item.name}}", "strength_model": "{{item.strength}}" }, "_each": "loras", "_chain": { "model": 0 }, "_otherwise": ["model"], "_meta": { "title": "Applying the LoRA stack" } },
+    "2a": { "class_type": "ModelAttentionBackend", "inputs": { "model": ["2", 0], "attention": "{{attention}}" }, "_meta": { "title": "Choosing the attention kernel" } },
+    "3": { "class_type": "CLIPLoader", "inputs": { "clip_name": "{{text_encoder}}", "type": "stable_diffusion", "device": "default" }, "_meta": { "title": "Loading the Qwen3-0.6B text encoder" } },
+    "4": { "class_type": "VAELoader", "inputs": { "vae_name": "{{vae}}" }, "_meta": { "title": "Loading the Qwen-Image VAE" } },
+    "mg": { "class_type": "AIStudioMerge", "inputs": { "recipe": "{{merge}}", "model": ["1", 0], "clip": ["3", 0], "vae": ["4", 0] }, "_when": "merge", "_otherwise": ["model", "clip", "vae"], "_meta": { "title": "Merging models" } },
+    "5": { "class_type": "LoadImage", "inputs": { "image": "{{image}}" }, "_meta": { "title": "Loading source image" } },
+    "18": { "class_type": "ImageScale", "inputs": { "image": ["5", 0], "upscale_method": "lanczos", "width": "{{width}}", "height": "{{height}}", "crop": "{{crop}}" }, "_when": "scale", "_otherwise": ["image"], "_meta": { "title": "Resizing the source" } },
+    "6": { "class_type": "VAEEncode", "inputs": { "pixels": ["18", 0], "vae": ["mg", 2] } },
+    "10": { "class_type": "CLIPTextEncode", "inputs": { "clip": ["mg", 1], "text": "{{prompt}}" }, "_meta": { "title": "Encoding the prompt" } },
+    "11": { "class_type": "CLIPTextEncode", "inputs": { "clip": ["mg", 1], "text": "{{negative}}" }, "_meta": { "title": "Encoding the negative prompt" } },
+    "13": { "class_type": "KSampler", "inputs": { "model": ["2a", 0], "positive": ["10", 0], "negative": ["11", 0], "latent_image": ["6", 0], "seed": "{{seed}}", "steps": "{{steps}}", "cfg": "{{cfg}}", "sampler_name": "{{sampler}}", "scheduler": "{{scheduler}}", "denoise": "{{denoise}}" }, "_meta": { "title": "Re-drawing" } },
+    "14": { "class_type": "VAEDecode", "inputs": { "samples": ["13", 0], "vae": ["mg", 2] }, "_meta": { "title": "Decoding the image" } },
+    "15": { "class_type": "PreviewImage", "inputs": { "images": ["14", 0] } }
+  }
+}

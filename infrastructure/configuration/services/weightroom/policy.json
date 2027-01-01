@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "handoff": {
+    "directory": "/run/aistudio",
+    "file": "bootstrap.json",
+    "waiting": "waiting",
+    "maxBytes": 65536,
+    "responseBytes": 16384,
+    "timeoutMs": 60000,
+    "pollMs": 250
+  },
+  "token": {
+    "path": "/weightroom/state/api.token",
+    "maxBytes": 4096,
+    "archiveBytes": 16384
+  },
+  "filesystem": {
+    "image": {
+      "kind": "controller"
+    },
+    "timeoutMs": 15000,
+    "maxOutputBytes": 8192,
+    "directoryEntries": 128,
+    "libraryMarker": "weightroom.json",
+    "libraryMarkerBytes": 65536
+  },
+  "vendor": {
+    "cwd": "/opt/weightroom",
+    "command": [
+      "bun",
+      "run",
+      "packages/server/main.ts"
+    ],
+    "sourceEnvironment": {
+      "hf": "HF_TOKEN",
+      "civitai": "CIVITAI_API_KEY"
+    },
+    "clearEnvironment": [
+      "HF_TOKEN",
+      "HUGGING_FACE_HUB_TOKEN",
+      "CIVITAI_API_KEY",
+      "CIVITAI_TOKEN"
+    ]
+  },
+  "health": {
+    "retryStatuses": [
+      404,
+      408,
+      425,
+      429,
+      502,
+      503,
+      504
+    ],
+    "errors": {
+      "forbidden_host": "Weightroom does not allow the internal gateway hostname. Update its allowed-hosts configuration and retry."
+    },
+    "startupRetryContentTypes": [
+      "text/html"
+    ]
+  }
+}

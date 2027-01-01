@@ -1,0 +1,40 @@
+{
+  "description": "Ming-Image 0.2 Design text-to-image (MIT): 6B DiT conditioned by Ling-mini-2.0 (CLIPLoader type qwen_image) with ModelSamplingFlux and Ming VAE, 12 steps euler/simple with no CFG.",
+  "parameters": {
+    "prompt": { "type": "string", "required": true },
+    "width": { "type": "integer", "default": 2048, "min": 256, "max": 4096, "multiple": 16 },
+    "height": { "type": "integer", "default": 2048, "min": 256, "max": 4096, "multiple": 16 },
+    "steps": { "type": "integer", "default": 12, "min": 1, "max": 100 },
+    "sampler": { "type": "string", "default": "euler" },
+    "scheduler": { "type": "string", "default": "simple" },
+    "seed": { "type": "seed" },
+    "model": { "type": "string", "default": "ming-image/ming_image_0.2_design_int8_convrot.safetensors" },
+    "weight_dtype": { "type": "string", "default": "default" },
+    "attention": { "type": "string", "default": "pytorch attention" },
+    "text_encoder": { "type": "string", "default": "ming_image_0.2_ling_mini_2.0_w4a8.safetensors" },
+    "vae": { "type": "string", "default": "ming_image_vae_bf16.safetensors" },
+    "loras": { "type": "loras", "default": [] },
+    "merge": { "type": "string" }
+  },
+  "outputs": {
+    "image": { "node": "16", "kind": "images" }
+  },
+  "graph": {
+    "1": { "class_type": "UNETLoader", "inputs": { "unet_name": "{{model}}", "weight_dtype": "{{weight_dtype}}" }, "_meta": { "title": "Loading Ming-Image 0.2 Design" } },
+    "3": { "class_type": "CLIPLoader", "inputs": { "clip_name": "{{text_encoder}}", "type": "qwen_image", "device": "default" }, "_meta": { "title": "Loading Ling-mini-2.0 text encoder" } },
+    "4": { "class_type": "VAELoader", "inputs": { "vae_name": "{{vae}}" }, "_meta": { "title": "Loading Ming-Image VAE" } },
+    "mg": { "class_type": "AIStudioMerge", "inputs": { "recipe": "{{merge}}", "model": ["1", 0], "clip": ["3", 0], "vae": ["4", 0] }, "_when": "merge", "_otherwise": ["model", "clip", "vae"], "_meta": { "title": "Merging models" } },
+    "2": { "class_type": "LoraLoaderModelOnly", "inputs": { "model": ["mg", 0], "lora_name": "{{item.name}}", "strength_model": "{{item.strength}}" }, "_each": "loras", "_chain": { "model": 0 }, "_otherwise": ["model"], "_meta": { "title": "Applying the LoRA stack" } },
+    "2a": { "class_type": "ModelAttentionBackend", "inputs": { "model": ["2", 0], "attention": "{{attention}}" }, "_meta": { "title": "Choosing the attention kernel" } },
+    "2s": { "class_type": "ModelSamplingFlux", "inputs": { "model": ["2a", 0], "max_shift": 1.15, "base_shift": 0.5, "width": "{{width}}", "height": "{{height}}" } },
+    "10": { "class_type": "CLIPTextEncode", "inputs": { "clip": ["mg", 1], "text": "{{prompt}}" }, "_meta": { "title": "Encoding the prompt" } },
+    "12a": { "class_type": "RandomNoise", "inputs": { "noise_seed": "{{seed}}" } },
+    "12b": { "class_type": "KSamplerSelect", "inputs": { "sampler_name": "{{sampler}}" } },
+    "12c": { "class_type": "BasicGuider", "inputs": { "model": ["2s", 0], "conditioning": ["10", 0] } },
+    "12f": { "class_type": "BasicScheduler", "inputs": { "model": ["2s", 0], "scheduler": "{{scheduler}}", "steps": "{{steps}}", "denoise": 1.0 } },
+    "13": { "class_type": "EmptyLatentImage", "inputs": { "width": "{{width}}", "height": "{{height}}", "batch_size": 1 } },
+    "14": { "class_type": "SamplerCustomAdvanced", "inputs": { "noise": ["12a", 0], "guider": ["12c", 0], "sampler": ["12b", 0], "sigmas": ["12f", 0], "latent_image": ["13", 0] }, "_meta": { "title": "Generating" } },
+    "15": { "class_type": "VAEDecode", "inputs": { "samples": ["14", 0], "vae": ["mg", 2] }, "_meta": { "title": "Decoding the image" } },
+    "16": { "class_type": "PreviewImage", "inputs": { "images": ["15", 0] } }
+  }
+}

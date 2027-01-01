@@ -1,0 +1,122 @@
+import type { AgentDocSpec } from '~/lib/agent-docs/catalog'
+
+/** What the image agent's Instructions and State may use (profile.ts fills them in). */
+const IMAGE_AGENT_VALUES = {
+  session_name: 'the session name', session_description: 'its description', session_tags: 'its tags',
+  adult: 'a flag: set while the workspace allows adult content (its NSFW setting is on), empty while it does not',
+  concept: "what the session started with (its first idea, in the user's words), empty when none: only a starting point, since the newest request decides what to make",
+  engine: 'the engine in effect this turn, label and short name',
+  engines: 'every installed image engine, one per line: id, label, what it is for, models installed, its workspace preset (model, LoRAs) and what this session last used on it',
+  folder: 'the folders the session sits in, outermost first ("Elves › Rangers"), empty at the root',
+  width: 'width in pixels', height: 'height in pixels', steps: 'sampling steps', seed: 'the fixed seed, empty for random',
+  image_count: 'finished images in the session', current_image: 'id and label of the current image', recent_images: 'the newest images, one per line',
+  in_use: 'the model and LoRA tree generation uses, and the edit engine when edits run on another',
+  knowledge: 'every learned-skill entry, compact (skill, scope, status, evidence)', applied: 'the merged setup and prompt phrases knowledge contributes to the next generate',
+  rules: "the image rules that apply, highest priority first: the session's own, then those it inherits from its folders (each marked with where it comes from)",
+  task: 'the running loop or learn task (progress, the best image so far, how each setup tried scored), or empty when none runs',
+  last_task: 'the task the previous request ended with (what it was, how far it got, its best image), which a loop or learn call toward the same goal or skill carries on; empty when there is none or a task runs',
+  last_rating: 'the newest score this session with its problems and fixes, or empty',
+  taste: 'what the user kept and yeeted in gallery reviews (Keep/Yeet): counts, how each setup fared, the newest kept and yeeted prompts; empty before the first review',
+}
+
+/** What the sessions agent's Instructions and State may use (sessions-profile.ts fills them in). */
+const SESSIONS_AGENT_VALUES = {
+  engines: "every installed image engine with its description, prompt style and models installed",
+  library: "the workspace's folders (nested; id, name, its rules and image setup) and its sessions (id, name, concept, images)",
+  session_count: 'how many sessions the workspace has',
+  folder_count: 'how many folders the workspace has',
+  sessions: 'every session, one per line: id, name, engine, folder, concept, image count, tags',
+}
+
+/** Image › Make's agent documents: the image agent and the sessions agent (src/lib/agent-docs/specs.ts explains the contracts). */
+export const makeAgentDocs: Record<string, AgentDocSpec> = {
+  'profiles/image-scratchpad': {
+    group: 'Agents',
+    sections: [
+      { name: 'Instructions', kind: 'template', required: true, help: 'Who the agent is and how it answers: the words that stay the same every turn (the values still work here, but what changes each turn belongs in State).', values: IMAGE_AGENT_VALUES },
+      { name: 'State', kind: 'template', required: false, help: 'What the agent is told about its subject each turn, sent with the request; the app fills in the values.', values: IMAGE_AGENT_VALUES },
+      { name: 'Described in summaries as', kind: 'text', required: true, help: 'How the agent is named when older messages are summarized.' },
+      { name: 'Summaries keep', kind: 'text', required: true, help: 'What a summary of older messages must keep.' },
+    ],
+  },
+  'profiles/image-sessions': {
+    group: 'Agents',
+    sections: [
+      { name: 'Instructions', kind: 'template', required: true, help: 'Who the agent is and how it answers: the words that stay the same every turn (the values still work here, but what changes each turn belongs in State).', values: SESSIONS_AGENT_VALUES },
+      { name: 'State', kind: 'template', required: false, help: 'What the agent is told about its subject each turn, sent with the request; the app fills in the values.', values: SESSIONS_AGENT_VALUES },
+      { name: 'Described in summaries as', kind: 'text', required: true, help: 'How the agent is named when older messages are summarized.' },
+      { name: 'Summaries keep', kind: 'text', required: true, help: 'What a summary of older messages must keep.' },
+    ],
+  },
+  'toolsets/image-session': {
+    group: 'Tools',
+    sections: [
+      { name: 'Instructions', kind: 'template', required: true, help: "How the agent uses these tools; joins the agent's own instructions.", values: { generation: 'the generation part of Engines › Guide, filled in', edits: 'the edits part of Engines › Guide, filled in', images: 'set when the model takes pictures (look and attached pictures are offered)', research: 'set when the agent has the research tool (ask_research)', scout: 'set when the model scout is offered', engines: 'set when more than one engine is installed', negative: 'set when the engine in use takes a negative prompt', engine: 'the engine in effect', concept: 'what the session started with, empty when none (the shipped text leaves it out: the newest request decides what to make)', detail: "set when the engine has a detail pass (generate's detail and the detail tool)" } },
+      { name: 'Tool: generate', kind: 'template', required: true, help: 'What the model is told the generate tool does and when to use it; its engine parameter makes one image on another engine without switching the session.', values: { prompt_kind: 'how prompts are written (engines/guide › Prompt kind)', engine: 'the generation engine, model and LoRA tree', guidance: 'set when negative prompts work (SDXL)', clip_skip: 'the clip skip runs use (SDXL), empty for engines without one', detail: 'set when the engine has a detail pass (the detail parameter)' } },
+      { name: 'Tool: detail', kind: 'template', required: true, help: "What the model is told the detail tool (one body region of an image already made redrawn from its own prompt, held to the picture's own lines or a reference picture's) does and when to use it; offered only on engines with a detail pass.", values: { engine: 'the generation engine, model and LoRA tree' } },
+      { name: 'Tool: edit', kind: 'template', required: true, help: 'What the model is told the edit tool does and when to use it: the image it changes (pasted pictures included), a reference image, the size and shape it comes out at.', values: { edit_engine: 'the edit engine, model and LoRA tree', edit_usage: "the edit engine's Edit usage", clip_skip: 'the clip skip runs use (SDXL), empty for engines without one', keep_frame: 'whether the edit engine has a frame-keeping edit (the keep_frame parameter)', references: 'whether the edit engine takes a second image as a reference (the reference parameter)', edit_redraw: 'whether the edit engine redraws from a full prompt (img2img: instruction is the whole prompt of the result, denoise how much changes) instead of following an instruction' } },
+      { name: 'Tool: look', kind: 'template', required: true, help: 'What the model is told the look tool does and when to use it (shows the picture and its full record).' },
+      { name: 'Tool: find', kind: 'template', required: true, help: 'What the model is told the find tool does and when to use it.' },
+      { name: 'Tool: select', kind: 'template', required: true, help: 'What the model is told the select tool does and when to use it.' },
+      { name: 'Tool: use_model', kind: 'template', required: true, help: "What the model is told the use_model tool (switch the session to any installed checkpoint; a model of another engine switches the engine too; never a LoRA) does and when to use it." },
+      { name: 'Tool: use_engine', kind: 'template', required: true, help: "What the model is told the use_engine tool (switch the session to another installed engine by name, from its workspace preset or from the setup this session last used on it, optionally with a model) does and when to use it." },
+      { name: 'Tool: add_base_lora', kind: 'template', required: true, help: 'What the model is told the add_base_lora tool (one LoRA step in the tree) does and when to use it.' },
+      { name: 'Tool: add_lora_group', kind: 'template', required: true, help: 'What the model is told the add_lora_group tool (a merged step of several LoRAs sharing one strength) does and when to use it.' },
+      { name: 'Tool: set_lora_step', kind: 'template', required: true, help: "What the model is told the set_lora_step tool (a step's strength or a group's shares) does and when to use it." },
+      { name: 'Tool: remove_lora', kind: 'template', required: true, help: 'What the model is told the remove_lora tool does and when to use it.' },
+      { name: 'Tool: clear_loras', kind: 'template', required: true, help: 'What the model is told the clear_loras tool does and when to use it.' },
+      { name: 'Tool: models', kind: 'template', required: true, help: "What the model is told the models tool (the installed models of the engine in effect, or of the engine named by its engine parameter, and the engine's LoRAs and VAEs, or one model's page with detail) does and when to use it.", values: { engine: 'the engine in effect' } },
+      { name: 'Tool: search_store', kind: 'template', required: false, help: "The model scout's search: the scout's own words live in Tools › Model scout." },
+      { name: 'Tool: catalog_search', kind: 'template', required: false, help: "The model scout's search of every model seen before: the scout's own words live in Tools › Model scout." },
+      { name: 'Tool: survey_models', kind: 'template', required: false, help: "The model scout's survey of many pages: the scout's own words live in Tools › Model scout." },
+      { name: 'Tool: read_store_page', kind: 'template', required: false, help: "The model scout's page reader: the scout's own words live in Tools › Model scout." },
+      { name: 'Tool: library_models', kind: 'template', required: false, help: "The model scout's view of what is installed: the scout's own words live in Tools › Model scout." },
+      { name: 'Tool: research_notes', kind: 'template', required: false, help: "The model scout's reading of research notes: the scout's own words live in Tools › Model scout." },
+      { name: 'Tool: note_model', kind: 'template', required: false, help: "The model scout's research notes: the scout's own words live in Tools › Model scout." },
+      { name: 'Tool: download_model', kind: 'template', required: false, help: "The model scout's download: the scout's own words live in Tools › Model scout." },
+      { name: 'Tool: loop', kind: 'template', required: true, help: "What the model is told the loop tool (repeating generate toward a goal: the user's newest request, or, left out, the last loop's goal carried on; rated when the user asks for scores, and a learning loop that learns from every rated image; a loop toward the goal the last task had carries on from it) does and when to use it." },
+      { name: 'Tool: learn', kind: 'template', required: true, help: "What the model is told the learn tool (attempts at one skill toward a target score, auto or manual feedback; no attempt limit, and the same skill again carries on from where it stopped) does and when to use it." },
+      { name: 'Tool: try_loras', kind: 'template', required: true, help: "What the model is told the LoRA search tool (try_loras: combinations of the engine's installed LoRAs made from one prompt with the same seeds and rated, one per call until the user stops it; LoRAs that do nothing left out; the winner becomes the session's LoRAs) does and when to use it." },
+      { name: 'Tool: stop_task', kind: 'template', required: true, help: 'What the model is told the stop_task tool does and when to use it.' },
+      { name: 'Tool: rate', kind: 'template', required: true, help: "What the model is told the rate tool does and when to use it; only offered when the turn's model takes pictures and rating is wanted this turn." },
+      { name: 'Rate', kind: 'template', required: true, help: "The rater's system prompt (rate, loop scoring, learn in auto mode): how the turn's own model scores one image against a goal and the user's rules, and the JSON it answers with (score, verdict, strengths, problems, fixes).", values: { goal: 'what the image must show', concept: 'what the session started with, empty when none (the shipped rater leaves it out: images are judged against the goal)', focus: 'what to check especially', prompt: 'the prompt it was made with', size: 'its size', engine: 'the engine, model and LoRA tree', prompt_kind: 'how prompts are written for it', rules: "the model's prompt rules, as bullets", checks: "the image rules that apply (the session's own and those it inherits), one per line", taste: 'what the user kept and yeeted in gallery reviews, or empty' } },
+      { name: 'Rate request', kind: 'template', required: true, help: 'The message the rater gets with the image.', values: { goal: 'what the image must show', concept: 'what the session started with, empty when none (the shipped rater leaves it out: images are judged against the goal)', focus: 'what to check especially', prompt: 'the prompt it was made with', size: 'its size', engine: 'the engine, model and LoRA tree', prompt_kind: 'how prompts are written for it', rules: "the model's prompt rules, as bullets", checks: "the image rules that apply (the session's own and those it inherits), one per line", taste: 'what the user kept and yeeted in gallery reviews, or empty' } },
+      { name: 'Attribution', kind: 'template', required: true, help: 'After a scored learn attempt or learning-loop image whose score moved: how the turn\'s own model works out which change since the previous one moved the score, and the JSON it answers with (causes, use, avoid).' },
+      { name: 'Attribution request', kind: 'template', required: true, help: 'The message attribution gets: the skill, the score move, what the score said, and the changes.', values: { skill: 'the skill being learned', concept: 'what the session started with, empty when none (the shipped text leaves it out)', score: "this attempt's score", previous_score: "the previous attempt's score", first: 'set for the first attempt (its changes are its own prompt and setup)', verdict: "what the rating or the user's feedback said about this attempt", changes: 'the changes from the previous attempt (prompt phrases, model, LoRA tree, settings), as JSON' } },
+    ],
+  },
+  'toolsets/model-scout': {
+    group: 'Tools',
+    sections: [
+      { name: 'Instructions', kind: 'template', required: true, help: "The model scout's system prompt: how it researches (notes, searches, surveys, pages), judges, keeps notes, downloads and reports.", values: { line: 'the engine and preset in use ("SDXL › Illustrious")', in_use: 'what the image agent generates with', nsfw: 'set when the workspace allows adult content' } },
+      { name: 'Tool: search_store', kind: 'template', required: true, help: 'What the scout is told search_store (a store search narrowed to the engine in use) does.' },
+      { name: 'Tool: catalog_search', kind: 'template', required: true, help: 'What the scout is told catalog_search (every model the model library has seen, searched without asking a store) does.' },
+      { name: 'Tool: survey_models', kind: 'template', required: true, help: 'What the scout is told survey_models (many model pages at a glance) does.' },
+      { name: 'Tool: read_store_page', kind: 'template', required: true, help: 'What the scout is told read_store_page does.' },
+      { name: 'Tool: library_models', kind: 'template', required: true, help: 'What the scout is told library_models (what the engine in use has installed) does.' },
+      { name: 'Tool: research_notes', kind: 'template', required: true, help: 'What the scout is told research_notes (earlier conclusions about models, in the model library) does.' },
+      { name: 'Tool: note_model', kind: 'template', required: true, help: 'What the scout is told note_model (keeping a conclusion about a model in the model library) does.' },
+      { name: 'Tool: download_model', kind: 'template', required: true, help: 'What the scout is told download_model does.' },
+      { name: 'Tool: scout_models', kind: 'template', required: true, help: 'What the image agent is told the scout_models tool (handing the scout a task) does.' },
+      { name: 'Tool: scout_report', kind: 'template', required: true, help: 'What the image agent is told the scout_report tool does.' },
+      { name: 'Waiting', kind: 'template', required: false, help: 'What the image agent is told when it answers while the scout still works on a task (once per task); Conductor fills in the task.', values: { task: 'what the scout was asked' } },
+      { name: 'Finished', kind: 'template', required: false, help: 'What the image agent is told before its next step when a scout task has ended and it has not read the report yet; Conductor fills in the task and the report.', values: { task: 'what the scout was asked', report: 'its report, or why it failed' } },
+      { name: 'No report', kind: 'template', required: false, help: 'What the scout is told when it stops without writing a report (once per task), so the agent still gets one.', values: {} },
+    ],
+  },
+  'toolsets/image-sessions': {
+    group: 'Tools',
+    sections: [
+      { name: 'Instructions', kind: 'template', required: true, help: "How the agent uses these tools; joins the agent's own instructions." },
+      { name: 'Tool: create_session', kind: 'template', required: true, help: 'What the model is told the create_session tool (a new session on an optional engine, for a concept, at the root or in one folder, optionally with its own rules) does and when to use it.' },
+      { name: 'Tool: delete_session', kind: 'template', required: true, help: 'What the model is told the delete_session tool does and when to use it.' },
+      { name: 'Tool: move_session', kind: 'template', required: true, help: "What the model is told the move_session tool (a session to any folder or the root) does and when to use it." },
+      { name: 'Tool: create_folder', kind: 'template', required: true, help: 'What the model is told the create_folder tool (an organizing folder, optionally inside another, with rules its sessions inherit) does and when to use it.' },
+      { name: 'Tool: update_folder', kind: 'template', required: true, help: 'What the model is told the update_folder tool (rename, describe or move a folder anywhere) does and when to use it.' },
+      { name: 'Tool: delete_folder', kind: 'template', required: true, help: 'What the model is told the delete_folder tool (removes a folder; its sessions and subfolders move up, nothing is deleted with it) does and when to use it.' },
+      { name: 'Tool: set_rules', kind: 'template', required: true, help: "What the model is told the set_rules tool (replaces the own rules of a folder or a session) does and when to use it." },
+      { name: 'Tool: set_setup', kind: 'template', required: true, help: "What the model is told the set_setup tool (the engine, model, LoRAs and steps a folder or a session sets for everything in it) does and when to use it." },
+      { name: 'Tool: models', kind: 'template', required: true, help: "What the model is told the models tool (an engine's installed models and its LoRAs, to pick a setup from) does and when to use it." },
+    ],
+  },
+}

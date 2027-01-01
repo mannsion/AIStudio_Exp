@@ -1,0 +1,480 @@
+{
+ "schema": "aistudio.bodyplan.bones/1",
+ "records": [
+  {
+   "id": "femur",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "class": "long",
+   "generator": "femur",
+   "frame": {
+    "joint": "hip"
+   },
+   "dims": {
+    "max_length": {
+     "F": [
+      432.0,
+      21.0
+     ],
+     "M": [
+      476.0,
+      21.1
+     ],
+     "scale": "L",
+     "def": "Martin 1: head top to the medial condyle, perpendicular to the infracondylar plane",
+     "src": "matched to the plan's ANSUR II population: ANSUR trochanterion and lateral femoral epicondyle heights (TR-15/007) imply ~28 mm more than the Japanese cadaver means (PMC9902306: F 406.9, M 447.9); Trotter & Gleser 1952/1958 give M 474-480 at 175.6 cm; TotalSegmentator complete femurs (derived/totalseg.json, n 4/8) F 427, M 479; sd from PMC9902306"
+    },
+    "head_diameter": {
+     "F": [
+      42.9,
+      3.1
+     ],
+     "M": [
+      48.9,
+      3.4
+     ],
+     "src": "Croatian skeletal samples, PMC5470124 (spec/skeleton.md §5)",
+     "scale": "B"
+    },
+    "neck_shaft": {
+     "both": [
+      132.1,
+      5.2
+     ],
+     "src": "Milan collection growth series at 18 y, PMC12808299 (spec/skeleton.md §5)",
+     "scale": "A"
+    },
+    "anteversion": {
+     "both": [
+      8.8,
+      8.6
+     ],
+     "src": "Milan collection growth series at 18 y, PMC12808299 (spec/skeleton.md §5)",
+     "note": "neck axis against the posterior condylar axis; the adult 10-15° of spec/joints.md §7 is recalled (R)",
+     "scale": "A"
+    },
+    "bicondylar_breadth": {
+     "F": [
+      78,
+      4
+     ],
+     "M": [
+      87.5,
+      4
+     ],
+     "unverified": true,
+     "note": "biepicondylar breadth: midpoints of spec/joints.md §7 (R) F 76-80 / M 85-90 (spec/skeleton.md §5 recalls F 75 / M 83); sd a guess; phase 0 TotalSegmentator statistics",
+     "scale": "B"
+    },
+    "posterior_condyle_radius": {
+     "F": [
+      19.5,
+      1.0
+     ],
+     "M": [
+      21.5,
+      1.0
+     ],
+     "unverified": true,
+     "note": "midpoints of spec/joints.md §7 (R) F 18-21 / M 20-23; sd a guess",
+     "scale": "B"
+    },
+    "bicondylar_angle": {
+     "both": [
+      9.5,
+      1.0
+     ],
+     "unverified": true,
+     "note": "femoral obliquity 8-11° (standard literature, not fetched): shaft against the perpendicular of the infracondylar plane",
+     "scale": "A"
+    },
+    "offset": {
+     "F": [
+      38,
+      4
+     ],
+     "M": [
+      43,
+      4
+     ],
+     "unverified": true,
+     "note": "femoral offset, head centre to the shaft axis; design value until TotalSegmentator statistics",
+     "scale": "B"
+    },
+    "midshaft_ap": {
+     "F": [
+      26,
+      2
+     ],
+     "M": [
+      29,
+      2
+     ],
+     "unverified": true,
+     "note": "spec/skeleton.md §9 example record",
+     "scale": "B"
+    },
+    "midshaft_ml": {
+     "F": [
+      25,
+      2
+     ],
+     "M": [
+      28,
+      2
+     ],
+     "unverified": true,
+     "note": "spec/skeleton.md §9 example record",
+     "scale": "B"
+    },
+    "sagittal_bow": {
+     "both": [
+      12,
+      4
+     ],
+     "unverified": true,
+     "note": "anterior bow sagitta, spec/skeleton.md §9 example record (curvature.sagittal_bow_mm)",
+     "scale": "L"
+    }
+   },
+   "derived": {
+    "head_r": "femur.head_diameter/2",
+    "neck_x": "femur.offset*cos(femur.anteversion)",
+    "neck_y": "femur.offset/tan(femur.neck_shaft)",
+    "neck_z": "-femur.offset*sin(femur.anteversion)",
+    "knee_drop": "(femur.max_length - femur.head_r - femur.posterior_condyle_radius - femur.neck_x*sin(femur.bicondylar_angle))/cos(femur.bicondylar_angle)",
+    "trochlea_x": "0.04*femur.bicondylar_breadth",
+    "trochlea_y": "0.6*femur.posterior_condyle_radius",
+    "trochlea_z": "0.1*femur.posterior_condyle_radius",
+    "trochlea_r": "1.45*femur.posterior_condyle_radius",
+    "groove_depth": "0.24*femur.posterior_condyle_radius",
+    "patella_rest_angle": "5"
+   },
+   "anchors": {
+    "knee": {
+     "pos": [
+      "femur.neck_x",
+      "-femur.knee_drop",
+      "femur.neck_z"
+     ],
+     "rot": [
+      0,
+      0,
+      "femur.bicondylar_angle"
+     ]
+    }
+   },
+   "unverified": true,
+   "note": "Frame: origin at the head centre (HJC), shaft along local -Y through the neck base (offset lateral, anteversion behind); the hip's rest tilts it by the bicondylar angle. The knee anchor is the flexion axis midpoint, rotated back so its frame is level. Part ratios (trochanters, condyles, trochlea, groove depth, patella rest angle) are design values awaiting TotalSegmentator statistics.",
+   "landmarks": {
+    "head_center": {
+     "skin_visible": false,
+     "note": "the hip joint centre"
+    },
+    "fovea": {
+     "skin_visible": false,
+     "note": "fovea capitis, ligamentum teres attachment"
+    },
+    "greater_trochanter": {
+     "skin_visible": true,
+     "note": "most lateral point of the greater trochanter"
+    },
+    "trochanterion": {
+     "skin_visible": true,
+     "note": "superior tip of the greater trochanter (ANSUR trochanterion)"
+    },
+    "lesser_trochanter": {
+     "skin_visible": false,
+     "note": "posteromedial apex; iliopsoas insertion"
+    },
+    "gluteal_tuberosity": {
+     "skin_visible": false,
+     "note": "posterolateral ridge; gluteus maximus insertion"
+    },
+    "adductor_tubercle": {
+     "skin_visible": false,
+     "note": "adductor magnus insertion above the medial epicondyle"
+    },
+    "medial_epicondyle": {
+     "skin_visible": true,
+     "note": "most medial point of the distal femur"
+    },
+    "lateral_epicondyle": {
+     "skin_visible": true,
+     "note": "most lateral point; ANSUR lateral femoral epicondyle height"
+    },
+    "medial_condyle_posterior": {
+     "skin_visible": false,
+     "note": "posterior extreme of the medial condyle (posterior condylar axis)"
+    },
+    "lateral_condyle_posterior": {
+     "skin_visible": false,
+     "note": "posterior extreme of the lateral condyle (posterior condylar axis)"
+    },
+    "patellar_groove": {
+     "skin_visible": false,
+     "note": "trochlear groove floor under the patella's ridge at full extension"
+    },
+    "intercondylar_notch": {
+     "skin_visible": false,
+     "note": "roof of the notch; cruciate attachments"
+    },
+    "linea_aspera_mid": {
+     "skin_visible": false,
+     "note": "crest of the linea aspera at midshaft"
+    },
+    "quadrate_tubercle": {
+     "skin_visible": false,
+     "note": "on the intertrochanteric crest; quadratus femoris insertion"
+    },
+    "neck_base": {
+     "skin_visible": false,
+     "note": "where the neck axis meets the shaft axis (inside the bone): neck-shaft angle and anteversion"
+    },
+    "shaft_axis_distal": {
+     "skin_visible": false,
+     "note": "a point of the straight shaft axis at the distal metaphysis (inside the bone)"
+    }
+   },
+   "curves": {
+    "intertrochanteric_line": {
+     "skin_visible": false,
+     "note": "curve: the anterior ridge from the greater to the lesser trochanter; iliofemoral ligament"
+    },
+    "linea_aspera": {
+     "skin_visible": false,
+     "note": "curve: the posterior ridge from the upper to the lower shaft"
+    }
+   }
+  },
+  {
+   "id": "patella",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "class": "sesamoid",
+   "generator": "patella",
+   "frame": {
+    "joint": "patellofemoral"
+   },
+   "dims": {
+    "height": {
+     "both": [
+      42.5,
+      2.5
+     ],
+     "unverified": true,
+     "note": "spec/joints.md §7 (R) 40-45 mm midpoint; sd a guess",
+     "scale": "B"
+    },
+    "width": {
+     "both": [
+      47.5,
+      2.5
+     ],
+     "unverified": true,
+     "note": "spec/joints.md §7 (R) 45-50 mm midpoint; sd a guess",
+     "scale": "B"
+    },
+    "thickness": {
+     "both": [
+      22,
+      1.5
+     ],
+     "unverified": true,
+     "note": "spec/joints.md §7 (R) 20-24 mm midpoint; sd a guess",
+     "scale": "B"
+    }
+   },
+   "shape": {
+    "gap": 3.0,
+    "ridge": 3.0
+   },
+   "unverified": true,
+   "note": "Frame: origin at the trochlear centre (the patellofemoral joint), level. The articular ridge sits `gap` mm (cartilage) off the groove floor at femur.patella_rest_angle above the trochlear centre; `ridge` is how far the ridge stands proud of the posterior face. Design values.",
+   "landmarks": {
+    "apex": {
+     "skin_visible": true,
+     "note": "inferior pole; patellar ligament origin"
+    },
+    "base": {
+     "skin_visible": true,
+     "note": "superior border; quadriceps tendon insertion"
+    },
+    "center": {
+     "skin_visible": false,
+     "note": "centre of the plate (inside the bone): the patella's position"
+    },
+    "articular_ridge": {
+     "skin_visible": false,
+     "note": "most posterior point of the vertical ridge between the facets"
+    }
+   }
+  },
+  {
+   "id": "tibia",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "class": "long",
+   "generator": "tibia",
+   "frame": {
+    "joint": "knee"
+   },
+   "dims": {
+    "tibial_height": {
+     "F": [
+      437.8,
+      25.0
+     ],
+     "M": [
+      468.2,
+      26.6
+     ],
+     "src": "ANSUR II 2012 tibial height, NATICK/TR-15/007 (spec/skeleton.md §4.1)",
+     "scale": "L"
+    },
+    "lateral_malleolus_height": {
+     "F": [
+      62.7,
+      5.1
+     ],
+     "M": [
+      72.9,
+      5.7
+     ],
+     "src": "ANSUR II 2012 lateral malleolus height, NATICK/TR-15/007 (spec/skeleton.md §4.1)",
+     "scale": "L"
+    },
+    "plateau_width": {
+     "F": [
+      68.5,
+      2.5
+     ],
+     "M": [
+      78,
+      2.5
+     ],
+     "unverified": true,
+     "note": "spec/joints.md §7 (R) F 67-70 / M 76-80 midpoints; sd a guess",
+     "scale": "B"
+    },
+    "knee_gap": {
+     "both": [
+      4.5,
+      0
+     ],
+     "unverified": true,
+     "note": "femoral plus tibial articular cartilage at the condyle contact, a design value inside the 3-6 mm band; MRI cartilage thickness tables would verify",
+     "scale": "A"
+    },
+    "tibial_torsion": {
+     "both": [
+      22.4,
+      6.3
+     ],
+     "src": "606 ballet students, mean age 13.9, PMC12054260 (spec/joints.md §3.2)",
+     "note": "external: malleolar axis against the plateau axis; adolescent dancers, not a general adult sample",
+     "scale": "A"
+    },
+    "bimalleolar_breadth": {
+     "both": [
+      65,
+      3
+     ],
+     "unverified": true,
+     "note": "spec/joints.md §7 (R) 60-70 mm; sd a guess",
+     "scale": "B"
+    }
+   },
+   "derived": {
+    "max_length": "(tibia.tibial_height - tibia.lateral_malleolus_height)*dial.legs*dial.shank",
+    "plateau_y": "-(femur.posterior_condyle_radius + tibia.knee_gap)",
+    "ankle_y": "tibia.plateau_y - tibia.max_length"
+   },
+   "anchors": {
+    "ankle": {
+     "pos": [
+      0,
+      "tibia.ankle_y",
+      0
+     ]
+    },
+    "fibula_head": {
+     "pos": [
+      "0.40*tibia.plateau_width",
+      "tibia.plateau_y - 0.40*tibia.plateau_width",
+      "-0.33*tibia.plateau_width"
+     ]
+    }
+   },
+   "unverified": true,
+   "note": "max_length is DERIVED, not a bone measure: ANSUR tibial height minus lateral malleolus height (skin heights: the medial plateau to the ankle centre), unverified as an osteometric tibial length; it is derived after the dial step, so it reads dial.legs and dial.shank itself. Frame: origin at the knee centre, level (knee rest_world); the plateau sits knee_gap under the femoral condyles; ankle is the talocrural centre midway between the malleoli (rot 0). Part ratios are design values.",
+   "landmarks": {
+    "medial_condyle": {
+     "skin_visible": false,
+     "note": "top of the medial plateau under the femoral medial condyle (ANSUR tibiale)"
+    },
+    "lateral_condyle": {
+     "skin_visible": false,
+     "note": "top of the lateral plateau under the femoral lateral condyle"
+    },
+    "tuberosity": {
+     "skin_visible": true,
+     "note": "front of the tibial tuberosity; patellar ligament insertion"
+    },
+    "crest_mid": {
+     "skin_visible": true,
+     "note": "anterior crest (shin) at midshaft"
+    },
+    "medial_malleolus": {
+     "skin_visible": true,
+     "note": "most medial point of the medial malleolus"
+    },
+    "gerdys_tubercle": {
+     "skin_visible": false,
+     "note": "anterolateral tubercle; iliotibial band insertion"
+    },
+    "soleal_line_mid": {
+     "skin_visible": false,
+     "note": "middle of the posterior oblique soleal line; soleus origin"
+    },
+    "fibular_notch": {
+     "skin_visible": false,
+     "note": "floor of the distal notch holding the fibula"
+    }
+   }
+  },
+  {
+   "id": "fibula",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "class": "long",
+   "generator": "fibula",
+   "frame": {
+    "joint": "tibiofibular"
+   },
+   "derived": {
+    "max_length": "tibia.max_length - 0.205*tibia.plateau_width + 0.40*tibia.bimalleolar_breadth"
+   },
+   "unverified": true,
+   "note": "Frame: origin at the head centre (tibia.fibula_head), level. The shaft runs to the lateral malleolus, placed on the tibia's malleolar axis (tibia.tibial_torsion) half the bimalleolar breadth lateral of the ankle centre and lower than the medial. max_length (apex of the head to the malleolus tip) is derived from that geometry after the dial step, so dial.legs reaches it through tibia.max_length. Part ratios are design values.",
+   "landmarks": {
+    "head": {
+     "skin_visible": true,
+     "note": "most lateral point of the fibular head"
+    },
+    "lateral_malleolus": {
+     "skin_visible": true,
+     "note": "most lateral point of the lateral malleolus"
+    }
+   }
+  }
+ ]
+}

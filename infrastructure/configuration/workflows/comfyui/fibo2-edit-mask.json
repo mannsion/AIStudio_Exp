@@ -1,0 +1,40 @@
+{
+  "description": "Fibo 2.0 masked edit: a single picture (image) and a mask in, one picture out. The mask is a picture whose white is redrawn (its red channel is read); the masked region of the source is set to plain grey (128, 128, 128) before it is encoded, as Bria's pipeline does, because TextEncodeFibo2 has no mask input, and the prompt says what the grey region becomes (the picture is <image_1>). The mask is resized to the source. Sizes, sampling and the default edit turbo model are as in fibo2-edit. Model, text encoder (Qwen3-VL-4B, CLIPLoader type fibo2) and the FLUX.2 autoencoder are loaded as in the official image_fibo2_edit templates (Comfy-Org/workflow_templates); the pictures, prompt and sizes go through TextEncodeFibo2 (comfy_extras/nodes_fibo2.py), whose latent is sampled. loras (optional) applies a list of LoRAs, in order, to the model. There is no merge or trace: the merge and trace nodes know no Fibo 2.0 layout.",
+  "parameters": {
+    "image": {"type": "image", "required": true},
+    "mask": {"type": "image", "required": true},
+    "prompt": {"type": "string", "required": true},
+    "negative": {"type": "string", "default": ""},
+    "width": {"type": "integer", "default": 0, "min": 0, "max": 4096, "multiple": 16},
+    "height": {"type": "integer", "default": 0, "min": 0, "max": 4096, "multiple": 16},
+    "steps": {"type": "integer", "default": 4, "min": 1, "max": 100},
+    "cfg": {"type": "number", "default": 1.0, "min": 0, "max": 10},
+    "sampler": {"type": "string", "default": "euler"},
+    "scheduler": {"type": "string", "default": "simple"},
+    "seed": {"type": "seed"},
+    "model": {"type": "string", "default": "fibo2/fibo2_edit_turbo_int8_convrot.safetensors"},
+    "weight_dtype": {"type": "string", "default": "default"},
+    "attention": {"type": "string", "default": "pytorch attention"},
+    "text_encoder": {"type": "string", "default": "qwen3vl_4b_int8_convrot.safetensors"},
+    "vae": {"type": "string", "default": "flux2-vae.safetensors"},
+    "loras": {"type": "loras", "default": []}
+  },
+  "outputs": {
+    "image": {"node": "16", "kind": "images"}
+  },
+  "graph": {
+    "1": {"class_type": "UNETLoader", "inputs": {"unet_name": "{{model}}", "weight_dtype": "{{weight_dtype}}"}, "_meta": {"title": "Loading Fibo 2.0 (edit turbo)"}},
+    "2": {"class_type": "LoraLoaderModelOnly", "inputs": {"model": ["1", 0], "lora_name": "{{item.name}}", "strength_model": "{{item.strength}}"}, "_each": "loras", "_chain": {"model": 0}, "_otherwise": ["model"], "_meta": {"title": "Applying the LoRA stack"}},
+    "2a": {"class_type": "ModelAttentionBackend", "inputs": {"model": ["2", 0], "attention": "{{attention}}"}, "_meta": {"title": "Choosing the attention kernel"}},
+    "3": {"class_type": "CLIPLoader", "inputs": {"clip_name": "{{text_encoder}}", "type": "fibo2", "device": "default"}, "_meta": {"title": "Loading the Qwen3-VL-4B text encoder"}},
+    "4": {"class_type": "VAELoader", "inputs": {"vae_name": "{{vae}}"}, "_meta": {"title": "Loading the FLUX.2 autoencoder"}},
+    "5": {"class_type": "LoadImage", "inputs": {"image": "{{image}}"}, "_meta": {"title": "Loading the source picture"}},
+    "6": {"class_type": "LoadImageMask", "inputs": {"image": "{{mask}}", "channel": "red"}, "_meta": {"title": "Loading the mask"}},
+    "7": {"class_type": "EmptyImage", "inputs": {"width": 64, "height": 64, "batch_size": 1, "color": 8421504}, "_meta": {"title": "Plain grey (128, 128, 128)"}},
+    "8": {"class_type": "ImageCompositeMasked", "inputs": {"destination": ["5", 0], "source": ["7", 0], "x": 0, "y": 0, "resize_source": true, "mask": ["6", 0]}, "_meta": {"title": "Greying the masked region"}},
+    "10": {"class_type": "TextEncodeFibo2", "inputs": {"clip": ["3", 0], "prompt": "{{prompt}}", "negative_prompt": "{{negative}}", "vae": ["4", 0], "images.image_1": ["8", 0], "width": "{{width}}", "height": "{{height}}", "batch_size": 1}, "_meta": {"title": "Encoding the instruction and the greyed picture"}},
+    "14": {"class_type": "KSampler", "inputs": {"model": ["2a", 0], "positive": ["10", 0], "negative": ["10", 1], "latent_image": ["10", 2], "seed": "{{seed}}", "steps": "{{steps}}", "cfg": "{{cfg}}", "sampler_name": "{{sampler}}", "scheduler": "{{scheduler}}", "denoise": 1.0}, "_meta": {"title": "Editing the masked region"}},
+    "15": {"class_type": "VAEDecode", "inputs": {"samples": ["14", 0], "vae": ["4", 0]}, "_meta": {"title": "Decoding the image"}},
+    "16": {"class_type": "PreviewImage", "inputs": {"images": ["15", 0]}}
+  }
+}

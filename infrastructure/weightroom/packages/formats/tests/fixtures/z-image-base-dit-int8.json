@@ -1,0 +1,1184 @@
+{
+ "sourcePath": "diffusion_models/z-image/z_image_int8_convrot.safetensors",
+ "format": "safetensors",
+ "hub": "Comfy-Org/z_image@94d47a468ec820d29a5dc09d4642539d76d49542:split_files/diffusion_models/z_image_int8_convrot.safetensors",
+ "metadata": {},
+ "tensorCountReal": 857,
+ "tensors": [
+  {
+   "name": "cap_embedder.0.weight",
+   "dtype": "F32",
+   "shape": [
+    2560
+   ]
+  },
+  {
+   "name": "cap_embedder.1.bias",
+   "dtype": "F32",
+   "shape": [
+    3840
+   ]
+  },
+  {
+   "name": "cap_embedder.1.weight",
+   "dtype": "F32",
+   "shape": [
+    3840,
+    2560
+   ]
+  },
+  {
+   "name": "cap_pad_token",
+   "dtype": "F32",
+   "shape": [
+    1,
+    3840
+   ]
+  },
+  {
+   "name": "context_refiner.0.attention.k_norm.weight",
+   "dtype": "F32",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "context_refiner.0.attention.out.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    3840,
+    1
+   ]
+  },
+  {
+   "name": "context_refiner.0.attention.q_norm.weight",
+   "dtype": "F32",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "context_refiner.0.attention.qkv.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    11520,
+    1
+   ]
+  },
+  {
+   "name": "context_refiner.0.attention_norm1.weight",
+   "dtype": "F32",
+   "shape": [
+    3840
+   ]
+  },
+  {
+   "name": "context_refiner.0.attention_norm2.weight",
+   "dtype": "F32",
+   "shape": [
+    3840
+   ]
+  },
+  {
+   "name": "context_refiner.0.feed_forward.w1.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    10240,
+    1
+   ]
+  },
+  {
+   "name": "context_refiner.0.feed_forward.w2.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    3840,
+    1
+   ]
+  },
+  {
+   "name": "context_refiner.0.feed_forward.w3.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    10240,
+    1
+   ]
+  },
+  {
+   "name": "context_refiner.0.ffn_norm1.weight",
+   "dtype": "F32",
+   "shape": [
+    3840
+   ]
+  },
+  {
+   "name": "context_refiner.0.ffn_norm2.weight",
+   "dtype": "F32",
+   "shape": [
+    3840
+   ]
+  },
+  {
+   "name": "context_refiner.1.attention.k_norm.weight",
+   "dtype": "F32",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "context_refiner.1.attention.out.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    3840,
+    1
+   ]
+  },
+  {
+   "name": "context_refiner.1.attention.q_norm.weight",
+   "dtype": "F32",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "context_refiner.1.attention.qkv.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    11520,
+    1
+   ]
+  },
+  {
+   "name": "context_refiner.1.attention_norm1.weight",
+   "dtype": "F32",
+   "shape": [
+    3840
+   ]
+  },
+  {
+   "name": "context_refiner.1.attention_norm2.weight",
+   "dtype": "F32",
+   "shape": [
+    3840
+   ]
+  },
+  {
+   "name": "context_refiner.1.feed_forward.w1.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    10240,
+    1
+   ]
+  },
+  {
+   "name": "context_refiner.1.feed_forward.w2.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    3840,
+    1
+   ]
+  },
+  {
+   "name": "context_refiner.1.feed_forward.w3.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    10240,
+    1
+   ]
+  },
+  {
+   "name": "context_refiner.1.ffn_norm1.weight",
+   "dtype": "F32",
+   "shape": [
+    3840
+   ]
+  },
+  {
+   "name": "context_refiner.1.ffn_norm2.weight",
+   "dtype": "F32",
+   "shape": [
+    3840
+   ]
+  },
+  {
+   "name": "final_layer.adaLN_modulation.1.bias",
+   "dtype": "F32",
+   "shape": [
+    3840
+   ]
+  },
+  {
+   "name": "final_layer.adaLN_modulation.1.weight",
+   "dtype": "F32",
+   "shape": [
+    3840,
+    256
+   ]
+  },
+  {
+   "name": "final_layer.linear.bias",
+   "dtype": "F32",
+   "shape": [
+    64
+   ]
+  },
+  {
+   "name": "final_layer.linear.weight",
+   "dtype": "F32",
+   "shape": [
+    64,
+    3840
+   ]
+  },
+  {
+   "name": "layers.0.adaLN_modulation.0.bias",
+   "dtype": "F32",
+   "shape": [
+    15360
+   ]
+  },
+  {
+   "name": "layers.0.adaLN_modulation.0.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    15360,
+    1
+   ]
+  },
+  {
+   "name": "layers.0.attention.k_norm.weight",
+   "dtype": "F32",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "layers.0.attention.out.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    3840,
+    1
+   ]
+  },
+  {
+   "name": "layers.0.attention.q_norm.weight",
+   "dtype": "F32",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "layers.0.attention.qkv.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    11520,
+    1
+   ]
+  },
+  {
+   "name": "layers.0.attention_norm1.weight",
+   "dtype": "F32",
+   "shape": [
+    3840
+   ]
+  },
+  {
+   "name": "layers.0.attention_norm2.weight",
+   "dtype": "F32",
+   "shape": [
+    3840
+   ]
+  },
+  {
+   "name": "layers.0.feed_forward.w1.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    10240,
+    1
+   ]
+  },
+  {
+   "name": "layers.0.feed_forward.w2.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    3840,
+    1
+   ]
+  },
+  {
+   "name": "layers.0.feed_forward.w3.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    10240,
+    1
+   ]
+  },
+  {
+   "name": "layers.0.ffn_norm1.weight",
+   "dtype": "F32",
+   "shape": [
+    3840
+   ]
+  },
+  {
+   "name": "layers.0.ffn_norm2.weight",
+   "dtype": "F32",
+   "shape": [
+    3840
+   ]
+  },
+  {
+   "name": "layers.1.adaLN_modulation.0.bias",
+   "dtype": "F32",
+   "shape": [
+    15360
+   ]
+  },
+  {
+   "name": "layers.1.adaLN_modulation.0.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    15360,
+    1
+   ]
+  },
+  {
+   "name": "layers.1.attention.k_norm.weight",
+   "dtype": "F32",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "layers.1.attention.out.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    3840,
+    1
+   ]
+  },
+  {
+   "name": "layers.1.attention.q_norm.weight",
+   "dtype": "F32",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "layers.1.attention.qkv.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    11520,
+    1
+   ]
+  },
+  {
+   "name": "layers.1.attention_norm1.weight",
+   "dtype": "F32",
+   "shape": [
+    3840
+   ]
+  },
+  {
+   "name": "layers.1.attention_norm2.weight",
+   "dtype": "F32",
+   "shape": [
+    3840
+   ]
+  },
+  {
+   "name": "layers.1.feed_forward.w1.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    10240,
+    1
+   ]
+  },
+  {
+   "name": "layers.1.feed_forward.w2.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    3840,
+    1
+   ]
+  },
+  {
+   "name": "layers.1.feed_forward.w3.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    10240,
+    1
+   ]
+  },
+  {
+   "name": "layers.1.ffn_norm1.weight",
+   "dtype": "F32",
+   "shape": [
+    3840
+   ]
+  },
+  {
+   "name": "layers.1.ffn_norm2.weight",
+   "dtype": "F32",
+   "shape": [
+    3840
+   ]
+  },
+  {
+   "name": "noise_refiner.0.adaLN_modulation.0.bias",
+   "dtype": "F32",
+   "shape": [
+    15360
+   ]
+  },
+  {
+   "name": "noise_refiner.0.adaLN_modulation.0.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    15360,
+    1
+   ]
+  },
+  {
+   "name": "noise_refiner.0.attention.k_norm.weight",
+   "dtype": "F32",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "noise_refiner.0.attention.out.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    3840,
+    1
+   ]
+  },
+  {
+   "name": "noise_refiner.0.attention.q_norm.weight",
+   "dtype": "F32",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "noise_refiner.0.attention.qkv.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    11520,
+    1
+   ]
+  },
+  {
+   "name": "noise_refiner.0.attention_norm1.weight",
+   "dtype": "F32",
+   "shape": [
+    3840
+   ]
+  },
+  {
+   "name": "noise_refiner.0.attention_norm2.weight",
+   "dtype": "F32",
+   "shape": [
+    3840
+   ]
+  },
+  {
+   "name": "noise_refiner.0.feed_forward.w1.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    10240,
+    1
+   ]
+  },
+  {
+   "name": "noise_refiner.0.feed_forward.w2.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    3840,
+    1
+   ]
+  },
+  {
+   "name": "noise_refiner.0.feed_forward.w3.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    10240,
+    1
+   ]
+  },
+  {
+   "name": "noise_refiner.0.ffn_norm1.weight",
+   "dtype": "F32",
+   "shape": [
+    3840
+   ]
+  },
+  {
+   "name": "noise_refiner.0.ffn_norm2.weight",
+   "dtype": "F32",
+   "shape": [
+    3840
+   ]
+  },
+  {
+   "name": "noise_refiner.1.adaLN_modulation.0.bias",
+   "dtype": "F32",
+   "shape": [
+    15360
+   ]
+  },
+  {
+   "name": "noise_refiner.1.adaLN_modulation.0.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    15360,
+    1
+   ]
+  },
+  {
+   "name": "noise_refiner.1.attention.k_norm.weight",
+   "dtype": "F32",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "noise_refiner.1.attention.out.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    3840,
+    1
+   ]
+  },
+  {
+   "name": "noise_refiner.1.attention.q_norm.weight",
+   "dtype": "F32",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "noise_refiner.1.attention.qkv.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    11520,
+    1
+   ]
+  },
+  {
+   "name": "noise_refiner.1.attention_norm1.weight",
+   "dtype": "F32",
+   "shape": [
+    3840
+   ]
+  },
+  {
+   "name": "noise_refiner.1.attention_norm2.weight",
+   "dtype": "F32",
+   "shape": [
+    3840
+   ]
+  },
+  {
+   "name": "noise_refiner.1.feed_forward.w1.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    10240,
+    1
+   ]
+  },
+  {
+   "name": "noise_refiner.1.feed_forward.w2.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    3840,
+    1
+   ]
+  },
+  {
+   "name": "noise_refiner.1.feed_forward.w3.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    10240,
+    1
+   ]
+  },
+  {
+   "name": "noise_refiner.1.ffn_norm1.weight",
+   "dtype": "F32",
+   "shape": [
+    3840
+   ]
+  },
+  {
+   "name": "noise_refiner.1.ffn_norm2.weight",
+   "dtype": "F32",
+   "shape": [
+    3840
+   ]
+  },
+  {
+   "name": "t_embedder.mlp.0.bias",
+   "dtype": "F32",
+   "shape": [
+    1024
+   ]
+  },
+  {
+   "name": "t_embedder.mlp.0.weight",
+   "dtype": "F32",
+   "shape": [
+    1024,
+    256
+   ]
+  },
+  {
+   "name": "t_embedder.mlp.2.bias",
+   "dtype": "F32",
+   "shape": [
+    256
+   ]
+  },
+  {
+   "name": "t_embedder.mlp.2.weight",
+   "dtype": "F32",
+   "shape": [
+    256,
+    1024
+   ]
+  },
+  {
+   "name": "x_embedder.bias",
+   "dtype": "F32",
+   "shape": [
+    3840
+   ]
+  },
+  {
+   "name": "x_embedder.weight",
+   "dtype": "F32",
+   "shape": [
+    3840,
+    64
+   ]
+  },
+  {
+   "name": "x_pad_token",
+   "dtype": "F32",
+   "shape": [
+    1,
+    3840
+   ]
+  },
+  {
+   "name": "context_refiner.0.attention.out.weight",
+   "dtype": "I8",
+   "shape": [
+    3840,
+    3840
+   ]
+  },
+  {
+   "name": "context_refiner.0.attention.qkv.weight",
+   "dtype": "I8",
+   "shape": [
+    11520,
+    3840
+   ]
+  },
+  {
+   "name": "context_refiner.0.feed_forward.w1.weight",
+   "dtype": "I8",
+   "shape": [
+    10240,
+    3840
+   ]
+  },
+  {
+   "name": "context_refiner.0.feed_forward.w2.weight",
+   "dtype": "I8",
+   "shape": [
+    3840,
+    10240
+   ]
+  },
+  {
+   "name": "context_refiner.0.feed_forward.w3.weight",
+   "dtype": "I8",
+   "shape": [
+    10240,
+    3840
+   ]
+  },
+  {
+   "name": "context_refiner.1.attention.out.weight",
+   "dtype": "I8",
+   "shape": [
+    3840,
+    3840
+   ]
+  },
+  {
+   "name": "context_refiner.1.attention.qkv.weight",
+   "dtype": "I8",
+   "shape": [
+    11520,
+    3840
+   ]
+  },
+  {
+   "name": "context_refiner.1.feed_forward.w1.weight",
+   "dtype": "I8",
+   "shape": [
+    10240,
+    3840
+   ]
+  },
+  {
+   "name": "context_refiner.1.feed_forward.w2.weight",
+   "dtype": "I8",
+   "shape": [
+    3840,
+    10240
+   ]
+  },
+  {
+   "name": "context_refiner.1.feed_forward.w3.weight",
+   "dtype": "I8",
+   "shape": [
+    10240,
+    3840
+   ]
+  },
+  {
+   "name": "layers.0.adaLN_modulation.0.weight",
+   "dtype": "I8",
+   "shape": [
+    15360,
+    256
+   ]
+  },
+  {
+   "name": "layers.0.attention.out.weight",
+   "dtype": "I8",
+   "shape": [
+    3840,
+    3840
+   ]
+  },
+  {
+   "name": "layers.0.attention.qkv.weight",
+   "dtype": "I8",
+   "shape": [
+    11520,
+    3840
+   ]
+  },
+  {
+   "name": "layers.0.feed_forward.w1.weight",
+   "dtype": "I8",
+   "shape": [
+    10240,
+    3840
+   ]
+  },
+  {
+   "name": "layers.0.feed_forward.w2.weight",
+   "dtype": "I8",
+   "shape": [
+    3840,
+    10240
+   ]
+  },
+  {
+   "name": "layers.0.feed_forward.w3.weight",
+   "dtype": "I8",
+   "shape": [
+    10240,
+    3840
+   ]
+  },
+  {
+   "name": "layers.1.adaLN_modulation.0.weight",
+   "dtype": "I8",
+   "shape": [
+    15360,
+    256
+   ]
+  },
+  {
+   "name": "layers.1.attention.out.weight",
+   "dtype": "I8",
+   "shape": [
+    3840,
+    3840
+   ]
+  },
+  {
+   "name": "layers.1.attention.qkv.weight",
+   "dtype": "I8",
+   "shape": [
+    11520,
+    3840
+   ]
+  },
+  {
+   "name": "layers.1.feed_forward.w1.weight",
+   "dtype": "I8",
+   "shape": [
+    10240,
+    3840
+   ]
+  },
+  {
+   "name": "layers.1.feed_forward.w2.weight",
+   "dtype": "I8",
+   "shape": [
+    3840,
+    10240
+   ]
+  },
+  {
+   "name": "layers.1.feed_forward.w3.weight",
+   "dtype": "I8",
+   "shape": [
+    10240,
+    3840
+   ]
+  },
+  {
+   "name": "noise_refiner.0.adaLN_modulation.0.weight",
+   "dtype": "I8",
+   "shape": [
+    15360,
+    256
+   ]
+  },
+  {
+   "name": "noise_refiner.0.attention.out.weight",
+   "dtype": "I8",
+   "shape": [
+    3840,
+    3840
+   ]
+  },
+  {
+   "name": "noise_refiner.0.attention.qkv.weight",
+   "dtype": "I8",
+   "shape": [
+    11520,
+    3840
+   ]
+  },
+  {
+   "name": "noise_refiner.0.feed_forward.w1.weight",
+   "dtype": "I8",
+   "shape": [
+    10240,
+    3840
+   ]
+  },
+  {
+   "name": "noise_refiner.0.feed_forward.w2.weight",
+   "dtype": "I8",
+   "shape": [
+    3840,
+    10240
+   ]
+  },
+  {
+   "name": "noise_refiner.0.feed_forward.w3.weight",
+   "dtype": "I8",
+   "shape": [
+    10240,
+    3840
+   ]
+  },
+  {
+   "name": "noise_refiner.1.adaLN_modulation.0.weight",
+   "dtype": "I8",
+   "shape": [
+    15360,
+    256
+   ]
+  },
+  {
+   "name": "noise_refiner.1.attention.out.weight",
+   "dtype": "I8",
+   "shape": [
+    3840,
+    3840
+   ]
+  },
+  {
+   "name": "noise_refiner.1.attention.qkv.weight",
+   "dtype": "I8",
+   "shape": [
+    11520,
+    3840
+   ]
+  },
+  {
+   "name": "noise_refiner.1.feed_forward.w1.weight",
+   "dtype": "I8",
+   "shape": [
+    10240,
+    3840
+   ]
+  },
+  {
+   "name": "noise_refiner.1.feed_forward.w2.weight",
+   "dtype": "I8",
+   "shape": [
+    3840,
+    10240
+   ]
+  },
+  {
+   "name": "noise_refiner.1.feed_forward.w3.weight",
+   "dtype": "I8",
+   "shape": [
+    10240,
+    3840
+   ]
+  },
+  {
+   "name": "context_refiner.0.attention.out.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "context_refiner.0.attention.qkv.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "context_refiner.0.feed_forward.w1.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "context_refiner.0.feed_forward.w2.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "context_refiner.0.feed_forward.w3.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "context_refiner.1.attention.out.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "context_refiner.1.attention.qkv.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "context_refiner.1.feed_forward.w1.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "context_refiner.1.feed_forward.w2.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "context_refiner.1.feed_forward.w3.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "layers.0.adaLN_modulation.0.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "layers.0.attention.out.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "layers.0.attention.qkv.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "layers.0.feed_forward.w1.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "layers.0.feed_forward.w2.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "layers.0.feed_forward.w3.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "layers.1.adaLN_modulation.0.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "layers.1.attention.out.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "layers.1.attention.qkv.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "layers.1.feed_forward.w1.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "layers.1.feed_forward.w2.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "layers.1.feed_forward.w3.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "noise_refiner.0.adaLN_modulation.0.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "noise_refiner.0.attention.out.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "noise_refiner.0.attention.qkv.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "noise_refiner.0.feed_forward.w1.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "noise_refiner.0.feed_forward.w2.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "noise_refiner.0.feed_forward.w3.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "noise_refiner.1.adaLN_modulation.0.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "noise_refiner.1.attention.out.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "noise_refiner.1.attention.qkv.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "noise_refiner.1.feed_forward.w1.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "noise_refiner.1.feed_forward.w2.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "noise_refiner.1.feed_forward.w3.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  }
+ ]
+}

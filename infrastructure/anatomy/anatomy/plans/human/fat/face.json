@@ -1,0 +1,777 @@
+{
+ "schema": "aistudio.bodyplan.fat/1",
+ "records": [
+  {
+   "id": "face_forehead_central",
+   "sex": "both",
+   "at": {
+    "segment": [
+     "skull.glabella",
+     "skull.bregma"
+    ],
+    "t": 0.3,
+    "around": 0,
+    "from": "outside",
+    "reach": 90
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      3.3,
+      0.99
+     ],
+     "M": [
+      3.3,
+      0.99
+     ],
+     "scale": "A",
+     "src": "Cotofana 2017 (spec/head.md §4): superficial central forehead 2.1 × 4.6 cm, 2.5 cc",
+     "note": "mean thickness = volume / ellipse area (2.5 cm³ / 7.59 cm²) = 3.3 mm, computed; one value for both sexes (the source is not split)"
+    }
+   },
+   "bf_slope": {
+    "F": 0.1,
+    "M": 0.1
+   },
+   "sigma_mm": 14,
+   "dial": [
+    "dial.fat_face"
+   ]
+  },
+  {
+   "id": "face_forehead_middle",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "at": {
+    "segment": [
+     "skull.glabella",
+     "skull.bregma"
+    ],
+    "t": 0.3,
+    "around": 28,
+    "from": "outside",
+    "reach": 90
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      3.9,
+      1.17
+     ],
+     "M": [
+      3.9,
+      1.17
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "between the central (3.3 mm) and lateral (4.6 mm) compartments' computed thicknesses; UNVERIFIED: Cotofana 2017 gives no middle-compartment volume in the spec"
+    }
+   },
+   "bf_slope": {
+    "F": 0.1,
+    "M": 0.1
+   },
+   "sigma_mm": 14,
+   "dial": [
+    "dial.fat_face"
+   ]
+  },
+  {
+   "id": "face_forehead_lateral",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "at": {
+    "segment": [
+     "skull.glabella",
+     "skull.bregma"
+    ],
+    "t": 0.3,
+    "around": 58,
+    "from": "outside",
+    "reach": 90
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      4.6,
+      1.38
+     ],
+     "M": [
+      4.6,
+      1.38
+     ],
+     "scale": "A",
+     "src": "Cotofana 2017 (spec/head.md §4): superficial lateral forehead 2.6 × 3.2 cm, 3 cc",
+     "note": "mean thickness = volume / ellipse area (3 cm³ / 6.53 cm²) = 4.6 mm, computed"
+    }
+   },
+   "bf_slope": {
+    "F": 0.1,
+    "M": 0.1
+   },
+   "sigma_mm": 14,
+   "dial": [
+    "dial.fat_face"
+   ]
+  },
+  {
+   "id": "face_orbital_superior",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "at": {
+    "segment": [
+     "zygomatic.frontomalare_bone",
+     "nasal.nasion_bone"
+    ],
+    "t": 0.45
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      1.0,
+      0.3
+     ],
+     "M": [
+      1.0,
+      0.3
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "UNVERIFIED: a measured superficial-compartment thickness (ultrasound/CT by compartment) would verify; spec/head.md §4 names the compartments, not their thickness"
+    }
+   },
+   "bf_slope": {
+    "F": 0.1,
+    "M": 0.1
+   },
+   "sigma_mm": 10,
+   "dial": [
+    "dial.fat_face"
+   ]
+  },
+  {
+   "id": "face_orbital_inferior",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "at": {
+    "landmark": "zygomatic.mid_infraorbital"
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      1.2,
+      0.36
+     ],
+     "M": [
+      1.0,
+      0.3
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "UNVERIFIED: a measured superficial-compartment thickness (ultrasound/CT by compartment) would verify; spec/head.md §4 names the compartments, not their thickness"
+    }
+   },
+   "bf_slope": {
+    "F": 0.1,
+    "M": 0.1
+   },
+   "sigma_mm": 10,
+   "dial": [
+    "dial.fat_face"
+   ]
+  },
+  {
+   "id": "face_orbital_lateral",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "at": {
+    "landmark": "zygomatic.frontomalare_bone"
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      1.2,
+      0.36
+     ],
+     "M": [
+      1.0,
+      0.3
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "UNVERIFIED: a measured superficial-compartment thickness (ultrasound/CT by compartment) would verify; spec/head.md §4 names the compartments, not their thickness"
+    }
+   },
+   "bf_slope": {
+    "F": 0.1,
+    "M": 0.1
+   },
+   "sigma_mm": 10,
+   "dial": [
+    "dial.fat_face"
+   ]
+  },
+  {
+   "id": "face_malar_medial",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "at": {
+    "landmark": "maxilla.infraorbital_foramen"
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      3.0,
+      0.9
+     ],
+     "M": [
+      2.5,
+      0.75
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "UNVERIFIED: a measured superficial-compartment thickness (ultrasound/CT by compartment) would verify; spec/head.md §4 names the compartments, not their thickness"
+    }
+   },
+   "bf_slope": {
+    "F": 0.1,
+    "M": 0.1
+   },
+   "sigma_mm": 12,
+   "dial": [
+    "dial.fat_face",
+    "dial.cheekbones"
+   ]
+  },
+  {
+   "id": "face_malar_middle",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "at": {
+    "landmark": "zygomatic.malar_eminence"
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      4.0,
+      1.2
+     ],
+     "M": [
+      3.2,
+      0.96
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "UNVERIFIED: a measured superficial-compartment thickness (ultrasound/CT by compartment) would verify; spec/head.md §4 names the compartments, not their thickness"
+    }
+   },
+   "bf_slope": {
+    "F": 0.1,
+    "M": 0.1
+   },
+   "sigma_mm": 14,
+   "dial": [
+    "dial.fat_face",
+    "dial.cheekbones"
+   ]
+  },
+  {
+   "id": "face_malar_lateral",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "at": {
+    "segment": [
+     "zygomatic.malar_eminence",
+     "zygomatic.zygion_bone"
+    ],
+    "t": 0.6
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      3.0,
+      0.9
+     ],
+     "M": [
+      2.5,
+      0.75
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "UNVERIFIED: a measured superficial-compartment thickness (ultrasound/CT by compartment) would verify; spec/head.md §4 names the compartments, not their thickness"
+    }
+   },
+   "bf_slope": {
+    "F": 0.1,
+    "M": 0.1
+   },
+   "sigma_mm": 14,
+   "dial": [
+    "dial.fat_face",
+    "dial.cheekbones"
+   ]
+  },
+  {
+   "id": "face_nasolabial",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "at": {
+    "segment": [
+     "maxilla.alare",
+     "maxilla.supra_canine"
+    ],
+    "t": 0.6
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      5.0,
+      1.5
+     ],
+     "M": [
+      4.0,
+      1.2
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "UNVERIFIED: a measured superficial-compartment thickness (ultrasound/CT by compartment) would verify; spec/head.md §4 names the compartments, not their thickness"
+    }
+   },
+   "bf_slope": {
+    "F": 0.1,
+    "M": 0.1
+   },
+   "sigma_mm": 12,
+   "dial": [
+    "dial.fat_face"
+   ]
+  },
+  {
+   "id": "face_jowl",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "at": {
+    "segment": [
+     "mandible.menton",
+     "skull.vertex"
+    ],
+    "t": 0.12,
+    "around": 70,
+    "from": "outside",
+    "reach": 110
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      5.0,
+      1.5
+     ],
+     "M": [
+      4.0,
+      1.2
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "UNVERIFIED: a measured superficial-compartment thickness (ultrasound/CT by compartment) would verify; spec/head.md §4 names the compartments, not their thickness"
+    }
+   },
+   "bf_slope": {
+    "F": 0.1,
+    "M": 0.1
+   },
+   "sigma_mm": 15,
+   "dial": [
+    "dial.fat_face"
+   ]
+  },
+  {
+   "id": "face_nasal_dorsum",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "at": {
+    "landmark": "nasal.mid_nasal"
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      0.5,
+      0.15
+     ],
+     "M": [
+      0.5,
+      0.15
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "the dorsum's fat is a thin film under the skin; UNVERIFIED design value that keeps the fat out of the 3–4.5 mm dorsal depth"
+    }
+   },
+   "bf_slope": {
+    "F": 0.1,
+    "M": 0.1
+   },
+   "sigma_mm": 10,
+   "dial": [
+    "dial.fat_face"
+   ]
+  },
+  {
+   "id": "face_lips",
+   "sex": "both",
+   "at": {
+    "landmark": "maxilla_L.prosthion"
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      1.0,
+      0.3
+     ],
+     "M": [
+      1.0,
+      0.3
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "the lips are orbicularis and vermilion with little subcutaneous fat; UNVERIFIED design value"
+    }
+   },
+   "bf_slope": {
+    "F": 0.1,
+    "M": 0.1
+   },
+   "sigma_mm": 12,
+   "dial": [
+    "dial.fat_face"
+   ]
+  },
+  {
+   "id": "face_chin",
+   "sex": "both",
+   "at": {
+    "landmark": "mandible.pogonion"
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      2.5,
+      0.75
+     ],
+     "M": [
+      2.0,
+      0.6
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "UNVERIFIED: a measured superficial-compartment thickness (ultrasound/CT by compartment) would verify; spec/head.md §4 names the compartments, not their thickness"
+    }
+   },
+   "bf_slope": {
+    "F": 0.1,
+    "M": 0.1
+   },
+   "sigma_mm": 12,
+   "dial": [
+    "dial.fat_face"
+   ]
+  },
+  {
+   "id": "scalp_vertex",
+   "sex": "both",
+   "at": {
+    "landmark": "skull.vertex"
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      1.8,
+      0.54
+     ],
+     "M": [
+      1.6,
+      0.48
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "the scalp's subcutaneous layer (dense fibro-fatty tissue between the dermis and the galea) at the vertex: the T-Table vertex depth (about 5 mm) less the dermis (about 1.7 mm) and the galea and pericranium (about 1.5 mm); UNVERIFIED design value"
+    }
+   },
+   "bf_slope": {
+    "F": 0.03,
+    "M": 0.03
+   },
+   "sigma_mm": 40
+  },
+  {
+   "id": "scalp_occipital",
+   "sex": "both",
+   "at": {
+    "landmark": "skull.opisthocranion"
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      2.6,
+      0.78
+     ],
+     "M": [
+      2.4,
+      0.72
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "the occipital scalp's subcutaneous layer: the T-Table opisthocranion depth (about 6 mm) less the dermis and the galea; UNVERIFIED design value"
+    }
+   },
+   "bf_slope": {
+    "F": 0.04,
+    "M": 0.04
+   },
+   "sigma_mm": 35
+  },
+  {
+   "id": "scalp_parietal",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "at": {
+    "segment": [
+     "mandible.menton",
+     "skull.vertex"
+    ],
+    "t": 0.88,
+    "around": 90,
+    "from": "outside",
+    "reach": 140
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      2.0,
+      0.6
+     ],
+     "M": [
+      1.8,
+      0.54
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "the parietal scalp's subcutaneous layer, between the vertex and the temple values; UNVERIFIED design value"
+    }
+   },
+   "bf_slope": {
+    "F": 0.03,
+    "M": 0.03
+   },
+   "sigma_mm": 35
+  },
+  {
+   "id": "temple",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "at": {
+    "segment": [
+     "mandible.menton",
+     "skull.vertex"
+    ],
+    "t": 0.62,
+    "around": 80,
+    "from": "outside",
+    "reach": 140
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      2.5,
+      0.75
+     ],
+     "M": [
+      2.0,
+      0.6
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "the temple's subcutaneous fat over the temporal fascia (the superficial temporal fat pad lies deeper, inside the soft envelope); UNVERIFIED design value"
+    }
+   },
+   "bf_slope": {
+    "F": 0.1,
+    "M": 0.1
+   },
+   "sigma_mm": 18,
+   "dial": [
+    "dial.fat_face"
+   ]
+  },
+  {
+   "id": "parotid",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "at": {
+    "landmark": "mandible.mid_ramus"
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      4.5,
+      1.35
+     ],
+     "M": [
+      3.5,
+      1.05
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "the subcutaneous fat over the parotid and the masseter: the lateral cheek compartment; UNVERIFIED design value"
+    }
+   },
+   "bf_slope": {
+    "F": 0.15,
+    "M": 0.15
+   },
+   "sigma_mm": 18,
+   "dial": [
+    "dial.fat_face"
+   ]
+  },
+  {
+   "id": "cheek",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "at": {
+    "landmark": "maxilla.supra_m2"
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      6.0,
+      1.8
+     ],
+     "M": [
+      4.5,
+      1.35
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "the subcutaneous fat of the middle cheek over the buccinator (the buccal fat pad lies deeper, inside the envelope); UNVERIFIED design value"
+    }
+   },
+   "bf_slope": {
+    "F": 0.2,
+    "M": 0.2
+   },
+   "sigma_mm": 16,
+   "dial": [
+    "dial.fat_face"
+   ]
+  },
+  {
+   "id": "submental",
+   "sex": "both",
+   "at": {
+    "landmark": "mandible.menton"
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      3.0,
+      0.9
+     ],
+     "M": [
+      2.5,
+      0.75
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "the subcutaneous fat beneath the chin: the T-Table menton depth (about 6–7 mm) less the dermis and the platysma; the submental pad between the digastrics grows with body fat (the slope); UNVERIFIED design value"
+    }
+   },
+   "bf_slope": {
+    "F": 0.25,
+    "M": 0.25
+   },
+   "sigma_mm": 14,
+   "dial": [
+    "dial.fat_face"
+   ]
+  },
+  {
+   "id": "submandibular",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "at": {
+    "landmark": "mandible.mid_mandibular_border"
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      4.0,
+      1.2
+     ],
+     "M": [
+      3.5,
+      1.05
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "the subcutaneous fat under the mandible's lower border over the platysma; UNVERIFIED design value"
+    }
+   },
+   "bf_slope": {
+    "F": 0.2,
+    "M": 0.2
+   },
+   "sigma_mm": 18,
+   "dial": [
+    "dial.fat_face"
+   ]
+  }
+ ]
+}

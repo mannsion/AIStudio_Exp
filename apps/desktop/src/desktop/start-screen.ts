@@ -1,0 +1,6 @@
+/**
+ * The one AIStudio start screen. The desktop window shows it from launch until the app answers, and the app's
+ * boot cover renders the same markup until the workspace is ready, so launch to workspace is one screen.
+ * Self-contained (inline styles, OS colour scheme) because the window shows it before any app CSS exists.
+ */
+export const START_SCREEN = '<div class="pbx-start"><style>.pbx-start{position:fixed;inset:0;display:grid;place-items:center;background:#ffffff;color:#111315;font:15px system-ui;color-scheme:light}.pbx-start p{color:#5f6873;line-height:1.6;margin:0}.pbx-start h1{font-size:28px;margin:0 0 14px}.pbx-start main{max-width:420px;padding:32px}.pbx-start .pbx-ring{width:32px;height:32px;border:3px solid #d5dae0;border-top-color:#2f6fae;border-radius:50%;animation:pbx-spin 1s linear infinite;margin-bottom:24px}@keyframes pbx-spin{to{transform:rotate(360deg)}}@media (prefers-color-scheme:dark){.pbx-start{background:#111315;color:#e9edf3;color-scheme:dark}.pbx-start p{color:#98a1ab}.pbx-start .pbx-ring{border-color:#303b49;border-top-color:#8cbce8}}</style><main role="status" aria-label="Loading AIStudio"><div class="pbx-ring" aria-hidden="true"></div><h1>Starting AIStudio</h1><p>Opening your workspace as soon as everything is ready.</p></main></div>'

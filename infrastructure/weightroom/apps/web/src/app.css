@@ -1,0 +1,12 @@
+@import 'tailwindcss';
+@import '../../../packages/ui/src/theme.css';
+
+/* Tailwind only scans files it's told about; these hold the classes this app renders
+   through @weightroom/ui's components and connected views. */
+@source '../../../packages/ui/src';
+@source '../../../packages/react/src';
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}

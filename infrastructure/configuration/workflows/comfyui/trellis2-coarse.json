@@ -1,0 +1,36 @@
+{
+  "description": "TRELLIS.2-4B (Microsoft, core ComfyUI nodes): one picture to a 3D mesh. BiRefNet finds the object, which is framed square at 1024 on black (pad 1.0, as TRELLIS.2 wants); DINOv3 ViT-L conditions TRELLIS.2, which samples the 32\u00b3 structure (12 steps), the 512 shape (20 steps) and upsamples it to upsample_resolution (12 steps) before the shape VAE decodes the mesh. Raw meshes can have small holes; Hi3D refines them.",
+  "parameters": {
+    "image": {"type": "image", "required": true},
+    "seed": {"type": "seed"},
+    "structure_steps": {"type": "integer", "default": 12, "min": 1, "max": 100},
+    "shape_steps": {"type": "integer", "default": 20, "min": 1, "max": 100},
+    "upsample_resolution": {"type": "integer", "default": 1024, "min": 1024, "max": 1536, "multiple": 128},
+    "refine_steps": {"type": "integer", "default": 12, "min": 1, "max": 100}
+  },
+  "outputs": {"mesh": {"node": "20", "kind": "3d"}},
+  "graph": {
+    "1": {"class_type": "LoadImage", "inputs": {"image": "{{image}}"}, "_meta": {"title": "Loading the picture"}},
+    "2": {"class_type": "LoadBackgroundRemovalModel", "inputs": {"bg_removal_name": "birefnet.safetensors"}},
+    "3": {"class_type": "RemoveBackground", "inputs": {"bg_removal_model": ["2", 0], "image": ["1", 0]}, "_meta": {"title": "Cutting the object out"}},
+    "4": {"class_type": "ImageCropToMask", "inputs": {"images": ["1", 0], "masks": ["3", 0], "width": 1024, "height": 1024, "pad_factor": 1.0, "grow_mask": 0, "background": "#000000"}},
+    "5": {"class_type": "CLIPVisionLoader", "inputs": {"clip_name": "dino_v3_vit_l.safetensors"}},
+    "6": {"class_type": "Trellis2Conditioning", "inputs": {"clip_vision_model": ["5", 0], "image": ["4", 0]}, "_meta": {"title": "Reading the picture"}},
+    "7": {"class_type": "UNETLoader", "inputs": {"unet_name": "trellis_2_bf16.safetensors", "weight_dtype": "default"}, "_meta": {"title": "Loading TRELLIS.2"}},
+    "8": {"class_type": "CFGOverride", "inputs": {"cfg": 1, "start_percent": 0.667, "end_percent": 1, "model": ["7", 0]}},
+    "9": {"class_type": "RescaleCFG", "inputs": {"multiplier": 0.7, "model": ["8", 0]}},
+    "10": {"class_type": "ModelSamplingSD3", "inputs": {"shift": 5, "model": ["9", 0]}},
+    "11": {"class_type": "CFGOverride", "inputs": {"cfg": 1, "start_percent": 0.769, "end_percent": 1, "model": ["7", 0]}},
+    "12": {"class_type": "RescaleCFG", "inputs": {"multiplier": 0.5, "model": ["11", 0]}},
+    "13": {"class_type": "VAELoader", "inputs": {"vae_name": "trellis_2_shape_vae_bf16.safetensors"}},
+    "14": {"class_type": "EmptyTrellis2LatentStructure", "inputs": {"batch_size": 1}},
+    "15": {"class_type": "KSampler", "inputs": {"seed": "{{seed}}", "steps": "{{structure_steps}}", "cfg": 7.5, "sampler_name": "euler", "scheduler": "normal", "denoise": 1, "model": ["10", 0], "positive": ["6", 0], "negative": ["6", 1], "latent_image": ["14", 0]}, "_meta": {"title": "Generating the structure"}},
+    "16": {"class_type": "VaeDecodeStructureTrellis2", "inputs": {"resolution": "32", "samples": ["15", 0], "vae": ["13", 0]}},
+    "17": {"class_type": "Trellis2ShapeStage", "inputs": {"positive": ["6", 0], "negative": ["6", 1], "voxel": ["16", 0]}},
+    "18": {"class_type": "KSampler", "inputs": {"seed": "{{seed}}", "steps": "{{shape_steps}}", "cfg": 7.5, "sampler_name": "euler", "scheduler": "normal", "denoise": 1, "model": ["12", 0], "positive": ["17", 0], "negative": ["17", 1], "latent_image": ["17", 2]}, "_meta": {"title": "Generating the shape"}},
+    "19": {"class_type": "VaeDecodeShapeTrellis", "inputs": {"samples": ["22", 0], "vae": ["13", 0]}, "_meta": {"title": "Decoding the geometry"}},
+    "20": {"class_type": "SaveGLB", "inputs": {"mesh": ["19", 0], "filename_prefix": "aistudio/trellis2-coarse"}},
+    "21": {"class_type": "Trellis2UpsampleStage", "inputs": {"positive": ["17", 0], "negative": ["17", 1], "shape_latent": ["18", 0], "vae": ["13", 0], "target_resolution": "{{upsample_resolution}}"}},
+    "22": {"class_type": "KSampler", "inputs": {"model": ["12", 0], "positive": ["21", 0], "negative": ["21", 1], "latent_image": ["21", 2], "seed": "{{seed}}", "steps": "{{refine_steps}}", "cfg": 7.5, "sampler_name": "euler", "scheduler": "simple", "denoise": 1}, "_meta": {"title": "Sampling the detailed shape"}}
+  }
+}

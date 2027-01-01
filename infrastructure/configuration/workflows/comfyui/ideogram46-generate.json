@@ -1,0 +1,46 @@
+{
+  "description": "Ideogram 4.6 Dev text-to-image: 9.3B single-stream DiT conditioned by Qwen3-VL-8B and decoded by FLUX.2 VAE with the Ideogram4Scheduler (12 steps, mu 1.25, std 2.25, alpha 0.25, no CFG). When magic_prompt is on, the Qwen3-VL magic prompt LoRA expands plain prompts into Ideogram 4.6 JSON captions before un-LoRA'd CLIPTextEncode encodes them.",
+  "parameters": {
+    "prompt": { "type": "string", "required": true },
+    "width": { "type": "integer", "default": 1024, "min": 256, "max": 4096, "multiple": 32 },
+    "height": { "type": "integer", "default": 1024, "min": 256, "max": 4096, "multiple": 32 },
+    "steps": { "type": "integer", "default": 12, "min": 1, "max": 100 },
+    "mu": { "type": "number", "default": 1.25 },
+    "std": { "type": "number", "default": 2.25 },
+    "alpha": { "type": "number", "default": 0.25 },
+    "sampler": { "type": "string", "default": "euler" },
+    "seed": { "type": "seed" },
+    "magic_prompt": { "type": "boolean", "default": true },
+    "model": { "type": "string", "default": "ideogram4.6/ideogram_4.6_int8_convrot.safetensors" },
+    "weight_dtype": { "type": "string", "default": "default" },
+    "attention": { "type": "string", "default": "pytorch attention" },
+    "text_encoder": { "type": "string", "default": "qwen3vl_8b_int8_convrot.safetensors" },
+    "vae": { "type": "string", "default": "flux2-vae.safetensors" },
+    "magic_prompt_lora": { "type": "string", "default": "qwen3vl_8b_ideogram_4.6_magic_prompt_lora_bf16.safetensors" },
+    "loras": { "type": "loras", "default": [] },
+    "merge": { "type": "string" }
+  },
+  "outputs": {
+    "image": { "node": "16", "kind": "images" }
+  },
+  "graph": {
+    "1": { "class_type": "UNETLoader", "inputs": { "unet_name": "{{model}}", "weight_dtype": "{{weight_dtype}}" }, "_meta": { "title": "Loading Ideogram 4.6 Dev" } },
+    "3": { "class_type": "CLIPLoader", "inputs": { "clip_name": "{{text_encoder}}", "type": "ideogram4", "device": "default" }, "_meta": { "title": "Loading Qwen3-VL-8B" } },
+    "4": { "class_type": "VAELoader", "inputs": { "vae_name": "{{vae}}" }, "_meta": { "title": "Loading FLUX.2 VAE" } },
+    "mg": { "class_type": "AIStudioMerge", "inputs": { "recipe": "{{merge}}", "model": ["1", 0], "clip": ["3", 0], "vae": ["4", 0] }, "_when": "merge", "_otherwise": ["model", "clip", "vae"], "_meta": { "title": "Merging models" } },
+    "2": { "class_type": "LoraLoaderModelOnly", "inputs": { "model": ["mg", 0], "lora_name": "{{item.name}}", "strength_model": "{{item.strength}}" }, "_each": "loras", "_chain": { "model": 0 }, "_otherwise": ["model"], "_meta": { "title": "Applying the LoRA stack" } },
+    "2a": { "class_type": "ModelAttentionBackend", "inputs": { "model": ["2", 0], "attention": "{{attention}}" }, "_meta": { "title": "Choosing the attention kernel" } },
+    "4m": { "class_type": "LoraLoader", "inputs": { "model": ["2a", 0], "clip": ["mg", 1], "lora_name": "{{magic_prompt_lora}}", "strength_model": 0, "strength_clip": 1 }, "_when": "magic_prompt", "_meta": { "title": "Loading Magic Prompt LoRA" } },
+    "p": { "class_type": "PrimitiveStringMultiline", "inputs": { "value": "{{prompt}}" }, "_meta": { "title": "Prompt text" } },
+    "mp": { "class_type": "Ideogram46MagicPrompt", "inputs": { "clip": ["4m", 1], "prompt": ["p", 0], "width": "{{width}}", "height": "{{height}}", "seed": "{{seed}}", "max_length": 2048, "temperature": 0.7, "top_k": 20, "top_p": 0.8 }, "_when": "magic_prompt", "_otherwise": ["prompt"], "_meta": { "title": "Expanding Magic Prompt caption" } },
+    "10": { "class_type": "CLIPTextEncode", "inputs": { "clip": ["mg", 1], "text": ["mp", 0] }, "_meta": { "title": "Encoding the caption" } },
+    "12a": { "class_type": "RandomNoise", "inputs": { "noise_seed": "{{seed}}" } },
+    "12b": { "class_type": "KSamplerSelect", "inputs": { "sampler_name": "{{sampler}}" } },
+    "12c": { "class_type": "BasicGuider", "inputs": { "model": ["2a", 0], "conditioning": ["10", 0] } },
+    "12s": { "class_type": "Ideogram4Scheduler", "inputs": { "steps": "{{steps}}", "width": "{{width}}", "height": "{{height}}", "mu": "{{mu}}", "std": "{{std}}", "alpha": "{{alpha}}" } },
+    "13": { "class_type": "EmptyFlux2LatentImage", "inputs": { "width": "{{width}}", "height": "{{height}}", "batch_size": 1 } },
+    "14": { "class_type": "SamplerCustomAdvanced", "inputs": { "noise": ["12a", 0], "guider": ["12c", 0], "sampler": ["12b", 0], "sigmas": ["12s", 0], "latent_image": ["13", 0] }, "_meta": { "title": "Generating" } },
+    "15": { "class_type": "VAEDecode", "inputs": { "samples": ["14", 0], "vae": ["mg", 2] }, "_meta": { "title": "Decoding the image" } },
+    "16": { "class_type": "PreviewImage", "inputs": { "images": ["15", 0] } }
+  }
+}

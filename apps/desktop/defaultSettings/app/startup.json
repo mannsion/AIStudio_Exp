@@ -1,0 +1,22 @@
+{
+  "$schema": "aistudio.settings/v1",
+  "id": "app/startup",
+  "version": 10,
+  "value": {
+    "required": true,
+    "requiredServices": [
+      "weightroom",
+      "comfyui",
+      "browser",
+      "vision",
+      "comfyui-video",
+      "media",
+      "anatomy"
+    ],
+    "libraryService": "weightroom",
+    "libraryCredentials": [
+      "hf",
+      "civitai"
+    ]
+  }
+}

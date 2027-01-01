@@ -1,0 +1,122 @@
+{
+  "description": "Pixal3D 8-view bootstrap geometry and exact orbit-camera 3D clay guide renderer. Reconstructs a normalized [-0.5, 0.5] 3D mesh from the level turnaround views (front, left, back, right + optional diagonals) and renders 1024x1024 solid clay camera guides at exact Pixal3D orbit cameras (fov 20, distance 3.119205) for high (+60 deg), low (-30 deg), and bottom (-60 deg) views.",
+  "parameters": {
+    "image": { "type": "image", "required": true },
+    "left": { "type": "image", "required": true },
+    "back": { "type": "image", "required": true },
+    "right": { "type": "image", "required": true },
+    "front_left": { "type": "image" },
+    "back_left": { "type": "image" },
+    "back_right": { "type": "image" },
+    "front_right": { "type": "image" },
+    "seed": { "type": "seed" }
+  },
+  "outputs": {
+    "image": { "node": "P_HF", "kind": "images" },
+    "high_left": { "node": "P_HL", "kind": "images" },
+    "high_back": { "node": "P_HB", "kind": "images" },
+    "high_right": { "node": "P_HR", "kind": "images" },
+    "low_front": { "node": "P_LF", "kind": "images" },
+    "low_left": { "node": "P_LL", "kind": "images" },
+    "low_back": { "node": "P_LB", "kind": "images" },
+    "low_right": { "node": "P_LR", "kind": "images" },
+    "bottom_front": { "node": "P_BF", "kind": "images" },
+    "bottom_back": { "node": "P_BB", "kind": "images" }
+  },
+  "graph": {
+    "1": { "class_type": "LoadImage", "inputs": { "image": "{{image}}" }, "_meta": { "title": "Loading front view" } },
+    "2": { "class_type": "LoadBackgroundRemovalModel", "inputs": { "bg_removal_name": "birefnet.safetensors" } },
+    "3": { "class_type": "RemoveBackground", "inputs": { "bg_removal_model": ["2", 0], "image": ["1", 0] } },
+    "4": { "class_type": "ImageCropToMask", "inputs": { "images": ["1", 0], "masks": ["3", 0], "width": 1024, "height": 1024, "pad_factor": 1.1, "grow_mask": 0, "background": "#000000" } },
+
+    "L1": { "class_type": "LoadImage", "inputs": { "image": "{{left}}" } },
+    "L2": { "class_type": "RemoveBackground", "inputs": { "bg_removal_model": ["2", 0], "image": ["L1", 0] } },
+    "L3": { "class_type": "ImageCropToMask", "inputs": { "images": ["L1", 0], "masks": ["L2", 0], "width": 1024, "height": 1024, "pad_factor": 1.1, "grow_mask": 0, "background": "#000000" } },
+
+    "B1": { "class_type": "LoadImage", "inputs": { "image": "{{back}}" } },
+    "B2": { "class_type": "RemoveBackground", "inputs": { "bg_removal_model": ["2", 0], "image": ["B1", 0] } },
+    "B3": { "class_type": "ImageCropToMask", "inputs": { "images": ["B1", 0], "masks": ["B2", 0], "width": 1024, "height": 1024, "pad_factor": 1.1, "grow_mask": 0, "background": "#000000" } },
+
+    "R1": { "class_type": "LoadImage", "inputs": { "image": "{{right}}" } },
+    "R2": { "class_type": "RemoveBackground", "inputs": { "bg_removal_model": ["2", 0], "image": ["R1", 0] } },
+    "R3": { "class_type": "ImageCropToMask", "inputs": { "images": ["R1", 0], "masks": ["R2", 0], "width": 1024, "height": 1024, "pad_factor": 1.1, "grow_mask": 0, "background": "#000000" } },
+
+    "FL1": { "class_type": "LoadImage", "inputs": { "image": "{{front_left}}" }, "_when": "front_left" },
+    "FL2": { "class_type": "RemoveBackground", "inputs": { "bg_removal_model": ["2", 0], "image": ["FL1", 0] }, "_when": "front_left" },
+    "FL3": { "class_type": "ImageCropToMask", "inputs": { "images": ["FL1", 0], "masks": ["FL2", 0], "width": 1024, "height": 1024, "pad_factor": 1.1, "grow_mask": 0, "background": "#000000" }, "_when": "front_left" },
+    "FL4": { "class_type": "AIStudioPixal3DAddView", "inputs": { "image": ["FL3", 0], "azimuth": 45.0, "elevation": 0.0, "fov": 20.0 }, "_when": "front_left" },
+
+    "BL1": { "class_type": "LoadImage", "inputs": { "image": "{{back_left}}" }, "_when": "back_left" },
+    "BL2": { "class_type": "RemoveBackground", "inputs": { "bg_removal_model": ["2", 0], "image": ["BL1", 0] }, "_when": "back_left" },
+    "BL3": { "class_type": "ImageCropToMask", "inputs": { "images": ["BL1", 0], "masks": ["BL2", 0], "width": 1024, "height": 1024, "pad_factor": 1.1, "grow_mask": 0, "background": "#000000" }, "_when": "back_left" },
+    "BL4": { "class_type": "AIStudioPixal3DAddView", "inputs": { "image": ["BL3", 0], "azimuth": 135.0, "elevation": 0.0, "fov": 20.0, "views": ["FL4", 0] }, "_when": "back_left", "_otherwise": ["views"] },
+
+    "BR1": { "class_type": "LoadImage", "inputs": { "image": "{{back_right}}" }, "_when": "back_right" },
+    "BR2": { "class_type": "RemoveBackground", "inputs": { "bg_removal_model": ["2", 0], "image": ["BR1", 0] }, "_when": "back_right" },
+    "BR3": { "class_type": "ImageCropToMask", "inputs": { "images": ["BR1", 0], "masks": ["BR2", 0], "width": 1024, "height": 1024, "pad_factor": 1.1, "grow_mask": 0, "background": "#000000" }, "_when": "back_right" },
+    "BR4": { "class_type": "AIStudioPixal3DAddView", "inputs": { "image": ["BR3", 0], "azimuth": 225.0, "elevation": 0.0, "fov": 20.0, "views": ["BL4", 0] }, "_when": "back_right", "_otherwise": ["views"] },
+
+    "FR1": { "class_type": "LoadImage", "inputs": { "image": "{{front_right}}" }, "_when": "front_right" },
+    "FR2": { "class_type": "RemoveBackground", "inputs": { "bg_removal_model": ["2", 0], "image": ["FR1", 0] }, "_when": "front_right" },
+    "FR3": { "class_type": "ImageCropToMask", "inputs": { "images": ["FR1", 0], "masks": ["FR2", 0], "width": 1024, "height": 1024, "pad_factor": 1.1, "grow_mask": 0, "background": "#000000" }, "_when": "front_right" },
+    "FR4": { "class_type": "AIStudioPixal3DAddView", "inputs": { "image": ["FR3", 0], "azimuth": 315.0, "elevation": 0.0, "fov": 20.0, "views": ["BR4", 0] }, "_when": "front_right", "_otherwise": ["views"] },
+
+    "5": { "class_type": "CLIPVisionLoader", "inputs": { "clip_name": "dino_v3_L_naf_fp32.safetensors" } },
+    "6": { "class_type": "AIStudioPixal3DMultiViewConditioning", "inputs": { "clip_vision_model": ["5", 0], "fov": 20.0, "front": ["4", 0], "left": ["L3", 0], "back": ["B3", 0], "right": ["R3", 0], "additional_views": ["FR4", 0] }, "_meta": { "title": "Encoding level views" } },
+    "7": { "class_type": "UNETLoader", "inputs": { "unet_name": "pixal3d_multiview_bf16.safetensors", "weight_dtype": "default" } },
+    "8": { "class_type": "CFGOverride", "inputs": { "cfg": 1, "start_percent": 0.667, "end_percent": 1, "model": ["7", 0] } },
+    "9": { "class_type": "RescaleCFG", "inputs": { "multiplier": 0.7, "model": ["8", 0] } },
+    "10": { "class_type": "ModelSamplingSD3", "inputs": { "shift": 5, "model": ["9", 0] } },
+    "11": { "class_type": "CFGOverride", "inputs": { "cfg": 1, "start_percent": 0.769, "end_percent": 1, "model": ["7", 0] } },
+    "12": { "class_type": "RescaleCFG", "inputs": { "multiplier": 0.5, "model": ["11", 0] } },
+    "13": { "class_type": "VAELoader", "inputs": { "vae_name": "trellis_2_shape_vae_bf16.safetensors" } },
+    "14": { "class_type": "EmptyTrellis2LatentStructure", "inputs": { "batch_size": 1 } },
+    "15": { "class_type": "KSampler", "inputs": { "seed": "{{seed}}", "steps": 16, "cfg": 7.5, "sampler_name": "euler", "scheduler": "normal", "denoise": 1, "model": ["10", 0], "positive": ["6", 0], "negative": ["6", 1], "latent_image": ["14", 0] }, "_meta": { "title": "Generating bootstrap 3D structure" } },
+    "16": { "class_type": "VaeDecodeStructureTrellis2", "inputs": { "resolution": "32", "samples": ["15", 0], "vae": ["13", 0] } },
+    "17": { "class_type": "Trellis2ShapeStage", "inputs": { "positive": ["6", 0], "negative": ["6", 1], "voxel": ["16", 0] } },
+    "18": { "class_type": "KSampler", "inputs": { "seed": "{{seed}}", "steps": 22, "cfg": 7.5, "sampler_name": "euler", "scheduler": "normal", "denoise": 1, "model": ["12", 0], "positive": ["17", 0], "negative": ["17", 1], "latent_image": ["17", 2] }, "_meta": { "title": "Generating bootstrap 3D shape" } },
+    "19": { "class_type": "VaeDecodeShapeTrellis", "inputs": { "samples": ["18", 0], "vae": ["13", 0] } },
+    "19r": { "class_type": "RemeshMesh", "inputs": { "mesh": ["19", 0], "resolution": 768, "band": 1.0, "project_back": 0.5, "sign_mode": "udf", "sign_mode.qef": false, "sign_mode.drop_inverted_components": true, "sign_mode.drop_enclosed_components": false, "fix_poles": true, "smooth_iters": 1, "drop_small_components": 0.01, "precluster_max_verts": 20000000 } },
+    "19n": { "class_type": "MeshSmoothNormals", "inputs": { "mesh": ["19r", 0], "crease_angle": 180.0 } },
+
+    "C_HF": { "class_type": "CreateCameraInfo", "inputs": { "mode": "orbit", "mode.yaw": 0.0, "mode.pitch": 60.0, "mode.distance": 3.1192050007897403, "target_x": 0.0, "target_y": 0.0, "target_z": 0.0, "roll": 0.0, "fov": 20.0, "zoom": 1.0, "camera_type": "perspective" } },
+    "R_HF": { "class_type": "RenderMesh", "inputs": { "mesh": ["19n", 0], "mode": "solid", "width": 1024, "height": 1024, "background": "#808080", "camera_info": ["C_HF", 0] } },
+    "P_HF": { "class_type": "PreviewImage", "inputs": { "images": ["R_HF", 0] } },
+
+    "C_HL": { "class_type": "CreateCameraInfo", "inputs": { "mode": "orbit", "mode.yaw": 90.0, "mode.pitch": 60.0, "mode.distance": 3.1192050007897403, "target_x": 0.0, "target_y": 0.0, "target_z": 0.0, "roll": 0.0, "fov": 20.0, "zoom": 1.0, "camera_type": "perspective" } },
+    "R_HL": { "class_type": "RenderMesh", "inputs": { "mesh": ["19n", 0], "mode": "solid", "width": 1024, "height": 1024, "background": "#808080", "camera_info": ["C_HL", 0] } },
+    "P_HL": { "class_type": "PreviewImage", "inputs": { "images": ["R_HL", 0] } },
+
+    "C_HB": { "class_type": "CreateCameraInfo", "inputs": { "mode": "orbit", "mode.yaw": 180.0, "mode.pitch": 60.0, "mode.distance": 3.1192050007897403, "target_x": 0.0, "target_y": 0.0, "target_z": 0.0, "roll": 0.0, "fov": 20.0, "zoom": 1.0, "camera_type": "perspective" } },
+    "R_HB": { "class_type": "RenderMesh", "inputs": { "mesh": ["19n", 0], "mode": "solid", "width": 1024, "height": 1024, "background": "#808080", "camera_info": ["C_HB", 0] } },
+    "P_HB": { "class_type": "PreviewImage", "inputs": { "images": ["R_HB", 0] } },
+
+    "C_HR": { "class_type": "CreateCameraInfo", "inputs": { "mode": "orbit", "mode.yaw": 270.0, "mode.pitch": 60.0, "mode.distance": 3.1192050007897403, "target_x": 0.0, "target_y": 0.0, "target_z": 0.0, "roll": 0.0, "fov": 20.0, "zoom": 1.0, "camera_type": "perspective" } },
+    "R_HR": { "class_type": "RenderMesh", "inputs": { "mesh": ["19n", 0], "mode": "solid", "width": 1024, "height": 1024, "background": "#808080", "camera_info": ["C_HR", 0] } },
+    "P_HR": { "class_type": "PreviewImage", "inputs": { "images": ["R_HR", 0] } },
+
+    "C_LF": { "class_type": "CreateCameraInfo", "inputs": { "mode": "orbit", "mode.yaw": 0.0, "mode.pitch": -30.0, "mode.distance": 3.1192050007897403, "target_x": 0.0, "target_y": 0.0, "target_z": 0.0, "roll": 0.0, "fov": 20.0, "zoom": 1.0, "camera_type": "perspective" } },
+    "R_LF": { "class_type": "RenderMesh", "inputs": { "mesh": ["19n", 0], "mode": "solid", "width": 1024, "height": 1024, "background": "#808080", "camera_info": ["C_LF", 0] } },
+    "P_LF": { "class_type": "PreviewImage", "inputs": { "images": ["R_LF", 0] } },
+
+    "C_LL": { "class_type": "CreateCameraInfo", "inputs": { "mode": "orbit", "mode.yaw": 90.0, "mode.pitch": -30.0, "mode.distance": 3.1192050007897403, "target_x": 0.0, "target_y": 0.0, "target_z": 0.0, "roll": 0.0, "fov": 20.0, "zoom": 1.0, "camera_type": "perspective" } },
+    "R_LL": { "class_type": "RenderMesh", "inputs": { "mesh": ["19n", 0], "mode": "solid", "width": 1024, "height": 1024, "background": "#808080", "camera_info": ["C_LL", 0] } },
+    "P_LL": { "class_type": "PreviewImage", "inputs": { "images": ["R_LL", 0] } },
+
+    "C_LB": { "class_type": "CreateCameraInfo", "inputs": { "mode": "orbit", "mode.yaw": 180.0, "mode.pitch": -30.0, "mode.distance": 3.1192050007897403, "target_x": 0.0, "target_y": 0.0, "target_z": 0.0, "roll": 0.0, "fov": 20.0, "zoom": 1.0, "camera_type": "perspective" } },
+    "R_LB": { "class_type": "RenderMesh", "inputs": { "mesh": ["19n", 0], "mode": "solid", "width": 1024, "height": 1024, "background": "#808080", "camera_info": ["C_LB", 0] } },
+    "P_LB": { "class_type": "PreviewImage", "inputs": { "images": ["R_LB", 0] } },
+
+    "C_LR": { "class_type": "CreateCameraInfo", "inputs": { "mode": "orbit", "mode.yaw": 270.0, "mode.pitch": -30.0, "mode.distance": 3.1192050007897403, "target_x": 0.0, "target_y": 0.0, "target_z": 0.0, "roll": 0.0, "fov": 20.0, "zoom": 1.0, "camera_type": "perspective" } },
+    "R_LR": { "class_type": "RenderMesh", "inputs": { "mesh": ["19n", 0], "mode": "solid", "width": 1024, "height": 1024, "background": "#808080", "camera_info": ["C_LR", 0] } },
+    "P_LR": { "class_type": "PreviewImage", "inputs": { "images": ["R_LR", 0] } },
+
+    "C_BF": { "class_type": "CreateCameraInfo", "inputs": { "mode": "orbit", "mode.yaw": 0.0, "mode.pitch": -60.0, "mode.distance": 3.1192050007897403, "target_x": 0.0, "target_y": 0.0, "target_z": 0.0, "roll": 0.0, "fov": 20.0, "zoom": 1.0, "camera_type": "perspective" } },
+    "R_BF": { "class_type": "RenderMesh", "inputs": { "mesh": ["19n", 0], "mode": "solid", "width": 1024, "height": 1024, "background": "#808080", "camera_info": ["C_BF", 0] } },
+    "P_BF": { "class_type": "PreviewImage", "inputs": { "images": ["R_BF", 0] } },
+
+    "C_BB": { "class_type": "CreateCameraInfo", "inputs": { "mode": "orbit", "mode.yaw": 180.0, "mode.pitch": -60.0, "mode.distance": 3.1192050007897403, "target_x": 0.0, "target_y": 0.0, "target_z": 0.0, "roll": 0.0, "fov": 20.0, "zoom": 1.0, "camera_type": "perspective" } },
+    "R_BB": { "class_type": "RenderMesh", "inputs": { "mesh": ["19n", 0], "mode": "solid", "width": 1024, "height": 1024, "background": "#808080", "camera_info": ["C_BB", 0] } },
+    "P_BB": { "class_type": "PreviewImage", "inputs": { "images": ["R_BB", 0] } }
+  }
+}

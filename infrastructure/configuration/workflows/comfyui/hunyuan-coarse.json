@@ -1,0 +1,37 @@
+{
+  "description": "Hunyuan3D-2mv: the rough mesh of a humanoid from its turnaround. Each view is cut out and recentred on a 518 square the way Hunyuan recentres a view (a narrow side keeps the body's scale). The 2mv DiT reads front, and left, back and right when they are there; it has no camera to misread, so a generated turn is a valid input. Geometry only. Used by 3D Modeling's Make coarse. Hi3D refines the result.",
+  "parameters": {
+    "image": { "type": "image", "required": true },
+    "left": { "type": "image" },
+    "back": { "type": "image" },
+    "right": { "type": "image" },
+    "seed": { "type": "seed" },
+    "steps": { "type": "integer", "default": 30, "min": 1, "max": 100 },
+    "guidance": { "type": "number", "default": 5.5, "min": 0, "max": 30 }
+  },
+  "outputs": {
+    "mesh": { "node": "10", "kind": "3d" }
+  },
+  "graph": {
+    "1": { "class_type": "LoadImage", "inputs": { "image": "{{image}}" }, "_meta": { "title": "Loading the front" } },
+    "2": { "class_type": "LoadBackgroundRemovalModel", "inputs": { "bg_removal_name": "birefnet.safetensors" } },
+    "3": { "class_type": "RemoveBackground", "inputs": { "bg_removal_model": ["2", 0], "image": ["1", 0] }, "_meta": { "title": "Cutting the front out" } },
+    "4": { "class_type": "AIStudioPrepareView", "inputs": { "image": ["1", 0], "mask": ["3", 0], "size": 518, "border_ratio": 0.15, "background": -1 }, "_meta": { "title": "Framing the front" } },
+    "L1": { "class_type": "LoadImage", "inputs": { "image": "{{left}}" }, "_when": "left", "_meta": { "title": "Loading the left view" } },
+    "L2": { "class_type": "RemoveBackground", "inputs": { "bg_removal_model": ["2", 0], "image": ["L1", 0] }, "_when": "left" },
+    "L3": { "class_type": "AIStudioPrepareView", "inputs": { "image": ["L1", 0], "mask": ["L2", 0], "size": 518, "border_ratio": 0.15, "background": -1 }, "_when": "left" },
+    "B1": { "class_type": "LoadImage", "inputs": { "image": "{{back}}" }, "_when": "back", "_meta": { "title": "Loading the back view" } },
+    "B2": { "class_type": "RemoveBackground", "inputs": { "bg_removal_model": ["2", 0], "image": ["B1", 0] }, "_when": "back" },
+    "B3": { "class_type": "AIStudioPrepareView", "inputs": { "image": ["B1", 0], "mask": ["B2", 0], "size": 518, "border_ratio": 0.15, "background": -1 }, "_when": "back" },
+    "R1": { "class_type": "LoadImage", "inputs": { "image": "{{right}}" }, "_when": "right", "_meta": { "title": "Loading the right view" } },
+    "R2": { "class_type": "RemoveBackground", "inputs": { "bg_removal_model": ["2", 0], "image": ["R1", 0] }, "_when": "right" },
+    "R3": { "class_type": "AIStudioPrepareView", "inputs": { "image": ["R1", 0], "mask": ["R2", 0], "size": 518, "border_ratio": 0.15, "background": -1 }, "_when": "right" },
+    "5": { "class_type": "Hy3DModelLoader", "inputs": { "model": "hunyuan3d-dit-v2-mv-fp16.safetensors", "attention_mode": "sdpa", "cublas_ops": false }, "_meta": { "title": "Loading Hunyuan3D-2mv" } },
+    "6": { "class_type": "Hy3DGenerateMeshMultiView", "inputs": { "pipeline": ["5", 0], "guidance_scale": "{{guidance}}", "steps": "{{steps}}", "seed": "{{seed}}", "scheduler": "FlowMatchEulerDiscreteScheduler", "front": ["4", 0], "left": ["L3", 0], "back": ["B3", 0], "right": ["R3", 0] }, "_meta": { "title": "Making the mesh" } },
+    "7": { "class_type": "Hy3DVAEDecode", "inputs": { "vae": ["5", 1], "latents": ["6", 0], "box_v": 1.01, "octree_resolution": 384, "num_chunks": 8000, "mc_level": 0, "mc_algo": "mc", "enable_flash_vdm": true, "force_offload": true }, "_meta": { "title": "Decoding the mesh" } },
+    "8": { "class_type": "Hy3DPostprocessMesh", "inputs": { "trimesh": ["7", 0], "remove_floaters": true, "remove_degenerate_faces": true, "reduce_faces": true, "max_facenum": 40000, "smooth_normals": false }, "_meta": { "title": "Cleaning the mesh" } },
+    "9": { "class_type": "AIStudioSaveOutputMesh", "inputs": { "trimesh": ["8", 0], "filename": "hunyuan-{{seed}}.glb", "textured": false }, "_meta": { "title": "Writing the mesh" } },
+    "11": { "class_type": "AIStudioLoadMesh", "inputs": { "filename": ["9", 0] }, "_meta": { "title": "Reading the mesh" } },
+    "10": { "class_type": "SaveGLB", "inputs": { "mesh": ["11", 0], "filename_prefix": "aistudio/hunyuan-coarse" }, "_meta": { "title": "Saving the mesh" } }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "description": "Krea 2 text-to-image from a natural-language prompt. One image out. Krea 2 is a single-stream DiT conditioned by a 12-layer hidden-state tap of Qwen3-VL-4B (comfy/text_encoders/krea2.py), not guidance-distilled like FLUX.1 [dev], so the negative prompt and cfg do real classifier-free guidance once cfg is above 1; at cfg 1 (Krea 2 Turbo and its merges, how AIStudio samples them) the negative does nothing and the app sends none. model is the DiT checkpoint (diffusion-model-only, no baked VAE or text encoder); text_encoder is the Qwen3-VL-4B tap; vae is Krea 2's Wan2.1-format VAE (comfy/supported_models.py Krea2.latent_format = Wan21); loras (optional) applies a list of LoRAs, in order, to the model. cfg/steps defaults are untuned for the specific checkpoint in use (Raw vs. Turbo Krea 2 variants sample very differently) — adjust per model.",
+  "parameters": {
+    "prompt": { "type": "string", "required": true },
+    "negative": { "type": "string", "default": "" },
+    "width": { "type": "integer", "default": 1024, "min": 256, "max": 4096, "multiple": 16 },
+    "height": { "type": "integer", "default": 1024, "min": 256, "max": 4096, "multiple": 16 },
+    "steps": { "type": "integer", "default": 8, "min": 1, "max": 100 },
+    "cfg": { "type": "number", "default": 1.0, "min": 0, "max": 10 },
+    "sampler": { "type": "string", "default": "er_sde" },
+    "scheduler": { "type": "string", "default": "simple" },
+    "seed": { "type": "seed" },
+    "model": { "type": "string", "default": "krea2/krea2_turbo_int8_convrot.safetensors" },
+    "model_gguf": { "type": "string" },
+    "weight_dtype": { "type": "string", "default": "default" },
+    "attention": { "type": "string", "default": "pytorch attention" },
+    "text_encoder": { "type": "string", "default": "qwen3vl_4b_fp8_scaled.safetensors" },
+    "vae": { "type": "string", "default": "qwen_image_vae.safetensors" },
+    "loras": { "type": "loras", "default": [] },
+    "merge": { "type": "string" },
+    "trace": { "type": "boolean", "default": false },
+    "trace_spec": { "type": "string", "default": "{}" },
+    "trace_name": { "type": "string", "default": "trace" }
+  },
+  "outputs": {
+    "image": { "node": "16", "kind": "images" },
+    "trace": { "node": "ts", "kind": "traces" }
+  },
+  "graph": {
+    "1": { "class_type": "UNETLoader", "inputs": { "unet_name": "{{model}}", "weight_dtype": "{{weight_dtype}}" }, "_when": "model", "_meta": { "title": "Loading Krea 2" } },
+    "1g": { "class_type": "UnetLoaderGGUF", "inputs": { "unet_name": "{{model_gguf}}" }, "_when": "model_gguf", "_otherwise": [["1", 0]], "_meta": { "title": "Loading the GGUF Krea 2" } },
+    "2": { "class_type": "LoraLoaderModelOnly", "inputs": { "model": ["mg", 0], "lora_name": "{{item.name}}", "strength_model": "{{item.strength}}" }, "_each": "loras", "_chain": { "model": 0 }, "_otherwise": ["model"], "_meta": { "title": "Applying the LoRA stack" } },
+    "2a": { "class_type": "ModelAttentionBackend", "inputs": { "model": ["2", 0], "attention": "{{attention}}" }, "_meta": { "title": "Choosing the attention kernel" } },
+    "tr": { "class_type": "AIStudioMergeTrace", "inputs": { "model": ["2a", 0], "spec": "{{trace_spec}}" }, "_when": "trace", "_otherwise": ["model"], "_meta": { "title": "Tracing the activations" } },
+    "3": { "class_type": "CLIPLoader", "inputs": { "clip_name": "{{text_encoder}}", "type": "krea2", "device": "default" }, "_meta": { "title": "Loading the Qwen3-VL-4B text encoder" } },
+    "4": { "class_type": "VAELoader", "inputs": { "vae_name": "{{vae}}" } },
+    "mg": { "class_type": "AIStudioMerge", "inputs": { "recipe": "{{merge}}", "model": ["1g", 0], "clip": ["3", 0], "vae": ["4", 0] }, "_when": "merge", "_otherwise": ["model", "clip", "vae"], "_meta": { "title": "Merging models" } },
+    "10": { "class_type": "CLIPTextEncode", "inputs": { "clip": ["mg", 1], "text": "{{prompt}}" }, "_meta": { "title": "Encoding the prompt" } },
+    "11": { "class_type": "CLIPTextEncode", "inputs": { "clip": ["mg", 1], "text": "{{negative}}" }, "_meta": { "title": "Encoding the negative prompt" } },
+    "13": { "class_type": "EmptySD3LatentImage", "inputs": { "width": "{{width}}", "height": "{{height}}", "batch_size": 1 } },
+    "14": { "class_type": "KSampler", "inputs": { "model": ["tr", 0], "positive": ["10", 0], "negative": ["11", 0], "latent_image": ["13", 0], "seed": "{{seed}}", "steps": "{{steps}}", "cfg": "{{cfg}}", "sampler_name": "{{sampler}}", "scheduler": "{{scheduler}}", "denoise": 1.0 }, "_meta": { "title": "Generating" } },
+    "15": { "class_type": "VAEDecode", "inputs": { "samples": ["14", 0], "vae": ["mg", 2] }, "_meta": { "title": "Decoding the image" } },
+    "ts": { "class_type": "AIStudioMergeTraceSave", "inputs": { "model": ["tr", 0], "image": ["15", 0], "filename_prefix": "{{trace_name}}", "render": "{{trace_name}}", "arch": "krea2" }, "_when": "trace", "_meta": { "title": "Saving the trace" } },
+    "16": { "class_type": "PreviewImage", "inputs": { "images": ["15", 0] } }
+  }
+}

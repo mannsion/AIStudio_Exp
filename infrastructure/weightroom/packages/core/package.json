@@ -1,0 +1,10 @@
+{
+  "name": "@weightroom/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./mod.ts",
+    "./test-assert": "./src/test-assert.ts"
+  }
+}

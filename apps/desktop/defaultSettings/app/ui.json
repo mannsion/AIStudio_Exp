@@ -1,0 +1,14 @@
+{
+  "$schema": "aistudio.settings/v1",
+  "id": "app/ui",
+  "version": 3,
+  "value": {
+    "theme": "system",
+    "dock": {
+      "left": { "open": true, "width": 300 },
+      "right": { "open": true, "width": 360 },
+      "views": {},
+      "bottom": { "open": false, "height": 220, "scope": "all", "maximized": false }
+    }
+  }
+}

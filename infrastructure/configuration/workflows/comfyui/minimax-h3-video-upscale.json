@@ -1,0 +1,19 @@
+{
+  "description": "MiniMax H3 upscale: enlarges a finished take with FlashVSR v1.1 (ComfyUI-FlashVSR_Ultra_Fast, lihaoyun6, pinned in the image): tiny mode in bf16, tiled VAE and DiT on 256-pixel tiles with 24 pixels of overlap, colour fix, and sparse attention on the pack's own Triton kernels (no optional attention package). The take's clip is loaded and its frames and sound read out (LoadVideo, GetVideoComponents). FlashVSR Init Pipeline loads the model and FlashVSR Ultra-Fast (Advanced) upscales every frame, so width and height are each multiplied by scale. The mp4 stays 24 fps with the take's own sound (CreateVideo, SaveVideo: H.264 + AAC, crf 18) to the output folder (history key images, fetched as videos).",
+  "parameters": {
+    "clip": {"type": "video", "required": true},
+    "scale": {"type": "integer", "required": true, "min": 2, "max": 4, "multiple": 2},
+    "seed": {"type": "integer", "required": true, "min": 0, "max": 1125899906842624}
+  },
+  "outputs": {
+    "video": {"node": "6", "kind": "images"}
+  },
+  "graph": {
+    "1": {"class_type": "LoadVideo", "inputs": {"file": "{{clip}}"}, "_meta": {"title": "Loading the take"}},
+    "2": {"class_type": "GetVideoComponents", "inputs": {"video": ["1", 0]}, "_meta": {"title": "Reading the take's frames and sound"}},
+    "3": {"class_type": "FlashVSRInitPipe", "inputs": {"model": "FlashVSR-v1.1", "mode": "tiny", "alt_vae": "none", "force_offload": true, "precision": "bf16", "device": "auto", "attention_mode": "sparse_sage_attention"}, "_meta": {"title": "Loading FlashVSR"}},
+    "4": {"class_type": "FlashVSRNodeAdv", "inputs": {"pipe": ["3", 0], "frames": ["2", 0], "scale": "{{scale}}", "color_fix": true, "tiled_vae": true, "tiled_dit": true, "tile_size": 256, "tile_overlap": 24, "unload_dit": false, "sparse_ratio": 2.0, "kv_ratio": 3.0, "local_range": 11, "seed": "{{seed}}"}, "_meta": {"title": "Upscaling"}},
+    "5": {"class_type": "CreateVideo", "inputs": {"images": ["4", 0], "audio": ["2", 1], "fps": 24}, "_meta": {"title": "Joining frames and sound"}},
+    "6": {"class_type": "SaveVideo", "inputs": {"video": ["5", 0], "filename_prefix": "aistudio/video", "format": "mp4", "format.codec": "h264", "format.codec.encoding": "re-encode", "format.codec.encoding.crf": 18}, "_meta": {"title": "Saving the mp4"}}
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "description": "Ming-Image 0.2 Design Layer RGBA decomposition: splits an image into occlusion-ordered transparent RGBA layers using EmptyQwenImageLayeredLatentImage, ModelSamplingFlux, KSampler (12 steps, cfg 2.0), and LatentCutToBatch.",
+  "parameters": {
+    "image": { "type": "image", "required": true },
+    "prompt": { "type": "string", "default": "" },
+    "layers": { "type": "integer", "default": 4, "min": 2, "max": 8 },
+    "steps": { "type": "integer", "default": 12, "min": 1, "max": 50 },
+    "cfg": { "type": "number", "default": 2.0, "min": 1, "max": 10 },
+    "seed": { "type": "seed" },
+    "model": { "type": "string", "default": "ming-image/ming_image_0.2_design_layer_int8_convrot.safetensors" },
+    "text_encoder": { "type": "string", "default": "ming_image_0.2_ling_mini_2.0_layer_w4a8.safetensors" },
+    "vae": { "type": "string", "default": "ming_image_vae_bf16.safetensors" }
+  },
+  "outputs": {
+    "images": { "node": "14", "kind": "images" }
+  },
+  "graph": {
+    "1": { "class_type": "UNETLoader", "inputs": { "unet_name": "{{model}}", "weight_dtype": "default" }, "_meta": { "title": "Loading Ming-Image 0.2 Layer" } },
+    "2": { "class_type": "CLIPLoader", "inputs": { "clip_name": "{{text_encoder}}", "type": "lumina2", "device": "default" }, "_meta": { "title": "Loading Ling-mini-2.0 Layer encoder" } },
+    "3": { "class_type": "VAELoader", "inputs": { "vae_name": "{{vae}}" }, "_meta": { "title": "Loading Ming-Image VAE" } },
+    "4": { "class_type": "LoadImage", "inputs": { "image": "{{image}}" }, "_meta": { "title": "Loading source image" } },
+    "5": { "class_type": "ResizeImageMaskNode", "inputs": { "input": ["4", 0], "resize_type": "scale total pixels", "resize_type.megapixels": 0.5, "scale_method": "lanczos" } },
+    "6": { "class_type": "ResizeImageMaskNode", "inputs": { "input": ["5", 0], "resize_type": "scale to multiple", "resize_type.multiple": 16, "scale_method": "lanczos" } },
+    "7": { "class_type": "GetImageSize", "inputs": { "image": ["6", 0] } },
+    "8": { "class_type": "ModelSamplingFlux", "inputs": { "model": ["1", 0], "max_shift": 1.15, "base_shift": 0.5, "width": ["7", 0], "height": ["7", 1] } },
+    "9": { "class_type": "TextEncodeMingImageEdit", "inputs": { "clip": ["2", 0], "vae": ["3", 0], "prompt": "{{prompt}}", "images.image_1": ["6", 0] }, "_meta": { "title": "Encoding decomposition prompt" } },
+    "10": { "class_type": "ConditioningZeroOut", "inputs": { "conditioning": ["9", 0] } },
+    "11": { "class_type": "EmptyQwenImageLayeredLatentImage", "inputs": { "width": ["7", 0], "height": ["7", 1], "layers": "{{layers}}", "batch_size": 1 } },
+    "12": { "class_type": "KSampler", "inputs": { "model": ["8", 0], "positive": ["9", 0], "negative": ["10", 0], "latent_image": ["11", 0], "seed": "{{seed}}", "steps": "{{steps}}", "cfg": "{{cfg}}", "sampler_name": "euler", "scheduler": "simple", "denoise": 1.0 }, "_meta": { "title": "Decomposing RGBA layers" } },
+    "13": { "class_type": "LatentCutToBatch", "inputs": { "samples": ["12", 0], "dim": "t", "slice_size": 1 } },
+    "13d": { "class_type": "VAEDecode", "inputs": { "samples": ["13", 0], "vae": ["3", 0] }, "_meta": { "title": "Decoding RGBA layers" } },
+    "14": { "class_type": "PreviewImage", "inputs": { "images": ["13d", 0] } }
+  }
+}

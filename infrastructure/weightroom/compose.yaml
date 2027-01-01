@@ -1,0 +1,53 @@
+services:
+  weightroom:
+    image: aistudio-weightroom:local
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    init: true
+    restart: unless-stopped
+    user: "${WEIGHTROOM_UID:-1000}:${WEIGHTROOM_GID:-1000}"
+    ports:
+      - "127.0.0.1:${WEIGHTROOM_PORT:-8793}:8793"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      # The library: store, records, cards, media, views, partial downloads, service state.
+      # scripts/start-server.ps1 sets WEIGHTROOM_HOME to the OS cache folder unless local.env overrides it.
+      - type: bind
+        source: ${WEIGHTROOM_HOME:?Set WEIGHTROOM_HOME or start with scripts/start-server.ps1}
+        target: /weightroom
+    environment:
+      WEIGHTROOM_HOME: /weightroom
+      WEIGHTROOM_BIND: 0.0.0.0
+      WEIGHTROOM_PORT: "8793"
+      # other containers on a shared network reach it as http://weightroom:8793
+      WEIGHTROOM_ALLOWED_HOSTS: weightroom
+      WEIGHTROOM_ALLOWED_ORIGINS: ${WEIGHTROOM_ALLOWED_ORIGINS:-}
+      WEIGHTROOM_COMFY_BASE: ${WEIGHTROOM_COMFY_BASE:-/weightroom}
+      # civitai.com (default) or civitai.red: the same API behind both front ends
+      WEIGHTROOM_CIVITAI_API: ${WEIGHTROOM_CIVITAI_API:-}
+      # the source cache (<home>/cache/sources.sqlite): answers younger than this many hours are served from disk; kept this many days
+      WEIGHTROOM_SOURCE_CACHE_HOURS: ${WEIGHTROOM_SOURCE_CACHE_HOURS:-12}
+      WEIGHTROOM_SOURCE_CACHE_RETAIN_DAYS: ${WEIGHTROOM_SOURCE_CACHE_RETAIN_DAYS:-30}
+      # the request gate per source API (empty: the defaults in packages/source-*/src/client.ts)
+      WEIGHTROOM_CIVITAI_CONCURRENCY: ${WEIGHTROOM_CIVITAI_CONCURRENCY:-}
+      WEIGHTROOM_CIVITAI_INTERVAL_MS: ${WEIGHTROOM_CIVITAI_INTERVAL_MS:-}
+      WEIGHTROOM_HF_CONCURRENCY: ${WEIGHTROOM_HF_CONCURRENCY:-}
+      WEIGHTROOM_HF_INTERVAL_MS: ${WEIGHTROOM_HF_INTERVAL_MS:-}
+      # passed through from the environment that runs compose; never written anywhere
+      HF_TOKEN: ${HF_TOKEN:-}
+      CIVITAI_API_KEY: ${CIVITAI_API_KEY:-}
+    healthcheck:
+      test: ["CMD", "bun", "-e", "const r = await fetch('http://127.0.0.1:8793/api/health').catch(() => null); process.exit(r?.ok ? 0 : 1)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: "3"

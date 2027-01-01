@@ -1,0 +1,15 @@
+**
+!container/
+!container/cuda/
+!container/cuda/Dockerfile
+!constraints.txt
+!dependencies/
+!dependencies/**
+!patches/
+!patches/**
+!nodes/
+!nodes/**
+**/__pycache__/
+**/*.pyc
+**/.git
+**/.git/**

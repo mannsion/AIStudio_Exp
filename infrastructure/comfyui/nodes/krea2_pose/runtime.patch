@@ -1,0 +1,122 @@
+diff --git a/krea2_pose_runtime/runtime.py b/krea2_pose_runtime/runtime.py
+index 228a7b1..5713732 100644
+--- a/krea2_pose_runtime/runtime.py
++++ b/krea2_pose_runtime/runtime.py
+@@ -2,6 +2,7 @@
+ from __future__ import annotations
+ 
+ import hashlib
++from accelerate import cpu_offload
+ import math
+ from dataclasses import dataclass
+ from pathlib import Path
+@@ -100,14 +101,15 @@ def load_runtime(*, turbo_path: str | Path, release_artifact: str | Path,
+     if torch.device(device).type == "cuda" and not torch.cuda.is_available():
+         raise RuntimeError("CUDA is required for Krea-2 Turbo generation")
+     artifact = load_release_artifact(artifact_path)
+-    model = build_turbo_pose_model(str(turbo), rank=64, alpha=64, device=device).eval()
++    model = build_turbo_pose_model(str(turbo), rank=64, alpha=64, device="cpu").eval()
+     raw_to_turbo_control_compatibility(model, artifact)
+     expected = trainable_state_dict(model)
+     if len(expected) != RELEASE_TENSOR_COUNT or sum(value.numel() for value in expected.values()) != RELEASE_PARAMETER_COUNT:
+         raise RuntimeError("runtime trainable tensor contract differs from frozen release")
+     load_trainable_state_dict(model, artifact["model"])
+-    return Runtime(model=model, vae=load_krea_vae(device),
+-                   conditioner=PoseTextConditioner(device=device), device=torch.device(device))
++    cpu_offload(model, execution_device=torch.device(device), offload_buffers=True)
++    return Runtime(model=model, vae=load_krea_vae("cpu"),
++                   conditioner=PoseTextConditioner(device="cpu"), device=torch.device(device))
+ 
+ 
+ def generate(runtime: Runtime, *, prompt: str, pose_image: Image.Image, seed: int,
+@@ -125,10 +127,25 @@ def generate(runtime: Runtime, *, prompt: str, pose_image: Image.Image, seed: in
+     _validate_dimensions(target)
+     prepared = apply_geometry(source, resize_center_crop_geometry(source.size, target))
+     generator = torch.Generator(device=runtime.device).manual_seed(seed)
+-    control = encode_preprocessed_image(runtime.vae, prepared, device=runtime.device, generator=generator)
+-    context, mask = runtime.conditioner([prompt])
++    runtime.vae.to(runtime.device)
++    try:
++        control = encode_preprocessed_image(runtime.vae, prepared, device=runtime.device, generator=generator)
++    finally:
++        runtime.vae.to("cpu")
++    runtime.conditioner.to(runtime.device)
++    runtime.conditioner.device = str(runtime.device)
++    try:
++        context, mask = runtime.conditioner([prompt])
++    finally:
++        runtime.conditioner.to("cpu")
++    def decode(z):
++        runtime.vae.to(runtime.device)
++        try:
++            return decode_normalized_latents(runtime.vae, z)
++        finally:
++            runtime.vae.to("cpu")
+     sample = {"latent": torch.zeros_like(control), "control": control, "context": context[0], "mask": mask[0]}
+-    pixels = sample_turbo_pose_image(runtime.model, lambda z: decode_normalized_latents(runtime.vae, z), sample,
++    pixels = sample_turbo_pose_image(runtime.model, decode, sample,
+                                      runtime.device, seed, steps=steps, guidance=TURBO_CFG, mu=mu,
+                                      control_scale=float(control_scale))
+     return Image.fromarray(pixels)
+diff --git a/krea2_pose_runtime/text.py b/krea2_pose_runtime/text.py
+index 3642a94..af1007b 100644
+--- a/krea2_pose_runtime/text.py
++++ b/krea2_pose_runtime/text.py
+@@ -11,8 +11,8 @@ class PoseTextConditioner(torch.nn.Module):
+     def __init__(self, device: str = "cuda", dtype: torch.dtype = torch.bfloat16, max_length: int = 512):
+         super().__init__()
+         from transformers import AutoTokenizer, Qwen3VLForConditionalGeneration
+-        self.qwen = Qwen3VLForConditionalGeneration.from_pretrained("Qwen/Qwen3-VL-4B-Instruct", torch_dtype=dtype).to(device).eval().requires_grad_(False)
+-        self.tokenizer, self.device, self.max_length = AutoTokenizer.from_pretrained("Qwen/Qwen3-VL-4B-Instruct"), device, max_length
++        self.qwen = Qwen3VLForConditionalGeneration.from_pretrained("/models/krea2_pose/qwen3-vl-4b-instruct", torch_dtype=dtype).to(device).eval().requires_grad_(False)
++        self.tokenizer, self.device, self.max_length = AutoTokenizer.from_pretrained("/models/krea2_pose/qwen3-vl-4b-instruct"), device, max_length
+ 
+     @torch.no_grad()
+     def forward(self, prompts: list[str]):
+diff --git a/krea2_pose_runtime/vae.py b/krea2_pose_runtime/vae.py
+index 8d48c75..1f0b091 100644
+--- a/krea2_pose_runtime/vae.py
++++ b/krea2_pose_runtime/vae.py
+@@ -21,7 +21,7 @@ def load_krea_vae(device: torch.device | str, dtype: torch.dtype = torch.bfloat1
+         raise RuntimeError("diffusers with AutoencoderKLQwenImage is required") from error
+     if not hasattr(diffusers, "AutoencoderKLQwenImage"):
+         raise RuntimeError(f"diffusers {diffusers.__version__} lacks AutoencoderKLQwenImage")
+-    return AutoencoderKLQwenImage.from_pretrained("Qwen/Qwen-Image", subfolder="vae", torch_dtype=dtype).to(device).eval().requires_grad_(False)
++    return AutoencoderKLQwenImage.from_pretrained("/models/krea2_pose/qwen-image", torch_dtype=dtype).to(device).eval().requires_grad_(False)
+ 
+ 
+ def _statistics(vae: Any, device: torch.device | str, dtype: torch.dtype) -> tuple[torch.Tensor, torch.Tensor]:
+diff --git a/nodes.py b/nodes.py
+index 4b30a7a..4933171 100644
+--- a/nodes.py
++++ b/nodes.py
+@@ -25,9 +25,9 @@ def _load_cached_runtime(release_artifact: str, krea2_turbo: str, krea2_raw: str
+     """Resolve checkpoint selections and load the corresponding frozen runtime once."""
+     release_artifact_path = folder_paths.get_full_path_or_raise("checkpoints", release_artifact)
+     krea2_turbo_path = folder_paths.get_full_path_or_raise("checkpoints", krea2_turbo)
+-    krea2_raw_path = folder_paths.get_full_path_or_raise("checkpoints", krea2_raw)
++    krea2_raw_path = folder_paths.get_full_path_or_raise("checkpoints", krea2_raw) if krea2_raw else ""
+     key = tuple(
+-        str(Path(path).expanduser().resolve())
++        str(Path(path).expanduser().resolve()) if path else ""
+         for path in (krea2_turbo_path, release_artifact_path, krea2_raw_path)
+     )
+     if key not in _RUNTIMES:
+@@ -271,7 +271,7 @@ class Krea2PoseModelLoader:
+         return {"required": {
+             "release_artifact": (folder_paths.get_filename_list("checkpoints"),),
+             "krea2_turbo": (folder_paths.get_filename_list("checkpoints"),),
+-            "krea2_raw": (folder_paths.get_filename_list("checkpoints"),),
++            "krea2_raw": ([""] + folder_paths.get_filename_list("checkpoints"),),
+         }}
+ 
+     def load(self, release_artifact, krea2_turbo, krea2_raw):
+@@ -351,7 +351,7 @@ class Krea2PoseGenerate:
+                 folder_paths.get_filename_list("checkpoints"),
+             ),
+             "krea2_raw": (
+-                folder_paths.get_filename_list("checkpoints"),
++                [""] + folder_paths.get_filename_list("checkpoints"),
+             ),
+         }
+     }

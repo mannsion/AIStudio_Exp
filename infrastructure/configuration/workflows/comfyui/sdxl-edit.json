@@ -1,0 +1,52 @@
+{
+  "description": "SDXL image-to-image: re-draws the source image from a full prompt; denoise sets how much may change (about 0.3 keeps the composition and fixes details, 0.6 changes clothing, hair or expression, 0.8 allows a new pose). The output keeps the source's size. With scale, the source is resized to width x height before it is encoded (crop \"center\" crops it to a new shape first). Same checkpoint, sampling, vae and loras options as sdxl-generate; loras applies a list of LoRAs, in order, to the model and CLIP. sd3_shift (optional) puts ModelSamplingSD3 after the LoRA chain (a flow-matching checkpoint's shift); v_prediction with zsnr puts ModelSamplingDiscrete there (a v-prediction checkpoint whose header lacks the keys); rescale_cfg puts RescaleCFG after that (the v-prediction card's 0.2). All three are off by default, and the second and face passes sample through the same chain. prompt_breaks and negative_breaks (the app sets them when the prompt or the negative holds the word BREAK) encode that text through Impact Pack's ImpactWildcardEncode in fixed mode, which splits it at every BREAK, encodes each chunk on its own and joins them with ConditioningConcat, as A1111 does (core CLIPTextEncode reads BREAK as a word); wildcard syntax in such a text ({a|b}, __name__, <lora:...>) is read too.",
+  "parameters": {
+    "image": { "type": "image", "required": true },
+    "width": { "type": "integer", "default": 1024, "min": 64, "max": 4096, "multiple": 8 },
+    "height": { "type": "integer", "default": 1024, "min": 64, "max": 4096, "multiple": 8 },
+    "scale": { "type": "boolean", "default": false },
+    "crop": { "type": "string", "default": "disabled" },
+    "prompt": { "type": "string", "required": true },
+    "negative": { "type": "string", "default": "" },
+    "denoise": { "type": "number", "default": 0.55, "min": 0.05, "max": 1 },
+    "steps": { "type": "integer", "default": 28, "min": 1, "max": 200 },
+    "cfg": { "type": "number", "default": 5.0, "min": 0, "max": 30 },
+    "sampler": { "type": "string", "default": "euler_ancestral" },
+    "scheduler": { "type": "string", "default": "normal" },
+    "clip_layer": { "type": "integer", "default": -2, "min": -12, "max": -1 },
+    "seed": { "type": "seed" },
+    "model": { "type": "string", "required": true },
+    "vae": { "type": "string", "default": "" },
+    "loras": { "type": "loras", "default": [] },
+    "sd3_shift": { "type": "number", "min": 0.01, "max": 100 },
+    "v_prediction": { "type": "boolean", "default": false },
+    "zsnr": { "type": "boolean", "default": false },
+    "rescale_cfg": { "type": "number", "min": 0, "max": 1 },
+    "merge": { "type": "string" },
+    "prompt_breaks": { "type": "boolean", "default": false },
+    "negative_breaks": { "type": "boolean", "default": false }
+  },
+  "outputs": {
+    "image": { "node": "15", "kind": "images" }
+  },
+  "graph": {
+    "1": { "class_type": "CheckpointLoaderSimple", "inputs": { "ckpt_name": "{{model}}" }, "_meta": { "title": "Loading the checkpoint" } },
+    "2": { "class_type": "LoraLoader", "inputs": { "model": ["mg", 0], "clip": ["mg", 1], "lora_name": "{{item.name}}", "strength_model": "{{item.strength}}", "strength_clip": "{{item.strength}}" }, "_each": "loras", "_chain": { "model": 0, "clip": 1 }, "_otherwise": ["model", "clip"], "_meta": { "title": "Applying the LoRA stack" } },
+    "sd3": { "class_type": "ModelSamplingSD3", "inputs": { "model": ["2", 0], "shift": "{{sd3_shift}}" }, "_when": "sd3_shift", "_otherwise": ["model"], "_meta": { "title": "Shifting the flow schedule (flow-matching SDXL)" } },
+    "dv": { "class_type": "ModelSamplingDiscrete", "inputs": { "model": ["sd3", 0], "sampling": "v_prediction", "zsnr": "{{zsnr}}" }, "_when": "v_prediction", "_otherwise": ["model"], "_meta": { "title": "Sampling as v-prediction (the header lacks its keys)" } },
+    "rc": { "class_type": "RescaleCFG", "inputs": { "model": ["dv", 0], "multiplier": "{{rescale_cfg}}" }, "_when": "rescale_cfg", "_otherwise": ["model"], "_meta": { "title": "Rescaling the guidance (v-prediction)" } },
+    "3": { "class_type": "CLIPSetLastLayer", "inputs": { "clip": ["2", 1], "stop_at_clip_layer": "{{clip_layer}}" } },
+    "4": { "class_type": "VAELoader", "inputs": { "vae_name": "{{vae}}" }, "_when": "vae", "_otherwise": [["mg", 2]] },
+    "mg": { "class_type": "AIStudioMerge", "inputs": { "recipe": "{{merge}}", "model": ["1", 0], "clip": ["1", 1], "vae": ["1", 2] }, "_when": "merge", "_otherwise": ["model", "clip", "vae"], "_meta": { "title": "Merging models" } },
+    "5": { "class_type": "LoadImage", "inputs": { "image": "{{image}}" }, "_meta": { "title": "Loading source image" } },
+    "18": { "class_type": "ImageScale", "inputs": { "image": ["5", 0], "upscale_method": "lanczos", "width": "{{width}}", "height": "{{height}}", "crop": "{{crop}}" }, "_when": "scale", "_otherwise": ["image"], "_meta": { "title": "Resizing the source" } },
+    "6": { "class_type": "VAEEncode", "inputs": { "pixels": ["18", 0], "vae": ["4", 0] } },
+    "10": { "class_type": "CLIPTextEncode", "inputs": { "clip": ["3", 0], "text": "{{prompt}}" } },
+    "11": { "class_type": "CLIPTextEncode", "inputs": { "clip": ["3", 0], "text": "{{negative}}" } },
+    "10w": { "class_type": "ImpactWildcardEncode", "inputs": { "model": ["rc", 0], "clip": ["3", 0], "wildcard_text": "", "populated_text": "{{prompt}}", "mode": "fixed", "Select to add LoRA": "Select the LoRA to add to the text", "Select to add Wildcard": "Select the Wildcard to add to the text", "seed": 0 }, "_when": "prompt_breaks", "_otherwise": ["model", "clip", ["10", 0]], "_meta": { "title": "Encoding the prompt chunk by chunk (BREAK)" } },
+    "11w": { "class_type": "ImpactWildcardEncode", "inputs": { "model": ["rc", 0], "clip": ["3", 0], "wildcard_text": "", "populated_text": "{{negative}}", "mode": "fixed", "Select to add LoRA": "Select the LoRA to add to the text", "Select to add Wildcard": "Select the Wildcard to add to the text", "seed": 0 }, "_when": "negative_breaks", "_otherwise": ["model", "clip", ["11", 0]], "_meta": { "title": "Encoding the negative chunk by chunk (BREAK)" } },
+    "13": { "class_type": "KSampler", "inputs": { "model": ["rc", 0], "positive": ["10w", 2], "negative": ["11w", 2], "latent_image": ["6", 0], "seed": "{{seed}}", "steps": "{{steps}}", "cfg": "{{cfg}}", "sampler_name": "{{sampler}}", "scheduler": "{{scheduler}}", "denoise": "{{denoise}}" }, "_meta": { "title": "Re-drawing" } },
+    "14": { "class_type": "VAEDecode", "inputs": { "samples": ["13", 0], "vae": ["4", 0] } },
+    "15": { "class_type": "PreviewImage", "inputs": { "images": ["14", 0] } }
+  }
+}

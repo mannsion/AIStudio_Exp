@@ -1,0 +1,19 @@
+{
+  "description": "MiniMax H3 frame interpolation: adds frames to a finished take with RIFE (ComfyUI-Frame-Interpolation, Fannovel16, pinned in the image; rife49.pth in float16 with fast mode and ensemble). The take's clip is loaded and its frames and sound read out (LoadVideo, GetVideoComponents). RIFE VFI puts multiplier - 1 new frames between each pair of frames: 2x gives 48 fps and 5x gives 120 fps, which the app then brings to 60 fps by dropping every second frame. The mp4 is written at 24 x multiplier fps with the take's own sound (CreateVideo, SaveVideo: H.264 + AAC, crf 18) to the output folder (history key images, fetched as videos). RIFE takes no seed: the seed parameter is accepted because the app sends one, and no node reads it.",
+  "parameters": {
+    "clip": {"type": "video", "required": true},
+    "multiplier": {"type": "integer", "required": true, "min": 2, "max": 5},
+    "seed": {"type": "seed"}
+  },
+  "outputs": {
+    "video": {"node": "6", "kind": "images"}
+  },
+  "graph": {
+    "1": {"class_type": "LoadVideo", "inputs": {"file": "{{clip}}"}, "_meta": {"title": "Loading the take"}},
+    "2": {"class_type": "GetVideoComponents", "inputs": {"video": ["1", 0]}, "_meta": {"title": "Reading the take's frames and sound"}},
+    "3": {"class_type": "RIFE VFI", "inputs": {"ckpt_name": "rife49.pth", "frames": ["2", 0], "clear_cache_after_n_frames": 10, "multiplier": "{{multiplier}}", "fast_mode": true, "ensemble": true, "scale_factor": 1.0, "dtype": "float16", "torch_compile": false, "batch_size": 1}, "_meta": {"title": "Interpolating frames"}},
+    "4": {"class_type": "CreateVideo", "inputs": {"images": ["3", 0], "audio": ["2", 1], "fps": 48}, "_when": "multiplier=2", "_otherwise": [["5", 0]], "_meta": {"title": "Joining frames and sound"}},
+    "5": {"class_type": "CreateVideo", "inputs": {"images": ["3", 0], "audio": ["2", 1], "fps": 120}, "_when": "multiplier=5", "_meta": {"title": "Joining frames and sound"}},
+    "6": {"class_type": "SaveVideo", "inputs": {"video": ["4", 0], "filename_prefix": "aistudio/video", "format": "mp4", "format.codec": "h264", "format.codec.encoding": "re-encode", "format.codec.encoding.crf": 18}, "_meta": {"title": "Saving the mp4"}}
+  }
+}

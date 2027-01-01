@@ -1,0 +1,23 @@
+{
+  "name": "aistudio-monorepo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "init": "bun run infrastructure/conductor/scripts/bootstrap.ts --init",
+    "up": "bun run infrastructure/conductor/scripts/bootstrap.ts --up",
+    "dev": "bun run infrastructure/conductor/scripts/bootstrap.ts --dev && bun run --cwd apps/desktop dev",
+    "desktop": "bun run --cwd apps/desktop desktop",
+    "release": "bun run --cwd apps/desktop release",
+    "down": "docker compose --profile '*' down",
+    "ps": "docker compose --profile '*' ps",
+    "logs": "docker compose --profile '*' logs -f --tail 100",
+    "rebuild": "docker rm -f aistudio-comfyui-1 aistudio-comfyui-video-1 aistudio-weightroom-1 2>/dev/null || true; docker compose --profile managed build weightroom && docker compose --profile managed build comfyui && bun run up && docker compose restart conductor",
+    "check": "bun run --cwd apps/desktop check",
+    "test": "bun run desktop:test && bun run conductor:test && bun run weightroom:test && bun run media:test && bun run browser:test",
+    "desktop:test": "bun run --cwd apps/desktop test",
+    "conductor:test": "bun run --cwd infrastructure/conductor test",
+    "weightroom:test": "bun run --cwd infrastructure/weightroom test",
+    "media:test": "bun run --cwd infrastructure/media test",
+    "browser:test": "bun run --cwd infrastructure/browser test"
+  }
+}

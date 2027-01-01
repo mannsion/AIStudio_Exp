@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "images": {
+    "amd64": "nvidia/cuda:13.0.2-base-ubuntu24.04@sha256:605fb0c8acf8674e164d822da8a8521f3a655056e569f0899e72ae940e1fe7dc",
+    "arm64": "nvidia/cuda:13.0.2-base-ubuntu24.04@sha256:1ca86773be1716af6cfff3d2eb8cd10d4d9cac181931d1ee9be792d3e33c7322"
+  },
+  "timeoutMs": 15000,
+  "pullTimeoutMs": 900000,
+  "maxOutputBytes": 65536,
+  "cacheMs": 10000
+}

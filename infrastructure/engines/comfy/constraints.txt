@@ -1,0 +1,9 @@
+torch==2.14.1
+torchvision==0.29.1
+transformers==5.18.0
+click==8.5.0
+huggingface-hub==1.33.0
+scikit-image==0.26.0
+termcolor==3.3.0
+prettytable==3.18.0
+iopath==0.1.10

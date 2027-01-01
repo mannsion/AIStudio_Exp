@@ -1,0 +1,82 @@
+{
+  "schema": "aistudio.bodyplan.ligaments/1",
+  "records": [
+    {
+      "id": "iliofemoral", "sides": ["L", "R"], "joint": "hip",
+      "bundles": [
+        {"name": "superior", "from": "hip_bone.aiis", "to": "femur.trochanterion", "strain_rest": 0.1697, "strain_limit": 0.05},
+        {"name": "inferior", "from": "hip_bone.aiis", "to": "femur.neck_base", "strain_rest": 0.0762, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Y ligament (spec/joints.md §5: extension, external rotation). Superior band ends external rotation near 45° and adduction near 35°; the inferior band is the ceiling behind it. The intertrochanteric line is only a curve on the femur, so the bands end on the nearest declared points (trochanterion, neck_base); a straight line from the AIIS does not wrap the femoral head, so neither band tightens enough in extension to end it inside the 1.6 × norm sweep: extension is left to iliopsoas and rectus femoris. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "pubofemoral", "sides": ["L", "R"], "joint": "hip",
+      "bundles": [
+        {"name": "main", "from": "hip_bone.pubic_tubercle", "to": "femur.neck_base", "strain_rest": 0.081, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Superior pubic ramus to the inferior neck (spec/joints.md §5: abduction, extension). The iliopubic eminence is not declared; the pubic tubercle is the nearest pubic landmark. Its length peaks near 60° of abduction, so it ends average abduction near 57° behind the adductors and slackens past that peak with the trained slack (×1.05). strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "ischiofemoral", "sides": ["L", "R"], "joint": "hip",
+      "bundles": [
+        {"name": "main", "from": "hip_bone.ischial_spine", "to": "femur.trochanterion", "strain_rest": 0.1263, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Ischium behind the acetabulum to the trochanteric fossa (spec/joints.md §5: internal rotation): ends internal rotation near 45°. The posterior acetabular ischium and the fossa are not declared; the ischial spine and the trochanterion are the nearest. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "acl", "sides": ["L", "R"], "joint": "knee",
+      "bundles": [
+        {"name": "anteromedial", "from": "femur.intercondylar_notch", "to": "tibia.medial_condyle", "strain_rest": 0.0238, "strain_limit": 0.05},
+        {"name": "posterolateral", "from": "femur.intercondylar_notch", "to": "tibia.lateral_condyle", "strain_rest": 0.0095, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Anterior cruciate, two bundles (spec/joints.md §5): the posterolateral bundle ends internal tibial rotation near 22°, the anteromedial external rotation near 31°; both tighten toward hyperextension. The femoral footprint (lateral notch wall) and the tibial footprint between the spines are not declared: the notch roof and the plateau condyle points stand in. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "pcl", "sides": ["L", "R"], "joint": "knee",
+      "bundles": [
+        {"name": "anterolateral", "from": "femur.intercondylar_notch", "to": "tibia.soleal_line_mid", "strain_rest": -0.019, "strain_limit": 0.05},
+        {"name": "posteromedial", "from": "femur.medial_condyle_posterior", "to": "tibia.soleal_line_mid", "strain_rest": -0.0143, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Posterior cruciate, two bundles (spec/joints.md §5). The tibial posterior intercondylar area is not declared; the soleal line is the nearest posterior tibial point, which makes these bundles ceilings that bind after the capsule. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "mcl", "sides": ["L", "R"], "joint": "knee",
+      "bundles": [
+        {"name": "superficial", "from": "femur.medial_epicondyle", "to": "tibia.tuberosity", "strain_rest": 0.0381, "strain_limit": 0.05},
+        {"name": "deep", "from": "femur.medial_epicondyle", "to": "tibia.medial_condyle", "strain_rest": 0.1238, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Medial collateral (spec/joints.md §5: valgus, external rotation): the deep bundle ends external rotation near 29°. The superficial bundle's distal insertion 5-6 cm below the joint line is not declared; the tibial tuberosity is the nearest distal point. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "lcl", "sides": ["L", "R"], "joint": "knee",
+      "bundles": [
+        {"name": "main", "from": "femur.lateral_epicondyle", "to": "fibula.head", "strain_rest": 0.1429, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Lateral collateral (spec/joints.md §5: varus): a ceiling for external rotation near 36°. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "popliteofibular", "sides": ["L", "R"], "joint": "knee",
+      "bundles": [
+        {"name": "main", "from": "femur.lateral_condyle_posterior", "to": "fibula.head", "strain_rest": 0.1143, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Posterolateral corner (spec/joints.md §5: varus). The popliteus groove is not declared; the posterior lateral condyle stands in, which makes it tighten in internal rotation and deep flexion: a ceiling past the cruciates and past 155° of flexion. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "posterior_capsule", "sides": ["L", "R"], "joint": "knee",
+      "bundles": [
+        {"name": "medial", "from": "femur.medial_condyle_posterior", "via": ["femur.intercondylar_notch"], "to": "tibia.soleal_line_mid", "strain_rest": -0.0452, "strain_limit": 0.05},
+        {"name": "lateral", "from": "femur.lateral_condyle_posterior", "via": ["femur.intercondylar_notch"], "to": "tibia.soleal_line_mid", "strain_rest": -0.0452, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Posterior capsule and oblique popliteal ligament (spec/joints.md §5: hyperextension): taut at full extension (strain_rest below zero), it ends hyperextension at about 2°. Each bundle runs from a posterior condyle over the intercondylar notch, so tibial rotation barely changes it. The capsule's tibial insertion just below the plateau is not declared; the soleal line stands in. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    }
+  ]
+}

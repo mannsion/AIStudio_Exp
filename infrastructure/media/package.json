@@ -1,0 +1,9 @@
+{
+  "name": "@aistudio/media",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "bun test tests",
+    "start": "bun run server/main.ts"
+  }
+}

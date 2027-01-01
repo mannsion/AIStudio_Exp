@@ -1,0 +1,390 @@
+{
+  "schema": "aistudio.bodyplan/1",
+  "id": "dragon",
+  "label": "Wyvern dragon",
+  "clade": [
+    "reptilia",
+    "novel"
+  ],
+  "sexes": [
+    "F",
+    "M"
+  ],
+  "size": {
+    "stature_mm": {
+      "both": [
+        1750,
+        120
+      ]
+    },
+    "mass_kg": {
+      "both": [
+        400,
+        80
+      ]
+    },
+    "wing_span_mm": {
+      "both": [
+        10000,
+        1000
+      ]
+    },
+    "src": "spec/body-plan-schema.md §5 dragon sketch: mass 400 (80) kg, wing span 10 m",
+    "unverified": true,
+    "note": "a design species: stature_mm is the reference body's hip height (no dial sets it; resolve.py reads its mean); wing_span_mm is what the wing's bone ratios close on"
+  },
+  "allometry": {
+    "long_bone_length": 0.3,
+    "long_bone_diameter": 0.375,
+    "muscle_volume": 1.0,
+    "muscle_pcsa": 0.8,
+    "skeletal_mass": 1.1,
+    "wing_span": 0.34,
+    "wing_arm": 0.4,
+    "wing_loading_check": {
+      "envelope_kg_m2": [
+        0.2,
+        4.1
+      ],
+      "action": "flag",
+      "surfaces": [
+        "brachiopatagium",
+        "propatagium"
+      ],
+      "src": "Wikipedia Wing loading (birds 0.2-4.1 kg/m²), spec/body-plan-schema.md §1, §5",
+      "read_by": "anatomy/plan/volumes/generic.py flight_check"
+    },
+    "src": "research 10: ar5iv physics/0209031, arxiv physics/0303074, PMC6357743 (spec/body-plan-schema.md §1); bird wingspan ∝ M^0.34, arm bones ∝ M^0.40-0.45",
+    "note": "applied through `derived`: size.length (bone lengths, the girdles and the skull), size.diameter (shaft and vertebral breadths), size.wing_arm (humerus, ulna, radius), size.span (the hand and the wing finger); muscle masses are Measures of scale V (∝ mass, exponent 1.0)"
+  },
+  "derived": {
+    "size.length": "pow(mass_ratio, 0.30)*stature_ratio",
+    "size.diameter": "pow(mass_ratio, 0.375)*stature_ratio",
+    "size.wing_arm": "pow(mass_ratio, 0.40)*stature_ratio",
+    "size.span": "pow(mass_ratio, 0.34)*stature_ratio"
+  },
+  "flexibility": {
+    "average": {
+      "slack": 1.0,
+      "muscle": 1.0,
+      "stiffness": 1.0
+    },
+    "trained": {
+      "slack": 1.05,
+      "muscle": 1.2,
+      "stiffness": 1.0
+    },
+    "unverified": true,
+    "note": "the human plan's classes without its muscle-group multipliers; design values"
+  },
+  "root": {
+    "pos": [
+      0,
+      0,
+      0
+    ],
+    "note": "the pelvis segment; grounding sets the lowest digital pad (pedal claws II-IV, contact 12 mm) on the floor"
+  },
+  "closure": {
+    "stature": false,
+    "note": "a quadruped's height is the sum of its legs and its pose, not a measured target: nothing is closed; size comes from mass through the allometry"
+  },
+  "counts": {
+    "bones": 195
+  },
+  "axis": {
+    "regions": [
+      {
+        "id": "cervical",
+        "n": 9,
+        "bones": [
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "c6",
+          "c7",
+          "c8",
+          "c9"
+        ]
+      },
+      {
+        "id": "dorsal",
+        "n": 15,
+        "rib_pairs": 15,
+        "sternal": 6,
+        "bones": [
+          "d1",
+          "d2",
+          "d3",
+          "d4",
+          "d5",
+          "d6",
+          "d7",
+          "d8",
+          "d9",
+          "d10",
+          "d11",
+          "d12",
+          "d13",
+          "d14",
+          "d15"
+        ]
+      },
+      {
+        "id": "sacral",
+        "n": 2,
+        "fuse": true,
+        "bones": [
+          "sacrum"
+        ]
+      },
+      {
+        "id": "caudal",
+        "n": 40,
+        "bones": [
+          "ca1",
+          "ca2",
+          "ca3",
+          "ca4",
+          "ca5",
+          "ca6",
+          "ca7",
+          "ca8",
+          "ca9",
+          "ca10",
+          "ca11",
+          "ca12",
+          "ca13",
+          "ca14",
+          "ca15",
+          "ca16",
+          "ca17",
+          "ca18",
+          "ca19",
+          "ca20",
+          "ca21",
+          "ca22",
+          "ca23",
+          "ca24",
+          "ca25",
+          "ca26",
+          "ca27",
+          "ca28",
+          "ca29",
+          "ca30",
+          "ca31",
+          "ca32",
+          "ca33",
+          "ca34",
+          "ca35",
+          "ca36",
+          "ca37",
+          "ca38",
+          "ca39",
+          "ca40"
+        ]
+      }
+    ],
+    "head": [
+      "skull",
+      "mandible"
+    ],
+    "sternum": "sternum"
+  },
+  "limbs": [
+    {
+      "id": "fore_wing",
+      "sides": [
+        "L",
+        "R"
+      ],
+      "girdle": {
+        "scapula": "scapula",
+        "coracoid": "coracoid",
+        "clavicle": "furcula"
+      },
+      "chain": [
+        {
+          "role": "stylopod",
+          "bones": [
+            "humerus"
+          ],
+          "crest": "deltopectoral_crest",
+          "hollow": true
+        },
+        {
+          "role": "zeugopod",
+          "bones": [
+            "radius",
+            "ulna"
+          ],
+          "len_ratio_to_humerus": 1.4
+        },
+        {
+          "role": "carpus",
+          "bones": [
+            "syncarpal"
+          ],
+          "extra": [
+            "pteroid"
+          ],
+          "fuse": [
+            "syncarpal"
+          ]
+        },
+        {
+          "role": "autopod",
+          "digits": [
+            {
+              "id": "I",
+              "metapodial": "metacarpal1",
+              "phalanges": [
+                "finger1_p1",
+                "finger1_claw"
+              ],
+              "claw": true
+            },
+            {
+              "id": "II",
+              "metapodial": "metacarpal2",
+              "phalanges": [
+                "finger2_p1",
+                "finger2_p2",
+                "finger2_claw"
+              ],
+              "claw": true
+            },
+            {
+              "id": "III",
+              "metapodial": "metacarpal3",
+              "phalanges": [
+                "finger3_p1",
+                "finger3_p2",
+                "finger3_claw"
+              ],
+              "claw": true
+            },
+            {
+              "id": "IV",
+              "metapodial": "metacarpal4",
+              "mc_len_ratio": 1.2,
+              "phalanges": [
+                "finger4_p1",
+                "finger4_p2",
+                "finger4_p3",
+                "finger4_p4"
+              ],
+              "role": "wing_finger"
+            }
+          ]
+        }
+      ],
+      "ground_pose": "folded"
+    },
+    {
+      "id": "hind",
+      "sides": [
+        "L",
+        "R"
+      ],
+      "girdle": {
+        "pelvis": "hip_bone"
+      },
+      "stance": "digitigrade",
+      "chain": [
+        {
+          "role": "stylopod",
+          "bones": [
+            "femur"
+          ]
+        },
+        {
+          "role": "zeugopod",
+          "bones": [
+            "tibia",
+            "fibula"
+          ]
+        },
+        {
+          "role": "tarsus",
+          "bones": [
+            "astragalus",
+            "calcaneum",
+            "distal_tarsal"
+          ]
+        },
+        {
+          "role": "autopod",
+          "digits": [
+            {
+              "id": "I",
+              "metapodial": "metatarsal1",
+              "phalanges": [
+                "toe1_p1",
+                "toe1_claw"
+              ],
+              "claw": true
+            },
+            {
+              "id": "II",
+              "metapodial": "metatarsal2",
+              "phalanges": [
+                "toe2_p1",
+                "toe2_p2",
+                "toe2_claw"
+              ],
+              "claw": true
+            },
+            {
+              "id": "III",
+              "metapodial": "metatarsal3",
+              "phalanges": [
+                "toe3_p1",
+                "toe3_p2",
+                "toe3_p3",
+                "toe3_claw"
+              ],
+              "claw": true
+            },
+            {
+              "id": "IV",
+              "metapodial": "metatarsal4",
+              "phalanges": [
+                "toe4_p1",
+                "toe4_p2",
+                "toe4_p3",
+                "toe4_p4",
+                "toe4_claw"
+              ],
+              "claw": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "integument": [
+    {
+      "layer": "membrane",
+      "kind": "brachiopatagium",
+      "volume": "brachiopatagium"
+    },
+    {
+      "layer": "membrane",
+      "kind": "propatagium",
+      "volume": "propatagium"
+    },
+    {
+      "layer": "scale",
+      "pattern": "overlap_rows",
+      "osteoderm": true,
+      "reserved": true,
+      "note": "reserved (docs/design.md §1 non-goals): no scale generator yet; the skin regions carry the scaled skin's thickness"
+    }
+  ],
+  "references": [
+    "spec/body-plan-schema.md"
+  ]
+}

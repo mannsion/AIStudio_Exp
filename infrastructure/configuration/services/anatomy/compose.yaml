@@ -1,0 +1,54 @@
+services:
+  anatomy:
+    profiles: [managed]
+    image: aistudio-anatomy:local
+    build:
+      context: ../../../anatomy
+      dockerfile: Dockerfile
+    init: true
+    restart: unless-stopped
+    user: "${ANATOMY_UID:-1000}:${ANATOMY_GID:-1000}"
+    # No published port: private behind the Traefik gateway (infrastructure/traefik), reached at <gateway>/anatomy. CPU only.
+    read_only: true
+    tmpfs:
+      - /tmp:size=1g,mode=1777
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    labels:
+      io.aistudio.compute.backend: "cpu"
+      traefik.enable: "true"
+      traefik.http.routers.aistudio-anatomy.rule: "Path(`/anatomy`) || PathPrefix(`/anatomy/`)"
+      traefik.http.routers.aistudio-anatomy.entrypoints: web
+      traefik.http.routers.aistudio-anatomy.priority: "10"
+      traefik.http.routers.aistudio-anatomy.middlewares: aistudio-anatomy-stripprefix
+      traefik.http.middlewares.aistudio-anatomy-stripprefix.stripprefix.prefixes: /anatomy
+      traefik.http.services.aistudio-anatomy.loadbalancer.server.port: "${ANATOMY_PORT:-8767}"
+    volumes:
+      # Per-job scratch files (inputs the app uploads, outputs it downloads); the app deletes them after each run.
+      - anatomy-data:/data
+      # weightroom's ComfyUI view (the anytop/ folder holds AnyTop's checkpoint, its cond.npy and t5-base), read-only.
+      - type: bind
+        source: ${WEIGHTROOM_HOME:?Set WEIGHTROOM_HOME in infrastructure/weightroom/configuration/local.env}/views/comfyui
+        target: /models
+        read_only: true
+        bind:
+          create_host_path: false
+    environment:
+      ANATOMY_BIND: "0.0.0.0"
+      ANATOMY_PORT: "${ANATOMY_PORT:-8767}"
+      ANATOMY_DATA: /data
+      ANATOMY_MODELS: /models
+      HOME: /tmp
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:${ANATOMY_PORT:-8767}/health', timeout=4)"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: "3"
+
+volumes:
+  anatomy-data:

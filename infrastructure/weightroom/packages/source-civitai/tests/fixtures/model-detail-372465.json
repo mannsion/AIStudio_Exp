@@ -1,0 +1,124 @@
+{
+  "id": 372465,
+  "name": "Pony Realism \ud83d\udd2e",
+  "description": "<p>A photorealistic Pony checkpoint.</p>",
+  "allowNoCredit": true,
+  "allowCommercialUse": [
+    "Image",
+    "RentCivit"
+  ],
+  "allowDerivatives": true,
+  "allowDifferentLicense": false,
+  "type": "Checkpoint",
+  "minor": false,
+  "sfwOnly": false,
+  "poi": false,
+  "nsfw": false,
+  "nsfwLevel": 31,
+  "availability": "Public",
+  "userId": 3876538,
+  "hasActivePaidAccess": false,
+  "baseModels": [
+    "Pony"
+  ],
+  "cosmetic": null,
+  "supportsGeneration": true,
+  "stats": {
+    "downloadCount": 571123,
+    "thumbsUpCount": 32460,
+    "thumbsDownCount": 102,
+    "commentCount": 0,
+    "tippedAmountCount": null
+  },
+  "creator": {
+    "username": "ZyloO",
+    "image": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/085c1b7d-5e1f-42cf-9dd6-6cf777cf7e03/width=96/ZyloO.jpeg"
+  },
+  "tags": [
+    "photorealistic",
+    "realism",
+    "woman",
+    "hentai",
+    "nsfw",
+    "detail",
+    "girls",
+    "photorealism",
+    "realistic",
+    "ponyxl",
+    "photo",
+    "photography",
+    "real",
+    "base model",
+    "porn"
+  ],
+  "modelVersions": [
+    {
+      "id": 914390,
+      "index": 0,
+      "name": "\ud83c\udf10 v2.2",
+      "baseModel": "Pony",
+      "baseModelType": "Standard",
+      "createdAt": "2024-10-02T11:20:54.024Z",
+      "publishedAt": "2024-10-02T14:11:41.566Z",
+      "status": "Published",
+      "flags": 0,
+      "availability": "Public",
+      "nsfwLevel": 31,
+      "description": "<ul><li><p><em>Improved lighting</em></p></li><li><p><em>Better performance in dark/night scenes</em></p></li><li><p><em>Improved hands and feet</em></p></li><li><p><em>More refined colors</em></p></li><li><p><em>Cleaner overall image quality</em></p></li><li><p><em>Slightly better face shapes from different perspectives</em></p></li><li><p><em>Subtle improvements to skin</em></p></li><li><p><em>Enhanced outputs with Euler A</em></p></li><li><p><em>Improved prompt comprehension</em></p></li><li><p><em>Slightly finer details</em></p></li><li><p><em>Updated VAE</em></p></li></ul>",
+      "covered": true,
+      "coveredNext": true,
+      "stats": {
+        "downloadCount": 228202,
+        "thumbsUpCount": 16209,
+        "thumbsDownCount": 34
+      },
+      "files": [
+        {
+          "id": 822476,
+          "sizeKB": 6938817.2421875,
+          "name": "ponyRealism_V22.safetensors",
+          "overrideName": null,
+          "type": "Model",
+          "pickleScanResult": "Success",
+          "pickleScanMessage": "No Pickle imports",
+          "virusScanResult": "Success",
+          "virusScanMessage": null,
+          "scannedAt": "2025-05-09T07:17:37.780Z",
+          "metadata": {
+            "format": "SafeTensor",
+            "size": "full",
+            "fp": "fp16"
+          },
+          "hashes": {
+            "AutoV1": "D84EB26B",
+            "AutoV2": "7C97ECF786",
+            "SHA256": "7C97ECF786A50A54835A22277C35703787B840E98C04C318A4E3FEF9D3B463F7",
+            "CRC32": "2BD2FB34",
+            "BLAKE3": "101448ABBA849B66FF43FF8D2294AFE759BEF665EAE2C2452DB3ACD7CA2F27A1",
+            "AutoV3": "1D01577BD4AF",
+            "SHA256_12": "7C97ECF786A5"
+          },
+          "downloadUrl": "https://civitai.com/api/download/models/914390?fileId=822476",
+          "primary": true
+        }
+      ],
+      "images": [
+        {
+          "url": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/f31fde4b-6e95-435d-9b30-36086e07aa68/original=true/32426766.jpeg",
+          "nsfwLevel": 4,
+          "width": 1664,
+          "height": 2432,
+          "hash": "U8Ac_500_NIAtRIB.89F9G%2M{RjD%-;V@t7",
+          "type": "image",
+          "minor": false,
+          "poi": false,
+          "hasMeta": true,
+          "hasPositivePrompt": true,
+          "onSite": false,
+          "remixOfId": null
+        }
+      ],
+      "downloadUrl": "https://civitai.com/api/download/models/914390"
+    }
+  ]
+}

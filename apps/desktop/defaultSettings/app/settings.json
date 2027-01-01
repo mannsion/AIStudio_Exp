@@ -1,0 +1,191 @@
+{
+  "$schema": "aistudio.settings/v1",
+  "id": "app/settings",
+  "version": 42,
+  "value": {
+    "defaultModel": null,
+    "agents": {
+      "image-scratchpad": {
+        "provider": "",
+        "model": "",
+        "toolsets": {
+          "research": false
+        }
+      },
+      "image-sessions": {
+        "provider": "",
+        "model": "",
+        "toolsets": {}
+      },
+      "image-edit": {
+        "provider": "",
+        "model": "",
+        "toolsets": {}
+      },
+      "image-detail": {
+        "provider": "",
+        "model": "",
+        "toolsets": {}
+      },
+      "lora-forge": {
+        "provider": "",
+        "model": "",
+        "toolsets": {}
+      },
+      "merge-exp": {
+        "provider": "",
+        "model": "",
+        "toolsets": {
+          "research": false
+        }
+      },
+      "video-scratch": {
+        "provider": "",
+        "model": "",
+        "toolsets": {
+          "research": false
+        }
+      },
+      "video-scripts": {
+        "provider": "",
+        "model": "",
+        "toolsets": {
+          "research": false
+        }
+      },
+      "characters": {
+        "provider": "",
+        "model": "",
+        "toolsets": {
+          "research": false
+        }
+      },
+      "sound-make": {
+        "provider": "",
+        "model": "",
+        "toolsets": {
+          "research": false
+        }
+      },
+      "sound-library": {
+        "provider": "",
+        "model": "",
+        "toolsets": {
+          "research": false
+        }
+      }
+    },
+    "proxyAgents": {
+      "research": {
+        "provider": "",
+        "model": "",
+        "toolsets": {
+          "browser": true
+        }
+      }
+    },
+    "providers": {
+      "llm-gate": {
+        "enabled": false,
+        "baseUrl": "https://llm.mannsion.me/v1",
+        "parallel": true,
+        "maxParallel": 4,
+        "auth": "api-key"
+      },
+      "openai": {
+        "enabled": false,
+        "baseUrl": "https://api.openai.com/v1",
+        "parallel": true,
+        "maxParallel": 4,
+        "auth": "api-key"
+      },
+      "xai": {
+        "enabled": false,
+        "baseUrl": "https://api.x.ai/v1",
+        "parallel": true,
+        "maxParallel": 4,
+        "auth": "api-key"
+      },
+      "openrouter": {
+        "enabled": false,
+        "baseUrl": "https://openrouter.ai/api/v1",
+        "parallel": true,
+        "maxParallel": 4,
+        "auth": "api-key"
+      },
+      "venice": {
+        "enabled": false,
+        "baseUrl": "https://api.venice.ai/api/v1",
+        "parallel": true,
+        "maxParallel": 4,
+        "auth": "api-key"
+      },
+      "meta": {
+        "enabled": false,
+        "baseUrl": "https://api.meta.ai/v1",
+        "parallel": true,
+        "maxParallel": 4,
+        "auth": "api-key"
+      },
+      "deepseek": {
+        "enabled": false,
+        "baseUrl": "https://api.deepseek.com/v1",
+        "parallel": true,
+        "maxParallel": 4,
+        "auth": "api-key"
+      },
+      "cerebras": {
+        "enabled": false,
+        "baseUrl": "https://api.cerebras.ai/v1",
+        "parallel": true,
+        "maxParallel": 4,
+        "auth": "api-key"
+      },
+      "google": {
+        "enabled": false,
+        "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
+        "parallel": true,
+        "maxParallel": 4,
+        "auth": "api-key"
+      }
+    },
+    "tabs": {
+      "preview": false,
+      "limit": 20
+    },
+    "judge": null,
+    "customProviders": [],
+    "judges": {
+      "typesafe": {
+        "enabled": false,
+        "baseUrl": "",
+        "model": "",
+        "parallel": true,
+        "maxParallel": 8
+      },
+      "systemone-custom": {
+        "enabled": false,
+        "baseUrl": "",
+        "model": "",
+        "parallel": true,
+        "maxParallel": 4
+      },
+      "openai-decisions": {
+        "enabled": false,
+        "baseUrl": "",
+        "model": "",
+        "parallel": true,
+        "maxParallel": 8
+      }
+    },
+    "sound": {
+      "elevenlabs": {
+        "enabled": false,
+        "baseUrl": "",
+        "model": "",
+        "parallel": true,
+        "maxParallel": 4
+      }
+    }
+  }
+}

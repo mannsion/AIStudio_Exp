@@ -1,0 +1,29 @@
+{
+  "description": "Merge Exp (Model Studio): saves a merge candidate into Weightroom's merge inbox (AIStudioMergeSave: a streaming re-merge at full precision, written as <stem>.safetensors, <stem>-text-encoder.safetensors, <stem>-vae.safetensors and <stem>-lora.safetensors as parts selects). merge is the recipe JSON, stem the file name stem, parts the JSON of what to write ({ model, text_encoder, vae, lora }), metadata the JSON written into every file's safetensors header. model (optional) is the engine's diffusion model, loaded only for a recipe that passes it through. preview_1..preview_4 (optional pictures, filled in order) are saved beside the weights as <stem>-preview-<n>.png.",
+  "parameters": {
+    "merge": { "type": "string", "required": true },
+    "stem": { "type": "string", "required": true },
+    "parts": { "type": "string", "required": true },
+    "metadata": { "type": "string", "required": true },
+    "model": { "type": "string" },
+    "preview_1": { "type": "image" },
+    "preview_2": { "type": "image" },
+    "preview_3": { "type": "image" },
+    "preview_4": { "type": "image" }
+  },
+  "outputs": {
+    "files": { "node": "2", "kind": "files" }
+  },
+  "graph": {
+    "3": { "class_type": "UNETLoader", "inputs": { "unet_name": "{{model}}", "weight_dtype": "default" }, "_when": "model", "_meta": { "title": "Loading the engine's model" } },
+    "1": { "class_type": "AIStudioMerge", "inputs": { "recipe": "{{merge}}", "model": ["3", 0] }, "_meta": { "title": "Merging the models" } },
+    "p1": { "class_type": "LoadImage", "inputs": { "image": "{{preview_1}}" }, "_when": "preview_1", "_meta": { "title": "Loading example picture 1" } },
+    "p2": { "class_type": "LoadImage", "inputs": { "image": "{{preview_2}}" }, "_when": "preview_2", "_meta": { "title": "Loading example picture 2" } },
+    "p3": { "class_type": "LoadImage", "inputs": { "image": "{{preview_3}}" }, "_when": "preview_3", "_meta": { "title": "Loading example picture 3" } },
+    "p4": { "class_type": "LoadImage", "inputs": { "image": "{{preview_4}}" }, "_when": "preview_4", "_meta": { "title": "Loading example picture 4" } },
+    "b2": { "class_type": "ImageBatch", "inputs": { "image1": ["p1", 0], "image2": ["p2", 0] }, "_when": "preview_2", "_otherwise": ["image1"], "_meta": { "title": "Batching example picture 2" } },
+    "b3": { "class_type": "ImageBatch", "inputs": { "image1": ["b2", 0], "image2": ["p3", 0] }, "_when": "preview_3", "_otherwise": ["image1"], "_meta": { "title": "Batching example picture 3" } },
+    "b4": { "class_type": "ImageBatch", "inputs": { "image1": ["b3", 0], "image2": ["p4", 0] }, "_when": "preview_4", "_otherwise": ["image1"], "_meta": { "title": "Batching example picture 4" } },
+    "2": { "class_type": "AIStudioMergeSave", "inputs": { "recipe": "{{merge}}", "stem": "{{stem}}", "parts": "{{parts}}", "metadata": "{{metadata}}", "model": ["1", 0], "clip": ["1", 1], "vae": ["1", 2], "previews": ["b4", 0] }, "_meta": { "title": "Saving the merge" } }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "aistudio.settings/v1",
+  "id": "workspace/creation",
+  "version": 4,
+  "value": {
+    "imageSession": {
+      "settings": { "steps": 40, "seed": null }
+    }
+  }
+}

@@ -1,0 +1,683 @@
+{
+ "sourcePath": "loras/qwen-image-edit-2511-multiple-angles-lora.safetensors",
+ "format": "safetensors",
+ "metadata": {
+  "format": "pt",
+  "lora_adapter_metadata": "<omitted: 1444 chars>"
+ },
+ "tensorCountReal": 1680,
+ "tensors": [
+  {
+   "name": "transformer.transformer_blocks.0.attn.add_k_proj.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    3072
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.0.attn.add_k_proj.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    3072,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.0.attn.add_q_proj.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    3072
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.0.attn.add_q_proj.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    3072,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.0.attn.add_v_proj.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    3072
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.0.attn.add_v_proj.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    3072,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.0.attn.to_add_out.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    3072
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.0.attn.to_add_out.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    3072,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.0.attn.to_k.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    3072
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.0.attn.to_k.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    3072,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.0.attn.to_out.0.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    3072
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.0.attn.to_out.0.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    3072,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.0.attn.to_q.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    3072
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.0.attn.to_q.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    3072,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.0.attn.to_v.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    3072
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.0.attn.to_v.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    3072,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.0.img_mlp.net.0.proj.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    3072
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.0.img_mlp.net.0.proj.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    12288,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.0.img_mlp.net.2.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    12288
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.0.img_mlp.net.2.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    3072,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.0.img_mod.1.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    3072
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.0.img_mod.1.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    18432,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.0.txt_mlp.net.0.proj.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    3072
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.0.txt_mlp.net.0.proj.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    12288,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.0.txt_mlp.net.2.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    12288
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.0.txt_mlp.net.2.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    3072,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.0.txt_mod.1.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    3072
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.0.txt_mod.1.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    18432,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.1.attn.add_k_proj.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    3072
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.1.attn.add_k_proj.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    3072,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.1.attn.add_q_proj.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    3072
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.1.attn.add_q_proj.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    3072,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.1.attn.add_v_proj.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    3072
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.1.attn.add_v_proj.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    3072,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.1.attn.to_add_out.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    3072
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.1.attn.to_add_out.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    3072,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.1.attn.to_k.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    3072
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.1.attn.to_k.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    3072,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.1.attn.to_out.0.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    3072
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.1.attn.to_out.0.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    3072,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.1.attn.to_q.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    3072
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.1.attn.to_q.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    3072,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.1.attn.to_v.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    3072
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.1.attn.to_v.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    3072,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.1.img_mlp.net.0.proj.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    3072
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.1.img_mlp.net.0.proj.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    12288,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.1.img_mlp.net.2.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    12288
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.1.img_mlp.net.2.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    3072,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.1.img_mod.1.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    3072
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.1.img_mod.1.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    18432,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.1.txt_mlp.net.0.proj.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    3072
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.1.txt_mlp.net.0.proj.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    12288,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.1.txt_mlp.net.2.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    12288
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.1.txt_mlp.net.2.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    3072,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.1.txt_mod.1.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    3072
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.1.txt_mod.1.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    18432,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.10.attn.add_k_proj.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    3072
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.10.attn.add_k_proj.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    3072,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.10.attn.add_q_proj.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    3072
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.10.attn.add_q_proj.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    3072,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.10.attn.add_v_proj.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    3072
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.10.attn.add_v_proj.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    3072,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.10.attn.to_add_out.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    3072
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.10.attn.to_add_out.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    3072,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.10.attn.to_k.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    3072
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.10.attn.to_k.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    3072,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.10.attn.to_out.0.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    3072
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.10.attn.to_out.0.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    3072,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.10.attn.to_q.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    3072
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.10.attn.to_q.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    3072,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.10.attn.to_v.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    3072
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.10.attn.to_v.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    3072,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.10.img_mlp.net.0.proj.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    3072
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.10.img_mlp.net.0.proj.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    12288,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.10.img_mlp.net.2.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    12288
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.10.img_mlp.net.2.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    3072,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.10.img_mod.1.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    3072
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.10.img_mod.1.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    18432,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.10.txt_mlp.net.0.proj.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    3072
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.10.txt_mlp.net.0.proj.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    12288,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.10.txt_mlp.net.2.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    12288
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.10.txt_mlp.net.2.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    3072,
+    16
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.10.txt_mod.1.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    16,
+    3072
+   ]
+  },
+  {
+   "name": "transformer.transformer_blocks.10.txt_mod.1.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    18432,
+    16
+   ]
+  }
+ ]
+}

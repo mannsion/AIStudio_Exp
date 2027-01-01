@@ -1,0 +1,230 @@
+# The 3D People plugin's engines: one image per upstream, each with its own environment (the upstreams' pins conflict). Nothing here
+# ever runs as a service: Conductor starts one container per job (infrastructure/conductor/server/jobs/engine.ts), on a whole card,
+# and it exits when the tool ends. The profile keeps them out of `up`; `docker compose --profile engines build <service>` builds one.
+x-engine: &engine
+  profiles: [engines]
+  pull_policy: build
+
+services:
+  engine-a2f:
+    <<: *engine
+    image: aistudio-engine-a2f:local
+    build:
+      context: ../../../engines
+      dockerfile: a2f/Dockerfile
+  engine-alchemy:
+    <<: *engine
+    image: aistudio-engine-alchemy:local
+    build:
+      context: ../../../engines
+      dockerfile: alchemy/Dockerfile
+  engine-ardy:
+    <<: *engine
+    image: aistudio-engine-ardy:local
+    build:
+      context: ../../../engines
+      dockerfile: ardy/Dockerfile
+  engine-blender:
+    <<: *engine
+    image: aistudio-engine-blender:local
+    build:
+      context: ../../../engines
+      dockerfile: blender/Dockerfile
+  engine-bricks:
+    <<: *engine
+    image: aistudio-engine-bricks:local
+    build:
+      context: ../../../engines
+      dockerfile: bricks/Dockerfile
+  engine-cast:
+    <<: *engine
+    image: aistudio-engine-cast:local
+    build:
+      context: ../../../engines
+      dockerfile: cast/Dockerfile
+  engine-comfy:
+    <<: *engine
+    image: aistudio-engine-comfy:local
+    build:
+      context: ../../../engines
+      dockerfile: comfy/Dockerfile
+  engine-espalier:
+    <<: *engine
+    image: aistudio-engine-espalier:local
+    build:
+      context: ../../../engines
+      dockerfile: espalier/Dockerfile
+  engine-face:
+    <<: *engine
+    image: aistudio-engine-face:local
+    build:
+      context: ../../../engines
+      dockerfile: face/Dockerfile
+  engine-flood:
+    <<: *engine
+    image: aistudio-engine-flood:local
+    build:
+      context: ../../../engines
+      dockerfile: flood/Dockerfile
+  engine-flowhmr:
+    <<: *engine
+    image: aistudio-engine-flowhmr:local
+    build:
+      context: ../../../engines
+      dockerfile: flowhmr/Dockerfile
+  engine-fourd:
+    <<: *engine
+    image: aistudio-engine-fourd:local
+    build:
+      context: ../../../engines
+      dockerfile: fourd/Dockerfile
+  engine-gemx:
+    <<: *engine
+    image: aistudio-engine-gemx:local
+    build:
+      context: ../../../engines
+      dockerfile: gemx/Dockerfile
+  engine-hair:
+    <<: *engine
+    image: aistudio-engine-hair:local
+    build:
+      context: ../../../engines
+      dockerfile: hair/Dockerfile
+  engine-hi3d:
+    <<: *engine
+    image: aistudio-engine-hi3d:local
+    build:
+      context: ../../../engines
+      dockerfile: hi3d/Dockerfile
+  engine-kimodo:
+    <<: *engine
+    image: aistudio-engine-kimodo:local
+    build:
+      context: ../../../engines
+      dockerfile: kimodo/Dockerfile
+  engine-lato:
+    <<: *engine
+    image: aistudio-engine-lato:local
+    build:
+      context: ../../../engines
+      dockerfile: lato/Dockerfile
+  engine-localmesh:
+    <<: *engine
+    image: aistudio-engine-localmesh:local
+    build:
+      context: ../../../engines
+      dockerfile: localmesh/Dockerfile
+  engine-mocapany:
+    <<: *engine
+    image: aistudio-engine-mocapany:local
+    build:
+      context: ../../../engines
+      dockerfile: mocapany/Dockerfile
+  engine-parts:
+    <<: *engine
+    image: aistudio-engine-parts:local
+    build:
+      context: ../../../engines
+      dockerfile: parts/Dockerfile
+  engine-pixelmatch:
+    <<: *engine
+    image: aistudio-engine-pixelmatch:local
+    build:
+      context: ../../../engines
+      dockerfile: pixelmatch/Dockerfile
+  engine-plsr:
+    <<: *engine
+    image: aistudio-engine-plsr:local
+    build:
+      context: ../../../engines
+      dockerfile: plsr/Dockerfile
+  engine-proto:
+    <<: *engine
+    image: aistudio-engine-proto:local
+    build:
+      context: ../../../engines
+      dockerfile: proto/Dockerfile
+  engine-rig:
+    <<: *engine
+    image: aistudio-engine-rig:local
+    build:
+      context: ../../../engines
+      dockerfile: rig/Dockerfile
+  engine-smd:
+    <<: *engine
+    image: aistudio-engine-smd:local
+    build:
+      context: ../../../engines
+      dockerfile: smd/Dockerfile
+  engine-sprong:
+    <<: *engine
+    image: aistudio-engine-sprong:local
+    build:
+      context: ../../../engines
+      dockerfile: sprong/Dockerfile
+  engine-supratex:
+    <<: *engine
+    image: aistudio-engine-supratex:local
+    build:
+      context: ../../../engines
+      dockerfile: supratex/Dockerfile
+  engine-taoflow:
+    <<: *engine
+    image: aistudio-engine-taoflow:local
+    build:
+      context: ../../../engines
+      dockerfile: taoflow/Dockerfile
+  engine-ultratexqwen:
+    <<: *engine
+    image: aistudio-engine-ultratexqwen:local
+    build:
+      context: ../../../engines
+      dockerfile: ultratexqwen/Dockerfile
+  engine-unimate:
+    <<: *engine
+    image: aistudio-engine-unimate:local
+    build:
+      context: ../../../engines
+      dockerfile: unimate/Dockerfile
+  engine-voice:
+    <<: *engine
+    image: aistudio-engine-voice:local
+    build:
+      context: ../../../engines
+      dockerfile: voice/Dockerfile
+  engine-wananimate:
+    <<: *engine
+    image: aistudio-engine-wananimate:local
+    build:
+      context: ../../../engines
+      dockerfile: wananimate/Dockerfile
+  engine-watertight:
+    <<: *engine
+    image: aistudio-engine-watertight:local
+    build:
+      context: ../../../engines
+      dockerfile: watertight/Dockerfile
+  engine-pixal3dfp8:
+    <<: *engine
+    image: aistudio-engine-pixal3dfp8:local
+    build:
+      context: ../../../engines
+      dockerfile: pixal3dfp8/Dockerfile
+  engine-reshoot4d:
+    <<: *engine
+    image: aistudio-engine-reshoot4d:local
+    build:
+      context: ../../../engines
+      dockerfile: reshoot4d/Dockerfile
+  engine-skingguf:
+    <<: *engine
+    image: aistudio-engine-skingguf:local
+    build:
+      context: ../../../engines
+      dockerfile: skingguf/Dockerfile
+  engine-trellisgguf:
+    <<: *engine
+    image: aistudio-engine-trellisgguf:local
+    build:
+      context: ../../../engines
+      dockerfile: trellisgguf/Dockerfile

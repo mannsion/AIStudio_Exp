@@ -1,0 +1,111 @@
+# Paths are relative to the common service project_directory, not this override folder.
+x-comfyui-build: &comfyui-build
+  context: ../../../comfyui
+  dockerfile: container/cuda/Dockerfile
+
+x-comfyui-healthcheck: &comfyui-healthcheck
+  test:
+    - CMD
+    - python
+    - -c
+    - "import json, urllib.request; d = json.load(urllib.request.urlopen('http://127.0.0.1:8188/system_stats', timeout=5))['devices']; assert d and d[0]['type'] == 'cuda'"
+  interval: 10s
+  timeout: 10s
+  start_period: 60s
+  retries: 12
+
+services:
+  comfyui:
+    build: *comfyui-build
+    runtime: nvidia
+    environment:
+      CUDA_DEVICE_ORDER: PCI_BUS_ID
+      CUDA_VISIBLE_DEVICES: "${COMFY_GPU:-}"
+      NVIDIA_VISIBLE_DEVICES: "${COMFY_GPU:-}"
+    command:
+      - python
+      - main.py
+      # Dynamic VRAM on (ComfyUI's default on NVIDIA), as on the video engine below. With it off, MiniMax H3 Image swapped its
+      # 15 GB text encoder and 20 GB DiT on the card for every new prompt: 21 to 46 s an image here against 10 s for the same
+      # job on the video engine, whose log says "0 models unloaded" (model_management.free_memory never unloads one dynamic
+      # model for another). ComfyUI is removing --disable-dynamic-vram.
+      - --reserve-vram
+      - "${COMFY_RESERVE_VRAM:-2}"
+      - --offline
+      - --verbose
+      - INFO
+      - --log-stdout
+      - --listen
+      - 0.0.0.0
+      - --port
+      - "8188"
+      - --disable-auto-launch
+      - --enable-manager
+      # TAESD previews: a rendering H3 take is drawn step by step by the TAEH3 decoder (vae_approx/taeh3 in the Weightroom view).
+      # ComfyUI 0.42.1 uses that decoder only under this method; without the file it logs a warning and falls back to latent2rgb.
+      - --preview-method
+      - taesd
+      - --models-directory
+      - /models
+      - --extra-model-paths-config
+      - /opt/comfyui/extra-model-paths.yaml
+      - /opt/comfyui/extra-model-paths.local.yaml
+      - --input-directory
+      - /input
+      - --output-directory
+      - /output
+      - --user-directory
+      - /userdata
+      - --temp-directory
+      - /tmp/comfyui
+    healthcheck: *comfyui-healthcheck
+
+  # The video worker is the same image on its own GPU (COMFY_VIDEO_GPU), without ComfyUI Manager.
+  comfyui-video:
+    build: *comfyui-build
+    runtime: nvidia
+    environment:
+      CUDA_DEVICE_ORDER: PCI_BUS_ID
+      CUDA_VISIBLE_DEVICES: "${COMFY_VIDEO_GPU:-}"
+      NVIDIA_VISIBLE_DEVICES: "${COMFY_VIDEO_GPU:-}"
+    command:
+      - python
+      - main.py
+      # No --disable-smart-memory and no --disable-dynamic-vram here (ComfyUI 0.42.1, read from the pinned source):
+      # --disable-smart-memory makes execution.py call unload_all_models() after every prompt, so each take re-paged the 15 GB
+      # text encoder and the 21 GB DiT from RAM/disk. It was added because the legacy loader (dynamic VRAM off) keeps the encoder
+      # resident and streams 15 GB of the DiT every step. With dynamic VRAM on (the default on NVIDIA, comfy-aimdo) weights page
+      # in on demand and one dynamic model is never unloaded for another (model_management.free_memory), so the encoder and DiT
+      # stay cached between back-to-back takes and only what a step needs sits on the card. --fast-disk keeps the unpinned
+      # weights in the page cache instead of pinned RAM, as the 4090 H3 setup at pedroalonso.net/blog/minimax-h3-local-rtx-4090
+      # runs it (--fast-disk, no smart-memory flag). Pictures on this card keep their models between runs too.
+      # If an H3 take streams the DiT again or is slower than before, restore --disable-dynamic-vram and --disable-smart-memory.
+      - --fast-disk
+      - --reserve-vram
+      - "${COMFY_RESERVE_VRAM:-2}"
+      - --offline
+      - --verbose
+      - INFO
+      - --log-stdout
+      - --listen
+      - 0.0.0.0
+      - --port
+      - "8188"
+      - --disable-auto-launch
+      # TAESD previews, as on the image worker: the TAEH3 decoder previews each step of a rendering H3 take.
+      - --preview-method
+      - taesd
+      - --models-directory
+      - /models
+      - --extra-model-paths-config
+      - /opt/comfyui/extra-model-paths.yaml
+      - /opt/comfyui/extra-model-paths.local.yaml
+      - --input-directory
+      - /input
+      - --output-directory
+      - /output
+      - --user-directory
+      - /userdata
+      - --temp-directory
+      - /tmp/comfyui
+    healthcheck: *comfyui-healthcheck

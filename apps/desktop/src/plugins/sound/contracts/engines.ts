@@ -1,0 +1,128 @@
+import type { EngineDeclaration } from '~/lib/engines/registry'
+
+/**
+ * Qwen3-TTS sound engine declaration (registered via the Sound plugin manifest's `engines`).
+ * Weightroom rules automatically derive from `roles`: `tts` within `qwen3-tts` (from Hugging Face) and
+ * `audio-encoder` `qwen3-tts-tokenizer`, so both official pinned stages and community Hugging Face fine-tunes
+ * are searchable, downloadable and loadable directly from Weightroom.
+ */
+export const QWEN3_TTS_ENGINE: EngineDeclaration = {
+  id: 'qwen3-tts',
+  label: 'Qwen3-TTS',
+  short: 'Qwen3 TTS',
+  runtime: 'engine-sound',
+  target: 'sound/qwen3-tts',
+  engine: 'qwen3tts',
+  card: 'fast',
+  sampleRate: 24000,
+  license: {
+    name: 'Apache 2.0',
+    url: 'https://huggingface.co/collections/Qwen/qwen3-tts',
+    note: 'Open-weight speech generation by Alibaba Qwen under Apache 2.0.',
+  },
+  roles: [
+    {
+      role: 'model',
+      label: 'Qwen3-TTS checkpoint',
+      kinds: ['tts'],
+      families: [{ within: 'qwen3-tts', fit: 'native' }],
+      formats: ['folder', 'safetensors'],
+      sources: ['hf'],
+      folder: 'tts',
+      required: false,
+      standardStage: 'qwen3-tts-1.7b-design',
+    },
+    {
+      role: 'tokenizer',
+      label: '12Hz speech tokenizer',
+      kinds: ['audio-encoder'],
+      families: [{ is: 'qwen3-tts-tokenizer', fit: 'native' }],
+      formats: ['folder', 'safetensors'],
+      sources: ['hf'],
+      folder: 'audio_encoders',
+      required: false,
+      standardStage: 'qwen3-tts-tokenizer-12hz',
+    },
+  ],
+  languages: [
+    'Auto',
+    'English',
+    'Chinese',
+    'Japanese',
+    'Korean',
+    'German',
+    'French',
+    'Russian',
+    'Portuguese',
+    'Spanish',
+    'Italian',
+  ],
+  speakers: [
+    { id: 'Ryan', label: 'Ryan', gender: 'male', nativeLanguage: 'English', description: 'Dynamic male voice with strong rhythmic drive.' },
+    { id: 'Aiden', label: 'Aiden', gender: 'male', nativeLanguage: 'English', description: 'Sunny American male voice with a clear midrange.' },
+    { id: 'Vivian', label: 'Vivian', gender: 'female', nativeLanguage: 'Chinese', description: 'Bright, slightly edgy young female voice.' },
+    { id: 'Serena', label: 'Serena', gender: 'female', nativeLanguage: 'Chinese', description: 'Warm, gentle young female voice.' },
+    { id: 'Uncle_Fu', label: 'Uncle Fu', gender: 'male', nativeLanguage: 'Chinese', description: 'Seasoned male voice with a low, mellow timbre.' },
+    { id: 'Dylan', label: 'Dylan', gender: 'male', nativeLanguage: 'Chinese', dialect: 'Beijing', description: 'Youthful Beijing male voice with a clear, natural timbre.' },
+    { id: 'Eric', label: 'Eric', gender: 'male', nativeLanguage: 'Chinese', dialect: 'Sichuan', description: 'Lively Chengdu male voice with a slightly husky brightness.' },
+    { id: 'Ono_Anna', label: 'Ono Anna', gender: 'female', nativeLanguage: 'Japanese', description: 'Playful Japanese female voice with a light, nimble timbre.' },
+    { id: 'Sohee', label: 'Sohee', gender: 'female', nativeLanguage: 'Korean', description: 'Warm Korean female voice with rich emotion.' },
+  ],
+  variants: [
+    {
+      id: '1.7b',
+      label: '1.7B Flagship',
+      short: '1.7B',
+      description: 'Full capability: natural-language Voice Design, 9 studio CustomVoice speakers with emotion/style instruction control, 3-second zero-shot Voice Clone (ICL & x-vector), and Design → Clone character locking (~6–8 GB VRAM).',
+      vramGb: 8,
+      modes: ['design', 'custom', 'clone', 'design-clone'],
+      instruct: true,
+      stages: {
+        design: 'qwen3-tts-1.7b-design',
+        custom: 'qwen3-tts-1.7b-custom',
+        clone: 'qwen3-tts-1.7b-base',
+        tokenizer: 'qwen3-tts-tokenizer-12hz',
+      },
+      defaultModels: {
+        design: 'tts/qwen3-tts/Qwen3-TTS-12Hz-1.7B-VoiceDesign',
+        custom: 'tts/qwen3-tts/Qwen3-TTS-12Hz-1.7B-CustomVoice',
+        clone: 'tts/qwen3-tts/Qwen3-TTS-12Hz-1.7B-Base',
+        tokenizer: 'audio_encoders/Qwen3-TTS-Tokenizer-12Hz',
+      },
+    },
+    {
+      id: '0.6b',
+      label: '0.6B Fast',
+      short: '0.6B',
+      description: 'Lightweight and fast: 9 studio CustomVoice speakers (no style instruction control) and 3-second zero-shot Voice Clone (~4–6 GB VRAM).',
+      vramGb: 4,
+      modes: ['custom', 'clone'],
+      instruct: false,
+      stages: {
+        custom: 'qwen3-tts-0.6b-custom',
+        clone: 'qwen3-tts-0.6b-base',
+        tokenizer: 'qwen3-tts-tokenizer-12hz',
+      },
+      defaultModels: {
+        custom: 'tts/qwen3-tts/Qwen3-TTS-12Hz-0.6B-CustomVoice',
+        clone: 'tts/qwen3-tts/Qwen3-TTS-12Hz-0.6B-Base',
+        tokenizer: 'audio_encoders/Qwen3-TTS-Tokenizer-12Hz',
+      },
+    },
+  ],
+  defaultVariant: '1.7b',
+  capabilities: ['custom-voice', 'voice-design', 'voice-clone', 'design-clone', 'dialogue', 'instruct', 'x-vector', 'tokenize'],
+  defaults: {
+    doSample: true,
+    temperature: 0.9,
+    topK: 50,
+    topP: 1.0,
+    repetitionPenalty: 1.05,
+    subtalkerDoSample: true,
+    subtalkerTopK: 50,
+    subtalkerTopP: 1.0,
+    subtalkerTemperature: 0.9,
+    maxNewTokens: 2048,
+    nonStreamingMode: true,
+  },
+}

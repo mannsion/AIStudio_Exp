@@ -1,0 +1,21 @@
+{
+  "$schema": "aistudio.settings/v1",
+  "id": "workspace/settings",
+  "version": 6,
+  "value": {
+    "nsfw": false,
+    "tree": { "indent": 10, "gap": 4, "control": 14 },
+    "typography": {
+      "sans": "'Geist Variable', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif",
+      "serif": "'Geist Variable', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif",
+      "mono": "'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace",
+      "baseSize": 15, "headingSize": 19, "uiSize": 13, "monoSize": 12.5, "smallSize": 12
+    },
+    "agents": {
+      "image-scratchpad": {
+        "imageInference": { "engine": "qwen-image", "model": "", "loras": [], "vae": "", "clipSkip": null, "edit": { "use": "generation" } }
+      }
+    },
+    "pictures": { "all": {}, "engines": {} }
+  }
+}

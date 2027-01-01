@@ -1,0 +1,35 @@
+{
+  "description": "HiDream-O1-Image text-to-image (HiDream-AI, MIT; Comfy-Org's checkpoint). One checkpoint file holds the diffusion model, its Qwen3-VL-8B text decoder and the pixel-space VAE, so the graph loads no other model. The Dev checkpoint (fp8 scaled) is the default; the Full checkpoint (bf16) runs through the same graph with its own recipe. The sampler switches the recipe: sampler lcm takes SamplerLCM with noise clip 2.5 at the Dev noise scale of 7.6, any other sampler keeps the checkpoint's own noise scale of 8 (Full: uni_pc, 50 steps, cfg 5). A flow schedule from the recipe arrives as sigmas (exact steps, ManualSigmas); a named scheduler arrives as scheduler (BasicScheduler, at the checkpoint's shift of 3). The negative prompt is empty by default and acts only above cfg 1. loras (optional) applies a list of LoRAs, in order, to the model. One image out.",
+  "parameters": {
+    "prompt": { "type": "string", "required": true },
+    "negative": { "type": "string", "default": "" },
+    "width": { "type": "integer", "default": 2048, "min": 256, "max": 4096, "multiple": 32 },
+    "height": { "type": "integer", "default": 2048, "min": 256, "max": 4096, "multiple": 32 },
+    "steps": { "type": "integer", "default": 28, "min": 1, "max": 100 },
+    "cfg": { "type": "number", "default": 1.0, "min": 0, "max": 10 },
+    "sampler": { "type": "string", "default": "lcm" },
+    "scheduler": { "type": "string", "default": "normal" },
+    "sigmas": { "type": "string" },
+    "seed": { "type": "seed" },
+    "model": { "type": "string", "default": "hidream-o1/hidream_o1_image_dev_fp8_scaled.safetensors" },
+    "loras": { "type": "loras", "default": [] }
+  },
+  "outputs": {
+    "image": { "node": "13", "kind": "images" }
+  },
+  "graph": {
+    "1": { "class_type": "CheckpointLoaderSimple", "inputs": { "ckpt_name": "{{model}}" }, "_meta": { "title": "Loading HiDream-O1" } },
+    "2": { "class_type": "LoraLoaderModelOnly", "inputs": { "model": ["1", 0], "lora_name": "{{item.name}}", "strength_model": "{{item.strength}}" }, "_each": "loras", "_chain": { "model": 0 }, "_otherwise": ["model"], "_meta": { "title": "Applying the LoRA stack" } },
+    "3": { "class_type": "ModelNoiseScale", "inputs": { "model": ["2", 0], "noise_scale": 7.6 }, "_when": "sampler=lcm", "_otherwise": ["model"], "_meta": { "title": "Setting the noise scale" } },
+    "4": { "class_type": "CLIPTextEncode", "inputs": { "clip": ["1", 1], "text": "{{prompt}}" }, "_meta": { "title": "Encoding the prompt" } },
+    "5": { "class_type": "CLIPTextEncode", "inputs": { "clip": ["1", 1], "text": "{{negative}}" }, "_meta": { "title": "Encoding the negative prompt" } },
+    "6": { "class_type": "EmptyHiDreamO1LatentImage", "inputs": { "width": "{{width}}", "height": "{{height}}", "batch_size": 1 }, "_meta": { "title": "Preparing the canvas" } },
+    "7": { "class_type": "KSamplerSelect", "inputs": { "sampler_name": "{{sampler}}" }, "_meta": { "title": "Choosing the sampler" } },
+    "8": { "class_type": "SamplerLCM", "inputs": { "s_noise": 1.0, "s_noise_end": 1.0, "noise_clip_std": 2.5 }, "_when": "sampler=lcm", "_otherwise": [["7", 0]], "_meta": { "title": "Choosing the LCM sampler" } },
+    "9": { "class_type": "BasicScheduler", "inputs": { "model": ["3", 0], "scheduler": "{{scheduler}}", "steps": "{{steps}}", "denoise": 1.0 }, "_meta": { "title": "Setting the schedule" } },
+    "10": { "class_type": "ManualSigmas", "inputs": { "sigmas": "{{sigmas}}" }, "_when": "sigmas", "_otherwise": [["9", 0]], "_meta": { "title": "Setting the step sigmas" } },
+    "11": { "class_type": "SamplerCustom", "inputs": { "model": ["3", 0], "add_noise": true, "noise_seed": "{{seed}}", "cfg": "{{cfg}}", "positive": ["4", 0], "negative": ["5", 0], "sampler": ["8", 0], "sigmas": ["10", 0], "latent_image": ["6", 0] }, "_meta": { "title": "Sampling" } },
+    "12": { "class_type": "VAEDecode", "inputs": { "samples": ["11", 0], "vae": ["1", 2] }, "_meta": { "title": "Decoding the image" } },
+    "13": { "class_type": "PreviewImage", "inputs": { "images": ["12", 0] } }
+  }
+}

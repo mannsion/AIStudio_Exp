@@ -1,0 +1,26 @@
+diff --git a/skintokens/model_loader.py b/skintokens/model_loader.py
+--- a/skintokens/model_loader.py
++++ b/skintokens/model_loader.py
+@@ -102,6 +102,22 @@ def resolve_weights(
+     local_files_only = not download
+     # When models_dir is given, download copies into it; otherwise use the HF cache.
+     if models_dir is not None:
++        if not download:
++            root = Path(models_dir).resolve()
++            paths = {
++                "tokenrig": root / tokenrig_ckpt,
++                "skin_vae": root / DEFAULT_SKIN_VAE_CKPT,
++                "qwen_dir": root / "Qwen3-0.6B",
++            }
++            required = (paths["tokenrig"], paths["skin_vae"], paths["qwen_dir"] / "config.json")
++            for path in required:
++                if not path.is_relative_to(root):
++                    raise ValueError("SkinTokens weights must stay inside models_dir")
++                if not path.is_file():
++                    raise FileNotFoundError(f"Missing offline SkinTokens model: {path}")
++            # HF local-dir resolution writes cache locks even in offline mode.
++            # Pre-staged, read-only weights need no cache bookkeeping.
++            return {key: str(path) for key, path in paths.items()}
+         models_dir = Path(models_dir)
+         models_dir.mkdir(parents=True, exist_ok=True)
+         ckpt_kwargs = {"local_dir": str(models_dir)}

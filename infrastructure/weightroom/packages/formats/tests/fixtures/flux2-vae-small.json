@@ -1,0 +1,938 @@
+{
+ "sourcePath": "vae/flux2-vae_small.safetensors",
+ "format": "safetensors",
+ "hub": "Comfy-Org/MOSS-Image@3284a1dbb351e3396d70f39f2a71cbf6ed2ef1bb:vae/flux2-vae_small.safetensors",
+ "metadata": {},
+ "tensorCountReal": 251,
+ "tensors": [
+  {
+   "name": "bn.num_batches_tracked",
+   "dtype": "I64",
+   "shape": []
+  },
+  {
+   "name": "bn.running_mean",
+   "dtype": "F32",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "bn.running_var",
+   "dtype": "F32",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "decoder.conv_in.bias",
+   "dtype": "F32",
+   "shape": [
+    384
+   ]
+  },
+  {
+   "name": "decoder.conv_in.weight",
+   "dtype": "F32",
+   "shape": [
+    384,
+    32,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "decoder.conv_norm_out.bias",
+   "dtype": "F32",
+   "shape": [
+    96
+   ]
+  },
+  {
+   "name": "decoder.conv_norm_out.weight",
+   "dtype": "F32",
+   "shape": [
+    96
+   ]
+  },
+  {
+   "name": "decoder.conv_out.bias",
+   "dtype": "F32",
+   "shape": [
+    3
+   ]
+  },
+  {
+   "name": "decoder.conv_out.weight",
+   "dtype": "F32",
+   "shape": [
+    3,
+    96,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "decoder.mid_block.attentions.0.group_norm.bias",
+   "dtype": "F32",
+   "shape": [
+    384
+   ]
+  },
+  {
+   "name": "decoder.mid_block.attentions.0.group_norm.weight",
+   "dtype": "F32",
+   "shape": [
+    384
+   ]
+  },
+  {
+   "name": "decoder.mid_block.attentions.0.to_k.bias",
+   "dtype": "F32",
+   "shape": [
+    384
+   ]
+  },
+  {
+   "name": "decoder.mid_block.attentions.0.to_k.weight",
+   "dtype": "F32",
+   "shape": [
+    384,
+    384
+   ]
+  },
+  {
+   "name": "decoder.mid_block.attentions.0.to_out.0.bias",
+   "dtype": "F32",
+   "shape": [
+    384
+   ]
+  },
+  {
+   "name": "decoder.mid_block.attentions.0.to_out.0.weight",
+   "dtype": "F32",
+   "shape": [
+    384,
+    384
+   ]
+  },
+  {
+   "name": "decoder.mid_block.attentions.0.to_q.bias",
+   "dtype": "F32",
+   "shape": [
+    384
+   ]
+  },
+  {
+   "name": "decoder.mid_block.attentions.0.to_q.weight",
+   "dtype": "F32",
+   "shape": [
+    384,
+    384
+   ]
+  },
+  {
+   "name": "decoder.mid_block.attentions.0.to_v.bias",
+   "dtype": "F32",
+   "shape": [
+    384
+   ]
+  },
+  {
+   "name": "decoder.mid_block.attentions.0.to_v.weight",
+   "dtype": "F32",
+   "shape": [
+    384,
+    384
+   ]
+  },
+  {
+   "name": "decoder.mid_block.resnets.0.conv1.bias",
+   "dtype": "F32",
+   "shape": [
+    384
+   ]
+  },
+  {
+   "name": "decoder.mid_block.resnets.0.conv1.weight",
+   "dtype": "F32",
+   "shape": [
+    384,
+    384,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "decoder.mid_block.resnets.0.conv2.bias",
+   "dtype": "F32",
+   "shape": [
+    384
+   ]
+  },
+  {
+   "name": "decoder.mid_block.resnets.0.conv2.weight",
+   "dtype": "F32",
+   "shape": [
+    384,
+    384,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "decoder.mid_block.resnets.0.norm1.bias",
+   "dtype": "F32",
+   "shape": [
+    384
+   ]
+  },
+  {
+   "name": "decoder.mid_block.resnets.0.norm1.weight",
+   "dtype": "F32",
+   "shape": [
+    384
+   ]
+  },
+  {
+   "name": "decoder.mid_block.resnets.0.norm2.bias",
+   "dtype": "F32",
+   "shape": [
+    384
+   ]
+  },
+  {
+   "name": "decoder.mid_block.resnets.0.norm2.weight",
+   "dtype": "F32",
+   "shape": [
+    384
+   ]
+  },
+  {
+   "name": "decoder.mid_block.resnets.1.conv1.bias",
+   "dtype": "F32",
+   "shape": [
+    384
+   ]
+  },
+  {
+   "name": "decoder.mid_block.resnets.1.conv1.weight",
+   "dtype": "F32",
+   "shape": [
+    384,
+    384,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "decoder.mid_block.resnets.1.conv2.bias",
+   "dtype": "F32",
+   "shape": [
+    384
+   ]
+  },
+  {
+   "name": "decoder.mid_block.resnets.1.conv2.weight",
+   "dtype": "F32",
+   "shape": [
+    384,
+    384,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "decoder.mid_block.resnets.1.norm1.bias",
+   "dtype": "F32",
+   "shape": [
+    384
+   ]
+  },
+  {
+   "name": "decoder.mid_block.resnets.1.norm1.weight",
+   "dtype": "F32",
+   "shape": [
+    384
+   ]
+  },
+  {
+   "name": "decoder.mid_block.resnets.1.norm2.bias",
+   "dtype": "F32",
+   "shape": [
+    384
+   ]
+  },
+  {
+   "name": "decoder.mid_block.resnets.1.norm2.weight",
+   "dtype": "F32",
+   "shape": [
+    384
+   ]
+  },
+  {
+   "name": "decoder.up_blocks.0.resnets.0.conv1.bias",
+   "dtype": "F32",
+   "shape": [
+    384
+   ]
+  },
+  {
+   "name": "decoder.up_blocks.0.resnets.0.conv1.weight",
+   "dtype": "F32",
+   "shape": [
+    384,
+    384,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "decoder.up_blocks.0.resnets.0.conv2.bias",
+   "dtype": "F32",
+   "shape": [
+    384
+   ]
+  },
+  {
+   "name": "decoder.up_blocks.0.resnets.0.conv2.weight",
+   "dtype": "F32",
+   "shape": [
+    384,
+    384,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "decoder.up_blocks.0.resnets.0.norm1.bias",
+   "dtype": "F32",
+   "shape": [
+    384
+   ]
+  },
+  {
+   "name": "decoder.up_blocks.0.resnets.0.norm1.weight",
+   "dtype": "F32",
+   "shape": [
+    384
+   ]
+  },
+  {
+   "name": "decoder.up_blocks.0.resnets.0.norm2.bias",
+   "dtype": "F32",
+   "shape": [
+    384
+   ]
+  },
+  {
+   "name": "decoder.up_blocks.0.resnets.0.norm2.weight",
+   "dtype": "F32",
+   "shape": [
+    384
+   ]
+  },
+  {
+   "name": "decoder.up_blocks.0.resnets.1.conv1.bias",
+   "dtype": "F32",
+   "shape": [
+    384
+   ]
+  },
+  {
+   "name": "decoder.up_blocks.0.resnets.1.conv1.weight",
+   "dtype": "F32",
+   "shape": [
+    384,
+    384,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "decoder.up_blocks.0.resnets.1.conv2.bias",
+   "dtype": "F32",
+   "shape": [
+    384
+   ]
+  },
+  {
+   "name": "decoder.up_blocks.0.resnets.1.conv2.weight",
+   "dtype": "F32",
+   "shape": [
+    384,
+    384,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "decoder.up_blocks.0.resnets.1.norm1.bias",
+   "dtype": "F32",
+   "shape": [
+    384
+   ]
+  },
+  {
+   "name": "decoder.up_blocks.0.resnets.1.norm1.weight",
+   "dtype": "F32",
+   "shape": [
+    384
+   ]
+  },
+  {
+   "name": "decoder.up_blocks.0.resnets.1.norm2.bias",
+   "dtype": "F32",
+   "shape": [
+    384
+   ]
+  },
+  {
+   "name": "decoder.up_blocks.0.resnets.1.norm2.weight",
+   "dtype": "F32",
+   "shape": [
+    384
+   ]
+  },
+  {
+   "name": "decoder.up_blocks.0.upsamplers.0.conv.bias",
+   "dtype": "F32",
+   "shape": [
+    384
+   ]
+  },
+  {
+   "name": "decoder.up_blocks.0.upsamplers.0.conv.weight",
+   "dtype": "F32",
+   "shape": [
+    384,
+    384,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "decoder.up_blocks.1.upsamplers.0.conv.bias",
+   "dtype": "F32",
+   "shape": [
+    384
+   ]
+  },
+  {
+   "name": "decoder.up_blocks.1.upsamplers.0.conv.weight",
+   "dtype": "F32",
+   "shape": [
+    384,
+    384,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "decoder.up_blocks.2.resnets.0.conv_shortcut.bias",
+   "dtype": "F32",
+   "shape": [
+    192
+   ]
+  },
+  {
+   "name": "decoder.up_blocks.2.resnets.0.conv_shortcut.weight",
+   "dtype": "F32",
+   "shape": [
+    192,
+    384,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "decoder.up_blocks.3.resnets.0.conv_shortcut.bias",
+   "dtype": "F32",
+   "shape": [
+    96
+   ]
+  },
+  {
+   "name": "decoder.up_blocks.3.resnets.0.conv_shortcut.weight",
+   "dtype": "F32",
+   "shape": [
+    96,
+    192,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "encoder.conv_in.bias",
+   "dtype": "F32",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "encoder.conv_in.weight",
+   "dtype": "F32",
+   "shape": [
+    128,
+    3,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "encoder.conv_norm_out.bias",
+   "dtype": "F32",
+   "shape": [
+    512
+   ]
+  },
+  {
+   "name": "encoder.conv_norm_out.weight",
+   "dtype": "F32",
+   "shape": [
+    512
+   ]
+  },
+  {
+   "name": "encoder.conv_out.bias",
+   "dtype": "F32",
+   "shape": [
+    64
+   ]
+  },
+  {
+   "name": "encoder.conv_out.weight",
+   "dtype": "F32",
+   "shape": [
+    64,
+    512,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "encoder.down_blocks.0.downsamplers.0.conv.bias",
+   "dtype": "F32",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "encoder.down_blocks.0.downsamplers.0.conv.weight",
+   "dtype": "F32",
+   "shape": [
+    128,
+    128,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "encoder.down_blocks.0.resnets.0.conv1.bias",
+   "dtype": "F32",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "encoder.down_blocks.0.resnets.0.conv1.weight",
+   "dtype": "F32",
+   "shape": [
+    128,
+    128,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "encoder.down_blocks.0.resnets.0.conv2.bias",
+   "dtype": "F32",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "encoder.down_blocks.0.resnets.0.conv2.weight",
+   "dtype": "F32",
+   "shape": [
+    128,
+    128,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "encoder.down_blocks.0.resnets.0.norm1.bias",
+   "dtype": "F32",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "encoder.down_blocks.0.resnets.0.norm1.weight",
+   "dtype": "F32",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "encoder.down_blocks.0.resnets.0.norm2.bias",
+   "dtype": "F32",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "encoder.down_blocks.0.resnets.0.norm2.weight",
+   "dtype": "F32",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "encoder.down_blocks.0.resnets.1.conv1.bias",
+   "dtype": "F32",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "encoder.down_blocks.0.resnets.1.conv1.weight",
+   "dtype": "F32",
+   "shape": [
+    128,
+    128,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "encoder.down_blocks.0.resnets.1.conv2.bias",
+   "dtype": "F32",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "encoder.down_blocks.0.resnets.1.conv2.weight",
+   "dtype": "F32",
+   "shape": [
+    128,
+    128,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "encoder.down_blocks.0.resnets.1.norm1.bias",
+   "dtype": "F32",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "encoder.down_blocks.0.resnets.1.norm1.weight",
+   "dtype": "F32",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "encoder.down_blocks.0.resnets.1.norm2.bias",
+   "dtype": "F32",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "encoder.down_blocks.0.resnets.1.norm2.weight",
+   "dtype": "F32",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "encoder.down_blocks.1.downsamplers.0.conv.bias",
+   "dtype": "F32",
+   "shape": [
+    256
+   ]
+  },
+  {
+   "name": "encoder.down_blocks.1.downsamplers.0.conv.weight",
+   "dtype": "F32",
+   "shape": [
+    256,
+    256,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "encoder.down_blocks.1.resnets.0.conv_shortcut.bias",
+   "dtype": "F32",
+   "shape": [
+    256
+   ]
+  },
+  {
+   "name": "encoder.down_blocks.1.resnets.0.conv_shortcut.weight",
+   "dtype": "F32",
+   "shape": [
+    256,
+    128,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "encoder.down_blocks.2.resnets.0.conv_shortcut.bias",
+   "dtype": "F32",
+   "shape": [
+    512
+   ]
+  },
+  {
+   "name": "encoder.down_blocks.2.resnets.0.conv_shortcut.weight",
+   "dtype": "F32",
+   "shape": [
+    512,
+    256,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "encoder.mid_block.attentions.0.group_norm.bias",
+   "dtype": "F32",
+   "shape": [
+    512
+   ]
+  },
+  {
+   "name": "encoder.mid_block.attentions.0.group_norm.weight",
+   "dtype": "F32",
+   "shape": [
+    512
+   ]
+  },
+  {
+   "name": "encoder.mid_block.attentions.0.to_k.bias",
+   "dtype": "F32",
+   "shape": [
+    512
+   ]
+  },
+  {
+   "name": "encoder.mid_block.attentions.0.to_k.weight",
+   "dtype": "F32",
+   "shape": [
+    512,
+    512
+   ]
+  },
+  {
+   "name": "encoder.mid_block.attentions.0.to_out.0.bias",
+   "dtype": "F32",
+   "shape": [
+    512
+   ]
+  },
+  {
+   "name": "encoder.mid_block.attentions.0.to_out.0.weight",
+   "dtype": "F32",
+   "shape": [
+    512,
+    512
+   ]
+  },
+  {
+   "name": "encoder.mid_block.attentions.0.to_q.bias",
+   "dtype": "F32",
+   "shape": [
+    512
+   ]
+  },
+  {
+   "name": "encoder.mid_block.attentions.0.to_q.weight",
+   "dtype": "F32",
+   "shape": [
+    512,
+    512
+   ]
+  },
+  {
+   "name": "encoder.mid_block.attentions.0.to_v.bias",
+   "dtype": "F32",
+   "shape": [
+    512
+   ]
+  },
+  {
+   "name": "encoder.mid_block.attentions.0.to_v.weight",
+   "dtype": "F32",
+   "shape": [
+    512,
+    512
+   ]
+  },
+  {
+   "name": "encoder.mid_block.resnets.0.conv1.bias",
+   "dtype": "F32",
+   "shape": [
+    512
+   ]
+  },
+  {
+   "name": "encoder.mid_block.resnets.0.conv1.weight",
+   "dtype": "F32",
+   "shape": [
+    512,
+    512,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "encoder.mid_block.resnets.0.conv2.bias",
+   "dtype": "F32",
+   "shape": [
+    512
+   ]
+  },
+  {
+   "name": "encoder.mid_block.resnets.0.conv2.weight",
+   "dtype": "F32",
+   "shape": [
+    512,
+    512,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "encoder.mid_block.resnets.0.norm1.bias",
+   "dtype": "F32",
+   "shape": [
+    512
+   ]
+  },
+  {
+   "name": "encoder.mid_block.resnets.0.norm1.weight",
+   "dtype": "F32",
+   "shape": [
+    512
+   ]
+  },
+  {
+   "name": "encoder.mid_block.resnets.0.norm2.bias",
+   "dtype": "F32",
+   "shape": [
+    512
+   ]
+  },
+  {
+   "name": "encoder.mid_block.resnets.0.norm2.weight",
+   "dtype": "F32",
+   "shape": [
+    512
+   ]
+  },
+  {
+   "name": "encoder.mid_block.resnets.1.conv1.bias",
+   "dtype": "F32",
+   "shape": [
+    512
+   ]
+  },
+  {
+   "name": "encoder.mid_block.resnets.1.conv1.weight",
+   "dtype": "F32",
+   "shape": [
+    512,
+    512,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "encoder.mid_block.resnets.1.conv2.bias",
+   "dtype": "F32",
+   "shape": [
+    512
+   ]
+  },
+  {
+   "name": "encoder.mid_block.resnets.1.conv2.weight",
+   "dtype": "F32",
+   "shape": [
+    512,
+    512,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "encoder.mid_block.resnets.1.norm1.bias",
+   "dtype": "F32",
+   "shape": [
+    512
+   ]
+  },
+  {
+   "name": "encoder.mid_block.resnets.1.norm1.weight",
+   "dtype": "F32",
+   "shape": [
+    512
+   ]
+  },
+  {
+   "name": "encoder.mid_block.resnets.1.norm2.bias",
+   "dtype": "F32",
+   "shape": [
+    512
+   ]
+  },
+  {
+   "name": "encoder.mid_block.resnets.1.norm2.weight",
+   "dtype": "F32",
+   "shape": [
+    512
+   ]
+  },
+  {
+   "name": "post_quant_conv.bias",
+   "dtype": "F32",
+   "shape": [
+    32
+   ]
+  },
+  {
+   "name": "post_quant_conv.weight",
+   "dtype": "F32",
+   "shape": [
+    32,
+    32,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "quant_conv.bias",
+   "dtype": "F32",
+   "shape": [
+    64
+   ]
+  },
+  {
+   "name": "quant_conv.weight",
+   "dtype": "F32",
+   "shape": [
+    64,
+    64,
+    1,
+    1
+   ]
+  }
+ ]
+}

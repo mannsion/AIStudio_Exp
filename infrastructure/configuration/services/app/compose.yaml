@@ -1,0 +1,46 @@
+services:
+  app:
+    profiles: [release]
+    image: aistudio-app:local
+    pull_policy: build
+    build:
+      context: ../../../..
+      dockerfile: apps/desktop/Dockerfile
+    restart: unless-stopped
+    user: "${AISTUDIO_UID:?Initialize the shared service account}:${AISTUDIO_GID:?Initialize the shared service account}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: [/tmp]
+    environment:
+      NITRO_HOST: 0.0.0.0
+      NITRO_PORT: "3100"
+      AISTUDIO_STACK_ROOT: /stack
+      AISTUDIO_GATEWAY_URL: http://traefik:3000
+      AISTUDIO_CONDUCTOR_URL: http://conductor:8791
+      AISTUDIO_DEFAULT_SETTINGS_DIR: /stack/apps/desktop/defaultSettings
+      AISTUDIO_STORAGE_ROOT: "${AISTUDIO_STORAGE_ROOT:-}"
+      AISTUDIO_CONFIG_DIR: "${XDG_CONFIG_HOME:-${HOME}/.config}/aistudio"
+      AISTUDIO_HOST_PREFIX: /host
+    volumes:
+      - type: bind
+        source: ../../../..
+        target: /stack
+        read_only: true
+      # Host filesystem for storage picking; rslave so drives mounted later appear (Linux; Docker Desktop needs shared folders).
+      - type: bind
+        source: /
+        target: /host
+        bind:
+          propagation: rslave
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.aistudio-app.rule: "PathPrefix(`/`)"
+      traefik.http.routers.aistudio-app.entrypoints: web
+      traefik.http.routers.aistudio-app.priority: "1"
+      traefik.http.services.aistudio-app.loadbalancer.server.port: "3100"
+    healthcheck:
+      test: ["CMD", "bun", "-e", "const response = await fetch('http://127.0.0.1:' + process.env.NITRO_PORT + '/health'); process.exit(response.ok && (await response.json()).ok === true ? 0 : 1)"]
+      interval: 5s
+      timeout: 3s
+      retries: 5

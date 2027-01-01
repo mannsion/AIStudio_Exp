@@ -1,0 +1,2626 @@
+{
+  "description": "MiniMax H3 Ref2VA: one shot of video with audio from a full-reference prompt (MiniMax's six-section format: subject_definitions, summary, retention_analysis, detailed_description, overall_soundscape, non_diegetic_music), up to nine reference pictures (ref_1.., <Picture 1>.. in order: the shot's keyframes, then the anchors' pictures) and up to eight keyframe guides (guide_N pinned at guide_N_frame; -1 is the last frame) and up to four guide clips (guide_clip_1..4 pinned from guide_clip_N_frame on, with the clip's own sound when guide_clip_N_audio: LoadVideo, GetVideoComponents and MiniMaxH3AddGuide, chained after the keyframes and before the continued clip; the node crops a clip to its 17k+5 grid), as Comfy-Org's multiframe-reference template wires it: MiniMaxH3ReferenceToVideo, chained MiniMaxH3AddGuide, BasicGuider (cfg-distilled, no negative), res_multistep/simple on the base model (20 steps by default; loras, optional, is a LoraLoaderModelOnly chain on the DiT: the lightx2v Ref2V turbo LoRA at strength 1.0 wants 8 steps). Optional: shift_video/shift_audio (MiniMaxH3SigmaShift; the model's own 12/3 when unset), attention (ModelAttentionBackend: comfy kitchen attention is Comfy Kitchen's INT8 attention, about twice as fast on an RTX 4090 with no visible change, measured 2026-10-13) sparse_tau (training-free Sol-Attn block-sparse attention) and sparse_sla (BlockSparseAttention SLA keep percent, for SLA-trained LoRAs), sparse_start/sparse_end (the share of steps it acts on), and on every sparse node sparse_sink (sink_conditioning: exact_kv_and_rows, exact_kv or off), sparse_dense_blocks (blocks that always run dense, e.g. 0, 1, 47-49), sparse_extra (extra_tokens, 0 to 256, ignored by VSA), sparse_min_tokens (shorter sequences stay dense) and sparse_verbose (log sparse or dense per shape), each defaulting to the node's own default. Reference videos and sound: ref_video_1..3 (2 to 15 s clips, LoadVideo then GetVideoComponents, <Video N> in order) with ref_video_audio_N (true: that clip's own soundtrack goes in beside it as ref_video_audios, <Audio N> right before its <Video N>) and ref_audio_1..3 (standalone sounds, <Audio N>). Also control_patch (the Fun ControlNet Union model patch, a ModelPatchLoader file: MiniMaxH3FunControlNetApply goes on the model after the LoRAs) with control_strength, control_start and control_end, and as its control video either control_video (an uploaded clip; control_pre pose, depth or canny first runs DWPose, Depth Anything V2 or Canny on every frame, else the clip is the control map already; control_pre only with control_video) or control_pose_track (a pose rig as JSON: AIStudioPoseTrackFromJSON gives one pose per frame, SDPoseDrawKeypoints draws them; it wins over control_video), or, to inpaint, control_mask (a picture) or control_mask_video (white regenerates) over control_source (a video), alone or beside a control video. audio_guide/audio_guide_frame (MiniMaxH3AddGuide with an audio: a set line or soundtrack placed at that frame) and audio_guide_2..4 with audio_guide_N_frame (three more, chained after it). Video and audio parameters are uploaded files (LoadVideo, LoadAudio). Continue a clip: continue_clip (the previous clip cut to its last 22 frames, LoadVideo then GetVideoComponents, anchored at frame 0 by MiniMaxH3AddGuide after the guides) and continue_audio (its sound too); beside the same clip's end as ref_video_1 (use continue) the generation opens on those frames and carries on with no jump (measured 2026-10-14), while a reference video without the pinned frames continues the scene but reframes its first frame. It cannot open on a single picture: a keyframe guide pinned at frame 0 holds for that frame only and the model cuts to its own framing on frame 1 (measured 2026-10-13), so shots that start on a picture run on minimax-h3-fl2va. A reference video the model keeps from its start: frames past length are dropped and the count is trimmed down to 17k+5 from its end, so send a reference video already cut to its last 17k+5 frames. Controls after the Fun ControlNet, in this order: shift (MiniMaxH3SigmaShift), the user's control (control_patch), layout (control_layout_track: the JSON of a layout track, which AIStudioLayoutTrackFrames draws as one colour box per entity moved between its keys, with control_layout_strength, control_layout_start and control_layout_end), depth (control_depth_plate: a picture whose Depth Anything V2 depth at control_resolution is repeated for every frame, or control_depth_video: a per-frame depth video from the staged set, one map per frame, LoadVideo, GetVideoComponents and ImageScale (lanczos, centre crop) to width x height so a video rendered smaller still matches the latent, applied by a second depth node chained after the plate's; the app sends the video in place of the plate when it has both; both take control_depth_strength, control_depth_start and control_depth_end); the layout and depth need control_patch. Then the sparse nodes, then attention (the kernel, the chunked feed-forward and the head split), then, last on the model wire, Veda learned sparse attention (sparse_veda: the percent of generated tiles it skips, with veda_predictor, a file in models/veda, and veda_reference: the percent of reference tiles it skips, 0 keeping the references in full attention; Veda cannot be combined with sparse_sla or sparse_tau): it comes after every node that replaces the H3 attention, or it never runs. continue_latent (a latent file: the previous take's latent.safetensors, uploaded as a video) is read by H3 Relay and its last 22 frames and audio are pinned at the start as a noise-masked latent in place of continue_clip, so send one or the other. save_latent also lists this take's AV latent as the output latent, saved under latent_run (default aistudio-latent). vae_light is a decode-only LightVAE file in models/vae that decodes in place of vae, which keeps encoding the pictures. sparse_verbose defaults to true. width and height are multiples of 32; length is 17k+5 frames at 24 fps (124 is about 5 s, up to 362 about 15 s; the node takes 5 to 3600 frames, and 362 is the trained limit). Licensed under the MiniMax H3 Community License.",
+  "parameters": {
+    "prompt": {
+      "type": "string",
+      "required": true
+    },
+    "width": {
+      "type": "integer",
+      "default": 832,
+      "min": 32,
+      "max": 2048,
+      "multiple": 32
+    },
+    "height": {
+      "type": "integer",
+      "default": 480,
+      "min": 32,
+      "max": 2048,
+      "multiple": 32
+    },
+    "length": {
+      "type": "integer",
+      "default": 124,
+      "min": 5,
+      "max": 3600
+    },
+    "fps": {
+      "type": "number",
+      "default": 24,
+      "min": 1,
+      "max": 120
+    },
+    "steps": {
+      "type": "integer",
+      "default": 20,
+      "min": 2,
+      "max": 60
+    },
+    "sampler": {
+      "type": "string",
+      "default": "res_multistep"
+    },
+    "scheduler": {
+      "type": "string",
+      "default": "simple"
+    },
+    "seed": {
+      "type": "seed"
+    },
+    "ref_detail": {
+      "type": "string",
+      "default": "match"
+    },
+    "model": {
+      "type": "string",
+      "default": "minimax_h3_ref2va_pruned_int8_convrot.safetensors"
+    },
+    "text_encoder": {
+      "type": "string",
+      "default": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors"
+    },
+    "vae": {
+      "type": "string",
+      "default": "minimax_h3_video_vae_int8_convrot.safetensors"
+    },
+    "audio_vae": {
+      "type": "string",
+      "default": "minimax_h3_audio_vae_fp32.safetensors"
+    },
+    "crf": {
+      "type": "integer",
+      "default": 18,
+      "min": 0,
+      "max": 51
+    },
+    "ref_1": {
+      "type": "image"
+    },
+    "ref_2": {
+      "type": "image"
+    },
+    "ref_3": {
+      "type": "image"
+    },
+    "ref_4": {
+      "type": "image"
+    },
+    "ref_5": {
+      "type": "image"
+    },
+    "ref_6": {
+      "type": "image"
+    },
+    "ref_7": {
+      "type": "image"
+    },
+    "ref_8": {
+      "type": "image"
+    },
+    "ref_9": {
+      "type": "image"
+    },
+    "ref_video_1": {
+      "type": "video"
+    },
+    "ref_video_2": {
+      "type": "video"
+    },
+    "ref_video_3": {
+      "type": "video"
+    },
+    "ref_video_audio_1": {
+      "type": "boolean"
+    },
+    "ref_video_audio_2": {
+      "type": "boolean"
+    },
+    "ref_video_audio_3": {
+      "type": "boolean"
+    },
+    "ref_audio_1": {
+      "type": "audio"
+    },
+    "ref_audio_2": {
+      "type": "audio"
+    },
+    "ref_audio_3": {
+      "type": "audio"
+    },
+    "guide_1": {
+      "type": "image"
+    },
+    "guide_1_frame": {
+      "type": "integer",
+      "default": 0,
+      "min": -9999,
+      "max": 9999
+    },
+    "guide_2": {
+      "type": "image"
+    },
+    "guide_2_frame": {
+      "type": "integer",
+      "default": 0,
+      "min": -9999,
+      "max": 9999
+    },
+    "guide_3": {
+      "type": "image"
+    },
+    "guide_3_frame": {
+      "type": "integer",
+      "default": 0,
+      "min": -9999,
+      "max": 9999
+    },
+    "guide_4": {
+      "type": "image"
+    },
+    "guide_4_frame": {
+      "type": "integer",
+      "default": 0,
+      "min": -9999,
+      "max": 9999
+    },
+    "guide_5": {
+      "type": "image"
+    },
+    "guide_5_frame": {
+      "type": "integer",
+      "default": 0,
+      "min": -9999,
+      "max": 9999
+    },
+    "guide_6": {
+      "type": "image"
+    },
+    "guide_6_frame": {
+      "type": "integer",
+      "default": 0,
+      "min": -9999,
+      "max": 9999
+    },
+    "guide_7": {
+      "type": "image"
+    },
+    "guide_7_frame": {
+      "type": "integer",
+      "default": 0,
+      "min": -9999,
+      "max": 9999
+    },
+    "guide_8": {
+      "type": "image"
+    },
+    "guide_8_frame": {
+      "type": "integer",
+      "default": 0,
+      "min": -9999,
+      "max": 9999
+    },
+    "guide_clip_1": {
+      "type": "video"
+    },
+    "guide_clip_1_frame": {
+      "type": "integer",
+      "default": 0,
+      "min": -9999,
+      "max": 9999
+    },
+    "guide_clip_1_audio": {
+      "type": "boolean"
+    },
+    "guide_clip_2": {
+      "type": "video"
+    },
+    "guide_clip_2_frame": {
+      "type": "integer",
+      "default": 0,
+      "min": -9999,
+      "max": 9999
+    },
+    "guide_clip_2_audio": {
+      "type": "boolean"
+    },
+    "guide_clip_3": {
+      "type": "video"
+    },
+    "guide_clip_3_frame": {
+      "type": "integer",
+      "default": 0,
+      "min": -9999,
+      "max": 9999
+    },
+    "guide_clip_3_audio": {
+      "type": "boolean"
+    },
+    "guide_clip_4": {
+      "type": "video"
+    },
+    "guide_clip_4_frame": {
+      "type": "integer",
+      "default": 0,
+      "min": -9999,
+      "max": 9999
+    },
+    "guide_clip_4_audio": {
+      "type": "boolean"
+    },
+    "continue_clip": {
+      "type": "video"
+    },
+    "continue_audio": {
+      "type": "boolean"
+    },
+    "audio_guide": {
+      "type": "audio"
+    },
+    "audio_guide_frame": {
+      "type": "integer",
+      "default": 0,
+      "min": -9999,
+      "max": 9999
+    },
+    "audio_guide_2": {
+      "type": "audio"
+    },
+    "audio_guide_2_frame": {
+      "type": "integer",
+      "default": 0,
+      "min": -9999,
+      "max": 9999
+    },
+    "audio_guide_3": {
+      "type": "audio"
+    },
+    "audio_guide_3_frame": {
+      "type": "integer",
+      "default": 0,
+      "min": -9999,
+      "max": 9999
+    },
+    "audio_guide_4": {
+      "type": "audio"
+    },
+    "audio_guide_4_frame": {
+      "type": "integer",
+      "default": 0,
+      "min": -9999,
+      "max": 9999
+    },
+    "loras": {
+      "type": "loras",
+      "default": []
+    },
+    "turbo_lora": {
+      "type": "string"
+    },
+    "turbo_lora_strength": {
+      "type": "number",
+      "default": 1,
+      "min": 0,
+      "max": 2
+    },
+    "shift_video": {
+      "type": "number",
+      "min": 0.01,
+      "max": 100
+    },
+    "shift_audio": {
+      "type": "number",
+      "default": 3,
+      "min": 0.01,
+      "max": 100
+    },
+    "attention": {
+      "type": "string",
+      "default": "pytorch attention"
+    },
+    "sparse_tau": {
+      "type": "number",
+      "min": 0,
+      "max": 4
+    },
+    "sparse_sla": {
+      "type": "number",
+      "min": 0.5,
+      "max": 95
+    },
+    "sparse_start": {
+      "type": "number",
+      "default": 0.2,
+      "min": 0,
+      "max": 1
+    },
+    "sparse_end": {
+      "type": "number",
+      "default": 1,
+      "min": 0,
+      "max": 1
+    },
+    "sparse_sink": {
+      "type": "string",
+      "default": "exact_kv_and_rows"
+    },
+    "sparse_dense_blocks": {
+      "type": "string",
+      "default": ""
+    },
+    "sparse_extra": {
+      "type": "integer",
+      "default": 256,
+      "min": 0,
+      "max": 256
+    },
+    "sparse_min_tokens": {
+      "type": "integer",
+      "default": 12288,
+      "min": 0,
+      "max": 1048576
+    },
+    "sparse_verbose": {
+      "type": "boolean",
+      "default": true
+    },
+    "control_patch": {
+      "type": "string"
+    },
+    "control_strength": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0,
+      "max": 10
+    },
+    "control_start": {
+      "type": "number",
+      "default": 0.0,
+      "min": 0,
+      "max": 1
+    },
+    "control_end": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0,
+      "max": 1
+    },
+    "control_video": {
+      "type": "video"
+    },
+    "control_pre": {
+      "type": "string"
+    },
+    "control_resolution": {
+      "type": "integer",
+      "default": 768,
+      "min": 64,
+      "max": 4096,
+      "multiple": 64
+    },
+    "control_pose_track": {
+      "type": "string"
+    },
+    "control_mask": {
+      "type": "image"
+    },
+    "control_mask_video": {
+      "type": "video"
+    },
+    "control_source": {
+      "type": "video"
+    },
+    "control_layout_track": {
+      "type": "string"
+    },
+    "control_layout_strength": {
+      "type": "number",
+      "default": 0.9,
+      "min": 0,
+      "max": 10
+    },
+    "control_layout_start": {
+      "type": "number",
+      "default": 0.0,
+      "min": 0,
+      "max": 1
+    },
+    "control_layout_end": {
+      "type": "number",
+      "default": 0.7,
+      "min": 0,
+      "max": 1
+    },
+    "control_depth_plate": {
+      "type": "image"
+    },
+    "control_depth_video": {
+      "type": "video"
+    },
+    "control_depth_strength": {
+      "type": "number",
+      "default": 0.3,
+      "min": 0,
+      "max": 10
+    },
+    "control_depth_start": {
+      "type": "number",
+      "default": 0.0,
+      "min": 0,
+      "max": 1
+    },
+    "control_depth_end": {
+      "type": "number",
+      "default": 0.7,
+      "min": 0,
+      "max": 1
+    },
+    "sparse_veda": {
+      "type": "number",
+      "min": 0,
+      "max": 99.9
+    },
+    "veda_predictor": {
+      "type": "string",
+      "default": "minimax_h3_r2va_veda_preview_fp8.safetensors"
+    },
+    "veda_reference": {
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 99.9
+    },
+    "continue_latent": {
+      "type": "video"
+    },
+    "save_latent": {
+      "type": "boolean",
+      "default": false
+    },
+    "latent_run": {
+      "type": "string",
+      "default": "aistudio-latent"
+    },
+    "vae_light": {
+      "type": "string"
+    }
+  },
+  "outputs": {
+    "video": {
+      "node": "18",
+      "kind": "images"
+    },
+    "latent": {
+      "node": "lf",
+      "kind": "latents"
+    }
+  },
+  "graph": {
+    "1": {
+      "class_type": "UNETLoader",
+      "inputs": {
+        "unet_name": "{{model}}",
+        "weight_dtype": "default"
+      },
+      "_meta": {
+        "title": "Loading MiniMax H3 (Ref2VA)"
+      }
+    },
+    "2": {
+      "class_type": "LoraLoaderModelOnly",
+      "inputs": {
+        "model": [
+          "1",
+          0
+        ],
+        "lora_name": "{{item.name}}",
+        "strength_model": "{{item.strength}}"
+      },
+      "_each": "loras",
+      "_chain": {
+        "model": 0
+      },
+      "_otherwise": [
+        "model"
+      ],
+      "_meta": {
+        "title": "Applying the LoRA stack (the 8-step turbo LoRA wants 8 steps)"
+      }
+    },
+    "cp": {
+      "class_type": "ModelPatchLoader",
+      "inputs": {
+        "name": "{{control_patch}}"
+      },
+      "_when": "control_patch",
+      "_meta": {
+        "title": "Loading the Fun ControlNet patch"
+      }
+    },
+    "cv1": {
+      "class_type": "LoadVideo",
+      "inputs": {
+        "file": "{{control_video}}"
+      },
+      "_when": "control_video",
+      "_meta": {
+        "title": "Loading the control video"
+      }
+    },
+    "cv2": {
+      "class_type": "GetVideoComponents",
+      "inputs": {
+        "video": [
+          "cv1",
+          0
+        ]
+      },
+      "_when": "control_video",
+      "_meta": {
+        "title": "Reading the control video's frames"
+      }
+    },
+    "cv3": {
+      "class_type": "DWPreprocessor",
+      "inputs": {
+        "image": [
+          "cv2",
+          0
+        ],
+        "detect_hand": "enable",
+        "detect_body": "enable",
+        "detect_face": "enable",
+        "resolution": "{{control_resolution}}",
+        "bbox_detector": "yolox_l.torchscript.pt",
+        "pose_estimator": "dw-ll_ucoco_384_bs5.torchscript.pt",
+        "scale_stick_for_xinsr_cn": "disable"
+      },
+      "_when": "control_pre=pose",
+      "_otherwise": [
+        "image"
+      ],
+      "_meta": {
+        "title": "Reading the pose in every frame (DWPose)"
+      }
+    },
+    "cv4": {
+      "class_type": "DepthAnythingV2Preprocessor",
+      "inputs": {
+        "image": [
+          "cv3",
+          0
+        ],
+        "ckpt_name": "depth_anything_v2_vitl.pth",
+        "resolution": "{{control_resolution}}"
+      },
+      "_when": "control_pre=depth",
+      "_otherwise": [
+        "image"
+      ],
+      "_meta": {
+        "title": "Estimating depth in every frame (Depth Anything V2)"
+      }
+    },
+    "cv5": {
+      "class_type": "Canny",
+      "inputs": {
+        "image": [
+          "cv4",
+          0
+        ],
+        "low_threshold": 0.4,
+        "high_threshold": 0.8
+      },
+      "_when": "control_pre=canny",
+      "_otherwise": [
+        "image"
+      ],
+      "_meta": {
+        "title": "Detecting edges in every frame"
+      }
+    },
+    "ct1": {
+      "class_type": "AIStudioPoseTrackFromJSON",
+      "inputs": {
+        "pose_track_json": "{{control_pose_track}}",
+        "width": "{{width}}",
+        "height": "{{height}}"
+      },
+      "_when": "control_pose_track",
+      "_meta": {
+        "title": "Reading the pose track (one pose per frame)"
+      }
+    },
+    "ct2": {
+      "class_type": "SDPoseDrawKeypoints",
+      "inputs": {
+        "keypoints": [
+          "ct1",
+          0
+        ],
+        "draw_body": true,
+        "draw_hands": true,
+        "draw_face": true,
+        "draw_feet": false,
+        "stick_width": 6,
+        "face_point_size": 3,
+        "score_threshold": 0.3,
+        "draw_head": true
+      },
+      "_when": "control_pose_track",
+      "_otherwise": [
+        [
+          "cv5",
+          0
+        ]
+      ],
+      "_meta": {
+        "title": "Drawing the pose track as the control video"
+      }
+    },
+    "cm1": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{control_mask}}"
+      },
+      "_when": "control_mask",
+      "_meta": {
+        "title": "Loading the inpaint mask picture"
+      }
+    },
+    "cm2": {
+      "class_type": "ImageToMask",
+      "inputs": {
+        "image": [
+          "cm1",
+          0
+        ],
+        "channel": "red"
+      },
+      "_when": "control_mask",
+      "_meta": {
+        "title": "The mask picture's white as the mask"
+      }
+    },
+    "cm3": {
+      "class_type": "LoadVideo",
+      "inputs": {
+        "file": "{{control_mask_video}}"
+      },
+      "_when": "control_mask_video",
+      "_meta": {
+        "title": "Loading the inpaint mask video"
+      }
+    },
+    "cm4": {
+      "class_type": "GetVideoComponents",
+      "inputs": {
+        "video": [
+          "cm3",
+          0
+        ]
+      },
+      "_when": "control_mask_video",
+      "_meta": {
+        "title": "Reading the mask video's frames"
+      }
+    },
+    "cm5": {
+      "class_type": "ImageToMask",
+      "inputs": {
+        "image": [
+          "cm4",
+          0
+        ],
+        "channel": "red"
+      },
+      "_when": "control_mask_video",
+      "_otherwise": [
+        [
+          "cm2",
+          0
+        ]
+      ],
+      "_meta": {
+        "title": "The mask video's white as the mask, frame by frame"
+      }
+    },
+    "cs1": {
+      "class_type": "LoadVideo",
+      "inputs": {
+        "file": "{{control_source}}"
+      },
+      "_when": "control_source",
+      "_meta": {
+        "title": "Loading the video behind the mask"
+      }
+    },
+    "cs2": {
+      "class_type": "GetVideoComponents",
+      "inputs": {
+        "video": [
+          "cs1",
+          0
+        ]
+      },
+      "_when": "control_source",
+      "_meta": {
+        "title": "Reading the source video's frames"
+      }
+    },
+    "2tl": {
+      "class_type": "MiniMaxH3TurboLoRA",
+      "inputs": {
+        "model": [
+          "2",
+          0
+        ],
+        "lora_name": "{{turbo_lora}}",
+        "strength": "{{turbo_lora_strength}}",
+        "low_vram": false
+      },
+      "_when": "turbo_lora",
+      "_otherwise": [
+        "model"
+      ],
+      "_meta": {
+        "title": "Applying the turbo LoRA (bypass adapter)"
+      }
+    },
+    "2s": {
+      "class_type": "MiniMaxH3SigmaShift",
+      "inputs": {
+        "model": [
+          "2tl",
+          0
+        ],
+        "shift_video": "{{shift_video}}",
+        "shift_audio": "{{shift_audio}}"
+      },
+      "_when": "shift_video",
+      "_otherwise": [
+        "model"
+      ],
+      "_meta": {
+        "title": "Setting the video and audio flow shifts"
+      }
+    },
+    "ca": {
+      "class_type": "MiniMaxH3FunControlNetApply",
+      "inputs": {
+        "model": [
+          "2s",
+          0
+        ],
+        "model_patch": [
+          "cp",
+          0
+        ],
+        "vae": [
+          "4",
+          0
+        ],
+        "strength": "{{control_strength}}",
+        "start_percent": "{{control_start}}",
+        "end_percent": "{{control_end}}",
+        "control_video": [
+          "ct2",
+          0
+        ],
+        "mask": [
+          "cm5",
+          0
+        ],
+        "source_video": [
+          "cs2",
+          0
+        ]
+      },
+      "_when": "control_patch",
+      "_otherwise": [
+        "model"
+      ],
+      "_meta": {
+        "title": "Applying the Fun ControlNet (control video, or mask over a source video)"
+      }
+    },
+    "cl": {
+      "class_type": "MiniMaxH3FunControlNetApply",
+      "inputs": {
+        "model": [
+          "ca",
+          0
+        ],
+        "model_patch": [
+          "cp",
+          0
+        ],
+        "vae": [
+          "4",
+          0
+        ],
+        "strength": "{{control_layout_strength}}",
+        "start_percent": "{{control_layout_start}}",
+        "end_percent": "{{control_layout_end}}",
+        "control_video": [
+          "lt",
+          0
+        ]
+      },
+      "_when": "control_layout_track",
+      "_otherwise": [
+        "model"
+      ],
+      "_meta": {
+        "title": "Applying the layout control (a colour box per entity)"
+      }
+    },
+    "lt": {
+      "class_type": "AIStudioLayoutTrackFrames",
+      "inputs": {
+        "track_json": "{{control_layout_track}}"
+      },
+      "_when": "control_layout_track",
+      "_meta": {
+        "title": "Drawing the layout track (one colour box per entity, moved between its keys)"
+      }
+    },
+    "dp": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{control_depth_plate}}"
+      },
+      "_when": "control_depth_plate",
+      "_meta": {
+        "title": "Loading the depth plate picture"
+      }
+    },
+    "dd": {
+      "class_type": "DepthAnythingV2Preprocessor",
+      "inputs": {
+        "image": [
+          "dp",
+          0
+        ],
+        "ckpt_name": "depth_anything_v2_vitl.pth",
+        "resolution": "{{control_resolution}}"
+      },
+      "_when": "control_depth_plate",
+      "_meta": {
+        "title": "Estimating the depth of the plate (Depth Anything V2)"
+      }
+    },
+    "dr": {
+      "class_type": "RepeatImageBatch",
+      "inputs": {
+        "image": [
+          "dd",
+          0
+        ],
+        "amount": "{{length}}"
+      },
+      "_when": "control_depth_plate",
+      "_meta": {
+        "title": "Repeating the depth plate for every frame"
+      }
+    },
+    "dv1": {
+      "class_type": "LoadVideo",
+      "inputs": {
+        "file": "{{control_depth_video}}"
+      },
+      "_when": "control_depth_video",
+      "_meta": {
+        "title": "Loading the depth video"
+      }
+    },
+    "dv2": {
+      "class_type": "GetVideoComponents",
+      "inputs": {
+        "video": [
+          "dv1",
+          0
+        ]
+      },
+      "_when": "control_depth_video",
+      "_meta": {
+        "title": "Reading the depth video's frames"
+      }
+    },
+    "dv3": {
+      "class_type": "ImageScale",
+      "inputs": {
+        "image": [
+          "dv2",
+          0
+        ],
+        "upscale_method": "lanczos",
+        "width": "{{width}}",
+        "height": "{{height}}",
+        "crop": "center"
+      },
+      "_when": "control_depth_video",
+      "_meta": {
+        "title": "Scaling the depth frames to the canvas"
+      }
+    },
+    "cd": {
+      "class_type": "MiniMaxH3FunControlNetApply",
+      "inputs": {
+        "model": [
+          "cl",
+          0
+        ],
+        "model_patch": [
+          "cp",
+          0
+        ],
+        "vae": [
+          "4",
+          0
+        ],
+        "strength": "{{control_depth_strength}}",
+        "start_percent": "{{control_depth_start}}",
+        "end_percent": "{{control_depth_end}}",
+        "control_video": [
+          "dr",
+          0
+        ]
+      },
+      "_when": "control_depth_plate",
+      "_otherwise": [
+        "model"
+      ],
+      "_meta": {
+        "title": "Applying the depth control (the plate for every frame)"
+      }
+    },
+    "cdv": {
+      "class_type": "MiniMaxH3FunControlNetApply",
+      "inputs": {
+        "model": [
+          "cd",
+          0
+        ],
+        "model_patch": [
+          "cp",
+          0
+        ],
+        "vae": [
+          "4",
+          0
+        ],
+        "strength": "{{control_depth_strength}}",
+        "start_percent": "{{control_depth_start}}",
+        "end_percent": "{{control_depth_end}}",
+        "control_video": [
+          "dv3",
+          0
+        ]
+      },
+      "_when": "control_depth_video",
+      "_otherwise": [
+        "model"
+      ],
+      "_meta": {
+        "title": "Applying the depth control (the depth video, one map per frame)"
+      }
+    },
+    "2l": {
+      "class_type": "BlockSparseAttention",
+      "inputs": {
+        "model": [
+          "cdv",
+          0
+        ],
+        "selection": "sla",
+        "selection.keep_percent": "{{sparse_sla}}",
+        "start_percent": "{{sparse_start}}",
+        "end_percent": "{{sparse_end}}",
+        "dense_blocks": "{{sparse_dense_blocks}}",
+        "min_tokens": "{{sparse_min_tokens}}",
+        "extra_tokens": "{{sparse_extra}}",
+        "sink_conditioning": "{{sparse_sink}}",
+        "verbose": "{{sparse_verbose}}"
+      },
+      "_when": "sparse_sla",
+      "_otherwise": [
+        [
+          "cdv",
+          0
+        ]
+      ],
+      "_meta": {
+        "title": "Sparse attention (SLA)"
+      }
+    },
+    "2t": {
+      "class_type": "BlockSparseAttention",
+      "inputs": {
+        "model": [
+          "2l",
+          0
+        ],
+        "selection": "sol-attn",
+        "selection.tau": "{{sparse_tau}}",
+        "start_percent": "{{sparse_start}}",
+        "end_percent": "{{sparse_end}}",
+        "dense_blocks": "{{sparse_dense_blocks}}",
+        "min_tokens": "{{sparse_min_tokens}}",
+        "extra_tokens": "{{sparse_extra}}",
+        "sink_conditioning": "{{sparse_sink}}",
+        "verbose": "{{sparse_verbose}}"
+      },
+      "_when": "sparse_tau",
+      "_otherwise": [
+        [
+          "2l",
+          0
+        ]
+      ],
+      "_meta": {
+        "title": "Sparse attention (Sol-Attn)"
+      }
+    },
+    "2x": {
+      "class_type": "VedaSparseAttention",
+      "inputs": {
+        "model": [
+          "2h",
+          0
+        ],
+        "predictor": "{{veda_predictor}}",
+        "generated_sparsity": "{{sparse_veda}}%",
+        "reference_sparsity": "{{veda_reference}}%",
+        "full_attention_layers": "{{sparse_dense_blocks}}",
+        "full_attention_steps": "",
+        "verbose": "{{sparse_verbose}}"
+      },
+      "_when": "sparse_veda",
+      "_otherwise": [
+        "model"
+      ],
+      "_meta": {
+        "title": "Veda learned sparse attention"
+      }
+    },
+    "2a": {
+      "class_type": "ModelAttentionBackend",
+      "inputs": {
+        "model": [
+          "2t",
+          0
+        ],
+        "attention": "{{attention}}"
+      },
+      "_meta": {
+        "title": "Choosing the attention kernel"
+      }
+    },
+    "2f": {
+      "class_type": "MiniMaxChunkFeedForward",
+      "inputs": {
+        "model": [
+          "2a",
+          0
+        ],
+        "chunks": 2,
+        "seq_threshold": 4096
+      },
+      "_meta": {
+        "title": "Chunking the feed-forward (exact, less VRAM)"
+      }
+    },
+    "2h": {
+      "class_type": "MiniMaxLowVRAMAttention",
+      "inputs": {
+        "model": [
+          "2f",
+          0
+        ],
+        "head_chunks": 4
+      },
+      "_meta": {
+        "title": "Splitting attention by heads (exact, less VRAM)"
+      }
+    },
+    "3": {
+      "class_type": "CLIPLoader",
+      "inputs": {
+        "clip_name": "{{text_encoder}}",
+        "type": "minimax",
+        "device": "default"
+      },
+      "_meta": {
+        "title": "Loading the Qwen3-VL-32B encoder"
+      }
+    },
+    "4": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "{{vae}}"
+      },
+      "_meta": {
+        "title": "Loading the video VAE"
+      }
+    },
+    "5": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "{{audio_vae}}"
+      },
+      "_meta": {
+        "title": "Loading the audio VAE"
+      }
+    },
+    "4l": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "{{vae_light}}"
+      },
+      "_when": "vae_light",
+      "_otherwise": [
+        [
+          "4",
+          0
+        ]
+      ],
+      "_meta": {
+        "title": "Loading the LightVAE decoder"
+      }
+    },
+    "r1": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{ref_1}}"
+      },
+      "_when": "ref_1",
+      "_meta": {
+        "title": "Loading reference picture 1"
+      }
+    },
+    "r2": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{ref_2}}"
+      },
+      "_when": "ref_2",
+      "_meta": {
+        "title": "Loading reference picture 2"
+      }
+    },
+    "r3": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{ref_3}}"
+      },
+      "_when": "ref_3",
+      "_meta": {
+        "title": "Loading reference picture 3"
+      }
+    },
+    "r4": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{ref_4}}"
+      },
+      "_when": "ref_4",
+      "_meta": {
+        "title": "Loading reference picture 4"
+      }
+    },
+    "r5": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{ref_5}}"
+      },
+      "_when": "ref_5",
+      "_meta": {
+        "title": "Loading reference picture 5"
+      }
+    },
+    "r6": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{ref_6}}"
+      },
+      "_when": "ref_6",
+      "_meta": {
+        "title": "Loading reference picture 6"
+      }
+    },
+    "r7": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{ref_7}}"
+      },
+      "_when": "ref_7",
+      "_meta": {
+        "title": "Loading reference picture 7"
+      }
+    },
+    "r8": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{ref_8}}"
+      },
+      "_when": "ref_8",
+      "_meta": {
+        "title": "Loading reference picture 8"
+      }
+    },
+    "r9": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{ref_9}}"
+      },
+      "_when": "ref_9",
+      "_meta": {
+        "title": "Loading reference picture 9"
+      }
+    },
+    "rv1": {
+      "class_type": "LoadVideo",
+      "inputs": {
+        "file": "{{ref_video_1}}"
+      },
+      "_when": "ref_video_1",
+      "_meta": {
+        "title": "Loading reference video 1"
+      }
+    },
+    "rc1": {
+      "class_type": "GetVideoComponents",
+      "inputs": {
+        "video": [
+          "rv1",
+          0
+        ]
+      },
+      "_when": "ref_video_1",
+      "_meta": {
+        "title": "Reading reference video 1's frames and sound"
+      }
+    },
+    "rg1": {
+      "class_type": "AudioAdjustVolume",
+      "inputs": {
+        "audio": [
+          "rc1",
+          1
+        ],
+        "volume": 0
+      },
+      "_when": "ref_video_audio_1",
+      "_meta": {
+        "title": "Passing reference video 1's sound on (0 dB leaves it untouched)"
+      }
+    },
+    "rv2": {
+      "class_type": "LoadVideo",
+      "inputs": {
+        "file": "{{ref_video_2}}"
+      },
+      "_when": "ref_video_2",
+      "_meta": {
+        "title": "Loading reference video 2"
+      }
+    },
+    "rc2": {
+      "class_type": "GetVideoComponents",
+      "inputs": {
+        "video": [
+          "rv2",
+          0
+        ]
+      },
+      "_when": "ref_video_2",
+      "_meta": {
+        "title": "Reading reference video 2's frames and sound"
+      }
+    },
+    "rg2": {
+      "class_type": "AudioAdjustVolume",
+      "inputs": {
+        "audio": [
+          "rc2",
+          1
+        ],
+        "volume": 0
+      },
+      "_when": "ref_video_audio_2",
+      "_meta": {
+        "title": "Passing reference video 2's sound on (0 dB leaves it untouched)"
+      }
+    },
+    "rv3": {
+      "class_type": "LoadVideo",
+      "inputs": {
+        "file": "{{ref_video_3}}"
+      },
+      "_when": "ref_video_3",
+      "_meta": {
+        "title": "Loading reference video 3"
+      }
+    },
+    "rc3": {
+      "class_type": "GetVideoComponents",
+      "inputs": {
+        "video": [
+          "rv3",
+          0
+        ]
+      },
+      "_when": "ref_video_3",
+      "_meta": {
+        "title": "Reading reference video 3's frames and sound"
+      }
+    },
+    "rg3": {
+      "class_type": "AudioAdjustVolume",
+      "inputs": {
+        "audio": [
+          "rc3",
+          1
+        ],
+        "volume": 0
+      },
+      "_when": "ref_video_audio_3",
+      "_meta": {
+        "title": "Passing reference video 3's sound on (0 dB leaves it untouched)"
+      }
+    },
+    "ra1": {
+      "class_type": "LoadAudio",
+      "inputs": {
+        "audio": "{{ref_audio_1}}"
+      },
+      "_when": "ref_audio_1",
+      "_meta": {
+        "title": "Loading reference audio 1"
+      }
+    },
+    "ra2": {
+      "class_type": "LoadAudio",
+      "inputs": {
+        "audio": "{{ref_audio_2}}"
+      },
+      "_when": "ref_audio_2",
+      "_meta": {
+        "title": "Loading reference audio 2"
+      }
+    },
+    "ra3": {
+      "class_type": "LoadAudio",
+      "inputs": {
+        "audio": "{{ref_audio_3}}"
+      },
+      "_when": "ref_audio_3",
+      "_meta": {
+        "title": "Loading reference audio 3"
+      }
+    },
+    "8": {
+      "class_type": "MiniMaxH3ReferenceToVideo",
+      "inputs": {
+        "clip": [
+          "3",
+          0
+        ],
+        "vae": [
+          "4",
+          0
+        ],
+        "audio_vae": [
+          "5",
+          0
+        ],
+        "prompt": "{{prompt}}",
+        "width": "{{width}}",
+        "height": "{{height}}",
+        "length": "{{length}}",
+        "ref_image_size": "{{ref_detail}}",
+        "ref_images.ref_image_0": [
+          "r1",
+          0
+        ],
+        "ref_images.ref_image_1": [
+          "r2",
+          0
+        ],
+        "ref_images.ref_image_2": [
+          "r3",
+          0
+        ],
+        "ref_images.ref_image_3": [
+          "r4",
+          0
+        ],
+        "ref_images.ref_image_4": [
+          "r5",
+          0
+        ],
+        "ref_images.ref_image_5": [
+          "r6",
+          0
+        ],
+        "ref_images.ref_image_6": [
+          "r7",
+          0
+        ],
+        "ref_images.ref_image_7": [
+          "r8",
+          0
+        ],
+        "ref_images.ref_image_8": [
+          "r9",
+          0
+        ],
+        "ref_videos.ref_video_0": [
+          "rc1",
+          0
+        ],
+        "ref_videos.ref_video_1": [
+          "rc2",
+          0
+        ],
+        "ref_videos.ref_video_2": [
+          "rc3",
+          0
+        ],
+        "ref_video_audios.ref_video_audio_0": [
+          "rg1",
+          0
+        ],
+        "ref_video_audios.ref_video_audio_1": [
+          "rg2",
+          0
+        ],
+        "ref_video_audios.ref_video_audio_2": [
+          "rg3",
+          0
+        ],
+        "ref_audios.ref_audio_0": [
+          "ra1",
+          0
+        ],
+        "ref_audios.ref_audio_1": [
+          "ra2",
+          0
+        ],
+        "ref_audios.ref_audio_2": [
+          "ra3",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Conditioning on the prompt and the reference pictures"
+      }
+    },
+    "g1": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{guide_1}}"
+      },
+      "_when": "guide_1",
+      "_meta": {
+        "title": "Loading keyframe 1"
+      }
+    },
+    "a1": {
+      "class_type": "MiniMaxH3AddGuide",
+      "inputs": {
+        "positive": [
+          "8",
+          0
+        ],
+        "latent": [
+          "8",
+          1
+        ],
+        "vae": [
+          "4",
+          0
+        ],
+        "audio_vae": [
+          "5",
+          0
+        ],
+        "image": [
+          "g1",
+          0
+        ],
+        "frame_idx": "{{guide_1_frame}}"
+      },
+      "_when": "guide_1",
+      "_otherwise": [
+        "positive"
+      ],
+      "_meta": {
+        "title": "Pinning keyframe 1 at its frame"
+      }
+    },
+    "g2": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{guide_2}}"
+      },
+      "_when": "guide_2",
+      "_meta": {
+        "title": "Loading keyframe 2"
+      }
+    },
+    "a2": {
+      "class_type": "MiniMaxH3AddGuide",
+      "inputs": {
+        "positive": [
+          "a1",
+          0
+        ],
+        "latent": [
+          "8",
+          1
+        ],
+        "vae": [
+          "4",
+          0
+        ],
+        "audio_vae": [
+          "5",
+          0
+        ],
+        "image": [
+          "g2",
+          0
+        ],
+        "frame_idx": "{{guide_2_frame}}"
+      },
+      "_when": "guide_2",
+      "_otherwise": [
+        "positive"
+      ],
+      "_meta": {
+        "title": "Pinning keyframe 2 at its frame"
+      }
+    },
+    "g3": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{guide_3}}"
+      },
+      "_when": "guide_3",
+      "_meta": {
+        "title": "Loading keyframe 3"
+      }
+    },
+    "a3": {
+      "class_type": "MiniMaxH3AddGuide",
+      "inputs": {
+        "positive": [
+          "a2",
+          0
+        ],
+        "latent": [
+          "8",
+          1
+        ],
+        "vae": [
+          "4",
+          0
+        ],
+        "audio_vae": [
+          "5",
+          0
+        ],
+        "image": [
+          "g3",
+          0
+        ],
+        "frame_idx": "{{guide_3_frame}}"
+      },
+      "_when": "guide_3",
+      "_otherwise": [
+        "positive"
+      ],
+      "_meta": {
+        "title": "Pinning keyframe 3 at its frame"
+      }
+    },
+    "g4": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{guide_4}}"
+      },
+      "_when": "guide_4",
+      "_meta": {
+        "title": "Loading keyframe 4"
+      }
+    },
+    "a4": {
+      "class_type": "MiniMaxH3AddGuide",
+      "inputs": {
+        "positive": [
+          "a3",
+          0
+        ],
+        "latent": [
+          "8",
+          1
+        ],
+        "vae": [
+          "4",
+          0
+        ],
+        "audio_vae": [
+          "5",
+          0
+        ],
+        "image": [
+          "g4",
+          0
+        ],
+        "frame_idx": "{{guide_4_frame}}"
+      },
+      "_when": "guide_4",
+      "_otherwise": [
+        "positive"
+      ],
+      "_meta": {
+        "title": "Pinning keyframe 4 at its frame"
+      }
+    },
+    "g5": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{guide_5}}"
+      },
+      "_when": "guide_5",
+      "_meta": {
+        "title": "Loading keyframe 5"
+      }
+    },
+    "a5": {
+      "class_type": "MiniMaxH3AddGuide",
+      "inputs": {
+        "positive": [
+          "a4",
+          0
+        ],
+        "latent": [
+          "8",
+          1
+        ],
+        "vae": [
+          "4",
+          0
+        ],
+        "audio_vae": [
+          "5",
+          0
+        ],
+        "image": [
+          "g5",
+          0
+        ],
+        "frame_idx": "{{guide_5_frame}}"
+      },
+      "_when": "guide_5",
+      "_otherwise": [
+        "positive"
+      ],
+      "_meta": {
+        "title": "Pinning keyframe 5 at its frame"
+      }
+    },
+    "g6": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{guide_6}}"
+      },
+      "_when": "guide_6",
+      "_meta": {
+        "title": "Loading keyframe 6"
+      }
+    },
+    "a6": {
+      "class_type": "MiniMaxH3AddGuide",
+      "inputs": {
+        "positive": [
+          "a5",
+          0
+        ],
+        "latent": [
+          "8",
+          1
+        ],
+        "vae": [
+          "4",
+          0
+        ],
+        "audio_vae": [
+          "5",
+          0
+        ],
+        "image": [
+          "g6",
+          0
+        ],
+        "frame_idx": "{{guide_6_frame}}"
+      },
+      "_when": "guide_6",
+      "_otherwise": [
+        "positive"
+      ],
+      "_meta": {
+        "title": "Pinning keyframe 6 at its frame"
+      }
+    },
+    "g7": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{guide_7}}"
+      },
+      "_when": "guide_7",
+      "_meta": {
+        "title": "Loading keyframe 7"
+      }
+    },
+    "a7": {
+      "class_type": "MiniMaxH3AddGuide",
+      "inputs": {
+        "positive": [
+          "a6",
+          0
+        ],
+        "latent": [
+          "8",
+          1
+        ],
+        "vae": [
+          "4",
+          0
+        ],
+        "audio_vae": [
+          "5",
+          0
+        ],
+        "image": [
+          "g7",
+          0
+        ],
+        "frame_idx": "{{guide_7_frame}}"
+      },
+      "_when": "guide_7",
+      "_otherwise": [
+        "positive"
+      ],
+      "_meta": {
+        "title": "Pinning keyframe 7 at its frame"
+      }
+    },
+    "g8": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{guide_8}}"
+      },
+      "_when": "guide_8",
+      "_meta": {
+        "title": "Loading keyframe 8"
+      }
+    },
+    "a8": {
+      "class_type": "MiniMaxH3AddGuide",
+      "inputs": {
+        "positive": [
+          "a7",
+          0
+        ],
+        "latent": [
+          "8",
+          1
+        ],
+        "vae": [
+          "4",
+          0
+        ],
+        "audio_vae": [
+          "5",
+          0
+        ],
+        "image": [
+          "g8",
+          0
+        ],
+        "frame_idx": "{{guide_8_frame}}"
+      },
+      "_when": "guide_8",
+      "_otherwise": [
+        "positive"
+      ],
+      "_meta": {
+        "title": "Pinning keyframe 8 at its frame"
+      }
+    },
+    "gv1": {
+      "class_type": "LoadVideo",
+      "inputs": {
+        "file": "{{guide_clip_1}}"
+      },
+      "_when": "guide_clip_1",
+      "_meta": {
+        "title": "Loading guide clip 1"
+      }
+    },
+    "gc1": {
+      "class_type": "GetVideoComponents",
+      "inputs": {
+        "video": [
+          "gv1",
+          0
+        ]
+      },
+      "_when": "guide_clip_1",
+      "_meta": {
+        "title": "Reading guide clip 1's frames and sound"
+      }
+    },
+    "gg1": {
+      "class_type": "AudioAdjustVolume",
+      "inputs": {
+        "audio": [
+          "gc1",
+          1
+        ],
+        "volume": 0
+      },
+      "_when": "guide_clip_1_audio",
+      "_meta": {
+        "title": "Passing guide clip 1's sound on (0 dB leaves it untouched)"
+      }
+    },
+    "ga1": {
+      "class_type": "MiniMaxH3AddGuide",
+      "inputs": {
+        "positive": [
+          "a8",
+          0
+        ],
+        "latent": [
+          "8",
+          1
+        ],
+        "vae": [
+          "4",
+          0
+        ],
+        "audio_vae": [
+          "5",
+          0
+        ],
+        "image": [
+          "gc1",
+          0
+        ],
+        "audio": [
+          "gg1",
+          0
+        ],
+        "frame_idx": "{{guide_clip_1_frame}}"
+      },
+      "_when": "guide_clip_1",
+      "_otherwise": [
+        "positive"
+      ],
+      "_meta": {
+        "title": "Pinning guide clip 1 at its frame"
+      }
+    },
+    "gv2": {
+      "class_type": "LoadVideo",
+      "inputs": {
+        "file": "{{guide_clip_2}}"
+      },
+      "_when": "guide_clip_2",
+      "_meta": {
+        "title": "Loading guide clip 2"
+      }
+    },
+    "gc2": {
+      "class_type": "GetVideoComponents",
+      "inputs": {
+        "video": [
+          "gv2",
+          0
+        ]
+      },
+      "_when": "guide_clip_2",
+      "_meta": {
+        "title": "Reading guide clip 2's frames and sound"
+      }
+    },
+    "gg2": {
+      "class_type": "AudioAdjustVolume",
+      "inputs": {
+        "audio": [
+          "gc2",
+          1
+        ],
+        "volume": 0
+      },
+      "_when": "guide_clip_2_audio",
+      "_meta": {
+        "title": "Passing guide clip 2's sound on (0 dB leaves it untouched)"
+      }
+    },
+    "ga2": {
+      "class_type": "MiniMaxH3AddGuide",
+      "inputs": {
+        "positive": [
+          "ga1",
+          0
+        ],
+        "latent": [
+          "8",
+          1
+        ],
+        "vae": [
+          "4",
+          0
+        ],
+        "audio_vae": [
+          "5",
+          0
+        ],
+        "image": [
+          "gc2",
+          0
+        ],
+        "audio": [
+          "gg2",
+          0
+        ],
+        "frame_idx": "{{guide_clip_2_frame}}"
+      },
+      "_when": "guide_clip_2",
+      "_otherwise": [
+        "positive"
+      ],
+      "_meta": {
+        "title": "Pinning guide clip 2 at its frame"
+      }
+    },
+    "gv3": {
+      "class_type": "LoadVideo",
+      "inputs": {
+        "file": "{{guide_clip_3}}"
+      },
+      "_when": "guide_clip_3",
+      "_meta": {
+        "title": "Loading guide clip 3"
+      }
+    },
+    "gc3": {
+      "class_type": "GetVideoComponents",
+      "inputs": {
+        "video": [
+          "gv3",
+          0
+        ]
+      },
+      "_when": "guide_clip_3",
+      "_meta": {
+        "title": "Reading guide clip 3's frames and sound"
+      }
+    },
+    "gg3": {
+      "class_type": "AudioAdjustVolume",
+      "inputs": {
+        "audio": [
+          "gc3",
+          1
+        ],
+        "volume": 0
+      },
+      "_when": "guide_clip_3_audio",
+      "_meta": {
+        "title": "Passing guide clip 3's sound on (0 dB leaves it untouched)"
+      }
+    },
+    "ga3": {
+      "class_type": "MiniMaxH3AddGuide",
+      "inputs": {
+        "positive": [
+          "ga2",
+          0
+        ],
+        "latent": [
+          "8",
+          1
+        ],
+        "vae": [
+          "4",
+          0
+        ],
+        "audio_vae": [
+          "5",
+          0
+        ],
+        "image": [
+          "gc3",
+          0
+        ],
+        "audio": [
+          "gg3",
+          0
+        ],
+        "frame_idx": "{{guide_clip_3_frame}}"
+      },
+      "_when": "guide_clip_3",
+      "_otherwise": [
+        "positive"
+      ],
+      "_meta": {
+        "title": "Pinning guide clip 3 at its frame"
+      }
+    },
+    "gv4": {
+      "class_type": "LoadVideo",
+      "inputs": {
+        "file": "{{guide_clip_4}}"
+      },
+      "_when": "guide_clip_4",
+      "_meta": {
+        "title": "Loading guide clip 4"
+      }
+    },
+    "gc4": {
+      "class_type": "GetVideoComponents",
+      "inputs": {
+        "video": [
+          "gv4",
+          0
+        ]
+      },
+      "_when": "guide_clip_4",
+      "_meta": {
+        "title": "Reading guide clip 4's frames and sound"
+      }
+    },
+    "gg4": {
+      "class_type": "AudioAdjustVolume",
+      "inputs": {
+        "audio": [
+          "gc4",
+          1
+        ],
+        "volume": 0
+      },
+      "_when": "guide_clip_4_audio",
+      "_meta": {
+        "title": "Passing guide clip 4's sound on (0 dB leaves it untouched)"
+      }
+    },
+    "ga4": {
+      "class_type": "MiniMaxH3AddGuide",
+      "inputs": {
+        "positive": [
+          "ga3",
+          0
+        ],
+        "latent": [
+          "8",
+          1
+        ],
+        "vae": [
+          "4",
+          0
+        ],
+        "audio_vae": [
+          "5",
+          0
+        ],
+        "image": [
+          "gc4",
+          0
+        ],
+        "audio": [
+          "gg4",
+          0
+        ],
+        "frame_idx": "{{guide_clip_4_frame}}"
+      },
+      "_when": "guide_clip_4",
+      "_otherwise": [
+        "positive"
+      ],
+      "_meta": {
+        "title": "Pinning guide clip 4 at its frame"
+      }
+    },
+    "cc1": {
+      "class_type": "LoadVideo",
+      "inputs": {
+        "file": "{{continue_clip}}"
+      },
+      "_when": "continue_clip",
+      "_meta": {
+        "title": "Loading the clip to continue"
+      }
+    },
+    "cc2": {
+      "class_type": "GetVideoComponents",
+      "inputs": {
+        "video": [
+          "cc1",
+          0
+        ]
+      },
+      "_when": "continue_clip",
+      "_meta": {
+        "title": "Reading the clip's frames and sound"
+      }
+    },
+    "cc3": {
+      "class_type": "AudioAdjustVolume",
+      "inputs": {
+        "audio": [
+          "cc2",
+          1
+        ],
+        "volume": 0
+      },
+      "_when": "continue_audio",
+      "_meta": {
+        "title": "Passing the clip's sound on (0 dB leaves it untouched)"
+      }
+    },
+    "rs1": {
+      "class_type": "StringReplace",
+      "inputs": {
+        "string": "{{continue_latent}}",
+        "find": " [temp]",
+        "replace": ""
+      },
+      "_when": "continue_latent",
+      "_meta": {
+        "title": "The uploaded latent's file name"
+      }
+    },
+    "rs2": {
+      "class_type": "StringConcatenate",
+      "inputs": {
+        "string_a": "/tmp/comfyui/temp/",
+        "string_b": [
+          "rs1",
+          0
+        ],
+        "delimiter": ""
+      },
+      "_when": "continue_latent",
+      "_meta": {
+        "title": "The latent's path in the engine's temp folder"
+      }
+    },
+    "rl": {
+      "class_type": "H3RelayLatentLoad",
+      "inputs": {
+        "run_id": "aistudio",
+        "stage_index": 0,
+        "explicit_path": [
+          "rs2",
+          0
+        ]
+      },
+      "_when": "continue_latent",
+      "_meta": {
+        "title": "Reading the previous take's latent (H3 Relay)"
+      }
+    },
+    "rb": {
+      "class_type": "H3RelayCopyBridge",
+      "inputs": {
+        "latent": [
+          "8",
+          1
+        ],
+        "context_latent": [
+          "rl",
+          0
+        ],
+        "context_frames": 22,
+        "run_id": "aistudio",
+        "stage_index": 0
+      },
+      "_when": "continue_latent",
+      "_otherwise": [
+        [
+          "8",
+          1
+        ]
+      ],
+      "_meta": {
+        "title": "Pinning the previous take's last 22 frames and sound at the start (H3 Relay copy bridge)"
+      }
+    },
+    "ac": {
+      "class_type": "MiniMaxH3AddGuide",
+      "inputs": {
+        "positive": [
+          "ga4",
+          0
+        ],
+        "latent": [
+          "8",
+          1
+        ],
+        "vae": [
+          "4",
+          0
+        ],
+        "audio_vae": [
+          "5",
+          0
+        ],
+        "image": [
+          "cc2",
+          0
+        ],
+        "audio": [
+          "cc3",
+          0
+        ],
+        "frame_idx": 0
+      },
+      "_when": "continue_clip",
+      "_otherwise": [
+        "positive"
+      ],
+      "_meta": {
+        "title": "Opening on the end of the previous clip"
+      }
+    },
+    "ag1": {
+      "class_type": "LoadAudio",
+      "inputs": {
+        "audio": "{{audio_guide}}"
+      },
+      "_when": "audio_guide",
+      "_meta": {
+        "title": "Loading the audio guide"
+      }
+    },
+    "au": {
+      "class_type": "MiniMaxH3AddGuide",
+      "inputs": {
+        "positive": [
+          "ac",
+          0
+        ],
+        "latent": [
+          "8",
+          1
+        ],
+        "vae": [
+          "4",
+          0
+        ],
+        "audio_vae": [
+          "5",
+          0
+        ],
+        "audio": [
+          "ag1",
+          0
+        ],
+        "frame_idx": "{{audio_guide_frame}}"
+      },
+      "_when": "audio_guide",
+      "_otherwise": [
+        "positive"
+      ],
+      "_meta": {
+        "title": "Placing the audio at its frame"
+      }
+    },
+    "ag2": {
+      "class_type": "LoadAudio",
+      "inputs": {
+        "audio": "{{audio_guide_2}}"
+      },
+      "_when": "audio_guide_2",
+      "_meta": {
+        "title": "Loading audio guide 2"
+      }
+    },
+    "au2": {
+      "class_type": "MiniMaxH3AddGuide",
+      "inputs": {
+        "positive": [
+          "au",
+          0
+        ],
+        "latent": [
+          "8",
+          1
+        ],
+        "vae": [
+          "4",
+          0
+        ],
+        "audio_vae": [
+          "5",
+          0
+        ],
+        "audio": [
+          "ag2",
+          0
+        ],
+        "frame_idx": "{{audio_guide_2_frame}}"
+      },
+      "_when": "audio_guide_2",
+      "_otherwise": [
+        "positive"
+      ],
+      "_meta": {
+        "title": "Placing audio guide 2 at its frame"
+      }
+    },
+    "ag3": {
+      "class_type": "LoadAudio",
+      "inputs": {
+        "audio": "{{audio_guide_3}}"
+      },
+      "_when": "audio_guide_3",
+      "_meta": {
+        "title": "Loading audio guide 3"
+      }
+    },
+    "au3": {
+      "class_type": "MiniMaxH3AddGuide",
+      "inputs": {
+        "positive": [
+          "au2",
+          0
+        ],
+        "latent": [
+          "8",
+          1
+        ],
+        "vae": [
+          "4",
+          0
+        ],
+        "audio_vae": [
+          "5",
+          0
+        ],
+        "audio": [
+          "ag3",
+          0
+        ],
+        "frame_idx": "{{audio_guide_3_frame}}"
+      },
+      "_when": "audio_guide_3",
+      "_otherwise": [
+        "positive"
+      ],
+      "_meta": {
+        "title": "Placing audio guide 3 at its frame"
+      }
+    },
+    "ag4": {
+      "class_type": "LoadAudio",
+      "inputs": {
+        "audio": "{{audio_guide_4}}"
+      },
+      "_when": "audio_guide_4",
+      "_meta": {
+        "title": "Loading audio guide 4"
+      }
+    },
+    "au4": {
+      "class_type": "MiniMaxH3AddGuide",
+      "inputs": {
+        "positive": [
+          "au3",
+          0
+        ],
+        "latent": [
+          "8",
+          1
+        ],
+        "vae": [
+          "4",
+          0
+        ],
+        "audio_vae": [
+          "5",
+          0
+        ],
+        "audio": [
+          "ag4",
+          0
+        ],
+        "frame_idx": "{{audio_guide_4_frame}}"
+      },
+      "_when": "audio_guide_4",
+      "_otherwise": [
+        "positive"
+      ],
+      "_meta": {
+        "title": "Placing audio guide 4 at its frame"
+      }
+    },
+    "9": {
+      "class_type": "RandomNoise",
+      "inputs": {
+        "noise_seed": "{{seed}}"
+      }
+    },
+    "10": {
+      "class_type": "BasicGuider",
+      "inputs": {
+        "model": [
+          "2x",
+          0
+        ],
+        "conditioning": [
+          "au4",
+          0
+        ]
+      }
+    },
+    "11": {
+      "class_type": "KSamplerSelect",
+      "inputs": {
+        "sampler_name": "{{sampler}}"
+      }
+    },
+    "11t": {
+      "class_type": "MiniMaxH3TurboSampler",
+      "inputs": {},
+      "_when": "turbo_lora",
+      "_otherwise": [
+        [
+          "11",
+          0
+        ]
+      ],
+      "_meta": {
+        "title": "Turbo sampler (audio and video on their own clocks)"
+      }
+    },
+    "12": {
+      "class_type": "BasicScheduler",
+      "inputs": {
+        "model": [
+          "2x",
+          0
+        ],
+        "scheduler": "{{scheduler}}",
+        "steps": "{{steps}}",
+        "denoise": 1.0
+      }
+    },
+    "13": {
+      "class_type": "SamplerCustomAdvanced",
+      "inputs": {
+        "noise": [
+          "9",
+          0
+        ],
+        "guider": [
+          "10",
+          0
+        ],
+        "sampler": [
+          "11t",
+          0
+        ],
+        "sigmas": [
+          "12",
+          0
+        ],
+        "latent_image": [
+          "rb",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Sampling video and audio"
+      }
+    },
+    "ls": {
+      "class_type": "H3RelayLatentSave",
+      "inputs": {
+        "latent": [
+          "13",
+          0
+        ],
+        "run_id": "{{latent_run}}",
+        "stage_index": 0,
+        "note": ""
+      },
+      "_when": "save_latent",
+      "_meta": {
+        "title": "Saving this take's latent (H3 Relay)"
+      }
+    },
+    "lf": {
+      "class_type": "AIStudioLatentOutput",
+      "inputs": {
+        "path": [
+          "ls",
+          1
+        ]
+      },
+      "_when": "save_latent",
+      "_meta": {
+        "title": "Listing the saved latent as an output"
+      }
+    },
+    "14": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "13",
+          0
+        ],
+        "vae": [
+          "4l",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Decoding frames"
+      }
+    },
+    "15": {
+      "class_type": "VAEDecodeAudio",
+      "inputs": {
+        "samples": [
+          "13",
+          0
+        ],
+        "vae": [
+          "5",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Decoding audio"
+      }
+    },
+    "17": {
+      "class_type": "CreateVideo",
+      "inputs": {
+        "images": [
+          "14",
+          0
+        ],
+        "audio": [
+          "15",
+          0
+        ],
+        "fps": "{{fps}}"
+      }
+    },
+    "18": {
+      "class_type": "SaveVideo",
+      "inputs": {
+        "video": [
+          "17",
+          0
+        ],
+        "filename_prefix": "aistudio/video",
+        "format": "mp4",
+        "format.codec": "h264",
+        "format.codec.encoding": "re-encode",
+        "format.codec.encoding.crf": "{{crf}}"
+      },
+      "_meta": {
+        "title": "Saving the mp4"
+      }
+    }
+  }
+}

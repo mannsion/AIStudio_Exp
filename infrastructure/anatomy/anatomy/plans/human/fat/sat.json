@@ -1,0 +1,1393 @@
+{
+ "schema": "aistudio.bodyplan.fat/1",
+ "sat": {
+  "bf_ref": {
+   "F": 30,
+   "M": 20,
+   "note": "body fat % at which t_ref holds: the fat law's reference of the modelling table (regions.json law.bf_ref)"
+  },
+  "subcutaneous_share": {
+   "F": 0.94,
+   "M": 0.88,
+   "src": "whole-body MRI, SAT / TAT: women 23.7 / 25.2 L, men 16.5 / 18.8 L (PMC2678136 Table 1, adults, mean age 44 / 38)"
+  },
+  "density_g_cm3": 0.9,
+  "gate_mm": 40,
+  "gate_note": "a site leads where the point lies within its segment's reach (scale_mm) of the segment axis; beyond it the weight falls with a Gaussian of this width; UNVERIFIED tuning",
+  "segments": [
+   {
+    "id": "trunk",
+    "axis": [
+     "lumbosacral",
+     "c7_t1"
+    ],
+    "scale_mm": 180,
+    "unverified": true
+   },
+   {
+    "id": "pelvis",
+    "axis": [
+     "hip_L",
+     "hip_R"
+    ],
+    "scale_mm": 150,
+    "unverified": true
+   },
+   {
+    "id": "neck",
+    "axis": [
+     "c7_t1",
+     "atlanto_occipital"
+    ],
+    "scale_mm": 60,
+    "unverified": true
+   },
+   {
+    "id": "arm",
+    "axis": [
+     "glenohumeral",
+     "humeroulnar"
+    ],
+    "scale_mm": 60,
+    "sides": [
+     "L",
+     "R"
+    ],
+    "unverified": true
+   },
+   {
+    "id": "forearm",
+    "axis": [
+     "humeroulnar",
+     "wrist"
+    ],
+    "scale_mm": 45,
+    "sides": [
+     "L",
+     "R"
+    ],
+    "unverified": true
+   },
+   {
+    "id": "hand",
+    "axis": [
+     "wrist",
+     "mcp3"
+    ],
+    "scale_mm": 40,
+    "sides": [
+     "L",
+     "R"
+    ],
+    "unverified": true
+   },
+   {
+    "id": "thigh",
+    "axis": [
+     "hip",
+     "knee"
+    ],
+    "scale_mm": 140,
+    "sides": [
+     "L",
+     "R"
+    ],
+    "unverified": true
+   },
+   {
+    "id": "shank",
+    "axis": [
+     "knee",
+     "ankle"
+    ],
+    "scale_mm": 70,
+    "sides": [
+     "L",
+     "R"
+    ],
+    "unverified": true
+   },
+   {
+    "id": "foot",
+    "axis": [
+     "ankle",
+     "mtp2"
+    ],
+    "scale_mm": 50,
+    "sides": [
+     "L",
+     "R"
+    ],
+    "unverified": true
+   }
+  ],
+  "sites": [
+   {
+    "id": "abdomen",
+    "segment": "trunk",
+    "at": {
+     "segment": [
+      "lumbosacral",
+      "t12_l1"
+     ],
+     "t": 0.2,
+     "around": 0
+    },
+    "r_mm": 120,
+    "sigma_mm": 70,
+    "t_ref": {
+     "F": 17.5,
+     "M": 12.3
+    },
+    "slope": {
+     "F": 1.4,
+     "M": 1.0
+    },
+    "dial": [
+     "dial.fat_belly"
+    ],
+    "src": "PMC11869708 T3 (BodyMetrix B-mode, normal-BMI adults): abdomen W 17.48, M 12.34; slopes from the BMI classes (W 17.5→30.4→45.0, M 12.3→22.2→40.0), UNVERIFIED conversion to mm per body fat %"
+   },
+   {
+    "id": "flank",
+    "segment": "trunk",
+    "at": {
+     "segment": [
+      "lumbosacral",
+      "t12_l1"
+     ],
+     "t": 0.12,
+     "around": 105
+    },
+    "r_mm": 105,
+    "sigma_mm": 95,
+    "t_ref": {
+     "F": 16,
+     "M": 7
+    },
+    "slope": {
+     "F": 0.65,
+     "M": 0.6
+    },
+    "sides": [
+     "L",
+     "R"
+    ],
+    "dial": [
+     "dial.fat_flanks"
+    ],
+    "unverified": true,
+    "note": "estimated between neighbouring rows of the modelling table (spec/soft-tissue.md §2, fat_topography.md); UNVERIFIED"
+   },
+   {
+    "id": "back_lower",
+    "segment": "trunk",
+    "at": {
+     "segment": [
+      "lumbosacral",
+      "t12_l1"
+     ],
+     "t": 0.5,
+     "around": 155
+    },
+    "r_mm": 100,
+    "sigma_mm": 110,
+    "t_ref": {
+     "F": 15,
+     "M": 8
+    },
+    "slope": {
+     "F": 0.6,
+     "M": 0.7
+    },
+    "sides": [
+     "L",
+     "R"
+    ],
+    "dial": [
+     "dial.fat_back"
+    ],
+    "unverified": true,
+    "note": "estimated between neighbouring rows of the modelling table (spec/soft-tissue.md §2, fat_topography.md); UNVERIFIED"
+   },
+   {
+    "id": "back_upper",
+    "segment": "trunk",
+    "at": {
+     "segment": [
+      "t12_l1",
+      "c7_t1"
+     ],
+     "t": 0.45,
+     "around": 155
+    },
+    "r_mm": 100,
+    "sigma_mm": 95,
+    "t_ref": {
+     "F": 13,
+     "M": 6
+    },
+    "slope": {
+     "F": 0.5,
+     "M": 0.5
+    },
+    "sides": [
+     "L",
+     "R"
+    ],
+    "dial": [
+     "dial.fat_back"
+    ],
+    "unverified": true,
+    "note": "estimated between neighbouring rows of the modelling table (spec/soft-tissue.md §2, fat_topography.md); UNVERIFIED"
+   },
+   {
+    "id": "chest",
+    "segment": "trunk",
+    "at": {
+     "segment": [
+      "t12_l1",
+      "c7_t1"
+     ],
+     "t": 0.8,
+     "around": 30
+    },
+    "r_mm": 110,
+    "sigma_mm": 55,
+    "t_ref": {
+     "F": 8,
+     "M": 5
+    },
+    "slope": {
+     "F": 0.5,
+     "M": 0.5
+    },
+    "sides": [
+     "L",
+     "R"
+    ],
+    "dial": [
+     "dial.fat_chest"
+    ],
+    "unverified": true,
+    "note": "estimated between neighbouring rows of the modelling table (spec/soft-tissue.md §2, fat_topography.md); UNVERIFIED"
+   },
+   {
+    "id": "shoulder",
+    "segment": "arm",
+    "at": {
+     "segment": [
+      "glenohumeral",
+      "humeroulnar"
+     ],
+     "t": 0.12,
+     "around": 90
+    },
+    "r_mm": 40,
+    "sigma_mm": 68,
+    "t_ref": {
+     "F": 7,
+     "M": 3.5
+    },
+    "slope": {
+     "F": 0.4,
+     "M": 0.3
+    },
+    "sides": [
+     "L",
+     "R"
+    ],
+    "dial": [
+     "dial.fat_arms"
+    ],
+    "unverified": true,
+    "note": "estimated between neighbouring rows of the modelling table (spec/soft-tissue.md §2, fat_topography.md); UNVERIFIED"
+   },
+   {
+    "id": "upper_arm_front",
+    "segment": "arm",
+    "at": {
+     "segment": [
+      "glenohumeral",
+      "humeroulnar"
+     ],
+     "t": 0.5,
+     "around": 0
+    },
+    "r_mm": 40,
+    "sigma_mm": 75,
+    "t_ref": {
+     "F": 9,
+     "M": 3.5
+    },
+    "slope": {
+     "F": 0.4,
+     "M": 0.3
+    },
+    "sides": [
+     "L",
+     "R"
+    ],
+    "dial": [
+     "dial.fat_arms"
+    ],
+    "unverified": true,
+    "note": "estimated between neighbouring rows of the modelling table (spec/soft-tissue.md §2, fat_topography.md); UNVERIFIED"
+   },
+   {
+    "id": "upper_arm_back",
+    "segment": "arm",
+    "at": {
+     "segment": [
+      "glenohumeral",
+      "humeroulnar"
+     ],
+     "t": 0.5,
+     "around": 180
+    },
+    "r_mm": 40,
+    "sigma_mm": 75,
+    "t_ref": {
+     "F": 16,
+     "M": 6
+    },
+    "slope": {
+     "F": 0.5,
+     "M": 0.3
+    },
+    "sides": [
+     "L",
+     "R"
+    ],
+    "dial": [
+     "dial.fat_arms"
+    ],
+    "src": "PMC11869708 T1/T2: triceps tSAT 17.57 (women, all BMI, mean BMI ~25.4); men UNVERIFIED; slope UNVERIFIED"
+   },
+   {
+    "id": "forearm",
+    "segment": "forearm",
+    "at": {
+     "segment": [
+      "humeroulnar",
+      "wrist"
+     ],
+     "t": 0.38,
+     "around": 0
+    },
+    "extra_at": [
+     {
+      "segment": [
+       "humeroulnar",
+       "wrist"
+      ],
+      "t": 0.38,
+      "around": 180,
+      "r_mm": 28,
+      "sigma_mm": 75
+     },
+     {
+      "segment": [
+       "humeroulnar",
+       "wrist"
+      ],
+      "t": 0.78,
+      "around": 0,
+      "r_mm": 22,
+      "sigma_mm": 65
+     },
+     {
+      "segment": [
+       "humeroulnar",
+       "wrist"
+      ],
+      "t": 0.78,
+      "around": 180,
+      "r_mm": 22,
+      "sigma_mm": 65
+     }
+    ],
+    "r_mm": 28,
+    "sigma_mm": 75,
+    "t_ref": {
+     "F": 6.5,
+     "M": 3.5
+    },
+    "slope": {
+     "F": 0.3,
+     "M": 0.2
+    },
+    "sides": [
+     "L",
+     "R"
+    ],
+    "dial": [
+     "dial.fat_arms"
+    ],
+    "unverified": true,
+    "note": "estimated between neighbouring rows of the modelling table (spec/soft-tissue.md §2, fat_topography.md); UNVERIFIED"
+   },
+   {
+    "id": "hand_dorsum",
+    "segment": "hand",
+    "at": {
+     "segment": [
+      "wrist",
+      "mcp3"
+     ],
+     "t": 0.5,
+     "around": 180
+    },
+    "r_mm": 18,
+    "sigma_mm": 30,
+    "t_ref": {
+     "F": 2,
+     "M": 1.5
+    },
+    "slope": {
+     "F": 0.1,
+     "M": 0.1
+    },
+    "sides": [
+     "L",
+     "R"
+    ],
+    "unverified": true,
+    "note": "estimated between neighbouring rows of the modelling table (spec/soft-tissue.md §2, fat_topography.md); UNVERIFIED"
+   },
+   {
+    "id": "buttock",
+    "segment": "pelvis",
+    "at": {
+     "segment": [
+      "hip",
+      "knee"
+     ],
+     "t": 0.14,
+     "around": 175
+    },
+    "r_mm": 95,
+    "sigma_mm": 62,
+    "t_ref": {
+     "F": 32,
+     "M": 12
+    },
+    "slope": {
+     "F": 1.0,
+     "M": 0.6
+    },
+    "sides": [
+     "L",
+     "R"
+    ],
+    "dial": [
+     "dial.fat_glutes"
+    ],
+    "unverified": true,
+    "note": "gluteal pad, gynoid pattern: estimated from the modelling table (buttock segment mean 12.04 mm in young men, PMC6214952 T5, male column); UNVERIFIED"
+   },
+   {
+    "id": "hips",
+    "segment": "pelvis",
+    "at": {
+     "segment": [
+      "hip",
+      "knee"
+     ],
+     "t": 0.12,
+     "around": 110
+    },
+    "r_mm": 110,
+    "sigma_mm": 62,
+    "t_ref": {
+     "F": 22,
+     "M": 8
+    },
+    "slope": {
+     "F": 1.0,
+     "M": 0.5
+    },
+    "sides": [
+     "L",
+     "R"
+    ],
+    "dial": [
+     "dial.fat_glutes"
+    ],
+    "unverified": true,
+    "note": "estimated between neighbouring rows of the modelling table (spec/soft-tissue.md §2, fat_topography.md); UNVERIFIED"
+   },
+   {
+    "id": "thigh_front",
+    "segment": "thigh",
+    "at": {
+     "segment": [
+      "hip",
+      "knee"
+     ],
+     "t": 0.4,
+     "around": 0
+    },
+    "r_mm": 70,
+    "sigma_mm": 115,
+    "t_ref": {
+     "F": 15.5,
+     "M": 6.3
+    },
+    "slope": {
+     "F": 0.6,
+     "M": 0.4
+    },
+    "sides": [
+     "L",
+     "R"
+    ],
+    "dial": [
+     "dial.fat_thighs"
+    ],
+    "src": "PMC11869708 T3 (BodyMetrix B-mode, normal-BMI adults): thigh W 15.53, M 6.26; slopes from the BMI classes (W 15.5→20.3→23.7), UNVERIFIED conversion to mm per body fat %"
+   },
+   {
+    "id": "thigh_back",
+    "segment": "thigh",
+    "at": {
+     "segment": [
+      "hip",
+      "knee"
+     ],
+     "t": 0.5,
+     "around": 180
+    },
+    "r_mm": 70,
+    "sigma_mm": 115,
+    "t_ref": {
+     "F": 18,
+     "M": 7
+    },
+    "slope": {
+     "F": 0.7,
+     "M": 0.4
+    },
+    "sides": [
+     "L",
+     "R"
+    ],
+    "dial": [
+     "dial.fat_thighs"
+    ],
+    "unverified": true,
+    "note": "estimated between neighbouring rows of the modelling table (spec/soft-tissue.md §2, fat_topography.md); UNVERIFIED"
+   },
+   {
+    "id": "thigh_medial",
+    "segment": "thigh",
+    "at": {
+     "segment": [
+      "hip",
+      "knee"
+     ],
+     "t": 0.3,
+     "around": 270
+    },
+    "r_mm": 65,
+    "sigma_mm": 110,
+    "t_ref": {
+     "F": 18,
+     "M": 7
+    },
+    "slope": {
+     "F": 0.7,
+     "M": 0.4
+    },
+    "sides": [
+     "L",
+     "R"
+    ],
+    "dial": [
+     "dial.fat_thighs"
+    ],
+    "unverified": true,
+    "note": "estimated between neighbouring rows of the modelling table (spec/soft-tissue.md §2, fat_topography.md); UNVERIFIED"
+   },
+   {
+    "id": "thigh_lateral",
+    "segment": "thigh",
+    "at": {
+     "segment": [
+      "hip",
+      "knee"
+     ],
+     "t": 0.45,
+     "around": 115
+    },
+    "r_mm": 70,
+    "sigma_mm": 115,
+    "t_ref": {
+     "F": 16,
+     "M": 6
+    },
+    "slope": {
+     "F": 0.7,
+     "M": 0.4
+    },
+    "sides": [
+     "L",
+     "R"
+    ],
+    "dial": [
+     "dial.fat_thighs"
+    ],
+    "unverified": true,
+    "note": "estimated between neighbouring rows of the modelling table (spec/soft-tissue.md §2, fat_topography.md); UNVERIFIED"
+   },
+   {
+    "id": "knee",
+    "segment": "shank",
+    "at": {
+     "segment": [
+      "hip",
+      "knee"
+     ],
+     "t": 0.98,
+     "around": 0
+    },
+    "r_mm": 50,
+    "sigma_mm": 65,
+    "t_ref": {
+     "F": 6,
+     "M": 4
+    },
+    "slope": {
+     "F": 0.3,
+     "M": 0.2
+    },
+    "sides": [
+     "L",
+     "R"
+    ],
+    "dial": [
+     "dial.fat_calves"
+    ],
+    "unverified": true,
+    "note": "estimated between neighbouring rows of the modelling table (spec/soft-tissue.md §2, fat_topography.md); UNVERIFIED"
+   },
+   {
+    "id": "calf",
+    "segment": "shank",
+    "at": {
+     "segment": [
+      "knee",
+      "ankle"
+     ],
+     "t": 0.3,
+     "around": 180
+    },
+    "r_mm": 45,
+    "sigma_mm": 95,
+    "t_ref": {
+     "F": 9,
+     "M": 4
+    },
+    "slope": {
+     "F": 0.4,
+     "M": 0.2
+    },
+    "sides": [
+     "L",
+     "R"
+    ],
+    "dial": [
+     "dial.fat_calves"
+    ],
+    "unverified": true,
+    "note": "estimated between neighbouring rows of the modelling table (spec/soft-tissue.md §2, fat_topography.md); UNVERIFIED"
+   },
+   {
+    "id": "shin",
+    "segment": "shank",
+    "at": {
+     "segment": [
+      "knee",
+      "ankle"
+     ],
+     "t": 0.5,
+     "around": 340
+    },
+    "r_mm": 40,
+    "sigma_mm": 90,
+    "t_ref": {
+     "F": 3,
+     "M": 2
+    },
+    "slope": {
+     "F": 0.2,
+     "M": 0.1
+    },
+    "sides": [
+     "L",
+     "R"
+    ],
+    "dial": [
+     "dial.fat_calves"
+    ],
+    "unverified": true,
+    "note": "estimated between neighbouring rows of the modelling table (spec/soft-tissue.md §2, fat_topography.md); UNVERIFIED"
+   },
+   {
+    "id": "neck",
+    "segment": "neck",
+    "at": {
+     "segment": [
+      "c7_t1",
+      "atlanto_occipital"
+     ],
+     "t": 0.4,
+     "around": 90
+    },
+    "r_mm": 50,
+    "sigma_mm": 40,
+    "t_ref": {
+     "F": 3.5,
+     "M": 3.5
+    },
+    "slope": {
+     "F": 0.25,
+     "M": 0.25
+    },
+    "sides": [
+     "L",
+     "R"
+    ],
+    "unverified": true,
+    "note": "estimated between neighbouring rows of the modelling table (spec/soft-tissue.md §2, fat_topography.md); UNVERIFIED"
+   },
+   {
+    "id": "foot_dorsum",
+    "segment": "foot",
+    "at": {
+     "segment": [
+      "ankle",
+      "mtp2"
+     ],
+     "t": 0.5,
+     "around": 0
+    },
+    "r_mm": 30,
+    "sigma_mm": 35,
+    "t_ref": {
+     "F": 2.5,
+     "M": 2
+    },
+    "slope": {
+     "F": 0.1,
+     "M": 0.1
+    },
+    "sides": [
+     "L",
+     "R"
+    ],
+    "unverified": true,
+    "note": "estimated between neighbouring rows of the modelling table (spec/soft-tissue.md §2, fat_topography.md); UNVERIFIED"
+   }
+  ],
+  "floors": [
+   {
+    "id": "clavicle",
+    "at": {
+     "landmark": "clavicle.mid_shaft"
+    },
+    "mm": 3,
+    "radius_mm": 30,
+    "sides": [
+     "L",
+     "R"
+    ],
+    "unverified": true,
+    "note": "skin over subcutaneous bone is 2–4 mm thick at its thinnest; UNVERIFIED (fat_topography.md)"
+   },
+   {
+    "id": "clavicle_sternal",
+    "at": {
+     "landmark": "clavicle.sternal_end"
+    },
+    "mm": 3,
+    "radius_mm": 25,
+    "sides": [
+     "L",
+     "R"
+    ],
+    "unverified": true,
+    "note": "skin over subcutaneous bone is 2–4 mm thick at its thinnest; UNVERIFIED (fat_topography.md)"
+   },
+   {
+    "id": "patella",
+    "at": {
+     "landmark": "patella.center"
+    },
+    "mm": 3,
+    "radius_mm": 30,
+    "sides": [
+     "L",
+     "R"
+    ],
+    "unverified": true,
+    "note": "skin over subcutaneous bone is 2–4 mm thick at its thinnest; UNVERIFIED (fat_topography.md)"
+   },
+   {
+    "id": "tibial_tuberosity",
+    "at": {
+     "landmark": "tibia.tuberosity"
+    },
+    "mm": 2.5,
+    "radius_mm": 25,
+    "sides": [
+     "L",
+     "R"
+    ],
+    "unverified": true,
+    "note": "skin over subcutaneous bone is 2–4 mm thick at its thinnest; UNVERIFIED (fat_topography.md)"
+   },
+   {
+    "id": "lateral_malleolus",
+    "at": {
+     "landmark": "fibula.lateral_malleolus"
+    },
+    "mm": 2,
+    "radius_mm": 20,
+    "sides": [
+     "L",
+     "R"
+    ],
+    "unverified": true,
+    "note": "skin over subcutaneous bone is 2–4 mm thick at its thinnest; UNVERIFIED (fat_topography.md)"
+   },
+   {
+    "id": "iliac_crest",
+    "at": {
+     "landmark": "hip_bone.iliac_crest_top"
+    },
+    "mm": 3,
+    "radius_mm": 30,
+    "sides": [
+     "L",
+     "R"
+    ],
+    "unverified": true,
+    "note": "skin over subcutaneous bone is 2–4 mm thick at its thinnest; UNVERIFIED (fat_topography.md)"
+   },
+   {
+    "id": "asis",
+    "at": {
+     "landmark": "hip_bone.asis"
+    },
+    "mm": 3,
+    "radius_mm": 25,
+    "sides": [
+     "L",
+     "R"
+    ],
+    "unverified": true,
+    "note": "skin over subcutaneous bone is 2–4 mm thick at its thinnest; UNVERIFIED (fat_topography.md)"
+   },
+   {
+    "id": "olecranon",
+    "at": {
+     "landmark": "ulna.olecranon_tip"
+    },
+    "mm": 2.5,
+    "radius_mm": 25,
+    "sides": [
+     "L",
+     "R"
+    ],
+    "unverified": true,
+    "note": "skin over subcutaneous bone is 2–4 mm thick at its thinnest; UNVERIFIED (fat_topography.md)"
+   },
+   {
+    "id": "spine_t1",
+    "at": {
+     "landmark": "t1.lamina"
+    },
+    "mm": 2.5,
+    "radius_mm": 30,
+    "unverified": true,
+    "note": "skin over subcutaneous bone is 2–4 mm thick at its thinnest; UNVERIFIED (fat_topography.md)"
+   },
+   {
+    "id": "spine_l1",
+    "at": {
+     "landmark": "l1.lamina"
+    },
+    "mm": 3,
+    "radius_mm": 35,
+    "unverified": true,
+    "note": "skin over subcutaneous bone is 2–4 mm thick at its thinnest; UNVERIFIED (fat_topography.md)"
+   }
+  ],
+  "depots": {
+   "bmi_note": "BMI = mass / stature²; a depot with `bmi` takes its mm from the knots (linear between, held beyond) instead of t_ref and slope",
+   "segments": [
+    {
+     "id": "head",
+     "axis": [
+      "atlanto_occipital",
+      "skull.vertex"
+     ],
+     "scale_mm": 110,
+     "unverified": true
+    }
+   ],
+   "floors": [
+    {
+     "id": "hand_dorsum",
+     "at": {
+      "segment": [
+       "wrist",
+       "mcp3"
+      ],
+      "t": 0.5,
+      "around": 180,
+      "r_mm": 18
+     },
+     "mm": 1.5,
+     "radius_mm": 45,
+     "sides": [
+      "L",
+      "R"
+     ],
+     "unverified": true,
+     "note": "dorsal hand floor UNVERIFIED modelling value"
+    },
+    {
+     "id": "foot_dorsum",
+     "at": {
+      "segment": [
+       "ankle",
+       "mtp2"
+      ],
+      "t": 0.5,
+      "around": 0,
+      "r_mm": 30
+     },
+     "mm": 2.0,
+     "radius_mm": 40,
+     "sides": [
+      "L",
+      "R"
+     ],
+     "unverified": true,
+     "note": "dorsal foot floor UNVERIFIED modelling value"
+    }
+   ],
+   "items": [
+    {
+     "id": "buccal",
+     "segment": "head",
+     "at": {
+      "landmark": "maxilla.supra_m2"
+     },
+     "sigma_mm": 16,
+     "sides": [
+      "L",
+      "R"
+     ],
+     "t_ref": {
+      "F": 6,
+      "M": 4.5
+     },
+     "slope": {
+      "F": 0.5,
+      "M": 0.4
+     },
+     "unverified": true,
+     "note": "buccal pad UNVERIFIED modelling value"
+    },
+    {
+     "id": "malar",
+     "segment": "head",
+     "at": {
+      "landmark": "zygomatic.malar_eminence"
+     },
+     "sigma_mm": 14,
+     "sides": [
+      "L",
+      "R"
+     ],
+     "t_ref": {
+      "F": 4,
+      "M": 3.2
+     },
+     "slope": {
+      "F": 0.3,
+      "M": 0.25
+     },
+     "unverified": true,
+     "note": "malar pad UNVERIFIED modelling value"
+    },
+    {
+     "id": "submental",
+     "segment": "head",
+     "at": {
+      "landmark": "mandible.menton"
+     },
+     "sigma_mm": 14,
+     "t_ref": {
+      "F": 3,
+      "M": 2.5
+     },
+     "slope": {
+      "F": 0.5,
+      "M": 0.5
+     },
+     "unverified": true,
+     "note": "submental pad UNVERIFIED modelling value"
+    },
+    {
+     "id": "pectoral",
+     "segment": "trunk",
+     "at": {
+      "segment": [
+       "t12_l1",
+       "c7_t1"
+      ],
+      "t": 0.8,
+      "around": 30,
+      "r_mm": 110
+     },
+     "sigma_mm": 65,
+     "sides": [
+      "L",
+      "R"
+     ],
+     "t_ref": {
+      "F": 9,
+      "M": 6
+     },
+     "slope": {
+      "F": 0.35,
+      "M": 0.5
+     },
+     "dial": [
+      "dial.fat_chest"
+     ],
+     "replaces": [
+      "chest"
+     ],
+     "unverified": true,
+     "note": "pectoral cover UNVERIFIED modelling value"
+    },
+    {
+     "id": "breast",
+     "segment": "trunk",
+     "at": {
+      "segment": [
+       "t12_l1",
+       "c7_t1"
+      ],
+      "t": 0.46,
+      "around": 25,
+      "r_mm": 115
+     },
+     "sigma_mm": 65,
+     "sides": [
+      "L",
+      "R"
+     ],
+     "sex": "F",
+     "t_ref": {
+      "F": 8,
+      "M": 0
+     },
+     "slope": {
+      "F": 0.4,
+      "M": 0
+     },
+     "dial": [
+      "dial.fat_chest"
+     ],
+     "unverified": true,
+     "note": "mammary fat under the volume UNVERIFIED modelling value"
+    },
+    {
+     "id": "abdominal_sub",
+     "segment": "trunk",
+     "at": {
+      "segment": [
+       "lumbosacral",
+       "t12_l1"
+      ],
+      "t": 0.05,
+      "around": 0,
+      "r_mm": 120
+     },
+     "sigma_mm": 105,
+     "t_ref": {
+      "F": 35,
+      "M": 26.7
+     },
+     "slope": {
+      "F": 2.5,
+      "M": 2.3
+     },
+     "dial": [
+      "dial.fat_belly"
+     ],
+     "replaces": [
+      "abdomen"
+     ],
+     "unverified": true,
+     "note": "infra-umbilical abdomen: F 15-30 mm at 22-28 % BF, M 8-15 mm at 12-15 % BF UNVERIFIED modelling value"
+    },
+    {
+     "id": "abdominal_supra",
+     "segment": "trunk",
+     "at": {
+      "segment": [
+       "lumbosacral",
+       "t12_l1"
+      ],
+      "t": 0.4,
+      "around": 0,
+      "r_mm": 120
+     },
+     "sigma_mm": 100,
+     "t_ref": {
+      "F": 28,
+      "M": 22.7
+     },
+     "slope": {
+      "F": 2.0,
+      "M": 2.0
+     },
+     "dial": [
+      "dial.fat_belly"
+     ],
+     "unverified": true,
+     "note": "supra-umbilical abdomen, a fifth thinner than the infra-umbilical UNVERIFIED modelling value"
+    },
+    {
+     "id": "gluteal",
+     "segment": "pelvis",
+     "at": {
+      "segment": [
+       "hip",
+       "knee"
+      ],
+      "t": 0.14,
+      "around": 175,
+      "r_mm": 90
+     },
+     "extra_at": [
+      {
+       "segment": [
+        "hip",
+        "knee"
+       ],
+       "t": 0.02,
+       "around": 168,
+       "r_mm": 92,
+       "sigma_mm": 95
+      },
+      {
+       "segment": [
+        "hip",
+        "knee"
+       ],
+       "t": 0.24,
+       "around": 175,
+       "r_mm": 86,
+       "sigma_mm": 95
+      }
+     ],
+     "sigma_mm": 110,
+     "sides": [
+      "L",
+      "R"
+     ],
+     "t_ref": {
+      "F": 45,
+      "M": 14
+     },
+     "slope": {
+      "F": 2.5,
+      "M": 0.8
+     },
+     "dial": [
+      "dial.fat_glutes"
+     ],
+     "replaces": [
+      "buttock"
+     ],
+     "unverified": true,
+     "note": "gluteal pad, F 25-40 mm at 22-28 % BF (gynoid) UNVERIFIED modelling value"
+    },
+    {
+     "id": "trochanteric",
+     "segment": "pelvis",
+     "at": {
+      "segment": [
+       "hip",
+       "knee"
+      ],
+      "t": 0.12,
+      "around": 110,
+      "r_mm": 95
+     },
+     "sigma_mm": 105,
+     "sides": [
+      "L",
+      "R"
+     ],
+     "t_ref": {
+      "F": 35,
+      "M": 8
+     },
+     "slope": {
+      "F": 2.5,
+      "M": 0.5
+     },
+     "dial": [
+      "dial.fat_glutes"
+     ],
+     "replaces": [
+      "hips"
+     ],
+     "unverified": true,
+     "note": "trochanteric pad, F 15-30 mm at 22-28 % BF (gynoid) UNVERIFIED modelling value"
+    },
+    {
+     "id": "inner_thigh",
+     "segment": "thigh",
+     "at": {
+      "segment": [
+       "hip",
+       "knee"
+      ],
+      "t": 0.3,
+      "around": 270,
+      "r_mm": 65
+     },
+     "sigma_mm": 110,
+     "sides": [
+      "L",
+      "R"
+     ],
+     "t_ref": {
+      "F": 18,
+      "M": 7
+     },
+     "slope": {
+      "F": 0.7,
+      "M": 0.4
+     },
+     "dial": [
+      "dial.fat_thighs"
+     ],
+     "replaces": [
+      "thigh_medial"
+     ],
+     "unverified": true,
+     "note": "inner thigh UNVERIFIED modelling value"
+    },
+    {
+     "id": "infrapatellar",
+     "segment": "shank",
+     "at": {
+      "segment": [
+       "knee",
+       "ankle"
+      ],
+      "t": 0.02,
+      "around": 0,
+      "r_mm": 40
+     },
+     "sigma_mm": 65,
+     "sides": [
+      "L",
+      "R"
+     ],
+     "t_ref": {
+      "F": 6,
+      "M": 4
+     },
+     "slope": {
+      "F": 0.3,
+      "M": 0.2
+     },
+     "dial": [
+      "dial.fat_calves"
+     ],
+     "replaces": [
+      "knee"
+     ],
+     "unverified": true,
+     "note": "infrapatellar pad UNVERIFIED modelling value"
+    },
+    {
+     "id": "mons_pubis",
+     "segment": "pelvis",
+     "at": {
+      "landmark": "hip_bone.symphysis_top"
+     },
+     "sigma_mm": 40,
+     "sides": [
+      "L",
+      "R"
+     ],
+     "bmi": {
+      "knots": [
+       16,
+       20,
+       30
+      ],
+      "mm": {
+       "F": [
+        5,
+        10,
+        25
+       ],
+       "M": [
+        2,
+        4,
+        10
+       ]
+      }
+     },
+     "unverified": true,
+     "note": "mons pubis: 5-10 mm at BMI < 20 to >= 25 mm at BMI > 30 UNVERIFIED modelling value"
+    },
+    {
+     "id": "labia_majora",
+     "segment": "pelvis",
+     "at": {
+      "landmark": "hip_bone.symphysis_bottom"
+     },
+     "sigma_mm": 30,
+     "sides": [
+      "L",
+      "R"
+     ],
+     "sex": "F",
+     "bmi": {
+      "knots": [
+       16,
+       20,
+       30
+      ],
+      "mm": {
+       "F": [
+        2,
+        4,
+        10
+       ]
+      }
+     },
+     "unverified": true,
+     "note": "labia majora fat, scaled with the mons UNVERIFIED modelling value"
+    }
+   ],
+   "note": "Depots replace the same-named `sites` (replaces) in the v3 fat: t(x) = sum of amplitude x Gaussian weight (gated by the segment), over max(1, sum of weights); floors (these and the top-level ones) raise it. All numbers UNVERIFIED."
+  },
+  "note": "All segment reaches, radii (r_mm: the nominal distance of a site's anchor from its segment axis), sigmas and floors are UNVERIFIED modelling values; thicknesses marked with a src are measured."
+ }
+}

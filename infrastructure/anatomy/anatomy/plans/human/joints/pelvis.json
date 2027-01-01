@@ -1,0 +1,14 @@
+{
+  "schema": "aistudio.bodyplan.joints/1",
+  "records": [
+    { "id": "hip_bone_fix", "sides": ["L", "R"], "type": "fixed", "parent": "pelvis", "child": "hip_bone", "at": "acetabulum",
+      "dofs": [], "ligaments": [], "muscles_limiting": [],
+      "note": "the hip bone's frame is the hip joint center with world-aligned axes; the femur's `hip` joint uses the same anchor" },
+    { "id": "sacrum_fix", "type": "fixed", "parent": "pelvis", "child": "sacrum", "at": "sacrum",
+      "dofs": [], "ligaments": [], "muscles_limiting": [],
+      "note": "sacroiliac motion is 1-4 degrees in life and fixed in the generator (spec/joints.md §2); the frame is the S1 superior end plate, +Y its normal" },
+    { "id": "sacrococcygeal", "type": "fixed", "parent": "sacrum", "child": "coccyx", "at": "apex",
+      "dofs": [], "ligaments": [], "muscles_limiting": [],
+      "note": "the coccyx continues the sacral curve; its small flexion is not modeled" }
+  ]
+}

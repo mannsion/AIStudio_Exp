@@ -1,0 +1,3693 @@
+{
+ "schema": "aistudio.derived.totalseg/1",
+ "source": "TotalSegmentator v2 (Wasserthal et al. 2023), CC BY 4.0, Zenodo 10047292",
+ "derived": "2026-10-31",
+ "method": {
+  "data": "Totalsegmentator_dataset_v201.zip: ground-truth segmentation masks (NIfTI, RAS+ affine) and meta.csv; the CT is read only to find where the field of view ends",
+  "subjects": {
+   "F": {
+    "n": 439,
+    "age_mean": 60.1
+   },
+   "M": {
+    "n": 651,
+    "age_mean": 61.3
+   }
+  },
+  "subjects_failed": 0,
+  "inclusion": "age 18–80 with recorded sex; all scanners, institutes and pathologies in meta.csv",
+  "completeness": "whole-bone measures skip any bone whose mask comes within 2 voxels (3 mm) of a face of the scan volume or of a CT voxel at or below -1000 HU (padding, outside the reconstruction circle, air); articular heads need no such voxel within the sphere + 3 mm and at least 25 % of the sphere's area as inliers",
+  "pairing": "paired bones: the mean of the sides measured, one value per subject; n counts subjects",
+  "robustness": "per measure and sex, values beyond median ± 3.5 × 1.4826 MAD are dropped before mean and sd (sample sd)",
+  "units": "mm; [mean, sd, n]; voxel extents include one voxel footprint (dataset voxels are 1.5 mm)",
+  "tool": "infrastructure/anatomy/tools/totalseg (measure.py definitions, tests/test_totalseg_measure.py)"
+ },
+ "measures": {
+  "clavicle.max_length": {
+   "F": [
+    142.9,
+    9.2,
+    70
+   ],
+   "M": [
+    160.5,
+    8.5,
+    74
+   ],
+   "definition": "extent along the first principal axis of the voxel mask (Martin 1 analogue: between planes perpendicular to the long axis)"
+  },
+  "femur.ap_20": {
+   "F": [
+    32.4,
+    1.1,
+    4
+   ],
+   "M": [
+    41.0,
+    5.7,
+    10
+   ],
+   "definition": "AP extent of the cross-section (slab ±0.75 voxel) at 20 % of max length from the proximal end, AP = world anterior ⊥ bone axis"
+  },
+  "femur.ap_50": {
+   "F": [
+    30.1,
+    2.7,
+    4
+   ],
+   "M": [
+    36.5,
+    3.9,
+    9
+   ],
+   "definition": "AP extent of the midshaft cross-section"
+  },
+  "femur.ap_80": {
+   "F": [
+    32.1,
+    1.7,
+    4
+   ],
+   "M": [
+    39.0,
+    5.4,
+    9
+   ],
+   "definition": "AP extent of the cross-section at 80 % from the proximal end"
+  },
+  "femur.distal_breadth": {
+   "F": [
+    79.0,
+    1.5,
+    4
+   ],
+   "M": [
+    91.8,
+    2.9,
+    8
+   ],
+   "definition": "ML extent of the distal 10 % of the bone (femur: bicondylar breadth; humerus: biepicondylar breadth)"
+  },
+  "femur.head_diameter": {
+   "F": [
+    45.0,
+    2.3,
+    181
+   ],
+   "M": [
+    51.2,
+    2.6,
+    268
+   ],
+   "definition": "RANSAC + least-squares sphere fit to the marching-cubes surface of the superior 70 mm; diameter of the fitted sphere"
+  },
+  "femur.max_length": {
+   "F": [
+    427.3,
+    17.6,
+    4
+   ],
+   "M": [
+    478.9,
+    14.3,
+    8
+   ],
+   "definition": "extent along the first principal axis of the voxel mask (Martin 1 analogue: between planes perpendicular to the long axis)"
+  },
+  "femur.ml_20": {
+   "F": [
+    34.4,
+    1.7,
+    4
+   ],
+   "M": [
+    38.3,
+    17.5,
+    12
+   ],
+   "definition": "ML extent of the cross-section at 20 % of max length from the proximal end"
+  },
+  "femur.ml_50": {
+   "F": [
+    26.8,
+    2.2,
+    4
+   ],
+   "M": [
+    32.1,
+    1.4,
+    8
+   ],
+   "definition": "ML extent of the midshaft cross-section"
+  },
+  "femur.ml_80": {
+   "F": [
+    38.4,
+    3.2,
+    4
+   ],
+   "M": [
+    46.9,
+    7.1,
+    10
+   ],
+   "definition": "ML extent of the cross-section at 80 % from the proximal end"
+  },
+  "femur.proximal_breadth": {
+   "F": [
+    83.9,
+    4.9,
+    4
+   ],
+   "M": [
+    99.6,
+    3.5,
+    8
+   ],
+   "definition": "ML extent of the proximal 10 % of the bone"
+  },
+  "hip.acetabulum_diameter": {
+   "F": [
+    46.5,
+    2.8,
+    145
+   ],
+   "M": [
+    52.1,
+    2.8,
+    201
+   ],
+   "definition": "sphere fit to the hip bone's surface in a shell from 2 mm inside to 8 mm outside the same side's fitted femoral head (subchondral bone of the socket, not the rim)"
+  },
+  "hip.height": {
+   "F": [
+    213.0,
+    11.0,
+    146
+   ],
+   "M": [
+    231.9,
+    9.6,
+    201
+   ],
+   "definition": "extent along the first principal axis (scapula: superior angle to inferior angle, acromion included; hip bone: iliac crest to ischial tuberosity)"
+  },
+  "hip.iliac_breadth": {
+   "F": [
+    164.2,
+    10.1,
+    140
+   ],
+   "M": [
+    170.9,
+    8.6,
+    203
+   ],
+   "definition": "largest distance between two voxels of the hip bone above its centroid along its first principal axis (ASIS to PSIS)"
+  },
+  "humerus.ap_20": {
+   "F": [
+    23.1,
+    0.9,
+    5
+   ],
+   "M": [
+    30.7,
+    3.8,
+    9
+   ],
+   "definition": "AP extent of the cross-section (slab ±0.75 voxel) at 20 % of max length from the proximal end, AP = world anterior ⊥ bone axis"
+  },
+  "humerus.ap_50": {
+   "F": [
+    23.8,
+    1.6,
+    5
+   ],
+   "M": [
+    25.6,
+    1.4,
+    9
+   ],
+   "definition": "AP extent of the midshaft cross-section"
+  },
+  "humerus.ap_80": {
+   "F": [
+    23.5,
+    10.0,
+    7
+   ],
+   "M": [
+    25.8,
+    2.5,
+    9
+   ],
+   "definition": "AP extent of the cross-section at 80 % from the proximal end"
+  },
+  "humerus.distal_breadth": {
+   "F": [
+    43.7,
+    1.4,
+    5
+   ],
+   "M": [
+    44.5,
+    10.4,
+    9
+   ],
+   "definition": "ML extent of the distal 10 % of the bone (femur: bicondylar breadth; humerus: biepicondylar breadth)"
+  },
+  "humerus.head_diameter": {
+   "F": [
+    45.3,
+    2.8,
+    43
+   ],
+   "M": [
+    53.2,
+    2.3,
+    43
+   ],
+   "definition": "RANSAC + least-squares sphere fit to the marching-cubes surface of the superior 70 mm; diameter of the fitted sphere"
+  },
+  "humerus.max_length": {
+   "F": [
+    310.3,
+    19.6,
+    5
+   ],
+   "M": [
+    343.9,
+    12.4,
+    8
+   ],
+   "definition": "extent along the first principal axis of the voxel mask (Martin 1 analogue: between planes perpendicular to the long axis)"
+  },
+  "humerus.ml_20": {
+   "F": [
+    21.6,
+    1.4,
+    5
+   ],
+   "M": [
+    25.8,
+    2.7,
+    8
+   ],
+   "definition": "ML extent of the cross-section at 20 % of max length from the proximal end"
+  },
+  "humerus.ml_50": {
+   "F": [
+    19.0,
+    0.8,
+    5
+   ],
+   "M": [
+    22.9,
+    1.8,
+    9
+   ],
+   "definition": "ML extent of the midshaft cross-section"
+  },
+  "humerus.ml_80": {
+   "F": [
+    22.7,
+    1.7,
+    5
+   ],
+   "M": [
+    25.0,
+    2.4,
+    9
+   ],
+   "definition": "ML extent of the cross-section at 80 % from the proximal end"
+  },
+  "humerus.proximal_breadth": {
+   "F": [
+    42.1,
+    2.4,
+    5
+   ],
+   "M": [
+    51.9,
+    1.9,
+    8
+   ],
+   "definition": "ML extent of the proximal 10 % of the bone"
+  },
+  "pelvis.bicristal_breadth": {
+   "F": [
+    278.8,
+    16.6,
+    122
+   ],
+   "M": [
+    288.2,
+    17.7,
+    173
+   ],
+   "definition": "ML (world x) extent of both hip bones together"
+  },
+  "pelvis.hip_center_distance": {
+   "F": [
+    174.2,
+    9.1,
+    167
+   ],
+   "M": [
+    176.5,
+    8.6,
+    248
+   ],
+   "definition": "distance between the two fitted femoral head centres"
+  },
+  "rib_1.arc_length": {
+   "F": [
+    104.9,
+    12.1,
+    133
+   ],
+   "M": [
+    118.1,
+    13.0,
+    195
+   ],
+   "definition": "longest geodesic through the 3D skeleton of the bony rib (cartilage excluded), smoothed, ends extended by the surface distance"
+  },
+  "rib_1.chord": {
+   "F": [
+    84.6,
+    8.6,
+    133
+   ],
+   "M": [
+    93.2,
+    8.5,
+    194
+   ],
+   "definition": "straight distance between the two extended ends of the rib's arc"
+  },
+  "rib_10.arc_length": {
+   "F": [
+    211.2,
+    16.5,
+    163
+   ],
+   "M": [
+    237.1,
+    18.3,
+    248
+   ],
+   "definition": "longest geodesic through the 3D skeleton of the bony rib (cartilage excluded), smoothed, ends extended by the surface distance"
+  },
+  "rib_10.chord": {
+   "F": [
+    178.1,
+    13.2,
+    164
+   ],
+   "M": [
+    198.1,
+    15.3,
+    251
+   ],
+   "definition": "straight distance between the two extended ends of the rib's arc"
+  },
+  "rib_11.arc_length": {
+   "F": [
+    160.8,
+    18.8,
+    175
+   ],
+   "M": [
+    184.4,
+    22.3,
+    269
+   ],
+   "definition": "longest geodesic through the 3D skeleton of the bony rib (cartilage excluded), smoothed, ends extended by the surface distance"
+  },
+  "rib_11.chord": {
+   "F": [
+    143.8,
+    15.0,
+    175
+   ],
+   "M": [
+    162.0,
+    17.0,
+    269
+   ],
+   "definition": "straight distance between the two extended ends of the rib's arc"
+  },
+  "rib_12.arc_length": {
+   "F": [
+    77.8,
+    31.4,
+    203
+   ],
+   "M": [
+    96.9,
+    34.9,
+    302
+   ],
+   "definition": "longest geodesic through the 3D skeleton of the bony rib (cartilage excluded), smoothed, ends extended by the surface distance"
+  },
+  "rib_12.chord": {
+   "F": [
+    74.0,
+    29.2,
+    203
+   ],
+   "M": [
+    91.0,
+    31.9,
+    302
+   ],
+   "definition": "straight distance between the two extended ends of the rib's arc"
+  },
+  "rib_2.arc_length": {
+   "F": [
+    178.6,
+    14.2,
+    160
+   ],
+   "M": [
+    193.4,
+    15.3,
+    241
+   ],
+   "definition": "longest geodesic through the 3D skeleton of the bony rib (cartilage excluded), smoothed, ends extended by the surface distance"
+  },
+  "rib_2.chord": {
+   "F": [
+    122.3,
+    9.9,
+    160
+   ],
+   "M": [
+    130.6,
+    11.5,
+    241
+   ],
+   "definition": "straight distance between the two extended ends of the rib's arc"
+  },
+  "rib_3.arc_length": {
+   "F": [
+    230.3,
+    14.5,
+    156
+   ],
+   "M": [
+    245.9,
+    17.7,
+    224
+   ],
+   "definition": "longest geodesic through the 3D skeleton of the bony rib (cartilage excluded), smoothed, ends extended by the surface distance"
+  },
+  "rib_3.chord": {
+   "F": [
+    157.2,
+    11.4,
+    156
+   ],
+   "M": [
+    165.6,
+    13.3,
+    224
+   ],
+   "definition": "straight distance between the two extended ends of the rib's arc"
+  },
+  "rib_4.arc_length": {
+   "F": [
+    255.2,
+    15.0,
+    154
+   ],
+   "M": [
+    277.7,
+    19.7,
+    219
+   ],
+   "definition": "longest geodesic through the 3D skeleton of the bony rib (cartilage excluded), smoothed, ends extended by the surface distance"
+  },
+  "rib_4.chord": {
+   "F": [
+    182.0,
+    12.7,
+    154
+   ],
+   "M": [
+    195.2,
+    14.9,
+    219
+   ],
+   "definition": "straight distance between the two extended ends of the rib's arc"
+  },
+  "rib_5.arc_length": {
+   "F": [
+    270.6,
+    16.2,
+    150
+   ],
+   "M": [
+    297.3,
+    20.8,
+    215
+   ],
+   "definition": "longest geodesic through the 3D skeleton of the bony rib (cartilage excluded), smoothed, ends extended by the surface distance"
+  },
+  "rib_5.chord": {
+   "F": [
+    197.6,
+    13.1,
+    150
+   ],
+   "M": [
+    215.5,
+    16.0,
+    216
+   ],
+   "definition": "straight distance between the two extended ends of the rib's arc"
+  },
+  "rib_6.arc_length": {
+   "F": [
+    271.9,
+    15.4,
+    150
+   ],
+   "M": [
+    298.6,
+    19.2,
+    219
+   ],
+   "definition": "longest geodesic through the 3D skeleton of the bony rib (cartilage excluded), smoothed, ends extended by the surface distance"
+  },
+  "rib_6.chord": {
+   "F": [
+    207.1,
+    13.9,
+    150
+   ],
+   "M": [
+    229.0,
+    17.0,
+    219
+   ],
+   "definition": "straight distance between the two extended ends of the rib's arc"
+  },
+  "rib_7.arc_length": {
+   "F": [
+    270.8,
+    16.2,
+    151
+   ],
+   "M": [
+    295.5,
+    17.9,
+    221
+   ],
+   "definition": "longest geodesic through the 3D skeleton of the bony rib (cartilage excluded), smoothed, ends extended by the surface distance"
+  },
+  "rib_7.chord": {
+   "F": [
+    214.0,
+    14.8,
+    151
+   ],
+   "M": [
+    233.5,
+    15.1,
+    220
+   ],
+   "definition": "straight distance between the two extended ends of the rib's arc"
+  },
+  "rib_8.arc_length": {
+   "F": [
+    259.0,
+    15.8,
+    155
+   ],
+   "M": [
+    284.1,
+    16.3,
+    216
+   ],
+   "definition": "longest geodesic through the 3D skeleton of the bony rib (cartilage excluded), smoothed, ends extended by the surface distance"
+  },
+  "rib_8.chord": {
+   "F": [
+    208.3,
+    12.5,
+    153
+   ],
+   "M": [
+    229.6,
+    13.7,
+    214
+   ],
+   "definition": "straight distance between the two extended ends of the rib's arc"
+  },
+  "rib_9.arc_length": {
+   "F": [
+    237.1,
+    15.0,
+    159
+   ],
+   "M": [
+    263.6,
+    17.9,
+    222
+   ],
+   "definition": "longest geodesic through the 3D skeleton of the bony rib (cartilage excluded), smoothed, ends extended by the surface distance"
+  },
+  "rib_9.chord": {
+   "F": [
+    193.3,
+    12.1,
+    159
+   ],
+   "M": [
+    214.9,
+    13.4,
+    220
+   ],
+   "definition": "straight distance between the two extended ends of the rib's arc"
+  },
+  "sacrum.breadth": {
+   "F": [
+    130.1,
+    11.9,
+    169
+   ],
+   "M": [
+    132.6,
+    13.6,
+    251
+   ],
+   "definition": "extent along the second principal axis"
+  },
+  "sacrum.length": {
+   "F": [
+    125.3,
+    10.5,
+    163
+   ],
+   "M": [
+    140.5,
+    17.2,
+    252
+   ],
+   "definition": "extent along the first principal axis"
+  },
+  "scapula.breadth": {
+   "F": [
+    101.8,
+    5.4,
+    34
+   ],
+   "M": [
+    115.5,
+    9.5,
+    42
+   ],
+   "definition": "extent along the second principal axis"
+  },
+  "scapula.height": {
+   "F": [
+    178.9,
+    8.5,
+    35
+   ],
+   "M": [
+    201.2,
+    17.0,
+    49
+   ],
+   "definition": "extent along the first principal axis (scapula: superior angle to inferior angle, acromion included; hip bone: iliac crest to ischial tuberosity)"
+  },
+  "shoulder.humeral_head_center_distance": {
+   "F": [
+    294.0,
+    24.5,
+    20
+   ],
+   "M": [
+    336.2,
+    25.5,
+    23
+   ],
+   "definition": "distance between the two fitted humeral head centres"
+  },
+  "sternum.breadth": {
+   "F": [
+    56.2,
+    4.1,
+    145
+   ],
+   "M": [
+    63.2,
+    4.9,
+    192
+   ],
+   "definition": "extent along the second principal axis"
+  },
+  "sternum.length": {
+   "F": [
+    159.0,
+    12.9,
+    145
+   ],
+   "M": [
+    187.5,
+    14.0,
+    192
+   ],
+   "definition": "extent along the first principal axis"
+  },
+  "vertebra_C3.anterior_height": {
+   "F": [
+    13.7,
+    1.5,
+    60
+   ],
+   "M": [
+    15.5,
+    1.9,
+    102
+   ],
+   "definition": "vertebral body SI extent, midsagittal (±3 mm) anterior strip (12 % of body depth, ≥ 3 mm), in the frame of the spine tangent (neighbouring body centroids, S1 included)"
+  },
+  "vertebra_C3.body_depth": {
+   "F": [
+    18.7,
+    1.3,
+    60
+   ],
+   "M": [
+    20.8,
+    2.2,
+    105
+   ],
+   "definition": "vertebral body AP extent on the midsagittal slab (anterior surface to posterior wall)"
+  },
+  "vertebra_C3.centroid_to_below": {
+   "F": [
+    15.5,
+    1.1,
+    58
+   ],
+   "M": [
+    17.1,
+    1.2,
+    102
+   ],
+   "definition": "distance between this body's centroid and the next caudal body's centroid (body plus disc)"
+  },
+  "vertebra_C3.lower_endplate_depth": {
+   "F": [
+    17.4,
+    1.4,
+    59
+   ],
+   "M": [
+    19.3,
+    1.9,
+    104
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the lower 5–35 % of its midsagittal height"
+  },
+  "vertebra_C3.lower_endplate_width": {
+   "F": [
+    21.5,
+    2.0,
+    57
+   ],
+   "M": [
+    23.1,
+    2.5,
+    101
+   ],
+   "definition": "largest ML width of the body (as above) over the slices in the lower 5–35 % of midsagittal body height"
+  },
+  "vertebra_C3.posterior_height": {
+   "F": [
+    15.4,
+    1.1,
+    60
+   ],
+   "M": [
+    17.2,
+    1.7,
+    103
+   ],
+   "definition": "vertebral body SI extent, midsagittal posterior strip (12 % of depth, ≥ 3 mm) in front of the canal"
+  },
+  "vertebra_C3.total_depth": {
+   "F": [
+    45.2,
+    3.3,
+    61
+   ],
+   "M": [
+    49.4,
+    3.4,
+    104
+   ],
+   "definition": "AP extent of the whole vertebra (body front to spinous tip)"
+  },
+  "vertebra_C3.total_width": {
+   "F": [
+    53.7,
+    3.0,
+    62
+   ],
+   "M": [
+    58.6,
+    3.5,
+    106
+   ],
+   "definition": "ML extent of the whole vertebra (transverse processes)"
+  },
+  "vertebra_C3.upper_endplate_depth": {
+   "F": [
+    16.2,
+    1.2,
+    59
+   ],
+   "M": [
+    18.2,
+    1.8,
+    105
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the upper 5–35 % of its midsagittal height"
+  },
+  "vertebra_C4.anterior_height": {
+   "F": [
+    13.9,
+    1.6,
+    58
+   ],
+   "M": [
+    15.7,
+    2.0,
+    107
+   ],
+   "definition": "vertebral body SI extent, midsagittal (±3 mm) anterior strip (12 % of body depth, ≥ 3 mm), in the frame of the spine tangent (neighbouring body centroids, S1 included)"
+  },
+  "vertebra_C4.body_depth": {
+   "F": [
+    19.0,
+    1.7,
+    57
+   ],
+   "M": [
+    21.1,
+    2.5,
+    109
+   ],
+   "definition": "vertebral body AP extent on the midsagittal slab (anterior surface to posterior wall)"
+  },
+  "vertebra_C4.centroid_to_below": {
+   "F": [
+    15.3,
+    1.3,
+    58
+   ],
+   "M": [
+    17.1,
+    1.5,
+    101
+   ],
+   "definition": "distance between this body's centroid and the next caudal body's centroid (body plus disc)"
+  },
+  "vertebra_C4.lower_endplate_depth": {
+   "F": [
+    18.0,
+    1.7,
+    58
+   ],
+   "M": [
+    19.4,
+    2.1,
+    109
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the lower 5–35 % of its midsagittal height"
+  },
+  "vertebra_C4.lower_endplate_width": {
+   "F": [
+    22.3,
+    2.2,
+    59
+   ],
+   "M": [
+    23.5,
+    2.5,
+    107
+   ],
+   "definition": "largest ML width of the body (as above) over the slices in the lower 5–35 % of midsagittal body height"
+  },
+  "vertebra_C4.posterior_height": {
+   "F": [
+    15.1,
+    1.1,
+    58
+   ],
+   "M": [
+    16.6,
+    1.5,
+    108
+   ],
+   "definition": "vertebral body SI extent, midsagittal posterior strip (12 % of depth, ≥ 3 mm) in front of the canal"
+  },
+  "vertebra_C4.total_depth": {
+   "F": [
+    45.3,
+    3.7,
+    59
+   ],
+   "M": [
+    49.5,
+    3.3,
+    108
+   ],
+   "definition": "AP extent of the whole vertebra (body front to spinous tip)"
+  },
+  "vertebra_C4.total_width": {
+   "F": [
+    53.9,
+    3.1,
+    61
+   ],
+   "M": [
+    59.7,
+    3.7,
+    111
+   ],
+   "definition": "ML extent of the whole vertebra (transverse processes)"
+  },
+  "vertebra_C4.upper_endplate_depth": {
+   "F": [
+    16.7,
+    1.5,
+    57
+   ],
+   "M": [
+    19.0,
+    2.5,
+    109
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the upper 5–35 % of its midsagittal height"
+  },
+  "vertebra_C5.anterior_height": {
+   "F": [
+    13.7,
+    2.1,
+    60
+   ],
+   "M": [
+    15.5,
+    2.2,
+    98
+   ],
+   "definition": "vertebral body SI extent, midsagittal (±3 mm) anterior strip (12 % of body depth, ≥ 3 mm), in the frame of the spine tangent (neighbouring body centroids, S1 included)"
+  },
+  "vertebra_C5.body_depth": {
+   "F": [
+    19.9,
+    2.5,
+    62
+   ],
+   "M": [
+    22.2,
+    2.9,
+    104
+   ],
+   "definition": "vertebral body AP extent on the midsagittal slab (anterior surface to posterior wall)"
+  },
+  "vertebra_C5.centroid_to_below": {
+   "F": [
+    15.3,
+    1.5,
+    60
+   ],
+   "M": [
+    16.8,
+    1.5,
+    97
+   ],
+   "definition": "distance between this body's centroid and the next caudal body's centroid (body plus disc)"
+  },
+  "vertebra_C5.lower_endplate_depth": {
+   "F": [
+    18.4,
+    2.1,
+    62
+   ],
+   "M": [
+    20.5,
+    2.5,
+    104
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the lower 5–35 % of its midsagittal height"
+  },
+  "vertebra_C5.lower_endplate_width": {
+   "F": [
+    24.3,
+    2.9,
+    62
+   ],
+   "M": [
+    26.9,
+    4.4,
+    103
+   ],
+   "definition": "largest ML width of the body (as above) over the slices in the lower 5–35 % of midsagittal body height"
+  },
+  "vertebra_C5.posterior_height": {
+   "F": [
+    14.6,
+    1.2,
+    63
+   ],
+   "M": [
+    16.0,
+    1.4,
+    106
+   ],
+   "definition": "vertebral body SI extent, midsagittal posterior strip (12 % of depth, ≥ 3 mm) in front of the canal"
+  },
+  "vertebra_C5.total_depth": {
+   "F": [
+    47.4,
+    4.0,
+    62
+   ],
+   "M": [
+    52.8,
+    4.4,
+    105
+   ],
+   "definition": "AP extent of the whole vertebra (body front to spinous tip)"
+  },
+  "vertebra_C5.total_width": {
+   "F": [
+    55.4,
+    3.1,
+    63
+   ],
+   "M": [
+    61.0,
+    3.7,
+    107
+   ],
+   "definition": "ML extent of the whole vertebra (transverse processes)"
+  },
+  "vertebra_C5.upper_endplate_depth": {
+   "F": [
+    17.2,
+    1.8,
+    59
+   ],
+   "M": [
+    19.4,
+    2.7,
+    104
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the upper 5–35 % of its midsagittal height"
+  },
+  "vertebra_C6.anterior_height": {
+   "F": [
+    14.7,
+    1.7,
+    61
+   ],
+   "M": [
+    16.1,
+    2.1,
+    99
+   ],
+   "definition": "vertebral body SI extent, midsagittal (±3 mm) anterior strip (12 % of body depth, ≥ 3 mm), in the frame of the spine tangent (neighbouring body centroids, S1 included)"
+  },
+  "vertebra_C6.body_depth": {
+   "F": [
+    20.4,
+    2.3,
+    59
+   ],
+   "M": [
+    23.5,
+    3.1,
+    104
+   ],
+   "definition": "vertebral body AP extent on the midsagittal slab (anterior surface to posterior wall)"
+  },
+  "vertebra_C6.centroid_to_below": {
+   "F": [
+    16.4,
+    1.4,
+    54
+   ],
+   "M": [
+    17.8,
+    1.6,
+    92
+   ],
+   "definition": "distance between this body's centroid and the next caudal body's centroid (body plus disc)"
+  },
+  "vertebra_C6.lower_endplate_depth": {
+   "F": [
+    19.2,
+    2.1,
+    60
+   ],
+   "M": [
+    21.8,
+    2.9,
+    105
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the lower 5–35 % of its midsagittal height"
+  },
+  "vertebra_C6.lower_endplate_width": {
+   "F": [
+    32.0,
+    8.7,
+    62
+   ],
+   "M": [
+    36.8,
+    9.5,
+    106
+   ],
+   "definition": "largest ML width of the body (as above) over the slices in the lower 5–35 % of midsagittal body height"
+  },
+  "vertebra_C6.posterior_height": {
+   "F": [
+    15.2,
+    1.3,
+    58
+   ],
+   "M": [
+    16.3,
+    1.6,
+    104
+   ],
+   "definition": "vertebral body SI extent, midsagittal posterior strip (12 % of depth, ≥ 3 mm) in front of the canal"
+  },
+  "vertebra_C6.total_depth": {
+   "F": [
+    53.5,
+    4.3,
+    60
+   ],
+   "M": [
+    61.0,
+    5.8,
+    106
+   ],
+   "definition": "AP extent of the whole vertebra (body front to spinous tip)"
+  },
+  "vertebra_C6.total_width": {
+   "F": [
+    56.6,
+    3.3,
+    62
+   ],
+   "M": [
+    62.6,
+    4.0,
+    106
+   ],
+   "definition": "ML extent of the whole vertebra (transverse processes)"
+  },
+  "vertebra_C6.upper_endplate_depth": {
+   "F": [
+    18.6,
+    2.2,
+    59
+   ],
+   "M": [
+    20.8,
+    2.9,
+    99
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the upper 5–35 % of its midsagittal height"
+  },
+  "vertebra_C7.anterior_height": {
+   "F": [
+    15.7,
+    1.8,
+    62
+   ],
+   "M": [
+    17.6,
+    2.0,
+    102
+   ],
+   "definition": "vertebral body SI extent, midsagittal (±3 mm) anterior strip (12 % of body depth, ≥ 3 mm), in the frame of the spine tangent (neighbouring body centroids, S1 included)"
+  },
+  "vertebra_C7.body_depth": {
+   "F": [
+    20.3,
+    2.3,
+    64
+   ],
+   "M": [
+    23.5,
+    3.0,
+    105
+   ],
+   "definition": "vertebral body AP extent on the midsagittal slab (anterior surface to posterior wall)"
+  },
+  "vertebra_C7.centroid_to_below": {
+   "F": [
+    19.1,
+    1.1,
+    55
+   ],
+   "M": [
+    21.3,
+    1.4,
+    83
+   ],
+   "definition": "distance between this body's centroid and the next caudal body's centroid (body plus disc)"
+  },
+  "vertebra_C7.lower_endplate_depth": {
+   "F": [
+    18.3,
+    1.5,
+    64
+   ],
+   "M": [
+    21.0,
+    1.9,
+    103
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the lower 5–35 % of its midsagittal height"
+  },
+  "vertebra_C7.lower_endplate_width": {
+   "F": [
+    29.7,
+    2.4,
+    65
+   ],
+   "M": [
+    33.3,
+    2.8,
+    98
+   ],
+   "definition": "largest ML width of the body (as above) over the slices in the lower 5–35 % of midsagittal body height"
+  },
+  "vertebra_C7.posterior_height": {
+   "F": [
+    15.1,
+    2.5,
+    65
+   ],
+   "M": [
+    16.8,
+    2.8,
+    99
+   ],
+   "definition": "vertebral body SI extent, midsagittal posterior strip (12 % of depth, ≥ 3 mm) in front of the canal"
+  },
+  "vertebra_C7.total_depth": {
+   "F": [
+    59.3,
+    3.9,
+    63
+   ],
+   "M": [
+    67.8,
+    4.3,
+    105
+   ],
+   "definition": "AP extent of the whole vertebra (body front to spinous tip)"
+  },
+  "vertebra_C7.total_width": {
+   "F": [
+    67.6,
+    4.9,
+    65
+   ],
+   "M": [
+    74.3,
+    6.5,
+    105
+   ],
+   "definition": "ML extent of the whole vertebra (transverse processes)"
+  },
+  "vertebra_C7.upper_endplate_depth": {
+   "F": [
+    18.6,
+    1.9,
+    62
+   ],
+   "M": [
+    22.0,
+    2.9,
+    103
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the upper 5–35 % of its midsagittal height"
+  },
+  "vertebra_L1.anterior_height": {
+   "F": [
+    27.9,
+    2.0,
+    189
+   ],
+   "M": [
+    28.6,
+    2.3,
+    281
+   ],
+   "definition": "vertebral body SI extent, midsagittal (±3 mm) anterior strip (12 % of body depth, ≥ 3 mm), in the frame of the spine tangent (neighbouring body centroids, S1 included)"
+  },
+  "vertebra_L1.body_depth": {
+   "F": [
+    34.4,
+    3.0,
+    193
+   ],
+   "M": [
+    39.5,
+    3.8,
+    290
+   ],
+   "definition": "vertebral body AP extent on the midsagittal slab (anterior surface to posterior wall)"
+  },
+  "vertebra_L1.centroid_to_below": {
+   "F": [
+    32.9,
+    2.1,
+    173
+   ],
+   "M": [
+    34.8,
+    2.0,
+    257
+   ],
+   "definition": "distance between this body's centroid and the next caudal body's centroid (body plus disc)"
+  },
+  "vertebra_L1.disc_below_height": {
+   "F": [
+    5.6,
+    1.6,
+    175
+   ],
+   "M": [
+    6.5,
+    1.8,
+    258
+   ],
+   "definition": "central disc height to the next caudal level: empty gap along the line between the two body centroids within 4 mm of it; a lower bound, since label boundaries sit about a voxel into the disc; T6–L4 only (above T6 neighbouring labels meet across the disc)"
+  },
+  "vertebra_L1.lower_endplate_depth": {
+   "F": [
+    33.1,
+    2.8,
+    191
+   ],
+   "M": [
+    38.0,
+    3.6,
+    289
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the lower 5–35 % of its midsagittal height"
+  },
+  "vertebra_L1.lower_endplate_width": {
+   "F": [
+    45.5,
+    3.9,
+    193
+   ],
+   "M": [
+    52.8,
+    4.6,
+    293
+   ],
+   "definition": "largest ML width of the body (as above) over the slices in the lower 5–35 % of midsagittal body height"
+  },
+  "vertebra_L1.posterior_height": {
+   "F": [
+    29.6,
+    1.9,
+    187
+   ],
+   "M": [
+    31.1,
+    1.8,
+    287
+   ],
+   "definition": "vertebral body SI extent, midsagittal posterior strip (12 % of depth, ≥ 3 mm) in front of the canal"
+  },
+  "vertebra_L1.total_depth": {
+   "F": [
+    80.2,
+    4.9,
+    194
+   ],
+   "M": [
+    89.0,
+    5.9,
+    292
+   ],
+   "definition": "AP extent of the whole vertebra (body front to spinous tip)"
+  },
+  "vertebra_L1.total_width": {
+   "F": [
+    69.3,
+    6.0,
+    192
+   ],
+   "M": [
+    77.6,
+    6.5,
+    284
+   ],
+   "definition": "ML extent of the whole vertebra (transverse processes)"
+  },
+  "vertebra_L1.upper_endplate_depth": {
+   "F": [
+    32.3,
+    2.7,
+    193
+   ],
+   "M": [
+    37.0,
+    3.4,
+    293
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the upper 5–35 % of its midsagittal height"
+  },
+  "vertebra_L1.upper_endplate_width": {
+   "F": [
+    42.7,
+    3.8,
+    193
+   ],
+   "M": [
+    49.4,
+    3.9,
+    293
+   ],
+   "definition": "largest ML width of the body (central 70 % of depth, gap-free run through the midline) over the slices in the upper 5–35 % of midsagittal body height (not given for C3–C7, whose uncinate and transverse processes join the upper body without a gap at 1.5 mm)"
+  },
+  "vertebra_L2.anterior_height": {
+   "F": [
+    29.2,
+    2.2,
+    179
+   ],
+   "M": [
+    30.2,
+    2.3,
+    267
+   ],
+   "definition": "vertebral body SI extent, midsagittal (±3 mm) anterior strip (12 % of body depth, ≥ 3 mm), in the frame of the spine tangent (neighbouring body centroids, S1 included)"
+  },
+  "vertebra_L2.body_depth": {
+   "F": [
+    35.8,
+    3.1,
+    186
+   ],
+   "M": [
+    40.8,
+    3.6,
+    278
+   ],
+   "definition": "vertebral body AP extent on the midsagittal slab (anterior surface to posterior wall)"
+  },
+  "vertebra_L2.centroid_to_below": {
+   "F": [
+    34.1,
+    2.4,
+    170
+   ],
+   "M": [
+    36.0,
+    2.4,
+    259
+   ],
+   "definition": "distance between this body's centroid and the next caudal body's centroid (body plus disc)"
+  },
+  "vertebra_L2.disc_below_height": {
+   "F": [
+    6.7,
+    1.8,
+    164
+   ],
+   "M": [
+    8.0,
+    2.1,
+    256
+   ],
+   "definition": "central disc height to the next caudal level: empty gap along the line between the two body centroids within 4 mm of it; a lower bound, since label boundaries sit about a voxel into the disc; T6–L4 only (above T6 neighbouring labels meet across the disc)"
+  },
+  "vertebra_L2.lower_endplate_depth": {
+   "F": [
+    34.6,
+    2.9,
+    188
+   ],
+   "M": [
+    38.9,
+    3.1,
+    275
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the lower 5–35 % of its midsagittal height"
+  },
+  "vertebra_L2.lower_endplate_width": {
+   "F": [
+    47.7,
+    3.8,
+    188
+   ],
+   "M": [
+    54.5,
+    4.6,
+    275
+   ],
+   "definition": "largest ML width of the body (as above) over the slices in the lower 5–35 % of midsagittal body height"
+  },
+  "vertebra_L2.posterior_height": {
+   "F": [
+    30.0,
+    2.0,
+    184
+   ],
+   "M": [
+    31.4,
+    1.8,
+    276
+   ],
+   "definition": "vertebral body SI extent, midsagittal posterior strip (12 % of depth, ≥ 3 mm) in front of the canal"
+  },
+  "vertebra_L2.total_depth": {
+   "F": [
+    84.5,
+    5.6,
+    189
+   ],
+   "M": [
+    93.4,
+    5.8,
+    276
+   ],
+   "definition": "AP extent of the whole vertebra (body front to spinous tip)"
+  },
+  "vertebra_L2.total_width": {
+   "F": [
+    76.9,
+    5.5,
+    187
+   ],
+   "M": [
+    86.7,
+    6.7,
+    279
+   ],
+   "definition": "ML extent of the whole vertebra (transverse processes)"
+  },
+  "vertebra_L2.upper_endplate_depth": {
+   "F": [
+    33.7,
+    2.8,
+    187
+   ],
+   "M": [
+    38.8,
+    3.3,
+    277
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the upper 5–35 % of its midsagittal height"
+  },
+  "vertebra_L2.upper_endplate_width": {
+   "F": [
+    44.9,
+    3.8,
+    185
+   ],
+   "M": [
+    51.7,
+    4.7,
+    279
+   ],
+   "definition": "largest ML width of the body (central 70 % of depth, gap-free run through the midline) over the slices in the upper 5–35 % of midsagittal body height (not given for C3–C7, whose uncinate and transverse processes join the upper body without a gap at 1.5 mm)"
+  },
+  "vertebra_L3.anterior_height": {
+   "F": [
+    29.8,
+    1.9,
+    177
+   ],
+   "M": [
+    30.9,
+    2.3,
+    264
+   ],
+   "definition": "vertebral body SI extent, midsagittal (±3 mm) anterior strip (12 % of body depth, ≥ 3 mm), in the frame of the spine tangent (neighbouring body centroids, S1 included)"
+  },
+  "vertebra_L3.body_depth": {
+   "F": [
+    36.7,
+    3.1,
+    183
+   ],
+   "M": [
+    41.6,
+    3.7,
+    270
+   ],
+   "definition": "vertebral body AP extent on the midsagittal slab (anterior surface to posterior wall)"
+  },
+  "vertebra_L3.centroid_to_below": {
+   "F": [
+    34.2,
+    2.4,
+    169
+   ],
+   "M": [
+    36.4,
+    2.4,
+    255
+   ],
+   "definition": "distance between this body's centroid and the next caudal body's centroid (body plus disc)"
+  },
+  "vertebra_L3.disc_below_height": {
+   "F": [
+    7.1,
+    2.1,
+    167
+   ],
+   "M": [
+    8.7,
+    2.1,
+    250
+   ],
+   "definition": "central disc height to the next caudal level: empty gap along the line between the two body centroids within 4 mm of it; a lower bound, since label boundaries sit about a voxel into the disc; T6–L4 only (above T6 neighbouring labels meet across the disc)"
+  },
+  "vertebra_L3.lower_endplate_depth": {
+   "F": [
+    34.7,
+    2.6,
+    182
+   ],
+   "M": [
+    39.3,
+    3.2,
+    271
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the lower 5–35 % of its midsagittal height"
+  },
+  "vertebra_L3.lower_endplate_width": {
+   "F": [
+    50.2,
+    4.2,
+    184
+   ],
+   "M": [
+    56.7,
+    4.4,
+    269
+   ],
+   "definition": "largest ML width of the body (as above) over the slices in the lower 5–35 % of midsagittal body height"
+  },
+  "vertebra_L3.posterior_height": {
+   "F": [
+    29.4,
+    2.0,
+    182
+   ],
+   "M": [
+    30.9,
+    1.9,
+    266
+   ],
+   "definition": "vertebral body SI extent, midsagittal posterior strip (12 % of depth, ≥ 3 mm) in front of the canal"
+  },
+  "vertebra_L3.total_depth": {
+   "F": [
+    86.7,
+    5.3,
+    183
+   ],
+   "M": [
+    95.3,
+    6.3,
+    272
+   ],
+   "definition": "AP extent of the whole vertebra (body front to spinous tip)"
+  },
+  "vertebra_L3.total_width": {
+   "F": [
+    86.2,
+    5.9,
+    185
+   ],
+   "M": [
+    96.7,
+    7.6,
+    272
+   ],
+   "definition": "ML extent of the whole vertebra (transverse processes)"
+  },
+  "vertebra_L3.upper_endplate_depth": {
+   "F": [
+    35.2,
+    2.9,
+    183
+   ],
+   "M": [
+    40.1,
+    3.5,
+    268
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the upper 5–35 % of its midsagittal height"
+  },
+  "vertebra_L3.upper_endplate_width": {
+   "F": [
+    47.5,
+    4.3,
+    185
+   ],
+   "M": [
+    54.0,
+    4.8,
+    267
+   ],
+   "definition": "largest ML width of the body (central 70 % of depth, gap-free run through the midline) over the slices in the upper 5–35 % of midsagittal body height (not given for C3–C7, whose uncinate and transverse processes join the upper body without a gap at 1.5 mm)"
+  },
+  "vertebra_L4.anterior_height": {
+   "F": [
+    29.6,
+    2.2,
+    168
+   ],
+   "M": [
+    30.4,
+    2.2,
+    252
+   ],
+   "definition": "vertebral body SI extent, midsagittal (±3 mm) anterior strip (12 % of body depth, ≥ 3 mm), in the frame of the spine tangent (neighbouring body centroids, S1 included)"
+  },
+  "vertebra_L4.body_depth": {
+   "F": [
+    37.0,
+    3.0,
+    178
+   ],
+   "M": [
+    41.9,
+    3.7,
+    267
+   ],
+   "definition": "vertebral body AP extent on the midsagittal slab (anterior surface to posterior wall)"
+  },
+  "vertebra_L4.centroid_to_below": {
+   "F": [
+    33.3,
+    2.4,
+    159
+   ],
+   "M": [
+    35.5,
+    2.4,
+    241
+   ],
+   "definition": "distance between this body's centroid and the next caudal body's centroid (body plus disc)"
+  },
+  "vertebra_L4.disc_below_height": {
+   "F": [
+    6.6,
+    2.5,
+    157
+   ],
+   "M": [
+    8.0,
+    2.7,
+    238
+   ],
+   "definition": "central disc height to the next caudal level: empty gap along the line between the two body centroids within 4 mm of it; a lower bound, since label boundaries sit about a voxel into the disc; T6–L4 only (above T6 neighbouring labels meet across the disc)"
+  },
+  "vertebra_L4.lower_endplate_depth": {
+   "F": [
+    34.5,
+    2.5,
+    177
+   ],
+   "M": [
+    39.2,
+    3.0,
+    268
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the lower 5–35 % of its midsagittal height"
+  },
+  "vertebra_L4.lower_endplate_width": {
+   "F": [
+    51.8,
+    4.3,
+    180
+   ],
+   "M": [
+    57.8,
+    4.4,
+    265
+   ],
+   "definition": "largest ML width of the body (as above) over the slices in the lower 5–35 % of midsagittal body height"
+  },
+  "vertebra_L4.posterior_height": {
+   "F": [
+    28.3,
+    2.0,
+    169
+   ],
+   "M": [
+    29.6,
+    2.2,
+    263
+   ],
+   "definition": "vertebral body SI extent, midsagittal posterior strip (12 % of depth, ≥ 3 mm) in front of the canal"
+  },
+  "vertebra_L4.total_depth": {
+   "F": [
+    84.2,
+    5.6,
+    182
+   ],
+   "M": [
+    92.6,
+    6.7,
+    268
+   ],
+   "definition": "AP extent of the whole vertebra (body front to spinous tip)"
+  },
+  "vertebra_L4.total_width": {
+   "F": [
+    84.3,
+    6.8,
+    182
+   ],
+   "M": [
+    93.5,
+    8.0,
+    267
+   ],
+   "definition": "ML extent of the whole vertebra (transverse processes)"
+  },
+  "vertebra_L4.upper_endplate_depth": {
+   "F": [
+    35.2,
+    2.7,
+    175
+   ],
+   "M": [
+    40.3,
+    3.6,
+    265
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the upper 5–35 % of its midsagittal height"
+  },
+  "vertebra_L4.upper_endplate_width": {
+   "F": [
+    50.1,
+    4.3,
+    179
+   ],
+   "M": [
+    56.2,
+    4.8,
+    263
+   ],
+   "definition": "largest ML width of the body (central 70 % of depth, gap-free run through the midline) over the slices in the upper 5–35 % of midsagittal body height (not given for C3–C7, whose uncinate and transverse processes join the upper body without a gap at 1.5 mm)"
+  },
+  "vertebra_L5.anterior_height": {
+   "F": [
+    28.9,
+    3.7,
+    149
+   ],
+   "M": [
+    30.7,
+    3.3,
+    229
+   ],
+   "definition": "vertebral body SI extent, midsagittal (±3 mm) anterior strip (12 % of body depth, ≥ 3 mm), in the frame of the spine tangent (neighbouring body centroids, S1 included)"
+  },
+  "vertebra_L5.body_depth": {
+   "F": [
+    37.7,
+    2.8,
+    169
+   ],
+   "M": [
+    41.9,
+    3.1,
+    256
+   ],
+   "definition": "vertebral body AP extent on the midsagittal slab (anterior surface to posterior wall)"
+  },
+  "vertebra_L5.lower_endplate_depth": {
+   "F": [
+    33.6,
+    2.6,
+    168
+   ],
+   "M": [
+    37.7,
+    3.2,
+    250
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the lower 5–35 % of its midsagittal height"
+  },
+  "vertebra_L5.lower_endplate_width": {
+   "F": [
+    57.7,
+    8.7,
+    168
+   ],
+   "M": [
+    64.7,
+    9.2,
+    258
+   ],
+   "definition": "largest ML width of the body (as above) over the slices in the lower 5–35 % of midsagittal body height"
+  },
+  "vertebra_L5.posterior_height": {
+   "F": [
+    25.5,
+    2.5,
+    157
+   ],
+   "M": [
+    26.8,
+    2.4,
+    247
+   ],
+   "definition": "vertebral body SI extent, midsagittal posterior strip (12 % of depth, ≥ 3 mm) in front of the canal"
+  },
+  "vertebra_L5.total_depth": {
+   "F": [
+    79.5,
+    5.7,
+    168
+   ],
+   "M": [
+    86.4,
+    6.9,
+    254
+   ],
+   "definition": "AP extent of the whole vertebra (body front to spinous tip)"
+  },
+  "vertebra_L5.total_width": {
+   "F": [
+    91.0,
+    6.6,
+    171
+   ],
+   "M": [
+    97.8,
+    7.2,
+    251
+   ],
+   "definition": "ML extent of the whole vertebra (transverse processes)"
+  },
+  "vertebra_L5.upper_endplate_depth": {
+   "F": [
+    35.2,
+    2.6,
+    170
+   ],
+   "M": [
+    39.3,
+    2.8,
+    251
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the upper 5–35 % of its midsagittal height"
+  },
+  "vertebra_L5.upper_endplate_width": {
+   "F": [
+    59.2,
+    7.6,
+    169
+   ],
+   "M": [
+    66.3,
+    7.8,
+    255
+   ],
+   "definition": "largest ML width of the body (central 70 % of depth, gap-free run through the midline) over the slices in the upper 5–35 % of midsagittal body height (not given for C3–C7, whose uncinate and transverse processes join the upper body without a gap at 1.5 mm)"
+  },
+  "vertebra_T1.anterior_height": {
+   "F": [
+    17.5,
+    1.8,
+    87
+   ],
+   "M": [
+    18.5,
+    1.7,
+    118
+   ],
+   "definition": "vertebral body SI extent, midsagittal (±3 mm) anterior strip (12 % of body depth, ≥ 3 mm), in the frame of the spine tangent (neighbouring body centroids, S1 included)"
+  },
+  "vertebra_T1.body_depth": {
+   "F": [
+    20.4,
+    1.7,
+    91
+   ],
+   "M": [
+    23.3,
+    1.9,
+    127
+   ],
+   "definition": "vertebral body AP extent on the midsagittal slab (anterior surface to posterior wall)"
+  },
+  "vertebra_T1.centroid_to_below": {
+   "F": [
+    19.9,
+    1.3,
+    72
+   ],
+   "M": [
+    22.0,
+    1.2,
+    104
+   ],
+   "definition": "distance between this body's centroid and the next caudal body's centroid (body plus disc)"
+  },
+  "vertebra_T1.lower_endplate_depth": {
+   "F": [
+    19.4,
+    1.7,
+    92
+   ],
+   "M": [
+    21.9,
+    1.8,
+    125
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the lower 5–35 % of its midsagittal height"
+  },
+  "vertebra_T1.lower_endplate_width": {
+   "F": [
+    31.6,
+    2.1,
+    92
+   ],
+   "M": [
+    35.6,
+    2.3,
+    127
+   ],
+   "definition": "largest ML width of the body (as above) over the slices in the lower 5–35 % of midsagittal body height"
+  },
+  "vertebra_T1.posterior_height": {
+   "F": [
+    18.7,
+    1.4,
+    87
+   ],
+   "M": [
+    20.2,
+    1.9,
+    117
+   ],
+   "definition": "vertebral body SI extent, midsagittal posterior strip (12 % of depth, ≥ 3 mm) in front of the canal"
+  },
+  "vertebra_T1.total_depth": {
+   "F": [
+    62.2,
+    3.6,
+    92
+   ],
+   "M": [
+    70.0,
+    4.6,
+    129
+   ],
+   "definition": "AP extent of the whole vertebra (body front to spinous tip)"
+  },
+  "vertebra_T1.total_width": {
+   "F": [
+    74.0,
+    4.1,
+    92
+   ],
+   "M": [
+    82.6,
+    4.4,
+    126
+   ],
+   "definition": "ML extent of the whole vertebra (transverse processes)"
+  },
+  "vertebra_T1.upper_endplate_depth": {
+   "F": [
+    18.6,
+    1.7,
+    91
+   ],
+   "M": [
+    21.2,
+    1.9,
+    127
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the upper 5–35 % of its midsagittal height"
+  },
+  "vertebra_T1.upper_endplate_width": {
+   "F": [
+    32.7,
+    2.9,
+    89
+   ],
+   "M": [
+    36.6,
+    3.0,
+    121
+   ],
+   "definition": "largest ML width of the body (central 70 % of depth, gap-free run through the midline) over the slices in the upper 5–35 % of midsagittal body height (not given for C3–C7, whose uncinate and transverse processes join the upper body without a gap at 1.5 mm)"
+  },
+  "vertebra_T10.anterior_height": {
+   "F": [
+    23.5,
+    2.0,
+    190
+   ],
+   "M": [
+    25.1,
+    2.1,
+    313
+   ],
+   "definition": "vertebral body SI extent, midsagittal (±3 mm) anterior strip (12 % of body depth, ≥ 3 mm), in the frame of the spine tangent (neighbouring body centroids, S1 included)"
+  },
+  "vertebra_T10.body_depth": {
+   "F": [
+    32.7,
+    3.0,
+    199
+   ],
+   "M": [
+    37.5,
+    3.9,
+    325
+   ],
+   "definition": "vertebral body AP extent on the midsagittal slab (anterior surface to posterior wall)"
+  },
+  "vertebra_T10.centroid_to_below": {
+   "F": [
+    26.0,
+    1.5,
+    178
+   ],
+   "M": [
+    27.8,
+    1.5,
+    288
+   ],
+   "definition": "distance between this body's centroid and the next caudal body's centroid (body plus disc)"
+  },
+  "vertebra_T10.disc_below_height": {
+   "F": [
+    3.2,
+    1.1,
+    179
+   ],
+   "M": [
+    3.5,
+    1.1,
+    287
+   ],
+   "definition": "central disc height to the next caudal level: empty gap along the line between the two body centroids within 4 mm of it; a lower bound, since label boundaries sit about a voxel into the disc; T6–L4 only (above T6 neighbouring labels meet across the disc)"
+  },
+  "vertebra_T10.lower_endplate_depth": {
+   "F": [
+    31.3,
+    2.7,
+    196
+   ],
+   "M": [
+    35.9,
+    3.5,
+    324
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the lower 5–35 % of its midsagittal height"
+  },
+  "vertebra_T10.lower_endplate_width": {
+   "F": [
+    39.5,
+    4.2,
+    198
+   ],
+   "M": [
+    44.9,
+    4.2,
+    324
+   ],
+   "definition": "largest ML width of the body (as above) over the slices in the lower 5–35 % of midsagittal body height"
+  },
+  "vertebra_T10.posterior_height": {
+   "F": [
+    24.5,
+    1.7,
+    196
+   ],
+   "M": [
+    26.1,
+    1.6,
+    327
+   ],
+   "definition": "vertebral body SI extent, midsagittal posterior strip (12 % of depth, ≥ 3 mm) in front of the canal"
+  },
+  "vertebra_T10.total_depth": {
+   "F": [
+    72.9,
+    4.8,
+    199
+   ],
+   "M": [
+    81.2,
+    6.3,
+    331
+   ],
+   "definition": "AP extent of the whole vertebra (body front to spinous tip)"
+  },
+  "vertebra_T10.total_width": {
+   "F": [
+    58.0,
+    3.9,
+    200
+   ],
+   "M": [
+    63.7,
+    4.6,
+    331
+   ],
+   "definition": "ML extent of the whole vertebra (transverse processes)"
+  },
+  "vertebra_T10.upper_endplate_depth": {
+   "F": [
+    31.5,
+    2.9,
+    198
+   ],
+   "M": [
+    36.1,
+    3.7,
+    324
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the upper 5–35 % of its midsagittal height"
+  },
+  "vertebra_T10.upper_endplate_width": {
+   "F": [
+    35.9,
+    3.8,
+    198
+   ],
+   "M": [
+    41.5,
+    4.7,
+    327
+   ],
+   "definition": "largest ML width of the body (central 70 % of depth, gap-free run through the midline) over the slices in the upper 5–35 % of midsagittal body height (not given for C3–C7, whose uncinate and transverse processes join the upper body without a gap at 1.5 mm)"
+  },
+  "vertebra_T11.anterior_height": {
+   "F": [
+    24.2,
+    1.7,
+    205
+   ],
+   "M": [
+    25.3,
+    2.3,
+    323
+   ],
+   "definition": "vertebral body SI extent, midsagittal (±3 mm) anterior strip (12 % of body depth, ≥ 3 mm), in the frame of the spine tangent (neighbouring body centroids, S1 included)"
+  },
+  "vertebra_T11.body_depth": {
+   "F": [
+    32.8,
+    2.8,
+    210
+   ],
+   "M": [
+    38.1,
+    3.9,
+    336
+   ],
+   "definition": "vertebral body AP extent on the midsagittal slab (anterior surface to posterior wall)"
+  },
+  "vertebra_T11.centroid_to_below": {
+   "F": [
+    28.0,
+    1.7,
+    184
+   ],
+   "M": [
+    30.1,
+    1.6,
+    285
+   ],
+   "definition": "distance between this body's centroid and the next caudal body's centroid (body plus disc)"
+  },
+  "vertebra_T11.disc_below_height": {
+   "F": [
+    3.7,
+    1.1,
+    179
+   ],
+   "M": [
+    4.2,
+    1.1,
+    283
+   ],
+   "definition": "central disc height to the next caudal level: empty gap along the line between the two body centroids within 4 mm of it; a lower bound, since label boundaries sit about a voxel into the disc; T6–L4 only (above T6 neighbouring labels meet across the disc)"
+  },
+  "vertebra_T11.lower_endplate_depth": {
+   "F": [
+    31.6,
+    2.9,
+    209
+   ],
+   "M": [
+    36.5,
+    3.7,
+    331
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the lower 5–35 % of its midsagittal height"
+  },
+  "vertebra_T11.lower_endplate_width": {
+   "F": [
+    42.1,
+    4.2,
+    211
+   ],
+   "M": [
+    48.4,
+    4.1,
+    329
+   ],
+   "definition": "largest ML width of the body (as above) over the slices in the lower 5–35 % of midsagittal body height"
+  },
+  "vertebra_T11.posterior_height": {
+   "F": [
+    26.3,
+    1.8,
+    210
+   ],
+   "M": [
+    28.1,
+    1.7,
+    330
+   ],
+   "definition": "vertebral body SI extent, midsagittal posterior strip (12 % of depth, ≥ 3 mm) in front of the canal"
+  },
+  "vertebra_T11.total_depth": {
+   "F": [
+    73.2,
+    4.7,
+    215
+   ],
+   "M": [
+    81.0,
+    5.7,
+    335
+   ],
+   "definition": "AP extent of the whole vertebra (body front to spinous tip)"
+  },
+  "vertebra_T11.total_width": {
+   "F": [
+    52.3,
+    3.8,
+    215
+   ],
+   "M": [
+    57.7,
+    4.2,
+    335
+   ],
+   "definition": "ML extent of the whole vertebra (transverse processes)"
+  },
+  "vertebra_T11.upper_endplate_depth": {
+   "F": [
+    31.4,
+    2.7,
+    210
+   ],
+   "M": [
+    36.4,
+    3.7,
+    334
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the upper 5–35 % of its midsagittal height"
+  },
+  "vertebra_T11.upper_endplate_width": {
+   "F": [
+    39.6,
+    4.0,
+    212
+   ],
+   "M": [
+    45.0,
+    4.0,
+    333
+   ],
+   "definition": "largest ML width of the body (central 70 % of depth, gap-free run through the midline) over the slices in the upper 5–35 % of midsagittal body height (not given for C3–C7, whose uncinate and transverse processes join the upper body without a gap at 1.5 mm)"
+  },
+  "vertebra_T12.anterior_height": {
+   "F": [
+    25.6,
+    2.1,
+    200
+   ],
+   "M": [
+    26.8,
+    2.0,
+    312
+   ],
+   "definition": "vertebral body SI extent, midsagittal (±3 mm) anterior strip (12 % of body depth, ≥ 3 mm), in the frame of the spine tangent (neighbouring body centroids, S1 included)"
+  },
+  "vertebra_T12.body_depth": {
+   "F": [
+    33.5,
+    3.1,
+    209
+   ],
+   "M": [
+    38.1,
+    3.4,
+    318
+   ],
+   "definition": "vertebral body AP extent on the midsagittal slab (anterior surface to posterior wall)"
+  },
+  "vertebra_T12.centroid_to_below": {
+   "F": [
+    30.7,
+    1.9,
+    170
+   ],
+   "M": [
+    32.7,
+    1.8,
+    266
+   ],
+   "definition": "distance between this body's centroid and the next caudal body's centroid (body plus disc)"
+  },
+  "vertebra_T12.disc_below_height": {
+   "F": [
+    4.6,
+    1.4,
+    170
+   ],
+   "M": [
+    5.3,
+    1.4,
+    264
+   ],
+   "definition": "central disc height to the next caudal level: empty gap along the line between the two body centroids within 4 mm of it; a lower bound, since label boundaries sit about a voxel into the disc; T6–L4 only (above T6 neighbouring labels meet across the disc)"
+  },
+  "vertebra_T12.lower_endplate_depth": {
+   "F": [
+    31.7,
+    2.8,
+    206
+   ],
+   "M": [
+    36.5,
+    3.3,
+    319
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the lower 5–35 % of its midsagittal height"
+  },
+  "vertebra_T12.lower_endplate_width": {
+   "F": [
+    43.8,
+    4.1,
+    208
+   ],
+   "M": [
+    50.4,
+    3.8,
+    320
+   ],
+   "definition": "largest ML width of the body (as above) over the slices in the lower 5–35 % of midsagittal body height"
+  },
+  "vertebra_T12.posterior_height": {
+   "F": [
+    28.1,
+    1.7,
+    202
+   ],
+   "M": [
+    29.7,
+    1.7,
+    315
+   ],
+   "definition": "vertebral body SI extent, midsagittal posterior strip (12 % of depth, ≥ 3 mm) in front of the canal"
+  },
+  "vertebra_T12.total_depth": {
+   "F": [
+    75.7,
+    5.0,
+    209
+   ],
+   "M": [
+    84.1,
+    5.4,
+    321
+   ],
+   "definition": "AP extent of the whole vertebra (body front to spinous tip)"
+  },
+  "vertebra_T12.total_width": {
+   "F": [
+    48.6,
+    3.8,
+    209
+   ],
+   "M": [
+    54.1,
+    3.9,
+    318
+   ],
+   "definition": "ML extent of the whole vertebra (transverse processes)"
+  },
+  "vertebra_T12.upper_endplate_depth": {
+   "F": [
+    32.2,
+    2.8,
+    208
+   ],
+   "M": [
+    36.6,
+    3.4,
+    318
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the upper 5–35 % of its midsagittal height"
+  },
+  "vertebra_T12.upper_endplate_width": {
+   "F": [
+    42.9,
+    3.7,
+    208
+   ],
+   "M": [
+    48.5,
+    3.4,
+    313
+   ],
+   "definition": "largest ML width of the body (central 70 % of depth, gap-free run through the midline) over the slices in the upper 5–35 % of midsagittal body height (not given for C3–C7, whose uncinate and transverse processes join the upper body without a gap at 1.5 mm)"
+  },
+  "vertebra_T2.anterior_height": {
+   "F": [
+    19.0,
+    1.4,
+    135
+   ],
+   "M": [
+    20.5,
+    1.7,
+    198
+   ],
+   "definition": "vertebral body SI extent, midsagittal (±3 mm) anterior strip (12 % of body depth, ≥ 3 mm), in the frame of the spine tangent (neighbouring body centroids, S1 included)"
+  },
+  "vertebra_T2.body_depth": {
+   "F": [
+    21.8,
+    1.7,
+    138
+   ],
+   "M": [
+    24.9,
+    2.4,
+    221
+   ],
+   "definition": "vertebral body AP extent on the midsagittal slab (anterior surface to posterior wall)"
+  },
+  "vertebra_T2.centroid_to_below": {
+   "F": [
+    20.0,
+    1.0,
+    120
+   ],
+   "M": [
+    21.8,
+    1.1,
+    179
+   ],
+   "definition": "distance between this body's centroid and the next caudal body's centroid (body plus disc)"
+  },
+  "vertebra_T2.lower_endplate_depth": {
+   "F": [
+    20.8,
+    1.9,
+    140
+   ],
+   "M": [
+    23.2,
+    2.4,
+    219
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the lower 5–35 % of its midsagittal height"
+  },
+  "vertebra_T2.lower_endplate_width": {
+   "F": [
+    31.3,
+    2.2,
+    140
+   ],
+   "M": [
+    35.5,
+    2.4,
+    220
+   ],
+   "definition": "largest ML width of the body (as above) over the slices in the lower 5–35 % of midsagittal body height"
+  },
+  "vertebra_T2.posterior_height": {
+   "F": [
+    19.5,
+    1.2,
+    134
+   ],
+   "M": [
+    20.8,
+    1.7,
+    202
+   ],
+   "definition": "vertebral body SI extent, midsagittal posterior strip (12 % of depth, ≥ 3 mm) in front of the canal"
+  },
+  "vertebra_T2.total_depth": {
+   "F": [
+    62.8,
+    4.4,
+    140
+   ],
+   "M": [
+    70.5,
+    4.8,
+    221
+   ],
+   "definition": "AP extent of the whole vertebra (body front to spinous tip)"
+  },
+  "vertebra_T2.total_width": {
+   "F": [
+    68.0,
+    4.4,
+    142
+   ],
+   "M": [
+    75.6,
+    4.2,
+    221
+   ],
+   "definition": "ML extent of the whole vertebra (transverse processes)"
+  },
+  "vertebra_T2.upper_endplate_depth": {
+   "F": [
+    20.2,
+    1.6,
+    140
+   ],
+   "M": [
+    22.7,
+    1.8,
+    220
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the upper 5–35 % of its midsagittal height"
+  },
+  "vertebra_T2.upper_endplate_width": {
+   "F": [
+    28.7,
+    1.9,
+    140
+   ],
+   "M": [
+    32.2,
+    2.3,
+    220
+   ],
+   "definition": "largest ML width of the body (central 70 % of depth, gap-free run through the midline) over the slices in the upper 5–35 % of midsagittal body height (not given for C3–C7, whose uncinate and transverse processes join the upper body without a gap at 1.5 mm)"
+  },
+  "vertebra_T3.anterior_height": {
+   "F": [
+    18.8,
+    1.4,
+    143
+   ],
+   "M": [
+    20.0,
+    1.8,
+    217
+   ],
+   "definition": "vertebral body SI extent, midsagittal (±3 mm) anterior strip (12 % of body depth, ≥ 3 mm), in the frame of the spine tangent (neighbouring body centroids, S1 included)"
+  },
+  "vertebra_T3.body_depth": {
+   "F": [
+    23.8,
+    2.0,
+    157
+   ],
+   "M": [
+    26.6,
+    2.3,
+    234
+   ],
+   "definition": "vertebral body AP extent on the midsagittal slab (anterior surface to posterior wall)"
+  },
+  "vertebra_T3.centroid_to_below": {
+   "F": [
+    20.0,
+    1.2,
+    132
+   ],
+   "M": [
+    21.7,
+    1.2,
+    189
+   ],
+   "definition": "distance between this body's centroid and the next caudal body's centroid (body plus disc)"
+  },
+  "vertebra_T3.lower_endplate_depth": {
+   "F": [
+    22.7,
+    1.9,
+    156
+   ],
+   "M": [
+    25.4,
+    2.5,
+    235
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the lower 5–35 % of its midsagittal height"
+  },
+  "vertebra_T3.lower_endplate_width": {
+   "F": [
+    29.8,
+    2.3,
+    157
+   ],
+   "M": [
+    34.2,
+    2.4,
+    235
+   ],
+   "definition": "largest ML width of the body (as above) over the slices in the lower 5–35 % of midsagittal body height"
+  },
+  "vertebra_T3.posterior_height": {
+   "F": [
+    20.0,
+    1.3,
+    144
+   ],
+   "M": [
+    21.5,
+    1.6,
+    224
+   ],
+   "definition": "vertebral body SI extent, midsagittal posterior strip (12 % of depth, ≥ 3 mm) in front of the canal"
+  },
+  "vertebra_T3.total_depth": {
+   "F": [
+    63.8,
+    4.2,
+    157
+   ],
+   "M": [
+    71.4,
+    4.7,
+    235
+   ],
+   "definition": "AP extent of the whole vertebra (body front to spinous tip)"
+  },
+  "vertebra_T3.total_width": {
+   "F": [
+    62.4,
+    3.9,
+    157
+   ],
+   "M": [
+    69.0,
+    3.9,
+    235
+   ],
+   "definition": "ML extent of the whole vertebra (transverse processes)"
+  },
+  "vertebra_T3.upper_endplate_depth": {
+   "F": [
+    21.6,
+    1.9,
+    157
+   ],
+   "M": [
+    24.4,
+    2.3,
+    234
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the upper 5–35 % of its midsagittal height"
+  },
+  "vertebra_T3.upper_endplate_width": {
+   "F": [
+    26.7,
+    2.2,
+    157
+   ],
+   "M": [
+    30.1,
+    2.1,
+    236
+   ],
+   "definition": "largest ML width of the body (central 70 % of depth, gap-free run through the midline) over the slices in the upper 5–35 % of midsagittal body height (not given for C3–C7, whose uncinate and transverse processes join the upper body without a gap at 1.5 mm)"
+  },
+  "vertebra_T4.anterior_height": {
+   "F": [
+    19.7,
+    1.5,
+    143
+   ],
+   "M": [
+    21.2,
+    1.6,
+    214
+   ],
+   "definition": "vertebral body SI extent, midsagittal (±3 mm) anterior strip (12 % of body depth, ≥ 3 mm), in the frame of the spine tangent (neighbouring body centroids, S1 included)"
+  },
+  "vertebra_T4.body_depth": {
+   "F": [
+    25.5,
+    2.1,
+    150
+   ],
+   "M": [
+    28.9,
+    2.5,
+    237
+   ],
+   "definition": "vertebral body AP extent on the midsagittal slab (anterior surface to posterior wall)"
+  },
+  "vertebra_T4.centroid_to_below": {
+   "F": [
+    20.5,
+    1.3,
+    127
+   ],
+   "M": [
+    22.3,
+    1.1,
+    184
+   ],
+   "definition": "distance between this body's centroid and the next caudal body's centroid (body plus disc)"
+  },
+  "vertebra_T4.lower_endplate_depth": {
+   "F": [
+    24.3,
+    1.9,
+    149
+   ],
+   "M": [
+    27.3,
+    2.3,
+    236
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the lower 5–35 % of its midsagittal height"
+  },
+  "vertebra_T4.lower_endplate_width": {
+   "F": [
+    29.9,
+    2.4,
+    150
+   ],
+   "M": [
+    34.3,
+    2.5,
+    232
+   ],
+   "definition": "largest ML width of the body (as above) over the slices in the lower 5–35 % of midsagittal body height"
+  },
+  "vertebra_T4.posterior_height": {
+   "F": [
+    20.7,
+    1.2,
+    142
+   ],
+   "M": [
+    22.2,
+    1.6,
+    219
+   ],
+   "definition": "vertebral body SI extent, midsagittal posterior strip (12 % of depth, ≥ 3 mm) in front of the canal"
+  },
+  "vertebra_T4.total_depth": {
+   "F": [
+    64.1,
+    4.6,
+    148
+   ],
+   "M": [
+    71.8,
+    5.2,
+    234
+   ],
+   "definition": "AP extent of the whole vertebra (body front to spinous tip)"
+  },
+  "vertebra_T4.total_width": {
+   "F": [
+    61.3,
+    3.8,
+    148
+   ],
+   "M": [
+    67.5,
+    3.8,
+    234
+   ],
+   "definition": "ML extent of the whole vertebra (transverse processes)"
+  },
+  "vertebra_T4.upper_endplate_depth": {
+   "F": [
+    23.8,
+    2.0,
+    149
+   ],
+   "M": [
+    26.8,
+    2.4,
+    237
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the upper 5–35 % of its midsagittal height"
+  },
+  "vertebra_T4.upper_endplate_width": {
+   "F": [
+    26.8,
+    1.9,
+    148
+   ],
+   "M": [
+    30.3,
+    2.4,
+    233
+   ],
+   "definition": "largest ML width of the body (central 70 % of depth, gap-free run through the midline) over the slices in the upper 5–35 % of midsagittal body height (not given for C3–C7, whose uncinate and transverse processes join the upper body without a gap at 1.5 mm)"
+  },
+  "vertebra_T5.anterior_height": {
+   "F": [
+    20.0,
+    1.6,
+    139
+   ],
+   "M": [
+    21.8,
+    1.6,
+    215
+   ],
+   "definition": "vertebral body SI extent, midsagittal (±3 mm) anterior strip (12 % of body depth, ≥ 3 mm), in the frame of the spine tangent (neighbouring body centroids, S1 included)"
+  },
+  "vertebra_T5.body_depth": {
+   "F": [
+    27.3,
+    2.5,
+    150
+   ],
+   "M": [
+    30.4,
+    2.7,
+    221
+   ],
+   "definition": "vertebral body AP extent on the midsagittal slab (anterior surface to posterior wall)"
+  },
+  "vertebra_T5.centroid_to_below": {
+   "F": [
+    21.1,
+    1.3,
+    135
+   ],
+   "M": [
+    23.0,
+    1.2,
+    202
+   ],
+   "definition": "distance between this body's centroid and the next caudal body's centroid (body plus disc)"
+  },
+  "vertebra_T5.lower_endplate_depth": {
+   "F": [
+    25.9,
+    2.3,
+    147
+   ],
+   "M": [
+    29.1,
+    2.7,
+    221
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the lower 5–35 % of its midsagittal height"
+  },
+  "vertebra_T5.lower_endplate_width": {
+   "F": [
+    30.5,
+    2.6,
+    147
+   ],
+   "M": [
+    35.2,
+    2.7,
+    221
+   ],
+   "definition": "largest ML width of the body (as above) over the slices in the lower 5–35 % of midsagittal body height"
+  },
+  "vertebra_T5.posterior_height": {
+   "F": [
+    21.2,
+    1.5,
+    146
+   ],
+   "M": [
+    23.0,
+    1.4,
+    217
+   ],
+   "definition": "vertebral body SI extent, midsagittal posterior strip (12 % of depth, ≥ 3 mm) in front of the canal"
+  },
+  "vertebra_T5.total_depth": {
+   "F": [
+    64.1,
+    4.5,
+    150
+   ],
+   "M": [
+    70.6,
+    5.0,
+    219
+   ],
+   "definition": "AP extent of the whole vertebra (body front to spinous tip)"
+  },
+  "vertebra_T5.total_width": {
+   "F": [
+    62.4,
+    3.6,
+    150
+   ],
+   "M": [
+    68.7,
+    3.9,
+    221
+   ],
+   "definition": "ML extent of the whole vertebra (transverse processes)"
+  },
+  "vertebra_T5.upper_endplate_depth": {
+   "F": [
+    25.5,
+    2.0,
+    146
+   ],
+   "M": [
+    28.6,
+    2.6,
+    214
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the upper 5–35 % of its midsagittal height"
+  },
+  "vertebra_T5.upper_endplate_width": {
+   "F": [
+    27.5,
+    2.3,
+    148
+   ],
+   "M": [
+    30.9,
+    2.1,
+    211
+   ],
+   "definition": "largest ML width of the body (central 70 % of depth, gap-free run through the midline) over the slices in the upper 5–35 % of midsagittal body height (not given for C3–C7, whose uncinate and transverse processes join the upper body without a gap at 1.5 mm)"
+  },
+  "vertebra_T6.anterior_height": {
+   "F": [
+    19.9,
+    1.5,
+    146
+   ],
+   "M": [
+    21.3,
+    1.7,
+    230
+   ],
+   "definition": "vertebral body SI extent, midsagittal (±3 mm) anterior strip (12 % of body depth, ≥ 3 mm), in the frame of the spine tangent (neighbouring body centroids, S1 included)"
+  },
+  "vertebra_T6.body_depth": {
+   "F": [
+    28.7,
+    2.7,
+    156
+   ],
+   "M": [
+    32.2,
+    3.1,
+    238
+   ],
+   "definition": "vertebral body AP extent on the midsagittal slab (anterior surface to posterior wall)"
+  },
+  "vertebra_T6.centroid_to_below": {
+   "F": [
+    21.6,
+    1.1,
+    144
+   ],
+   "M": [
+    23.5,
+    1.1,
+    223
+   ],
+   "definition": "distance between this body's centroid and the next caudal body's centroid (body plus disc)"
+  },
+  "vertebra_T6.disc_below_height": {
+   "F": [
+    1.9,
+    0.8,
+    138
+   ],
+   "M": [
+    2.1,
+    0.9,
+    214
+   ],
+   "definition": "central disc height to the next caudal level: empty gap along the line between the two body centroids within 4 mm of it; a lower bound, since label boundaries sit about a voxel into the disc; T6–L4 only (above T6 neighbouring labels meet across the disc)"
+  },
+  "vertebra_T6.lower_endplate_depth": {
+   "F": [
+    27.3,
+    2.8,
+    155
+   ],
+   "M": [
+    31.0,
+    3.1,
+    237
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the lower 5–35 % of its midsagittal height"
+  },
+  "vertebra_T6.lower_endplate_width": {
+   "F": [
+    31.4,
+    2.9,
+    153
+   ],
+   "M": [
+    36.3,
+    3.1,
+    236
+   ],
+   "definition": "largest ML width of the body (as above) over the slices in the lower 5–35 % of midsagittal body height"
+  },
+  "vertebra_T6.posterior_height": {
+   "F": [
+    21.7,
+    1.4,
+    146
+   ],
+   "M": [
+    23.4,
+    1.5,
+    236
+   ],
+   "definition": "vertebral body SI extent, midsagittal posterior strip (12 % of depth, ≥ 3 mm) in front of the canal"
+  },
+  "vertebra_T6.total_depth": {
+   "F": [
+    64.7,
+    4.8,
+    156
+   ],
+   "M": [
+    71.0,
+    5.3,
+    238
+   ],
+   "definition": "AP extent of the whole vertebra (body front to spinous tip)"
+  },
+  "vertebra_T6.total_width": {
+   "F": [
+    62.4,
+    4.2,
+    156
+   ],
+   "M": [
+    69.2,
+    3.6,
+    235
+   ],
+   "definition": "ML extent of the whole vertebra (transverse processes)"
+  },
+  "vertebra_T6.upper_endplate_depth": {
+   "F": [
+    27.3,
+    2.4,
+    153
+   ],
+   "M": [
+    30.3,
+    2.9,
+    232
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the upper 5–35 % of its midsagittal height"
+  },
+  "vertebra_T6.upper_endplate_width": {
+   "F": [
+    28.7,
+    2.5,
+    150
+   ],
+   "M": [
+    32.7,
+    2.9,
+    229
+   ],
+   "definition": "largest ML width of the body (central 70 % of depth, gap-free run through the midline) over the slices in the upper 5–35 % of midsagittal body height (not given for C3–C7, whose uncinate and transverse processes join the upper body without a gap at 1.5 mm)"
+  },
+  "vertebra_T7.anterior_height": {
+   "F": [
+    19.7,
+    1.6,
+    160
+   ],
+   "M": [
+    21.3,
+    1.9,
+    242
+   ],
+   "definition": "vertebral body SI extent, midsagittal (±3 mm) anterior strip (12 % of body depth, ≥ 3 mm), in the frame of the spine tangent (neighbouring body centroids, S1 included)"
+  },
+  "vertebra_T7.body_depth": {
+   "F": [
+    30.1,
+    2.9,
+    169
+   ],
+   "M": [
+    34.2,
+    3.5,
+    251
+   ],
+   "definition": "vertebral body AP extent on the midsagittal slab (anterior surface to posterior wall)"
+  },
+  "vertebra_T7.centroid_to_below": {
+   "F": [
+    22.3,
+    1.2,
+    156
+   ],
+   "M": [
+    24.2,
+    1.2,
+    240
+   ],
+   "definition": "distance between this body's centroid and the next caudal body's centroid (body plus disc)"
+  },
+  "vertebra_T7.disc_below_height": {
+   "F": [
+    2.3,
+    0.9,
+    156
+   ],
+   "M": [
+    2.7,
+    1.0,
+    233
+   ],
+   "definition": "central disc height to the next caudal level: empty gap along the line between the two body centroids within 4 mm of it; a lower bound, since label boundaries sit about a voxel into the disc; T6–L4 only (above T6 neighbouring labels meet across the disc)"
+  },
+  "vertebra_T7.lower_endplate_depth": {
+   "F": [
+    29.2,
+    2.8,
+    163
+   ],
+   "M": [
+    33.1,
+    3.5,
+    247
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the lower 5–35 % of its midsagittal height"
+  },
+  "vertebra_T7.lower_endplate_width": {
+   "F": [
+    33.1,
+    3.2,
+    164
+   ],
+   "M": [
+    37.9,
+    3.2,
+    244
+   ],
+   "definition": "largest ML width of the body (as above) over the slices in the lower 5–35 % of midsagittal body height"
+  },
+  "vertebra_T7.posterior_height": {
+   "F": [
+    22.1,
+    1.6,
+    158
+   ],
+   "M": [
+    23.9,
+    1.4,
+    243
+   ],
+   "definition": "vertebral body SI extent, midsagittal posterior strip (12 % of depth, ≥ 3 mm) in front of the canal"
+  },
+  "vertebra_T7.total_depth": {
+   "F": [
+    67.2,
+    5.0,
+    168
+   ],
+   "M": [
+    74.5,
+    5.7,
+    252
+   ],
+   "definition": "AP extent of the whole vertebra (body front to spinous tip)"
+  },
+  "vertebra_T7.total_width": {
+   "F": [
+    62.2,
+    3.7,
+    168
+   ],
+   "M": [
+    68.8,
+    3.8,
+    252
+   ],
+   "definition": "ML extent of the whole vertebra (transverse processes)"
+  },
+  "vertebra_T7.upper_endplate_depth": {
+   "F": [
+    28.5,
+    2.7,
+    163
+   ],
+   "M": [
+    32.4,
+    3.2,
+    248
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the upper 5–35 % of its midsagittal height"
+  },
+  "vertebra_T7.upper_endplate_width": {
+   "F": [
+    30.4,
+    2.6,
+    163
+   ],
+   "M": [
+    34.6,
+    3.3,
+    247
+   ],
+   "definition": "largest ML width of the body (central 70 % of depth, gap-free run through the midline) over the slices in the upper 5–35 % of midsagittal body height (not given for C3–C7, whose uncinate and transverse processes join the upper body without a gap at 1.5 mm)"
+  },
+  "vertebra_T8.anterior_height": {
+   "F": [
+    20.3,
+    1.8,
+    171
+   ],
+   "M": [
+    22.0,
+    2.1,
+    261
+   ],
+   "definition": "vertebral body SI extent, midsagittal (±3 mm) anterior strip (12 % of body depth, ≥ 3 mm), in the frame of the spine tangent (neighbouring body centroids, S1 included)"
+  },
+  "vertebra_T8.body_depth": {
+   "F": [
+    31.4,
+    3.3,
+    182
+   ],
+   "M": [
+    36.2,
+    4.2,
+    277
+   ],
+   "definition": "vertebral body AP extent on the midsagittal slab (anterior surface to posterior wall)"
+  },
+  "vertebra_T8.centroid_to_below": {
+   "F": [
+    23.0,
+    1.2,
+    168
+   ],
+   "M": [
+    24.8,
+    1.4,
+    260
+   ],
+   "definition": "distance between this body's centroid and the next caudal body's centroid (body plus disc)"
+  },
+  "vertebra_T8.disc_below_height": {
+   "F": [
+    2.6,
+    1.0,
+    167
+   ],
+   "M": [
+    2.9,
+    1.0,
+    253
+   ],
+   "definition": "central disc height to the next caudal level: empty gap along the line between the two body centroids within 4 mm of it; a lower bound, since label boundaries sit about a voxel into the disc; T6–L4 only (above T6 neighbouring labels meet across the disc)"
+  },
+  "vertebra_T8.lower_endplate_depth": {
+   "F": [
+    30.2,
+    3.1,
+    180
+   ],
+   "M": [
+    35.1,
+    4.0,
+    276
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the lower 5–35 % of its midsagittal height"
+  },
+  "vertebra_T8.lower_endplate_width": {
+   "F": [
+    35.0,
+    3.6,
+    179
+   ],
+   "M": [
+    40.5,
+    3.7,
+    277
+   ],
+   "definition": "largest ML width of the body (as above) over the slices in the lower 5–35 % of midsagittal body height"
+  },
+  "vertebra_T8.posterior_height": {
+   "F": [
+    22.3,
+    1.4,
+    172
+   ],
+   "M": [
+    24.2,
+    1.6,
+    271
+   ],
+   "definition": "vertebral body SI extent, midsagittal posterior strip (12 % of depth, ≥ 3 mm) in front of the canal"
+  },
+  "vertebra_T8.total_depth": {
+   "F": [
+    69.8,
+    5.0,
+    182
+   ],
+   "M": [
+    78.1,
+    6.2,
+    278
+   ],
+   "definition": "AP extent of the whole vertebra (body front to spinous tip)"
+  },
+  "vertebra_T8.total_width": {
+   "F": [
+    61.3,
+    3.7,
+    180
+   ],
+   "M": [
+    67.4,
+    3.8,
+    275
+   ],
+   "definition": "ML extent of the whole vertebra (transverse processes)"
+  },
+  "vertebra_T8.upper_endplate_depth": {
+   "F": [
+    29.8,
+    3.2,
+    180
+   ],
+   "M": [
+    34.3,
+    3.7,
+    274
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the upper 5–35 % of its midsagittal height"
+  },
+  "vertebra_T8.upper_endplate_width": {
+   "F": [
+    32.0,
+    3.0,
+    175
+   ],
+   "M": [
+    36.6,
+    3.3,
+    265
+   ],
+   "definition": "largest ML width of the body (central 70 % of depth, gap-free run through the midline) over the slices in the upper 5–35 % of midsagittal body height (not given for C3–C7, whose uncinate and transverse processes join the upper body without a gap at 1.5 mm)"
+  },
+  "vertebra_T9.anterior_height": {
+   "F": [
+    21.8,
+    2.0,
+    182
+   ],
+   "M": [
+    23.1,
+    2.1,
+    286
+   ],
+   "definition": "vertebral body SI extent, midsagittal (±3 mm) anterior strip (12 % of body depth, ≥ 3 mm), in the frame of the spine tangent (neighbouring body centroids, S1 included)"
+  },
+  "vertebra_T9.body_depth": {
+   "F": [
+    32.4,
+    3.2,
+    196
+   ],
+   "M": [
+    37.3,
+    4.1,
+    299
+   ],
+   "definition": "vertebral body AP extent on the midsagittal slab (anterior surface to posterior wall)"
+  },
+  "vertebra_T9.centroid_to_below": {
+   "F": [
+    24.4,
+    1.4,
+    183
+   ],
+   "M": [
+    26.0,
+    1.4,
+    282
+   ],
+   "definition": "distance between this body's centroid and the next caudal body's centroid (body plus disc)"
+  },
+  "vertebra_T9.disc_below_height": {
+   "F": [
+    2.8,
+    1.1,
+    182
+   ],
+   "M": [
+    3.1,
+    1.1,
+    282
+   ],
+   "definition": "central disc height to the next caudal level: empty gap along the line between the two body centroids within 4 mm of it; a lower bound, since label boundaries sit about a voxel into the disc; T6–L4 only (above T6 neighbouring labels meet across the disc)"
+  },
+  "vertebra_T9.lower_endplate_depth": {
+   "F": [
+    31.0,
+    2.8,
+    196
+   ],
+   "M": [
+    35.6,
+    3.5,
+    297
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the lower 5–35 % of its midsagittal height"
+  },
+  "vertebra_T9.lower_endplate_width": {
+   "F": [
+    37.1,
+    3.5,
+    195
+   ],
+   "M": [
+    42.8,
+    4.2,
+    302
+   ],
+   "definition": "largest ML width of the body (as above) over the slices in the lower 5–35 % of midsagittal body height"
+  },
+  "vertebra_T9.posterior_height": {
+   "F": [
+    23.0,
+    1.5,
+    192
+   ],
+   "M": [
+    24.6,
+    1.6,
+    294
+   ],
+   "definition": "vertebral body SI extent, midsagittal posterior strip (12 % of depth, ≥ 3 mm) in front of the canal"
+  },
+  "vertebra_T9.total_depth": {
+   "F": [
+    72.1,
+    5.2,
+    197
+   ],
+   "M": [
+    80.4,
+    6.1,
+    303
+   ],
+   "definition": "AP extent of the whole vertebra (body front to spinous tip)"
+  },
+  "vertebra_T9.total_width": {
+   "F": [
+    60.8,
+    3.3,
+    197
+   ],
+   "M": [
+    66.7,
+    3.7,
+    300
+   ],
+   "definition": "ML extent of the whole vertebra (transverse processes)"
+  },
+  "vertebra_T9.upper_endplate_depth": {
+   "F": [
+    31.0,
+    3.1,
+    192
+   ],
+   "M": [
+    35.9,
+    4.0,
+    301
+   ],
+   "definition": "largest midsagittal AP depth of the body over the slices in the upper 5–35 % of its midsagittal height"
+  },
+  "vertebra_T9.upper_endplate_width": {
+   "F": [
+    33.6,
+    3.3,
+    189
+   ],
+   "M": [
+    39.1,
+    4.1,
+    301
+   ],
+   "definition": "largest ML width of the body (central 70 % of depth, gap-free run through the midline) over the slices in the upper 5–35 % of midsagittal body height (not given for C3–C7, whose uncinate and transverse processes join the upper body without a gap at 1.5 mm)"
+  }
+ }
+}

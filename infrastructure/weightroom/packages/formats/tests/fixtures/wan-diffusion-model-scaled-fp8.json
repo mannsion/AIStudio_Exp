@@ -1,0 +1,1020 @@
+{
+ "sourcePath": "unet/wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors",
+ "format": "safetensors",
+ "metadata": {},
+ "tensorCountReal": 1908,
+ "tensors": [
+  {
+   "name": "blocks.0.cross_attn.k.scale_input",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.0.cross_attn.k.scale_weight",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.0.cross_attn.o.scale_input",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.0.cross_attn.o.scale_weight",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.0.cross_attn.q.scale_input",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.0.cross_attn.q.scale_weight",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.0.cross_attn.v.scale_input",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.0.cross_attn.v.scale_weight",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.0.ffn.0.scale_input",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.0.ffn.0.scale_weight",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.0.ffn.2.scale_input",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.0.ffn.2.scale_weight",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.0.self_attn.k.scale_input",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.0.self_attn.k.scale_weight",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.0.self_attn.o.scale_input",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.0.self_attn.o.scale_weight",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.0.self_attn.q.scale_input",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.0.self_attn.q.scale_weight",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.0.self_attn.v.scale_input",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.0.self_attn.v.scale_weight",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.1.cross_attn.k.scale_input",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.1.cross_attn.k.scale_weight",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.1.cross_attn.o.scale_input",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.1.cross_attn.o.scale_weight",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.1.cross_attn.q.scale_input",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.1.cross_attn.q.scale_weight",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.1.cross_attn.v.scale_input",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.1.cross_attn.v.scale_weight",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.1.ffn.0.scale_input",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.1.ffn.0.scale_weight",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.1.self_attn.k.scale_input",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.1.self_attn.k.scale_weight",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.1.self_attn.o.scale_input",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.1.self_attn.o.scale_weight",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.1.self_attn.q.scale_input",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.1.self_attn.q.scale_weight",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.1.self_attn.v.scale_input",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.1.self_attn.v.scale_weight",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.10.cross_attn.k.scale_input",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.10.cross_attn.k.scale_weight",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.10.cross_attn.o.scale_input",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.10.cross_attn.o.scale_weight",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.10.cross_attn.q.scale_input",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.10.cross_attn.q.scale_weight",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.10.cross_attn.v.scale_input",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.10.cross_attn.v.scale_weight",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.10.self_attn.k.scale_input",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.10.self_attn.k.scale_weight",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.10.self_attn.o.scale_input",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.10.self_attn.o.scale_weight",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.10.self_attn.q.scale_input",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.10.self_attn.q.scale_weight",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.10.self_attn.v.scale_input",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.10.self_attn.v.scale_weight",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "head.head.scale_input",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "head.head.scale_weight",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "text_embedding.0.scale_input",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "text_embedding.0.scale_weight",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "text_embedding.2.scale_input",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "text_embedding.2.scale_weight",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "time_embedding.0.scale_input",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "time_embedding.0.scale_weight",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "time_embedding.2.scale_input",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "time_embedding.2.scale_weight",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "time_projection.1.scale_input",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "time_projection.1.scale_weight",
+   "dtype": "F32",
+   "shape": []
+  },
+  {
+   "name": "blocks.0.cross_attn.k.bias",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.cross_attn.norm_k.weight",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.cross_attn.norm_q.weight",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.cross_attn.o.bias",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.cross_attn.q.bias",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.cross_attn.v.bias",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.ffn.0.bias",
+   "dtype": "F16",
+   "shape": [
+    13824
+   ]
+  },
+  {
+   "name": "blocks.0.ffn.2.bias",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.modulation",
+   "dtype": "F16",
+   "shape": [
+    1,
+    6,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.norm3.bias",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.norm3.weight",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.self_attn.k.bias",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.self_attn.norm_k.weight",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.self_attn.norm_q.weight",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.self_attn.o.bias",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.self_attn.q.bias",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.self_attn.v.bias",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.cross_attn.k.bias",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.cross_attn.norm_k.weight",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.cross_attn.norm_q.weight",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.cross_attn.o.bias",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.cross_attn.q.bias",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.cross_attn.v.bias",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.ffn.0.bias",
+   "dtype": "F16",
+   "shape": [
+    13824
+   ]
+  },
+  {
+   "name": "blocks.1.modulation",
+   "dtype": "F16",
+   "shape": [
+    1,
+    6,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.norm3.bias",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.norm3.weight",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.self_attn.k.bias",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.self_attn.norm_k.weight",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.self_attn.norm_q.weight",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.self_attn.o.bias",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.self_attn.q.bias",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.self_attn.v.bias",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.cross_attn.k.bias",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.cross_attn.norm_k.weight",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.cross_attn.norm_q.weight",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.cross_attn.o.bias",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.cross_attn.q.bias",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.cross_attn.v.bias",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.modulation",
+   "dtype": "F16",
+   "shape": [
+    1,
+    6,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.norm3.bias",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.norm3.weight",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.self_attn.k.bias",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.self_attn.norm_k.weight",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.self_attn.norm_q.weight",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.self_attn.o.bias",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.self_attn.q.bias",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.self_attn.v.bias",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "head.head.bias",
+   "dtype": "F16",
+   "shape": [
+    64
+   ]
+  },
+  {
+   "name": "head.modulation",
+   "dtype": "F16",
+   "shape": [
+    1,
+    2,
+    5120
+   ]
+  },
+  {
+   "name": "patch_embedding.bias",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "patch_embedding.weight",
+   "dtype": "F16",
+   "shape": [
+    5120,
+    36,
+    1,
+    2,
+    2
+   ]
+  },
+  {
+   "name": "text_embedding.0.bias",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "text_embedding.2.bias",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "time_embedding.0.bias",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "time_embedding.2.bias",
+   "dtype": "F16",
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "time_projection.1.bias",
+   "dtype": "F16",
+   "shape": [
+    30720
+   ]
+  },
+  {
+   "name": "blocks.0.cross_attn.k.weight",
+   "dtype": "F8_E4M3",
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.cross_attn.o.weight",
+   "dtype": "F8_E4M3",
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.cross_attn.q.weight",
+   "dtype": "F8_E4M3",
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.cross_attn.v.weight",
+   "dtype": "F8_E4M3",
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.ffn.0.weight",
+   "dtype": "F8_E4M3",
+   "shape": [
+    13824,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.ffn.2.weight",
+   "dtype": "F8_E4M3",
+   "shape": [
+    5120,
+    13824
+   ]
+  },
+  {
+   "name": "blocks.0.self_attn.k.weight",
+   "dtype": "F8_E4M3",
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.self_attn.o.weight",
+   "dtype": "F8_E4M3",
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.self_attn.q.weight",
+   "dtype": "F8_E4M3",
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.self_attn.v.weight",
+   "dtype": "F8_E4M3",
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.cross_attn.k.weight",
+   "dtype": "F8_E4M3",
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.cross_attn.o.weight",
+   "dtype": "F8_E4M3",
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.cross_attn.q.weight",
+   "dtype": "F8_E4M3",
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.cross_attn.v.weight",
+   "dtype": "F8_E4M3",
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.ffn.0.weight",
+   "dtype": "F8_E4M3",
+   "shape": [
+    13824,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.self_attn.k.weight",
+   "dtype": "F8_E4M3",
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.self_attn.o.weight",
+   "dtype": "F8_E4M3",
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.self_attn.q.weight",
+   "dtype": "F8_E4M3",
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.self_attn.v.weight",
+   "dtype": "F8_E4M3",
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.cross_attn.k.weight",
+   "dtype": "F8_E4M3",
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.cross_attn.o.weight",
+   "dtype": "F8_E4M3",
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.cross_attn.q.weight",
+   "dtype": "F8_E4M3",
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.cross_attn.v.weight",
+   "dtype": "F8_E4M3",
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.self_attn.k.weight",
+   "dtype": "F8_E4M3",
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.self_attn.o.weight",
+   "dtype": "F8_E4M3",
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.self_attn.q.weight",
+   "dtype": "F8_E4M3",
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.self_attn.v.weight",
+   "dtype": "F8_E4M3",
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "head.head.weight",
+   "dtype": "F8_E4M3",
+   "shape": [
+    64,
+    5120
+   ]
+  },
+  {
+   "name": "scaled_fp8",
+   "dtype": "F8_E4M3",
+   "shape": [
+    0
+   ]
+  },
+  {
+   "name": "text_embedding.0.weight",
+   "dtype": "F8_E4M3",
+   "shape": [
+    5120,
+    4096
+   ]
+  },
+  {
+   "name": "text_embedding.2.weight",
+   "dtype": "F8_E4M3",
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "time_embedding.0.weight",
+   "dtype": "F8_E4M3",
+   "shape": [
+    5120,
+    256
+   ]
+  },
+  {
+   "name": "time_embedding.2.weight",
+   "dtype": "F8_E4M3",
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "time_projection.1.weight",
+   "dtype": "F8_E4M3",
+   "shape": [
+    30720,
+    5120
+   ]
+  }
+ ]
+}

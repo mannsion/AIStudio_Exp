@@ -1,0 +1,175 @@
+{
+  "checked": "2026-10-19",
+  "recipes": {
+    "int8-convrot": {
+      "label": "INT8 ConvRot",
+      "description": "Linear weights rotated by a regular Hadamard over every 256 inputs, then INT8 with one scale per output row: ComfyUI's int8_tensorwise layer format with ConvRot, run by Comfy Kitchen's INT8 kernels. About half the size of bf16. An fp8 file is read back to full precision first (scaled fp8 by its scales).",
+      "suffix": "int8-convrot",
+      "groupSize": 256,
+      "comfyQuant": "{\"format\": \"int8_tensorwise\", \"convrot\": true, \"convrot_groupsize\": 256}",
+      "fromDtypes": ["BF16", "F16", "F32", "F8_E4M3", "F8_E5M2"],
+      "loaderPrefixes": ["model.diffusion_model.", "diffusion_model."],
+      "families": {
+        "qwen-image-2.1": {
+          "kinds": ["diffusion-model", "checkpoint"],
+          "layers": [
+            "^transformer_blocks\\.\\d+\\.attn\\.(to_q|to_k|to_v|to_out\\.0)$",
+            "^transformer_blocks\\.\\d+\\.img_mlp\\.(gate_up|out)$"
+          ],
+          "sources": [
+            {
+              "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/blob/main/diffusion_models/qwen_image_2.1_int8_convrot.safetensors",
+              "quote": "transformer_blocks.0.attn.to_q.comfy_quant: {\"format\": \"int8_tensorwise\", \"convrot\": true, \"convrot_groupsize\": 256}; transformer_blocks.0.attn.to_q.weight I8 [4096, 4096]; transformer_blocks.0.attn.to_q.weight_scale F32 [4096, 1]"
+            },
+            {
+              "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/blob/main/diffusion_models/qwen_image_2.1_int8_convrot.safetensors",
+              "quote": "192 layers carry comfy_quant (attn.to_q, to_k, to_v, to_out.0, img_mlp.gate_up and img_mlp.out of every transformer block); img_in, proj_out, norm_out, modulation, the timestep embedder and the attention norms stay BF16"
+            }
+          ]
+        },
+        "krea2": {
+          "kinds": ["diffusion-model", "checkpoint"],
+          "layers": [
+            "^blocks\\.\\d+\\.attn\\.(wq|wk|wv|wo|gate)$",
+            "^blocks\\.\\d+\\.mlp\\.(gate|up|down)$"
+          ],
+          "sources": [
+            {
+              "url": "https://huggingface.co/Comfy-Org/Krea-2/blob/eb1eddd3983a54678545a9b2c178c5853b30f7be/diffusion_models/krea2_turbo_int8_convrot.safetensors",
+              "quote": "blocks.0.attn.wq.comfy_quant: {\"format\": \"int8_tensorwise\", \"convrot\": true, \"convrot_groupsize\": 256}; blocks.0.attn.wq.weight I8 [6144, 6144]; blocks.0.attn.wq.weight_scale F32 [6144, 1]"
+            },
+            {
+              "url": "https://huggingface.co/Comfy-Org/Krea-2/blob/eb1eddd3983a54678545a9b2c178c5853b30f7be/diffusion_models/krea2_turbo_int8_convrot.safetensors",
+              "quote": "224 layers carry comfy_quant (attn.wq, wk, wv, wo, gate and mlp.gate, up, down of each of the 28 blocks); the txtfusion blocks, the norms and the embedders stay BF16 or F32"
+            }
+          ]
+        },
+        "minimax-h3": {
+          "kinds": ["diffusion-model", "checkpoint"],
+          "layers": [
+            "^blocks\\.\\d+\\.attn\\.(qkv_proj|out_proj)$",
+            "^blocks\\.\\d+\\.mlp\\.(fc1|fc2)$"
+          ],
+          "sources": [
+            {
+              "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/blob/e5eb578a89295337b8ff433a035929ce0279e0b6/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+              "quote": "blocks.0.attn.qkv_proj.comfy_quant: {\"format\": \"int8_tensorwise\", \"convrot\": true, \"convrot_groupsize\": 256}; blocks.0.attn.qkv_proj.weight I8 [21504, 5376]; blocks.0.attn.qkv_proj.weight_scale F32 [21504, 1]"
+            },
+            {
+              "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/blob/e5eb578a89295337b8ff433a035929ce0279e0b6/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+              "quote": "200 layers carry comfy_quant (attn.qkv_proj, attn.out_proj, mlp.fc1 and mlp.fc2 of each of the 50 blocks); the token refiner, the adaln projections, the norms, condition_proj, video_patch_proj, audio_patch_proj and the final layer stay BF16, F16 or F32"
+            },
+            {
+              "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/blob/e5eb578a89295337b8ff433a035929ce0279e0b6/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+              "quote": "the Ref2VA checkpoint quantizes the same 200 layers (blocks.N.attn.qkv_proj, attn.out_proj, mlp.fc1, mlp.fc2) with the same comfy_quant"
+            }
+          ]
+        },
+        "moss-image": {
+          "kinds": ["diffusion-model", "checkpoint"],
+          "layers": [
+            "^layers\\.\\d+\\.proj\\.(qkv|o|ffn_up_gate|ffn_down)$"
+          ],
+          "sources": [
+            {
+              "url": "https://huggingface.co/Comfy-Org/MOSS-Image/blob/3284a1dbb351e3396d70f39f2a71cbf6ed2ef1bb/diffusion_models/moss_image_sft_int8_convrot.safetensors",
+              "quote": "layers.0.proj.qkv.comfy_quant: {\"format\": \"int8_tensorwise\", \"convrot\": true, \"convrot_groupsize\": 256}; layers.0.proj.qkv.weight I8 [9216, 3072]; layers.0.proj.qkv.weight_scale F32 [9216, 1]"
+            },
+            {
+              "url": "https://huggingface.co/Comfy-Org/MOSS-Image/blob/3284a1dbb351e3396d70f39f2a71cbf6ed2ef1bb/diffusion_models/moss_image_sft_int8_convrot.safetensors",
+              "quote": "168 layers carry comfy_quant (proj.qkv, proj.o, proj.ffn_up_gate and proj.ffn_down of each of the 42 blocks); the text embedder, the modulation, the norms, the video embedder and head stay BF16 or F32"
+            }
+          ]
+        },
+        "z-image": {
+          "kinds": ["diffusion-model", "checkpoint"],
+          "layers": [
+            "^layers\\.\\d+\\.(adaLN_modulation\\.0|attention\\.(qkv|out)|feed_forward\\.(w1|w2|w3))$",
+            "^noise_refiner\\.\\d+\\.(adaLN_modulation\\.0|attention\\.(qkv|out)|feed_forward\\.(w1|w2|w3))$",
+            "^context_refiner\\.\\d+\\.(attention\\.(qkv|out)|feed_forward\\.(w1|w2|w3))$"
+          ],
+          "sources": [
+            {
+              "url": "https://huggingface.co/Comfy-Org/z_image_turbo/blob/6fc90a3b1b653e935a0d175e260736de25b84df5/split_files/diffusion_models/z_image_turbo_int8_convrot.safetensors",
+              "quote": "layers.0.attention.qkv.comfy_quant: {\"format\": \"int8_tensorwise\", \"convrot\": true, \"convrot_groupsize\": 256}; layers.0.attention.qkv.weight I8 [11520, 3840]; layers.0.attention.qkv.weight_scale F32 [11520, 1]"
+            },
+            {
+              "url": "https://huggingface.co/Comfy-Org/z_image_turbo/blob/6fc90a3b1b653e935a0d175e260736de25b84df5/split_files/diffusion_models/z_image_turbo_int8_convrot.safetensors",
+              "quote": "202 layers carry comfy_quant (adaLN_modulation.0, attention.qkv and attention.out, feed_forward.w1, w2 and w3 of the 30 layers and the 2 noise refiners, and the context refiners' attention and feed-forward); the embedders, t_embedder, norms and final layer stay F32"
+            }
+          ]
+        },
+        "ideogram4": {
+          "kinds": ["diffusion-model", "checkpoint"],
+          "layers": [
+            "^layers\\.\\d+\\.(adaln_modulation|attention\\.(qkv|o)|feed_forward\\.(w1|w2|w3))$"
+          ],
+          "sources": [
+            {
+              "url": "https://huggingface.co/Comfy-Org/Ideogram-4/blob/2aa6c75ce6d5fabded0ca4d0f76abbfaf8edc87d/diffusion_models/ideogram4_int8_convrot.safetensors",
+              "quote": "layers.0.attention.qkv.comfy_quant: {\"format\": \"int8_tensorwise\", \"convrot\": true, \"convrot_groupsize\": 256}; layers.0.attention.qkv.weight I8 [13824, 4608]; layers.0.attention.qkv.weight_scale F32 [13824, 1]"
+            },
+            {
+              "url": "https://huggingface.co/Comfy-Org/Ideogram-4/blob/2aa6c75ce6d5fabded0ca4d0f76abbfaf8edc87d/diffusion_models/ideogram4_int8_convrot.safetensors",
+              "quote": "204 layers carry comfy_quant (adaln_modulation, attention.qkv, attention.o, feed_forward.w1, w2 and w3 of each of the 34 blocks); the input and output projections, the timestep embedder, the adaLN projections, the LLM conditioning, the image indicator and the norms stay BF16"
+            },
+            {
+              "url": "https://huggingface.co/Comfy-Org/Ideogram-4/blob/2aa6c75ce6d5fabded0ca4d0f76abbfaf8edc87d/diffusion_models/ideogram4_unconditional_int8_convrot.safetensors",
+              "quote": "the unconditional twin has the same 204 layers, shapes and comfy_quant as the conditional one"
+            }
+          ]
+        },
+        "ideogram4.6": {
+          "kinds": ["diffusion-model", "checkpoint"],
+          "layers": [
+            "^layers\\.\\d+\\.(adaln_modulation|attention\\.(qkv|o)|feed_forward\\.(w1|w2|w3))$"
+          ],
+          "sources": [
+            {
+              "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy",
+              "quote": "diffusion_models/ideogram_4.6_int8_convrot.safetensors uses the same Ideogram4Attention/FeedForward block layout (layers.N.adaln_modulation, attention.qkv, attention.o, feed_forward.w1, w2, w3)"
+            }
+          ]
+        },
+        "ming-image": {
+          "kinds": ["diffusion-model", "checkpoint"],
+          "layers": [
+            "^layers\\.\\d+\\.(adaLN_modulation\\.0|attention\\.(qkv|out)|feed_forward\\.(w1|w2|w3))$",
+            "^noise_refiner\\.\\d+\\.(adaLN_modulation\\.0|attention\\.(qkv|out)|feed_forward\\.(w1|w2|w3))$",
+            "^context_refiner\\.\\d+\\.(attention\\.(qkv|out)|feed_forward\\.(w1|w2|w3))$"
+          ],
+          "sources": [
+            {
+              "url": "https://huggingface.co/Comfy-Org/Ming-Image/blob/6d403d8d73dcad7de33d60c856ceeb1e6a90e591/diffusion_models/ming_image_0.2_design_int8_convrot.safetensors",
+              "quote": "202 layers carry comfy_quant (context_refiner.N, noise_refiner.N, and layers.N adaLN_modulation.0, attention.qkv/out, feed_forward.w1/w2/w3)"
+            }
+          ]
+        },
+        "sensenova-u1.6": {
+          "kinds": ["checkpoint", "diffusion-model"],
+          "layers": [
+            "^language_model\\.(lm_head|model\\.embed_tokens|model\\.layers\\.\\d+\\.(mlp(_mot_gen)?\\.(down_proj|gate_proj|up_proj)|self_attn\\.(q_proj|k_proj|v_proj|o_proj)(_mot_gen)?))$"
+          ],
+          "sources": [
+            {
+              "url": "https://huggingface.co/Comfy-Org/SenseNova-U1/blob/006a21b7559f2659456772358e2418469886132b/checkpoints/sensenova_u1.6_8b_mot_int8_convrot.safetensors",
+              "quote": "590 layers carry comfy_quant (language_model.lm_head, model.embed_tokens, and model.layers.N mlp/mlp_mot_gen and self_attn projections)"
+            }
+          ]
+        },
+        "kandinsky-imagesr": {
+          "kinds": ["diffusion-model", "upscaler"],
+          "layers": [
+            "^visual_transformer_blocks\\.\\d+\\.(feed_forward\\.(in_layer|out_layer)|self_attention\\.(to_query|to_key|to_value|out_layer))$"
+          ],
+          "sources": [
+            {
+              "url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0-INT8-ConvRot/blob/c34454c040e585dded5549510bec9281cfc0a17c/Kandinsky-ImageSR-2.0-INT8-ConvRot.safetensors",
+              "quote": "300 layers carry comfy_quant (visual_transformer_blocks.N.feed_forward.in_layer/out_layer and self_attention.to_query/to_key/to_value/out_layer)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

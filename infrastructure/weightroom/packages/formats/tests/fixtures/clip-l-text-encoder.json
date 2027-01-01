@@ -1,0 +1,394 @@
+{
+ "sourcePath": "text_encoders/clip_l.safetensors",
+ "format": "safetensors",
+ "metadata": {
+  "format": "pt"
+ },
+ "tensorCountReal": 196,
+ "tensors": [
+  {
+   "name": "text_model.embeddings.position_embedding.weight",
+   "dtype": "F16",
+   "shape": [
+    77,
+    768
+   ]
+  },
+  {
+   "name": "text_model.embeddings.token_embedding.weight",
+   "dtype": "F16",
+   "shape": [
+    49408,
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.0.layer_norm1.bias",
+   "dtype": "F16",
+   "shape": [
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.0.layer_norm1.weight",
+   "dtype": "F16",
+   "shape": [
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.0.layer_norm2.bias",
+   "dtype": "F16",
+   "shape": [
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.0.layer_norm2.weight",
+   "dtype": "F16",
+   "shape": [
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.0.mlp.fc1.bias",
+   "dtype": "F16",
+   "shape": [
+    3072
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.0.mlp.fc1.weight",
+   "dtype": "F16",
+   "shape": [
+    3072,
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.0.mlp.fc2.bias",
+   "dtype": "F16",
+   "shape": [
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.0.mlp.fc2.weight",
+   "dtype": "F16",
+   "shape": [
+    768,
+    3072
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.0.self_attn.k_proj.bias",
+   "dtype": "F16",
+   "shape": [
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.0.self_attn.k_proj.weight",
+   "dtype": "F16",
+   "shape": [
+    768,
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.0.self_attn.out_proj.bias",
+   "dtype": "F16",
+   "shape": [
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.0.self_attn.out_proj.weight",
+   "dtype": "F16",
+   "shape": [
+    768,
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.0.self_attn.q_proj.bias",
+   "dtype": "F16",
+   "shape": [
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.0.self_attn.q_proj.weight",
+   "dtype": "F16",
+   "shape": [
+    768,
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.0.self_attn.v_proj.bias",
+   "dtype": "F16",
+   "shape": [
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.0.self_attn.v_proj.weight",
+   "dtype": "F16",
+   "shape": [
+    768,
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.1.layer_norm1.bias",
+   "dtype": "F16",
+   "shape": [
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.1.layer_norm1.weight",
+   "dtype": "F16",
+   "shape": [
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.1.layer_norm2.bias",
+   "dtype": "F16",
+   "shape": [
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.1.layer_norm2.weight",
+   "dtype": "F16",
+   "shape": [
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.1.mlp.fc1.bias",
+   "dtype": "F16",
+   "shape": [
+    3072
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.1.mlp.fc1.weight",
+   "dtype": "F16",
+   "shape": [
+    3072,
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.1.mlp.fc2.bias",
+   "dtype": "F16",
+   "shape": [
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.1.mlp.fc2.weight",
+   "dtype": "F16",
+   "shape": [
+    768,
+    3072
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.1.self_attn.k_proj.bias",
+   "dtype": "F16",
+   "shape": [
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.1.self_attn.k_proj.weight",
+   "dtype": "F16",
+   "shape": [
+    768,
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.1.self_attn.out_proj.bias",
+   "dtype": "F16",
+   "shape": [
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.1.self_attn.out_proj.weight",
+   "dtype": "F16",
+   "shape": [
+    768,
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.1.self_attn.q_proj.bias",
+   "dtype": "F16",
+   "shape": [
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.1.self_attn.q_proj.weight",
+   "dtype": "F16",
+   "shape": [
+    768,
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.1.self_attn.v_proj.bias",
+   "dtype": "F16",
+   "shape": [
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.1.self_attn.v_proj.weight",
+   "dtype": "F16",
+   "shape": [
+    768,
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.10.layer_norm1.bias",
+   "dtype": "F16",
+   "shape": [
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.10.layer_norm1.weight",
+   "dtype": "F16",
+   "shape": [
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.10.layer_norm2.bias",
+   "dtype": "F16",
+   "shape": [
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.10.layer_norm2.weight",
+   "dtype": "F16",
+   "shape": [
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.10.mlp.fc1.bias",
+   "dtype": "F16",
+   "shape": [
+    3072
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.10.mlp.fc1.weight",
+   "dtype": "F16",
+   "shape": [
+    3072,
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.10.mlp.fc2.bias",
+   "dtype": "F16",
+   "shape": [
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.10.mlp.fc2.weight",
+   "dtype": "F16",
+   "shape": [
+    768,
+    3072
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.10.self_attn.k_proj.bias",
+   "dtype": "F16",
+   "shape": [
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.10.self_attn.k_proj.weight",
+   "dtype": "F16",
+   "shape": [
+    768,
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.10.self_attn.out_proj.bias",
+   "dtype": "F16",
+   "shape": [
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.10.self_attn.out_proj.weight",
+   "dtype": "F16",
+   "shape": [
+    768,
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.10.self_attn.q_proj.bias",
+   "dtype": "F16",
+   "shape": [
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.10.self_attn.q_proj.weight",
+   "dtype": "F16",
+   "shape": [
+    768,
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.10.self_attn.v_proj.bias",
+   "dtype": "F16",
+   "shape": [
+    768
+   ]
+  },
+  {
+   "name": "text_model.encoder.layers.10.self_attn.v_proj.weight",
+   "dtype": "F16",
+   "shape": [
+    768,
+    768
+   ]
+  },
+  {
+   "name": "text_model.final_layer_norm.bias",
+   "dtype": "F16",
+   "shape": [
+    768
+   ]
+  },
+  {
+   "name": "text_model.final_layer_norm.weight",
+   "dtype": "F16",
+   "shape": [
+    768
+   ]
+  }
+ ]
+}

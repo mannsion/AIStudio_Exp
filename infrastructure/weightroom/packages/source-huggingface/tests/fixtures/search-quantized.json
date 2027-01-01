@@ -1,0 +1,1304 @@
+[
+  {
+    "id": "unsloth/Qwen3.8-Flash-Next-GGUF",
+    "author": "unsloth",
+    "cardData": {
+      "base_model": [
+        "Qwen/Qwen3.8-Flash-Next"
+      ],
+      "license": "other",
+      "pipeline_tag": "image-text-to-text",
+      "tags": [
+        "unsloth"
+      ]
+    },
+    "gated": false,
+    "lastModified": "2026-10-05T23:22:32.000Z",
+    "likes": 1122,
+    "trendingScore": 42,
+    "sha": "efc50b7c3195a10eebd8d3e32f83b27b2aeb239d",
+    "downloads": 1370795,
+    "gguf": {
+      "total": 176943899520,
+      "architecture": "qwen4exp",
+      "context_length": 262144
+    },
+    "tags": [
+      "gguf",
+      "unsloth",
+      "image-text-to-text",
+      "base_model:Qwen/Qwen3.8-Flash-Next",
+      "base_model:quantized:Qwen/Qwen3.8-Flash-Next",
+      "license:other",
+      "endpoints_compatible",
+      "region:us",
+      "conversational"
+    ],
+    "pipeline_tag": "image-text-to-text",
+    "createdAt": "2026-08-26T12:29:32.000Z",
+    "siblings": [
+      {
+        "rfilename": ".gitattributes"
+      },
+      {
+        "rfilename": "BF16/Qwen3.8-Flash-Next-BF16-00001-of-00008.gguf"
+      },
+      {
+        "rfilename": "BF16/Qwen3.8-Flash-Next-BF16-00002-of-00008.gguf"
+      },
+      {
+        "rfilename": "BF16/Qwen3.8-Flash-Next-BF16-00003-of-00008.gguf"
+      },
+      {
+        "rfilename": "BF16/Qwen3.8-Flash-Next-BF16-00004-of-00008.gguf"
+      },
+      {
+        "rfilename": "BF16/Qwen3.8-Flash-Next-BF16-00005-of-00008.gguf"
+      },
+      {
+        "rfilename": "BF16/Qwen3.8-Flash-Next-BF16-00006-of-00008.gguf"
+      },
+      {
+        "rfilename": "BF16/Qwen3.8-Flash-Next-BF16-00007-of-00008.gguf"
+      },
+      {
+        "rfilename": "BF16/Qwen3.8-Flash-Next-BF16-00008-of-00008.gguf"
+      },
+      {
+        "rfilename": "MTP/README.md"
+      },
+      {
+        "rfilename": "MTP/mtp-Qwen3.8-Flash-Next-BF16.gguf"
+      },
+      {
+        "rfilename": "MTP/mtp-Qwen3.8-Flash-Next-Q4_K_M.gguf"
+      },
+      {
+        "rfilename": "MTP/mtp-Qwen3.8-Flash-Next-Q8_0.gguf"
+      },
+      {
+        "rfilename": "MTP/mtp-Qwen3.8-Flash-Next-shared-BF16.gguf"
+      },
+      {
+        "rfilename": "MTP/mtp-Qwen3.8-Flash-Next-shared-Q4_K_M.gguf"
+      },
+      {
+        "rfilename": "MTP/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf"
+      },
+      {
+        "rfilename": "Q8_0/Qwen3.8-Flash-Next-Q8_0-00001-of-00006.gguf"
+      },
+      {
+        "rfilename": "Q8_0/Qwen3.8-Flash-Next-Q8_0-00002-of-00006.gguf"
+      },
+      {
+        "rfilename": "Q8_0/Qwen3.8-Flash-Next-Q8_0-00003-of-00006.gguf"
+      },
+      {
+        "rfilename": "Q8_0/Qwen3.8-Flash-Next-Q8_0-00004-of-00006.gguf"
+      },
+      {
+        "rfilename": "Q8_0/Qwen3.8-Flash-Next-Q8_0-00005-of-00006.gguf"
+      },
+      {
+        "rfilename": "Q8_0/Qwen3.8-Flash-Next-Q8_0-00006-of-00006.gguf"
+      },
+      {
+        "rfilename": "README.md"
+      },
+      {
+        "rfilename": "UD-IQ1_M/Qwen3.8-Flash-Next-UD-IQ1_M-00001-of-00003.gguf"
+      },
+      {
+        "rfilename": "UD-IQ1_M/Qwen3.8-Flash-Next-UD-IQ1_M-00002-of-00003.gguf"
+      },
+      {
+        "rfilename": "UD-IQ1_M/Qwen3.8-Flash-Next-UD-IQ1_M-00003-of-00003.gguf"
+      },
+      {
+        "rfilename": "UD-IQ1_S/Qwen3.8-Flash-Next-UD-IQ1_S-00001-of-00003.gguf"
+      },
+      {
+        "rfilename": "UD-IQ1_S/Qwen3.8-Flash-Next-UD-IQ1_S-00002-of-00003.gguf"
+      },
+      {
+        "rfilename": "UD-IQ1_S/Qwen3.8-Flash-Next-UD-IQ1_S-00003-of-00003.gguf"
+      },
+      {
+        "rfilename": "UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00003.gguf"
+      },
+      {
+        "rfilename": "UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00002-of-00003.gguf"
+      },
+      {
+        "rfilename": "UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00003-of-00003.gguf"
+      },
+      {
+        "rfilename": "UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00003.gguf"
+      },
+      {
+        "rfilename": "UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00002-of-00003.gguf"
+      },
+      {
+        "rfilename": "UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00003-of-00003.gguf"
+      },
+      {
+        "rfilename": "UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00001-of-00003.gguf"
+      },
+      {
+        "rfilename": "UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00002-of-00003.gguf"
+      },
+      {
+        "rfilename": "UD-Q2_K_XL/Qwen3.8-Flash-Next-UD-Q2_K_XL-00003-of-00003.gguf"
+      },
+      {
+        "rfilename": "UD-Q3_K_XL/Qwen3.8-Flash-Next-UD-Q3_K_XL-00001-of-00003.gguf"
+      },
+      {
+        "rfilename": "UD-Q3_K_XL/Qwen3.8-Flash-Next-UD-Q3_K_XL-00002-of-00003.gguf"
+      },
+      {
+        "rfilename": "UD-Q3_K_XL/Qwen3.8-Flash-Next-UD-Q3_K_XL-00003-of-00003.gguf"
+      },
+      {
+        "rfilename": "UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf"
+      },
+      {
+        "rfilename": "UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00002-of-00004.gguf"
+      },
+      {
+        "rfilename": "UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00003-of-00004.gguf"
+      },
+      {
+        "rfilename": "UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00004-of-00004.gguf"
+      },
+      {
+        "rfilename": "UD-Q5_K_XL/Qwen3.8-Flash-Next-UD-Q5_K_XL-00001-of-00006.gguf"
+      },
+      {
+        "rfilename": "UD-Q5_K_XL/Qwen3.8-Flash-Next-UD-Q5_K_XL-00002-of-00006.gguf"
+      },
+      {
+        "rfilename": "UD-Q5_K_XL/Qwen3.8-Flash-Next-UD-Q5_K_XL-00003-of-00006.gguf"
+      },
+      {
+        "rfilename": "UD-Q5_K_XL/Qwen3.8-Flash-Next-UD-Q5_K_XL-00004-of-00006.gguf"
+      },
+      {
+        "rfilename": "UD-Q5_K_XL/Qwen3.8-Flash-Next-UD-Q5_K_XL-00005-of-00006.gguf"
+      },
+      {
+        "rfilename": "UD-Q5_K_XL/Qwen3.8-Flash-Next-UD-Q5_K_XL-00006-of-00006.gguf"
+      },
+      {
+        "rfilename": "UD-Q6_K_XL/Qwen3.8-Flash-Next-UD-Q6_K_XL-00001-of-00006.gguf"
+      },
+      {
+        "rfilename": "UD-Q6_K_XL/Qwen3.8-Flash-Next-UD-Q6_K_XL-00002-of-00006.gguf"
+      },
+      {
+        "rfilename": "UD-Q6_K_XL/Qwen3.8-Flash-Next-UD-Q6_K_XL-00003-of-00006.gguf"
+      },
+      {
+        "rfilename": "UD-Q6_K_XL/Qwen3.8-Flash-Next-UD-Q6_K_XL-00004-of-00006.gguf"
+      },
+      {
+        "rfilename": "UD-Q6_K_XL/Qwen3.8-Flash-Next-UD-Q6_K_XL-00005-of-00006.gguf"
+      },
+      {
+        "rfilename": "UD-Q6_K_XL/Qwen3.8-Flash-Next-UD-Q6_K_XL-00006-of-00006.gguf"
+      },
+      {
+        "rfilename": "imatrix_unsloth.gguf_file"
+      },
+      {
+        "rfilename": "mmproj-BF16.gguf"
+      },
+      {
+        "rfilename": "mmproj-F16.gguf"
+      }
+    ]
+  },
+  {
+    "id": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+    "author": "ISTA-DASLab",
+    "cardData": {
+      "base_model": "Qwen/Qwen3.8-Flash-Next",
+      "base_model_relation": "quantized",
+      "license": "apache-2.0",
+      "pipeline_tag": "image-text-to-text",
+      "library_name": "gguf",
+      "tags": [
+        "gguf",
+        "gsq",
+        "rco",
+        "quantization",
+        "mixed-precision",
+        "ist-daslab",
+        "moe",
+        "multimodal",
+        "vision"
+      ]
+    },
+    "gated": false,
+    "lastModified": "2026-09-29T10:28:23.000Z",
+    "likes": 617,
+    "trendingScore": 234,
+    "sha": "ed59f92082b1e93c0e96d60a8b11aab089b52f09",
+    "downloads": 2244732,
+    "gguf": {
+      "total": 176943899520,
+      "architecture": "qwen4exp",
+      "context_length": 262144
+    },
+    "tags": [
+      "gguf",
+      "gsq",
+      "rco",
+      "quantization",
+      "mixed-precision",
+      "ist-daslab",
+      "moe",
+      "multimodal",
+      "vision",
+      "image-text-to-text",
+      "arxiv:2604.18556",
+      "arxiv:2605.00649",
+      "base_model:Qwen/Qwen3.8-Flash-Next",
+      "base_model:quantized:Qwen/Qwen3.8-Flash-Next",
+      "license:apache-2.0",
+      "endpoints_compatible",
+      "region:us",
+      "imatrix",
+      "conversational"
+    ],
+    "pipeline_tag": "image-text-to-text",
+    "library_name": "gguf",
+    "createdAt": "2026-09-07T09:41:37.000Z",
+    "siblings": [
+      {
+        "rfilename": ".gitattributes"
+      },
+      {
+        "rfilename": "IQ2_XS/Qwen3.8-Flash-Next-GSQ-RCO-IQ2_XS-00001-of-00002.gguf"
+      },
+      {
+        "rfilename": "IQ2_XS/Qwen3.8-Flash-Next-GSQ-RCO-IQ2_XS-00002-of-00002.gguf"
+      },
+      {
+        "rfilename": "IQ3_S/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00001-of-00002.gguf"
+      },
+      {
+        "rfilename": "IQ3_S/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00002-of-00002.gguf"
+      },
+      {
+        "rfilename": "IQ3_XXS/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf"
+      },
+      {
+        "rfilename": "IQ3_XXS/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_XXS-00002-of-00002.gguf"
+      },
+      {
+        "rfilename": "Q2_0/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00001-of-00002.gguf"
+      },
+      {
+        "rfilename": "Q2_0/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00002-of-00002.gguf"
+      },
+      {
+        "rfilename": "README.md"
+      },
+      {
+        "rfilename": "assets/banner.png"
+      },
+      {
+        "rfilename": "assets/plots/Qwen3.8-Flash-Next-aime25_vs_avg_bit_width.png"
+      },
+      {
+        "rfilename": "assets/plots/Qwen3.8-Flash-Next-gpqa_diamond_vs_avg_bit_width.png"
+      },
+      {
+        "rfilename": "assets/plots/Qwen3.8-Flash-Next-lcb_vs_avg_bit_width.png"
+      },
+      {
+        "rfilename": "assets/plots/Qwen3.8-Flash-Next-prefill_throughput.png"
+      },
+      {
+        "rfilename": "assets/plots/Qwen3.8-Flash-Next-task_avg_vs_avg_bit_width.png"
+      },
+      {
+        "rfilename": "mmproj-Qwen3.8-Flash-Next-BF16.gguf"
+      },
+      {
+        "rfilename": "tensor-allocation/Qwen3.8-Flash-Next-GSQ-RCO-IQ2_XS-00001-of-00002.rco-allocation.txt"
+      },
+      {
+        "rfilename": "tensor-allocation/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00001-of-00002.rco-allocation.txt"
+      },
+      {
+        "rfilename": "tensor-allocation/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_XXS-00001-of-00002.rco-allocation.txt"
+      },
+      {
+        "rfilename": "tensor-allocation/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00001-of-00002.rco-allocation.txt"
+      }
+    ]
+  },
+  {
+    "id": "bartowski/Qwen3.8-Flash-Next-GGUF",
+    "author": "bartowski",
+    "cardData": {
+      "base_model": "Qwen/Qwen3.8-Flash-Next",
+      "base_model_relation": "quantized",
+      "license": "other",
+      "pipeline_tag": "image-text-to-text"
+    },
+    "gated": false,
+    "lastModified": "2026-08-29T00:13:26.000Z",
+    "likes": 40,
+    "trendingScore": 2,
+    "sha": "928589fdb66c6ff07f22ac561e3fbce76553548f",
+    "downloads": 55292,
+    "gguf": {
+      "total": 176943899520,
+      "architecture": "qwen4exp",
+      "context_length": 262144
+    },
+    "tags": [
+      "gguf",
+      "image-text-to-text",
+      "base_model:Qwen/Qwen3.8-Flash-Next",
+      "base_model:quantized:Qwen/Qwen3.8-Flash-Next",
+      "license:other",
+      "endpoints_compatible",
+      "region:us",
+      "conversational"
+    ],
+    "pipeline_tag": "image-text-to-text",
+    "createdAt": "2026-08-28T12:21:10.000Z",
+    "siblings": [
+      {
+        "rfilename": ".gitattributes"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-IQ1_M/Qwen3.8-Flash-Next-IQ1_M-00001-of-00002.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-IQ1_M/Qwen3.8-Flash-Next-IQ1_M-00002-of-00002.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-IQ1_S/Qwen3.8-Flash-Next-IQ1_S-00001-of-00002.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-IQ1_S/Qwen3.8-Flash-Next-IQ1_S-00002-of-00002.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-IQ2_M/Qwen3.8-Flash-Next-IQ2_M-00001-of-00003.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-IQ2_M/Qwen3.8-Flash-Next-IQ2_M-00002-of-00003.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-IQ2_M/Qwen3.8-Flash-Next-IQ2_M-00003-of-00003.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-IQ2_S/Qwen3.8-Flash-Next-IQ2_S-00001-of-00002.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-IQ2_S/Qwen3.8-Flash-Next-IQ2_S-00002-of-00002.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-IQ2_XS/Qwen3.8-Flash-Next-IQ2_XS-00001-of-00002.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-IQ2_XS/Qwen3.8-Flash-Next-IQ2_XS-00002-of-00002.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-IQ2_XXS/Qwen3.8-Flash-Next-IQ2_XXS-00001-of-00002.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-IQ2_XXS/Qwen3.8-Flash-Next-IQ2_XXS-00002-of-00002.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-IQ3_M/Qwen3.8-Flash-Next-IQ3_M-00001-of-00003.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-IQ3_M/Qwen3.8-Flash-Next-IQ3_M-00002-of-00003.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-IQ3_M/Qwen3.8-Flash-Next-IQ3_M-00003-of-00003.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-IQ3_XS/Qwen3.8-Flash-Next-IQ3_XS-00001-of-00003.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-IQ3_XS/Qwen3.8-Flash-Next-IQ3_XS-00002-of-00003.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-IQ3_XS/Qwen3.8-Flash-Next-IQ3_XS-00003-of-00003.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-IQ3_XXS/Qwen3.8-Flash-Next-IQ3_XXS-00001-of-00003.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-IQ3_XXS/Qwen3.8-Flash-Next-IQ3_XXS-00002-of-00003.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-IQ3_XXS/Qwen3.8-Flash-Next-IQ3_XXS-00003-of-00003.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-IQ4_NL/Qwen3.8-Flash-Next-IQ4_NL-00001-of-00003.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-IQ4_NL/Qwen3.8-Flash-Next-IQ4_NL-00002-of-00003.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-IQ4_NL/Qwen3.8-Flash-Next-IQ4_NL-00003-of-00003.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-IQ4_XS/Qwen3.8-Flash-Next-IQ4_XS-00001-of-00003.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-IQ4_XS/Qwen3.8-Flash-Next-IQ4_XS-00002-of-00003.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-IQ4_XS/Qwen3.8-Flash-Next-IQ4_XS-00003-of-00003.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q2_K/Qwen3.8-Flash-Next-Q2_K-00001-of-00003.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q2_K/Qwen3.8-Flash-Next-Q2_K-00002-of-00003.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q2_K/Qwen3.8-Flash-Next-Q2_K-00003-of-00003.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q2_K_L/Qwen3.8-Flash-Next-Q2_K_L-00001-of-00004.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q2_K_L/Qwen3.8-Flash-Next-Q2_K_L-00002-of-00004.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q2_K_L/Qwen3.8-Flash-Next-Q2_K_L-00003-of-00004.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q2_K_L/Qwen3.8-Flash-Next-Q2_K_L-00004-of-00004.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q3_K_L/Qwen3.8-Flash-Next-Q3_K_L-00001-of-00003.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q3_K_L/Qwen3.8-Flash-Next-Q3_K_L-00002-of-00003.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q3_K_L/Qwen3.8-Flash-Next-Q3_K_L-00003-of-00003.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q3_K_M/Qwen3.8-Flash-Next-Q3_K_M-00001-of-00003.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q3_K_M/Qwen3.8-Flash-Next-Q3_K_M-00002-of-00003.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q3_K_M/Qwen3.8-Flash-Next-Q3_K_M-00003-of-00003.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q3_K_S/Qwen3.8-Flash-Next-Q3_K_S-00001-of-00003.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q3_K_S/Qwen3.8-Flash-Next-Q3_K_S-00002-of-00003.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q3_K_S/Qwen3.8-Flash-Next-Q3_K_S-00003-of-00003.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q3_K_XL/Qwen3.8-Flash-Next-Q3_K_XL-00001-of-00004.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q3_K_XL/Qwen3.8-Flash-Next-Q3_K_XL-00002-of-00004.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q3_K_XL/Qwen3.8-Flash-Next-Q3_K_XL-00003-of-00004.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q3_K_XL/Qwen3.8-Flash-Next-Q3_K_XL-00004-of-00004.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q4_0/Qwen3.8-Flash-Next-Q4_0-00001-of-00003.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q4_0/Qwen3.8-Flash-Next-Q4_0-00002-of-00003.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q4_0/Qwen3.8-Flash-Next-Q4_0-00003-of-00003.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q4_1/Qwen3.8-Flash-Next-Q4_1-00001-of-00003.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q4_1/Qwen3.8-Flash-Next-Q4_1-00002-of-00003.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q4_1/Qwen3.8-Flash-Next-Q4_1-00003-of-00003.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q4_K_L/Qwen3.8-Flash-Next-Q4_K_L-00001-of-00005.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q4_K_L/Qwen3.8-Flash-Next-Q4_K_L-00002-of-00005.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q4_K_L/Qwen3.8-Flash-Next-Q4_K_L-00003-of-00005.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q4_K_L/Qwen3.8-Flash-Next-Q4_K_L-00004-of-00005.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q4_K_L/Qwen3.8-Flash-Next-Q4_K_L-00005-of-00005.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q4_K_M/Qwen3.8-Flash-Next-Q4_K_M-00001-of-00004.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q4_K_M/Qwen3.8-Flash-Next-Q4_K_M-00002-of-00004.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q4_K_M/Qwen3.8-Flash-Next-Q4_K_M-00003-of-00004.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q4_K_M/Qwen3.8-Flash-Next-Q4_K_M-00004-of-00004.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q4_K_S/Qwen3.8-Flash-Next-Q4_K_S-00001-of-00003.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q4_K_S/Qwen3.8-Flash-Next-Q4_K_S-00002-of-00003.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q4_K_S/Qwen3.8-Flash-Next-Q4_K_S-00003-of-00003.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q5_K_L/Qwen3.8-Flash-Next-Q5_K_L-00001-of-00005.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q5_K_L/Qwen3.8-Flash-Next-Q5_K_L-00002-of-00005.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q5_K_L/Qwen3.8-Flash-Next-Q5_K_L-00003-of-00005.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q5_K_L/Qwen3.8-Flash-Next-Q5_K_L-00004-of-00005.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q5_K_L/Qwen3.8-Flash-Next-Q5_K_L-00005-of-00005.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q5_K_M/Qwen3.8-Flash-Next-Q5_K_M-00001-of-00004.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q5_K_M/Qwen3.8-Flash-Next-Q5_K_M-00002-of-00004.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q5_K_M/Qwen3.8-Flash-Next-Q5_K_M-00003-of-00004.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q5_K_M/Qwen3.8-Flash-Next-Q5_K_M-00004-of-00004.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q5_K_S/Qwen3.8-Flash-Next-Q5_K_S-00001-of-00004.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q5_K_S/Qwen3.8-Flash-Next-Q5_K_S-00002-of-00004.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q5_K_S/Qwen3.8-Flash-Next-Q5_K_S-00003-of-00004.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q5_K_S/Qwen3.8-Flash-Next-Q5_K_S-00004-of-00004.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q6_K/Qwen3.8-Flash-Next-Q6_K-00001-of-00005.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q6_K/Qwen3.8-Flash-Next-Q6_K-00002-of-00005.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q6_K/Qwen3.8-Flash-Next-Q6_K-00003-of-00005.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q6_K/Qwen3.8-Flash-Next-Q6_K-00004-of-00005.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q6_K/Qwen3.8-Flash-Next-Q6_K-00005-of-00005.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q8_0/Qwen3.8-Flash-Next-Q8_0-00001-of-00006.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q8_0/Qwen3.8-Flash-Next-Q8_0-00002-of-00006.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q8_0/Qwen3.8-Flash-Next-Q8_0-00003-of-00006.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q8_0/Qwen3.8-Flash-Next-Q8_0-00004-of-00006.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q8_0/Qwen3.8-Flash-Next-Q8_0-00005-of-00006.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-Q8_0/Qwen3.8-Flash-Next-Q8_0-00006-of-00006.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-bf16/Qwen3.8-Flash-Next-bf16-00001-of-00009.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-bf16/Qwen3.8-Flash-Next-bf16-00002-of-00009.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-bf16/Qwen3.8-Flash-Next-bf16-00003-of-00009.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-bf16/Qwen3.8-Flash-Next-bf16-00004-of-00009.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-bf16/Qwen3.8-Flash-Next-bf16-00005-of-00009.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-bf16/Qwen3.8-Flash-Next-bf16-00006-of-00009.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-bf16/Qwen3.8-Flash-Next-bf16-00007-of-00009.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-bf16/Qwen3.8-Flash-Next-bf16-00008-of-00009.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-bf16/Qwen3.8-Flash-Next-bf16-00009-of-00009.gguf"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-calibration-v6.txt"
+      },
+      {
+        "rfilename": "Qwen3.8-Flash-Next-imatrix.gguf"
+      },
+      {
+        "rfilename": "README.md"
+      },
+      {
+        "rfilename": "mmproj-Qwen3.8-Flash-Next-bf16.gguf"
+      },
+      {
+        "rfilename": "mmproj-Qwen3.8-Flash-Next-f16.gguf"
+      }
+    ]
+  },
+  {
+    "id": "Qwen/Qwen3.8-Flash-Next-FP8",
+    "author": "Qwen",
+    "cardData": {
+      "base_model": [
+        "Qwen/Qwen3.8-Flash-Next"
+      ],
+      "license": "other",
+      "pipeline_tag": "image-text-to-text",
+      "library_name": "transformers"
+    },
+    "gated": false,
+    "lastModified": "2026-08-31T08:19:15.000Z",
+    "likes": 250,
+    "trendingScore": 13,
+    "sha": "236dfdf285828023ca3bcd3f37366c58a3469b13",
+    "downloads": 385353,
+    "safetensors": {
+      "parameters": {
+        "BF16": 5487198064,
+        "F8_E4M3": 174512783360,
+        "I64": 35
+      },
+      "total": 179999981459
+    },
+    "tags": [
+      "transformers",
+      "safetensors",
+      "qwen4_exp",
+      "image-text-to-text",
+      "conversational",
+      "base_model:Qwen/Qwen3.8-Flash-Next",
+      "base_model:quantized:Qwen/Qwen3.8-Flash-Next",
+      "license:other",
+      "endpoints_compatible",
+      "fp8",
+      "region:us"
+    ],
+    "pipeline_tag": "image-text-to-text",
+    "library_name": "transformers",
+    "createdAt": "2026-08-24T08:25:23.000Z",
+    "siblings": [
+      {
+        "rfilename": ".gitattributes"
+      },
+      {
+        "rfilename": "LICENSE"
+      },
+      {
+        "rfilename": "README.md"
+      },
+      {
+        "rfilename": "chat_template.jinja"
+      },
+      {
+        "rfilename": "config.json"
+      },
+      {
+        "rfilename": "generation_config.json"
+      },
+      {
+        "rfilename": "merges.txt"
+      },
+      {
+        "rfilename": "model-00001-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00002-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00003-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00004-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00005-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00006-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00007-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00008-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00009-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00010-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00011-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00012-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00013-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00014-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00015-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00016-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00017-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00018-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00019-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00020-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00021-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00022-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00023-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00024-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00025-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00026-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00027-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00028-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00029-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00030-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00031-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00032-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00033-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00034-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00035-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00036-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00037-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00038-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00039-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00040-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00041-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00042-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00043-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00044-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00045-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00046-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00047-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00048-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00049-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00050-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00051-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00052-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00053-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00054-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00055-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00056-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00057-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00058-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00059-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00060-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00061-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00062-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00063-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00064-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00065-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00066-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00067-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00068-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00069-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00070-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00071-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00072-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00073-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00074-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00075-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00076-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00077-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00078-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00079-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00080-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00081-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00082-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00083-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00084-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00085-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00086-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00087-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00088-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00089-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00090-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00091-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00092-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00093-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00094-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00095-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00096-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00097-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00098-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00099-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00100-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00101-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00102-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00103-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00104-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00105-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00106-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00107-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00108-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00109-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00110-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00111-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00112-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00113-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00114-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00115-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00116-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00117-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00118-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00119-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00120-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00121-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00122-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00123-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00124-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00125-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00126-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00127-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00128-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00129-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00130-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model-00131-of-00131.safetensors"
+      },
+      {
+        "rfilename": "model.safetensors.index.json"
+      },
+      {
+        "rfilename": "preprocessor_config.json"
+      },
+      {
+        "rfilename": "tokenizer.json"
+      },
+      {
+        "rfilename": "tokenizer_config.json"
+      },
+      {
+        "rfilename": "video_preprocessor_config.json"
+      },
+      {
+        "rfilename": "vocab.json"
+      }
+    ]
+  },
+  {
+    "id": "nvidia/Qwen3.8-Flash-Next-NVFP4",
+    "author": "nvidia",
+    "cardData": {
+      "base_model": [
+        "Qwen/Qwen3.8-Flash-Next"
+      ],
+      "license": "other",
+      "pipeline_tag": "image-text-to-text",
+      "library_name": "Model Optimizer",
+      "tags": [
+        "nvidia",
+        "ModelOpt",
+        "Qwen3.8",
+        "quantized",
+        "FP4",
+        "fp4"
+      ]
+    },
+    "gated": false,
+    "lastModified": "2026-09-05T23:36:02.000Z",
+    "likes": 346,
+    "trendingScore": 21,
+    "sha": "fc694b54fb0174e0913e6adf86691ef85a4ead47",
+    "downloads": 320207,
+    "safetensors": {
+      "parameters": {
+        "I64": 35,
+        "BF16": 5487198064,
+        "U8": 60397977600,
+        "F8_E4M3": 53716828160
+      },
+      "total": 119602003859
+    },
+    "tags": [
+      "Model Optimizer",
+      "safetensors",
+      "qwen4_exp",
+      "nvidia",
+      "ModelOpt",
+      "Qwen3.8",
+      "quantized",
+      "FP4",
+      "fp4",
+      "image-text-to-text",
+      "conversational",
+      "base_model:Qwen/Qwen3.8-Flash-Next",
+      "base_model:quantized:Qwen/Qwen3.8-Flash-Next",
+      "license:other",
+      "8-bit",
+      "modelopt",
+      "region:us"
+    ],
+    "pipeline_tag": "image-text-to-text",
+    "library_name": "Model Optimizer",
+    "createdAt": "2026-09-02T04:03:35.000Z",
+    "siblings": [
+      {
+        "rfilename": ".gitattributes"
+      },
+      {
+        "rfilename": "README.md"
+      },
+      {
+        "rfilename": "chat_template.jinja"
+      },
+      {
+        "rfilename": "config.json"
+      },
+      {
+        "rfilename": "generation_config.json"
+      },
+      {
+        "rfilename": "hf_quant_config.json"
+      },
+      {
+        "rfilename": "merges.txt"
+      },
+      {
+        "rfilename": "model-00001-of-00010.safetensors"
+      },
+      {
+        "rfilename": "model-00002-of-00010.safetensors"
+      },
+      {
+        "rfilename": "model-00003-of-00010.safetensors"
+      },
+      {
+        "rfilename": "model-00004-of-00010.safetensors"
+      },
+      {
+        "rfilename": "model-00005-of-00010.safetensors"
+      },
+      {
+        "rfilename": "model-00006-of-00010.safetensors"
+      },
+      {
+        "rfilename": "model-00007-of-00010.safetensors"
+      },
+      {
+        "rfilename": "model-00008-of-00010.safetensors"
+      },
+      {
+        "rfilename": "model-00009-of-00010.safetensors"
+      },
+      {
+        "rfilename": "model-00010-of-00010.safetensors"
+      },
+      {
+        "rfilename": "model-fp8-mtp-ple.safetensors"
+      },
+      {
+        "rfilename": "model.safetensors.index.json"
+      },
+      {
+        "rfilename": "preprocessor_config.json"
+      },
+      {
+        "rfilename": "processor_config.json"
+      },
+      {
+        "rfilename": "tokenizer.json"
+      },
+      {
+        "rfilename": "tokenizer_config.json"
+      },
+      {
+        "rfilename": "video_preprocessor_config.json"
+      },
+      {
+        "rfilename": "vocab.json"
+      }
+    ]
+  }
+]

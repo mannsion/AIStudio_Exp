@@ -1,0 +1,21 @@
+{
+  "description": "Dissect: SAM 3 segments one named feature of an image. image is uploaded; phrase is the feature's name (\"glossy eyes\", \"rim light\"). One run per feature; the mask comes out as a black-and-white image (white = the feature, all matches united; an empty mask when SAM 3 finds nothing). threshold raises or lowers how sure SAM 3 must be.",
+  "parameters": {
+    "image": {"type": "image", "required": true},
+    "phrase": {"type": "string", "required": true},
+    "threshold": {"type": "number", "default": 0.5, "min": 0, "max": 1},
+    "refine_iterations": {"type": "integer", "default": 2, "min": 0, "max": 5},
+    "checkpoint": {"type": "string", "default": "sam3.1_multiplex_fp16.safetensors"}
+  },
+  "outputs": {
+    "mask": {"node": "5", "kind": "images"}
+  },
+  "graph": {
+    "1": {"class_type": "CheckpointLoaderSimple", "inputs": {"ckpt_name": "{{checkpoint}}"}, "_meta": {"title": "Loading SAM 3"}},
+    "2": {"class_type": "LoadImage", "inputs": {"image": "{{image}}"}, "_meta": {"title": "Loading the image"}},
+    "3": {"class_type": "CLIPTextEncode", "inputs": {"clip": ["1", 1], "text": "{{phrase}}"}, "_meta": {"title": "Naming the feature"}},
+    "4": {"class_type": "SAM3_Detect", "inputs": {"model": ["1", 0], "image": ["2", 0], "conditioning": ["3", 0], "threshold": "{{threshold}}", "refine_iterations": "{{refine_iterations}}", "individual_masks": false}, "_meta": {"title": "Segmenting the feature"}},
+    "4a": {"class_type": "MaskToImage", "inputs": {"mask": ["4", 0]}},
+    "5": {"class_type": "PreviewImage", "inputs": {"images": ["4a", 0]}}
+  }
+}

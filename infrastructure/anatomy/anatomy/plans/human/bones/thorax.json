@@ -1,0 +1,278 @@
+{
+  "schema": "aistudio.bodyplan.bones/1",
+  "records": [
+    {
+      "id": "thorax", "class": "measures",
+      "dims": {
+        "chest_breadth": { "F": [269.3], "M": [289.4], "scale": "B", "def": "chest breadth at nipple level, on the skin (mm; SD not tabulated)",
+          "src": "ANSUR II 2012 means, NATICK/TR-15/007 (spec/skeleton.md §4.1)" },
+        "chest_depth": { "F": [247.4], "M": [253.8], "scale": "B", "def": "chest depth at nipple level, on the skin (mm; SD not tabulated)",
+          "src": "ANSUR II 2012 means, NATICK/TR-15/007 (spec/skeleton.md §4.1)" },
+        "chest_circumference": { "F": [946.9, 82.7], "M": [1058.7, 87.4], "scale": "B", "def": "chest circumference on the skin (mm)",
+          "src": "ANSUR II 2012 means (SD), NATICK/TR-15/007 (spec/skeleton.md §4.1)" },
+        "tenth_rib_height": { "F": [1056.3, 50.0], "M": [1120.7, 53.6], "scale": "L", "def": "height of the lowest point of the tenth rib above the floor (mm)",
+          "src": "ANSUR II 2012 means (SD), NATICK/TR-15/007 (spec/skeleton.md §4.1)" },
+        "mass": { "F": [10432], "M": [16281], "scale": "M", "def": "thorax segment mass (g) of the standard woman 61.3 kg / man 81 kg",
+          "src": "Plagenhoef 1983 (spec/skeleton.md §4.3)" },
+        "tissue_lateral": { "both": [18, 5], "scale": "B", "unverified": true,
+          "note": "muscle + fat + skin over the lateral ribs at nipple level (serratus, latissimus); phase 0 measures it on TotalSegmentator CT (skin to rib surface)" },
+        "tissue_anterior": { "F": [50, 15], "M": [30, 8], "scale": "B", "unverified": true,
+          "note": "skin to sternum front at nipple level: pectoralis and fat, for women the breast at the nipple; phase 0 measures it on CT" },
+        "tissue_posterior": { "F": [38, 8], "M": [42, 8], "scale": "B", "unverified": true,
+          "note": "skin to the posterior rib surface where the back is most prominent at nipple level (scapula, infraspinatus, trapezius, erector spinae); phase 0 measures it on CT" },
+        "inlet_ratio": { "both": [0.5, 0.05], "scale": "A", "unverified": true,
+          "note": "distance from the T2 inferior endplate center forward to the jugular notch as a fraction of the cage depth (thoracic inlet ~5 cm + vertebral body + manubrium); CT would verify it" }
+      },
+      "derived": {
+        "cage_breadth": "thorax.chest_breadth - 2*thorax.tissue_lateral",
+        "cage_depth": "thorax.chest_depth - thorax.tissue_anterior - thorax.tissue_posterior",
+        "jugular_z": "thorax.inlet_ratio*thorax.cage_depth",
+        "section_scale": "stature_ratio**0.5*mass_ratio**0.25*robusticity"
+      },
+      "note": "Bony cage = ANSUR chest breadth and depth at nipple level less the soft-tissue allowances; the cage's breadth and depth are those of the 4th-5th rib level (rib cage linear dimensions are UNVERIFIED, spec/skeleton.md §6.3)."
+    },
+    {
+      "id": "sternum", "class": "flat", "generator": "sternum", "frame": { "joint": "sternum_fix" },
+      "dims": {
+        "length": { "F": [150, 10], "M": [170, 12], "scale": "L", "unverified": true,
+          "note": "manubrium + body length (jugular notch to xiphisternal junction); forensic sternal length studies would verify it" },
+        "inclination": { "both": [22, 5], "scale": "A", "unverified": true,
+          "note": "sternal axis from vertical, lower end forward, standing (about 20-25 degrees); CT or standing radiographs would verify it" },
+        "xiphoid_ratio": { "both": [0.2, 0.05], "scale": "A", "unverified": true, "note": "xiphoid length / sternal length; variable, often 3-5 cm" }
+      },
+      "derived": {
+        "manubrium_half": "0.04*sternum.length",
+        "body_half": "0.03*sternum.length",
+        "xiphoid_half": "0.012*sternum.length"
+      },
+      "anchors": {
+        "jugular_notch": { "pos": [0, 0, 0] },
+        "clavicular_notch": { "pos": ["0.15*sternum.length", 0, 0] },
+        "costal1": { "pos": ["0.165*sternum.length", "-0.12*sternum.length", 0] },
+        "costal2": { "pos": ["0.085*sternum.length", "-0.29*sternum.length", 0] },
+        "costal3": { "pos": ["0.10*sternum.length", "-0.42*sternum.length", 0] },
+        "costal4": { "pos": ["0.11*sternum.length", "-0.56*sternum.length", 0] },
+        "costal5": { "pos": ["0.115*sternum.length", "-0.70*sternum.length", 0] },
+        "costal6": { "pos": ["0.10*sternum.length", "-0.83*sternum.length", 0] },
+        "costal7": { "pos": ["0.075*sternum.length", "-0.95*sternum.length", 0] },
+        "sternal_angle": { "pos": [0, "-0.29*sternum.length", "sternum.manubrium_half"] },
+        "xiphoid_tip": { "pos": [0, "-(0.975 + sternum.xiphoid_ratio)*sternum.length", 0] }
+      },
+      "shape": {
+        "top_corner": [0.17, 0.035], "below_clavicular": [0.175, -0.05], "manubrium_waist": [0.12, -0.21], "xiphisternal": [0.05, -0.975],
+        "jugular_radius": 0.05, "clavicular_radius": 0.055, "notch_radius": "0.022*sternum.length", "notch_depth": 1.5
+      },
+      "unverified": true,
+      "note": "outline (fractions of the sternal length from the jugular notch, x lateral, y along the sternum), notch positions and plate thicknesses are design estimates; the clavicular notch anchor is the left sternoclavicular joint center, costal1-7 the left costal notches (on the lateral edge, mid-thickness)",
+      "landmarks": {
+        "jugular_notch": { "skin_visible": true, "note": "floor of the suprasternal notch; the frame origin" },
+        "sternal_angle": { "skin_visible": true, "note": "anterior manubriosternal joint, level of the second costal cartilages" },
+        "xiphoid_tip": { "skin_visible": true, "note": "inferior tip of the xiphoid process" }
+      }
+    },
+    {
+      "id": "rib1", "sides": ["L", "R"], "class": "rib", "generator": "rib", "frame": { "joint": "costovertebral1" },
+      "dims": { "neck_angle": { "both": [35, 8], "scale": "A", "unverified": true, "note": "neck (head → tubercle) behind the coronal plane, degrees; CT would verify it" } },
+      "shape": { "type": "true", "notch": "costal1", "breadth": 0.52, "depth": 0.69, "lateral": 0.40, "angle": 0.30, "slope": 22, "end": 1.75,
+        "roll": 90, "twist": 5, "height": "17*thorax.section_scale", "thickness": "6*thorax.section_scale",
+        "neck_radius": "4.5*thorax.section_scale", "neck_length": "18*stature_ratio" },
+      "unverified": true,
+      "note": "short, broad and steep: flat faces up and down (roll 90), short cartilage to the manubrium; per-level fractions, slope and section are design estimates (spec/skeleton.md §6.3)",
+      "landmarks": {
+        "head": { "skin_visible": false, "note": "head's articulation center (frame origin)" },
+        "tubercle": { "skin_visible": false, "note": "tubercle facet for the transverse process" },
+        "angle": { "skin_visible": false, "note": "posterior-most outer surface point" },
+        "lateral_most": { "skin_visible": false, "note": "lateral-most outer surface point" },
+        "anterior_end": { "skin_visible": false, "note": "costochondral junction (centerline)" },
+        "cartilage_end": { "skin_visible": false, "note": "sternum.costal1" }
+      }
+    },
+    {
+      "id": "rib2", "sides": ["L", "R"], "class": "rib", "generator": "rib", "frame": { "joint": "costovertebral2" },
+      "dims": { "neck_angle": { "both": [35, 8], "scale": "A", "unverified": true, "note": "neck (head → tubercle) behind the coronal plane, degrees; CT would verify it" } },
+      "shape": { "type": "true", "notch": "costal2", "breadth": 0.74, "depth": 0.80, "lateral": 0.40, "angle": 0.40, "slope": 22, "end": 1.70,
+        "roll": 20, "twist": 10, "height": "14*thorax.section_scale", "thickness": "6*thorax.section_scale",
+        "neck_radius": "4.5*thorax.section_scale", "neck_length": "22*stature_ratio" },
+      "unverified": true,
+      "note": "cartilage to the sternal angle; per-level fractions, slope and section are design estimates (spec/skeleton.md §6.3)",
+      "landmarks": {
+        "head": { "skin_visible": false, "note": "head's articulation center (frame origin)" },
+        "tubercle": { "skin_visible": false, "note": "tubercle facet for the transverse process" },
+        "angle": { "skin_visible": false, "note": "posterior-most outer surface point" },
+        "lateral_most": { "skin_visible": true, "note": "lateral-most outer surface point" },
+        "anterior_end": { "skin_visible": false, "note": "costochondral junction (centerline)" },
+        "cartilage_end": { "skin_visible": false, "note": "sternum.costal2" }
+      }
+    },
+    {
+      "id": "rib3", "sides": ["L", "R"], "class": "rib", "generator": "rib", "frame": { "joint": "costovertebral3" },
+      "dims": { "neck_angle": { "both": [35, 8], "scale": "A", "unverified": true, "note": "neck (head → tubercle) behind the coronal plane, degrees; CT would verify it" } },
+      "shape": { "type": "true", "notch": "costal3", "breadth": 0.86, "depth": 0.89, "lateral": 0.42, "angle": 0.45, "slope": 22, "end": 1.65,
+        "roll": 0, "twist": 12, "height": "13*thorax.section_scale", "thickness": "6.5*thorax.section_scale",
+        "neck_radius": "4.5*thorax.section_scale", "neck_length": "24*stature_ratio" },
+      "unverified": true,
+      "note": "per-level fractions, slope and section are design estimates (spec/skeleton.md §6.3)",
+      "landmarks": {
+        "head": { "skin_visible": false, "note": "head's articulation center (frame origin)" },
+        "tubercle": { "skin_visible": false, "note": "tubercle facet for the transverse process" },
+        "angle": { "skin_visible": false, "note": "posterior-most outer surface point" },
+        "lateral_most": { "skin_visible": true, "note": "lateral-most outer surface point" },
+        "anterior_end": { "skin_visible": false, "note": "costochondral junction (centerline)" },
+        "cartilage_end": { "skin_visible": false, "note": "sternum.costal3" }
+      }
+    },
+    {
+      "id": "rib4", "sides": ["L", "R"], "class": "rib", "generator": "rib", "frame": { "joint": "costovertebral4" },
+      "dims": { "neck_angle": { "both": [35, 8], "scale": "A", "unverified": true, "note": "neck (head → tubercle) behind the coronal plane, degrees; CT would verify it" } },
+      "shape": { "type": "true", "notch": "costal4", "breadth": 0.98, "depth": 0.975, "lateral": 0.42, "angle": 0.50, "slope": 23, "end": 1.60,
+        "roll": 0, "twist": 15, "height": "13*thorax.section_scale", "thickness": "7*thorax.section_scale",
+        "neck_radius": "4.5*thorax.section_scale", "neck_length": "25*stature_ratio" },
+      "unverified": true,
+      "note": "with rib 5 the nipple level: their mean breadth and depth fractions are 1 (the cage dims); per-level values are design estimates (spec/skeleton.md §6.3)",
+      "landmarks": {
+        "head": { "skin_visible": false, "note": "head's articulation center (frame origin)" },
+        "tubercle": { "skin_visible": false, "note": "tubercle facet for the transverse process" },
+        "angle": { "skin_visible": false, "note": "posterior-most outer surface point" },
+        "lateral_most": { "skin_visible": true, "note": "lateral-most outer surface point" },
+        "anterior_end": { "skin_visible": false, "note": "costochondral junction (centerline)" },
+        "cartilage_end": { "skin_visible": false, "note": "sternum.costal4" }
+      }
+    },
+    {
+      "id": "rib5", "sides": ["L", "R"], "class": "rib", "generator": "rib", "frame": { "joint": "costovertebral5" },
+      "dims": { "neck_angle": { "both": [35, 8], "scale": "A", "unverified": true, "note": "neck (head → tubercle) behind the coronal plane, degrees; CT would verify it" } },
+      "shape": { "type": "true", "notch": "costal5", "breadth": 1.02, "depth": 1.025, "lateral": 0.42, "angle": 0.50, "slope": 24, "end": 1.55,
+        "roll": 0, "twist": 15, "height": "13.5*thorax.section_scale", "thickness": "7*thorax.section_scale",
+        "neck_radius": "4.5*thorax.section_scale", "neck_length": "25*stature_ratio" },
+      "unverified": true,
+      "note": "with rib 4 the nipple level: their mean breadth and depth fractions are 1 (the cage dims); per-level values are design estimates (spec/skeleton.md §6.3)",
+      "landmarks": {
+        "head": { "skin_visible": false, "note": "head's articulation center (frame origin)" },
+        "tubercle": { "skin_visible": false, "note": "tubercle facet for the transverse process" },
+        "angle": { "skin_visible": false, "note": "posterior-most outer surface point" },
+        "lateral_most": { "skin_visible": true, "note": "lateral-most outer surface point" },
+        "anterior_end": { "skin_visible": false, "note": "costochondral junction (centerline)" },
+        "cartilage_end": { "skin_visible": false, "note": "sternum.costal5" }
+      }
+    },
+    {
+      "id": "rib6", "sides": ["L", "R"], "class": "rib", "generator": "rib", "frame": { "joint": "costovertebral6" },
+      "dims": { "neck_angle": { "both": [35, 8], "scale": "A", "unverified": true, "note": "neck (head → tubercle) behind the coronal plane, degrees; CT would verify it" } },
+      "shape": { "type": "true", "notch": "costal6", "breadth": 1.06, "depth": 1.075, "lateral": 0.42, "angle": 0.50, "slope": 25, "end": 1.50,
+        "roll": 0, "twist": 15, "height": "13.5*thorax.section_scale", "thickness": "7*thorax.section_scale",
+        "neck_radius": "4.5*thorax.section_scale", "neck_length": "25*stature_ratio" },
+      "unverified": true,
+      "note": "cartilage ascends to the sternal body; per-level values are design estimates (spec/skeleton.md §6.3)",
+      "landmarks": {
+        "head": { "skin_visible": false, "note": "head's articulation center (frame origin)" },
+        "tubercle": { "skin_visible": false, "note": "tubercle facet for the transverse process" },
+        "angle": { "skin_visible": false, "note": "posterior-most outer surface point" },
+        "lateral_most": { "skin_visible": true, "note": "lateral-most outer surface point" },
+        "anterior_end": { "skin_visible": false, "note": "costochondral junction (centerline)" },
+        "cartilage_end": { "skin_visible": false, "note": "sternum.costal6" }
+      }
+    },
+    {
+      "id": "rib7", "sides": ["L", "R"], "class": "rib", "generator": "rib", "frame": { "joint": "costovertebral7" },
+      "dims": { "neck_angle": { "both": [35, 8], "scale": "A", "unverified": true, "note": "neck (head → tubercle) behind the coronal plane, degrees; CT would verify it" } },
+      "shape": { "type": "true", "notch": "costal7", "breadth": 1.08, "depth": 1.12, "lateral": 0.42, "angle": 0.50, "slope": 26, "end": 1.45,
+        "roll": 0, "twist": 15, "height": "13.5*thorax.section_scale", "thickness": "7*thorax.section_scale",
+        "neck_radius": "4.5*thorax.section_scale", "neck_length": "25*stature_ratio" },
+      "unverified": true,
+      "note": "last true rib: long cartilage to the xiphisternal junction, joined below by rib 8's (the costal margin); per-level values are design estimates (spec/skeleton.md §6.3)",
+      "landmarks": {
+        "head": { "skin_visible": false, "note": "head's articulation center (frame origin)" },
+        "tubercle": { "skin_visible": false, "note": "tubercle facet for the transverse process" },
+        "angle": { "skin_visible": false, "note": "posterior-most outer surface point" },
+        "lateral_most": { "skin_visible": true, "note": "lateral-most outer surface point" },
+        "anterior_end": { "skin_visible": false, "note": "costochondral junction (centerline)" },
+        "cartilage_end": { "skin_visible": false, "note": "sternum.costal7" }
+      }
+    },
+    {
+      "id": "rib8", "sides": ["L", "R"], "class": "rib", "generator": "rib", "frame": { "joint": "costovertebral8" },
+      "dims": { "neck_angle": { "both": [35, 8], "scale": "A", "unverified": true, "note": "neck (head → tubercle) behind the coronal plane, degrees; CT would verify it" } },
+      "shape": { "type": "false", "joins": "rib7", "join_at": 0.45, "breadth": 1.09, "depth": 1.08, "posterior": 0.2, "apex": 0.3, "lateral": 0.42,
+        "angle": 0.50, "slope": 33, "end": 1.35, "roll": 0, "twist": 15, "height": "13*thorax.section_scale", "thickness": "7*thorax.section_scale",
+        "neck_radius": "4.5*thorax.section_scale", "neck_length": "25*stature_ratio" },
+      "unverified": true,
+      "note": "widest level with ribs 7-9; cartilage joins rib 7's (join_at: fraction along it from the costochondral junction); per-level values are design estimates (spec/skeleton.md §6.3)",
+      "landmarks": {
+        "head": { "skin_visible": false, "note": "head's articulation center (frame origin)" },
+        "tubercle": { "skin_visible": false, "note": "tubercle facet for the transverse process" },
+        "angle": { "skin_visible": false, "note": "posterior-most outer surface point" },
+        "lateral_most": { "skin_visible": true, "note": "lateral-most outer surface point" },
+        "anterior_end": { "skin_visible": true, "note": "costochondral junction (centerline)" },
+        "cartilage_end": { "skin_visible": true, "note": "junction with rib 7's cartilage on the costal margin" }
+      }
+    },
+    {
+      "id": "rib9", "sides": ["L", "R"], "class": "rib", "generator": "rib", "frame": { "joint": "costovertebral9" },
+      "dims": { "neck_angle": { "both": [35, 8], "scale": "A", "unverified": true, "note": "neck (head → tubercle) behind the coronal plane, degrees; CT would verify it" } },
+      "shape": { "type": "false", "joins": "rib8", "join_at": 0.5, "breadth": 1.08, "depth": 1.02, "posterior": 0.2, "apex": 0.35, "lateral": 0.42,
+        "angle": 0.50, "slope": 36, "end": 1.25, "roll": 0, "twist": 15, "height": "12.5*thorax.section_scale", "thickness": "6.5*thorax.section_scale",
+        "neck_radius": "4.5*thorax.section_scale", "neck_length": "25*stature_ratio" },
+      "unverified": true,
+      "note": "cartilage joins rib 8's (the costal margin); per-level values are design estimates (spec/skeleton.md §6.3)",
+      "landmarks": {
+        "head": { "skin_visible": false, "note": "head's articulation center (frame origin)" },
+        "tubercle": { "skin_visible": false, "note": "tubercle facet for the transverse process" },
+        "angle": { "skin_visible": false, "note": "posterior-most outer surface point" },
+        "lateral_most": { "skin_visible": true, "note": "lateral-most outer surface point" },
+        "anterior_end": { "skin_visible": true, "note": "costochondral junction (centerline)" },
+        "cartilage_end": { "skin_visible": true, "note": "junction with rib 8's cartilage on the costal margin" }
+      }
+    },
+    {
+      "id": "rib10", "sides": ["L", "R"], "class": "rib", "generator": "rib", "frame": { "joint": "costovertebral10" },
+      "dims": { "neck_angle": { "both": [35, 8], "scale": "A", "unverified": true, "note": "neck (head → tubercle) behind the coronal plane, degrees; CT would verify it" } },
+      "shape": { "type": "false", "joins": "rib9", "join_at": 0.55, "breadth": 1.05, "depth": 0.95, "posterior": 0.2, "apex": 0.4, "lateral": 0.42,
+        "angle": 0.50, "slope": 39, "end": 1.15, "roll": 0, "twist": 12, "height": "12*thorax.section_scale", "thickness": "6.5*thorax.section_scale",
+        "neck_radius": "4.5*thorax.section_scale", "neck_length": "24*stature_ratio" },
+      "unverified": true,
+      "note": "lowest of the costal margin; its lowest point is ANSUR's tenth-rib height; per-level values are design estimates (spec/skeleton.md §6.3)",
+      "landmarks": {
+        "head": { "skin_visible": false, "note": "head's articulation center (frame origin)" },
+        "tubercle": { "skin_visible": false, "note": "tubercle facet for the transverse process" },
+        "angle": { "skin_visible": false, "note": "posterior-most outer surface point" },
+        "lateral_most": { "skin_visible": true, "note": "lateral-most outer surface point" },
+        "anterior_end": { "skin_visible": true, "note": "costochondral junction (centerline)" },
+        "cartilage_end": { "skin_visible": true, "note": "junction with rib 9's cartilage on the costal margin" }
+      }
+    },
+    {
+      "id": "rib11", "sides": ["L", "R"], "class": "rib", "generator": "rib", "frame": { "joint": "costovertebral11" },
+      "dims": { "neck_angle": { "both": [35, 8], "scale": "A", "unverified": true, "note": "neck (head → tubercle) behind the coronal plane, degrees; CT would verify it" } },
+      "shape": { "type": "floating", "tip": "10*stature_ratio", "breadth": 0.98, "depth": 0.85, "posterior": 0.2, "apex": 0.5, "lateral": 0.42,
+        "angle": 0.50, "slope": 39, "end": 0.95, "roll": 0, "twist": 10, "height": "11*thorax.section_scale", "thickness": "6*thorax.section_scale",
+        "neck_radius": "4.5*thorax.section_scale", "neck_length": "22*stature_ratio" },
+      "unverified": true,
+      "note": "floating: ends near the lateral-most point in a short cartilage tip; per-level values are design estimates (spec/skeleton.md §6.3)",
+      "landmarks": {
+        "head": { "skin_visible": false, "note": "head's articulation center (frame origin)" },
+        "tubercle": { "skin_visible": false, "note": "tubercle facet for the transverse process" },
+        "angle": { "skin_visible": false, "note": "posterior-most outer surface point" },
+        "lateral_most": { "skin_visible": true, "note": "lateral-most outer surface point" },
+        "anterior_end": { "skin_visible": true, "note": "end of the bony shaft (centerline)" },
+        "cartilage_end": { "skin_visible": true, "note": "tip of the cartilage cap" }
+      }
+    },
+    {
+      "id": "rib12", "sides": ["L", "R"], "class": "rib", "generator": "rib", "frame": { "joint": "costovertebral12" },
+      "dims": { "neck_angle": { "both": [35, 8], "scale": "A", "unverified": true, "note": "neck (head → tubercle) behind the coronal plane, degrees; CT would verify it" } },
+      "shape": { "type": "floating", "tip": "8*stature_ratio", "breadth": 0.85, "depth": 0.75, "posterior": 0.2, "apex": 0.5, "lateral": 0.42,
+        "angle": 0.45, "slope": 37, "end": 0.6, "roll": 0, "twist": 8, "height": "10*thorax.section_scale", "thickness": "5.5*thorax.section_scale",
+        "neck_radius": "4.5*thorax.section_scale", "neck_length": "20*stature_ratio" },
+      "unverified": true,
+      "note": "floating and short: ends posterolaterally in a cartilage tip; per-level values are design estimates (spec/skeleton.md §6.3)",
+      "landmarks": {
+        "head": { "skin_visible": false, "note": "head's articulation center (frame origin)" },
+        "tubercle": { "skin_visible": false, "note": "tubercle facet for the transverse process" },
+        "angle": { "skin_visible": false, "note": "posterior-most outer surface point" },
+        "lateral_most": { "skin_visible": false, "note": "lateral-most outer surface point (the shaft's end region)" },
+        "anterior_end": { "skin_visible": false, "note": "end of the bony shaft (centerline)" },
+        "cartilage_end": { "skin_visible": true, "note": "tip of the cartilage cap" }
+      }
+    }
+  ]
+}

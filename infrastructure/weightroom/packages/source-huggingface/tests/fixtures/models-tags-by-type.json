@@ -1,0 +1,604 @@
+{
+  "pipeline_tag": [
+    {
+      "id": "text-classification",
+      "label": "Text Classification",
+      "subType": "nlp"
+    },
+    {
+      "id": "token-classification",
+      "label": "Token Classification",
+      "subType": "nlp"
+    },
+    {
+      "id": "table-question-answering",
+      "label": "Table Question Answering",
+      "subType": "nlp"
+    },
+    {
+      "id": "question-answering",
+      "label": "Question Answering",
+      "subType": "nlp"
+    },
+    {
+      "id": "zero-shot-classification",
+      "label": "Zero-Shot Classification",
+      "subType": "nlp"
+    },
+    {
+      "id": "translation",
+      "label": "Translation",
+      "subType": "nlp"
+    },
+    {
+      "id": "summarization",
+      "label": "Summarization",
+      "subType": "nlp"
+    },
+    {
+      "id": "feature-extraction",
+      "label": "Feature Extraction",
+      "subType": "nlp"
+    },
+    {
+      "id": "text-generation",
+      "label": "Text Generation",
+      "subType": "nlp"
+    },
+    {
+      "id": "fill-mask",
+      "label": "Fill-Mask",
+      "subType": "nlp"
+    },
+    {
+      "id": "sentence-similarity",
+      "label": "Sentence Similarity",
+      "subType": "nlp"
+    },
+    {
+      "id": "text-to-speech",
+      "label": "Text-to-Speech",
+      "subType": "audio"
+    },
+    {
+      "id": "text-to-audio",
+      "label": "Text-to-Audio",
+      "subType": "audio"
+    },
+    {
+      "id": "automatic-speech-recognition",
+      "label": "Automatic Speech Recognition",
+      "subType": "audio"
+    },
+    {
+      "id": "audio-to-audio",
+      "label": "Audio-to-Audio",
+      "subType": "audio"
+    },
+    {
+      "id": "audio-classification",
+      "label": "Audio Classification",
+      "subType": "audio"
+    },
+    {
+      "id": "audio-text-to-text",
+      "label": "Audio-Text-to-Text",
+      "subType": "multimodal"
+    },
+    {
+      "id": "voice-activity-detection",
+      "label": "Voice Activity Detection",
+      "subType": "audio"
+    },
+    {
+      "id": "depth-estimation",
+      "label": "Depth Estimation",
+      "subType": "cv"
+    },
+    {
+      "id": "image-classification",
+      "label": "Image Classification",
+      "subType": "cv"
+    },
+    {
+      "id": "object-detection",
+      "label": "Object Detection",
+      "subType": "cv"
+    },
+    {
+      "id": "image-segmentation",
+      "label": "Image Segmentation",
+      "subType": "cv"
+    },
+    {
+      "id": "text-to-image",
+      "label": "Text-to-Image",
+      "subType": "cv"
+    },
+    {
+      "id": "image-to-text",
+      "label": "Image-to-Text",
+      "subType": "cv"
+    },
+    {
+      "id": "image-to-image",
+      "label": "Image-to-Image",
+      "subType": "cv"
+    },
+    {
+      "id": "image-to-video",
+      "label": "Image-to-Video",
+      "subType": "cv"
+    },
+    {
+      "id": "unconditional-image-generation",
+      "label": "Unconditional Image Generation",
+      "subType": "cv"
+    },
+    {
+      "id": "video-classification",
+      "label": "Video Classification",
+      "subType": "cv"
+    },
+    {
+      "id": "reinforcement-learning",
+      "label": "Reinforcement Learning",
+      "subType": "rl"
+    },
+    {
+      "id": "robotics",
+      "label": "Robotics",
+      "subType": "rl"
+    },
+    {
+      "id": "tabular-classification",
+      "label": "Tabular Classification",
+      "subType": "tabular"
+    },
+    {
+      "id": "tabular-regression",
+      "label": "Tabular Regression",
+      "subType": "tabular"
+    },
+    {
+      "id": "text-ranking",
+      "label": "Text Ranking",
+      "subType": "nlp"
+    },
+    {
+      "id": "time-series-forecasting",
+      "label": "Time Series Forecasting",
+      "subType": "tabular"
+    },
+    {
+      "id": "text-to-video",
+      "label": "Text-to-Video",
+      "subType": "cv"
+    },
+    {
+      "id": "image-text-to-text",
+      "label": "Image-Text-to-Text",
+      "subType": "multimodal"
+    },
+    {
+      "id": "image-text-to-image",
+      "label": "Image-Text-to-Image",
+      "subType": "multimodal"
+    },
+    {
+      "id": "image-text-to-video",
+      "label": "Image-Text-to-Video",
+      "subType": "multimodal"
+    },
+    {
+      "id": "visual-question-answering",
+      "label": "Visual Question Answering",
+      "subType": "multimodal"
+    },
+    {
+      "id": "document-question-answering",
+      "label": "Document Question Answering",
+      "subType": "multimodal"
+    },
+    {
+      "id": "zero-shot-image-classification",
+      "label": "Zero-Shot Image Classification",
+      "subType": "cv"
+    },
+    {
+      "id": "graph-ml",
+      "label": "Graph Machine Learning",
+      "subType": "other"
+    },
+    {
+      "id": "mask-generation",
+      "label": "Mask Generation",
+      "subType": "cv"
+    },
+    {
+      "id": "zero-shot-object-detection",
+      "label": "Zero-Shot Object Detection",
+      "subType": "cv"
+    },
+    {
+      "id": "text-to-3d",
+      "label": "Text-to-3D",
+      "subType": "cv"
+    },
+    {
+      "id": "image-to-3d",
+      "label": "Image-to-3D",
+      "subType": "cv"
+    },
+    {
+      "id": "image-feature-extraction",
+      "label": "Image Feature Extraction",
+      "subType": "cv"
+    },
+    {
+      "id": "video-text-to-text",
+      "label": "Video-Text-to-Text",
+      "subType": "multimodal"
+    },
+    {
+      "id": "keypoint-detection",
+      "label": "Keypoint Detection",
+      "subType": "cv"
+    },
+    {
+      "id": "visual-document-retrieval",
+      "label": "Visual Document Retrieval",
+      "subType": "multimodal"
+    },
+    {
+      "id": "any-to-any",
+      "label": "Any-to-Any",
+      "subType": "multimodal"
+    },
+    {
+      "id": "video-to-video",
+      "label": "Video-to-Video",
+      "subType": "cv"
+    }
+  ],
+  "library": [
+    {
+      "id": "pytorch",
+      "label": "PyTorch"
+    },
+    {
+      "id": "tf",
+      "label": "TensorFlow"
+    },
+    {
+      "id": "jax",
+      "label": "JAX"
+    },
+    {
+      "id": "safetensors",
+      "label": "Safetensors"
+    },
+    {
+      "id": "transformers",
+      "label": "Transformers"
+    },
+    {
+      "id": "peft",
+      "label": "PEFT"
+    },
+    {
+      "id": "gguf",
+      "label": "GGUF"
+    },
+    {
+      "id": "tensorboard",
+      "label": "TensorBoard"
+    },
+    {
+      "id": "diffusers",
+      "label": "Diffusers"
+    },
+    {
+      "id": "onnx",
+      "label": "ONNX"
+    },
+    {
+      "id": "stable-baselines3",
+      "label": "stable-baselines3"
+    },
+    {
+      "id": "sentence-transformers",
+      "label": "sentence-transformers"
+    },
+    {
+      "id": "mlx",
+      "label": "MLX"
+    },
+    {
+      "id": "ml-agents",
+      "label": "ml-agents"
+    },
+    {
+      "id": "keras",
+      "label": "Keras"
+    },
+    {
+      "id": "tf-keras",
+      "label": "TF-Keras"
+    },
+    {
+      "id": "joblib",
+      "label": "Joblib"
+    },
+    {
+      "id": "transformers.js",
+      "label": "Transformers.js"
+    },
+    {
+      "id": "adapter-transformers",
+      "label": "Adapters"
+    },
+    {
+      "id": "timm",
+      "label": "timm"
+    },
+    {
+      "id": "openvino",
+      "label": "OpenVINO"
+    },
+    {
+      "id": "setfit",
+      "label": "setfit"
+    },
+    {
+      "id": "sample-factory",
+      "label": "sample-factory"
+    },
+    {
+      "id": "coreml",
+      "label": "Core ML"
+    },
+    {
+      "id": "tflite",
+      "label": "LiteRT"
+    },
+    {
+      "id": "nemo",
+      "label": "NeMo"
+    },
+    {
+      "id": "flair",
+      "label": "Flair"
+    },
+    {
+      "id": "fastai",
+      "label": "fastai"
+    },
+    {
+      "id": "rust",
+      "label": "Rust"
+    },
+    {
+      "id": "sklearn",
+      "label": "Scikit-learn"
+    },
+    {
+      "id": "espnet",
+      "label": "ESPnet"
+    },
+    {
+      "id": "bertopic",
+      "label": "BERTopic"
+    },
+    {
+      "id": "spacy",
+      "label": "spaCy"
+    },
+    {
+      "id": "fasttext",
+      "label": "fastText"
+    },
+    {
+      "id": "open_clip",
+      "label": "OpenCLIP"
+    },
+    {
+      "id": "executorch",
+      "label": "ExecuTorch"
+    },
+    {
+      "id": "keras-hub",
+      "label": "KerasHub"
+    },
+    {
+      "id": "speechbrain",
+      "label": "speechbrain"
+    },
+    {
+      "id": "asteroid",
+      "label": "Asteroid"
+    },
+    {
+      "id": "allennlp",
+      "label": "AllenNLP"
+    },
+    {
+      "id": "llamafile",
+      "label": "llamafile"
+    },
+    {
+      "id": "paddlepaddle",
+      "label": "PaddlePaddle"
+    },
+    {
+      "id": "PaddleOCR",
+      "label": "PaddleOCR"
+    },
+    {
+      "id": "fairseq",
+      "label": "Fairseq"
+    },
+    {
+      "id": "stanza",
+      "label": "Stanza"
+    },
+    {
+      "id": "pyannote-audio",
+      "label": "pyannote.audio"
+    },
+    {
+      "id": "optimum_habana",
+      "label": "Habana"
+    },
+    {
+      "id": "span-marker",
+      "label": "SpanMarker"
+    },
+    {
+      "id": "optimum_graphcore",
+      "label": "Graphcore"
+    },
+    {
+      "id": "microduck",
+      "label": "Microduck"
+    },
+    {
+      "id": "paddlenlp",
+      "label": "paddlenlp"
+    },
+    {
+      "id": "unity-sentis",
+      "label": "unity-sentis"
+    },
+    {
+      "id": "dduf",
+      "label": "DDUF"
+    },
+    {
+      "id": "univa",
+      "label": "univa"
+    }
+  ],
+  "license": [
+    {
+      "id": "license:apache-2.0",
+      "label": "apache-2.0"
+    },
+    {
+      "id": "license:mit",
+      "label": "mit"
+    },
+    {
+      "id": "license:other",
+      "label": "other"
+    },
+    {
+      "id": "license:openrail",
+      "label": "openrail"
+    },
+    {
+      "id": "license:creativeml-openrail-m",
+      "label": "creativeml-openrail-m"
+    },
+    {
+      "id": "license:cc-by-nc-4.0",
+      "label": "cc-by-nc-4.0"
+    },
+    {
+      "id": "license:openrail++",
+      "label": "openrail++"
+    },
+    {
+      "id": "license:gemma",
+      "label": "gemma"
+    },
+    {
+      "id": "license:cc-by-4.0",
+      "label": "cc-by-4.0"
+    },
+    {
+      "id": "license:llama2",
+      "label": "llama2"
+    },
+    {
+      "id": "license:llama3",
+      "label": "llama3"
+    },
+    {
+      "id": "license:llama3.1",
+      "label": "llama3.1"
+    },
+    {
+      "id": "license:llama3.2",
+      "label": "llama3.2"
+    },
+    {
+      "id": "license:cc-by-nc-sa-4.0",
+      "label": "cc-by-nc-sa-4.0"
+    },
+    {
+      "id": "license:afl-3.0",
+      "label": "afl-3.0"
+    },
+    {
+      "id": "license:bsd-3-clause",
+      "label": "bsd-3-clause"
+    },
+    {
+      "id": "license:cc-by-sa-4.0",
+      "label": "cc-by-sa-4.0"
+    },
+    {
+      "id": "license:gpl-3.0",
+      "label": "gpl-3.0"
+    },
+    {
+      "id": "license:agpl-3.0",
+      "label": "agpl-3.0"
+    },
+    {
+      "id": "license:bigscience-bloom-rail-1.0",
+      "label": "bigscience-bloom-rail-1.0"
+    },
+    {
+      "id": "license:bigscience-openrail-m",
+      "label": "bigscience-openrail-m"
+    },
+    {
+      "id": "license:artistic-2.0",
+      "label": "artistic-2.0"
+    },
+    {
+      "id": "license:llama3.3",
+      "label": "llama3.3"
+    },
+    {
+      "id": "license:bigcode-openrail-m",
+      "label": "bigcode-openrail-m"
+    },
+    {
+      "id": "license:cc",
+      "label": "cc"
+    },
+    {
+      "id": "license:cc-by-nc-nd-4.0",
+      "label": "cc-by-nc-nd-4.0"
+    },
+    {
+      "id": "license:cc0-1.0",
+      "label": "cc0-1.0"
+    },
+    {
+      "id": "license:wtfpl",
+      "label": "wtfpl"
+    },
+    {
+      "id": "license:unlicense",
+      "label": "unlicense"
+    },
+    {
+      "id": "license:bsl-1.0",
+      "label": "bsl-1.0"
+    }
+  ]
+}

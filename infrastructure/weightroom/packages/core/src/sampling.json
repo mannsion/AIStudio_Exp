@@ -1,0 +1,669 @@
+{
+  "$comment": "How a model must be sampled: per family (Weightroom family ids, inherited down the lineage) and per source (Civitai baseModel strings, Hugging Face repos as <owner>/<repo> or one of their files as <owner>/<repo>/<path>, a Civitai model as civitai:<modelId> or one version as civitai:<modelId>@<versionId>). A recipe gives steps, cfg, sampler and the step schedule: a ComfyUI scheduler name, or a flow schedule the host computes exactly (raw step nodes, or linspace when absent; the low-noise nodes to keep when the step count changes; the time shift; an optional terminal stretch). Every value is quoted from the official source cited with it. Change one only with an official source quoted verbatim (docs/compatibility.md section 9). A LoRA entry with \"leads\" (or a \"loraStrength\") replaces the model's recipe while the LoRA is in the stack (a turbo or other distillation LoRA).",
+  "checked": "2026-10-19",
+  "families": {
+    "qwen-image-2.1": {
+      "steps": 40,
+      "cfg": 1,
+      "sampler": "euler",
+      "schedule": {
+        "kind": "flow",
+        "shift": {
+          "kind": "dynamic",
+          "baseShift": 0.5,
+          "maxShift": 0.9,
+          "baseSeq": 256,
+          "maxSeq": 8192,
+          "tokenDivisor": 16
+        },
+        "terminal": 0.02
+      },
+      "negative": false,
+      "sources": [
+        {
+          "url": "https://github.com/QwenLM/Qwen-Image-2.1",
+          "quote": "| `num_inference_steps` | 40 | Number of denoising steps |"
+        },
+        {
+          "url": "https://huggingface.co/Qwen/Qwen-Image-2.1/blob/main/scheduler/scheduler_config.json",
+          "quote": "\"_class_name\": \"FlowMatchEulerDiscreteScheduler\", \"base_image_seq_len\": 256, \"base_shift\": 0.5, \"max_image_seq_len\": 8192, \"max_shift\": 0.9, \"shift_terminal\": 0.02, \"time_shift_type\": \"exponential\", \"use_dynamic_shifting\": true"
+        },
+        {
+          "url": "https://github.com/huggingface/diffusers/blob/80c7ed262aeffbeb43ef13ae04baeb9b84515a69/src/diffusers/pipelines/qwenimage21/pipeline_qwenimage21.py",
+          "quote": "Qwen-Image 2.1 is meant to be sampled without guidance, hence the default of 1.0."
+        },
+        {
+          "url": "https://github.com/huggingface/diffusers/blob/80c7ed262aeffbeb43ef13ae04baeb9b84515a69/src/diffusers/pipelines/qwenimage21/pipeline_qwenimage21.py",
+          "quote": "sigmas = np.linspace(1.0, 1 / num_inference_steps, num_inference_steps) if sigmas is None else sigmas"
+        },
+        {
+          "url": "https://github.com/huggingface/diffusers/blob/80c7ed262aeffbeb43ef13ae04baeb9b84515a69/src/diffusers/pipelines/qwenimage21/pipeline_qwenimage21.py",
+          "quote": "# 2.1 consumes latents unpatched, so packing is a plain spatial flatten."
+        }
+      ]
+    },
+    "moss-image": {
+      "steps": 50,
+      "cfg": 3,
+      "sampler": "euler",
+      "schedule": { "kind": "scheduler", "scheduler": "simple" },
+      "negative": true,
+      "note": "The SFT and base files share this recipe. ComfyUI applies the shift of 5 itself (MOSSImage sampling_settings), so no shift node is needed. The official template's fast variant is 25 steps, CFG 2.5, er_sde.",
+      "sources": [
+        { "url": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT", "quote": "| Sampler | Flow-matching Euler |" },
+        { "url": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT", "quote": "| Steps | 50 |" },
+        { "url": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT", "quote": "| CFG | 3 |" },
+        { "url": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT", "quote": "or set `negative_prompt` to provide a negative prompt." },
+        { "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_moss_image_t2i.json", "quote": "[ 0, \"randomize\", 25, 2.5, \"er_sde\", \"simple\", 1 ]" },
+        { "url": "https://github.com/comfyanonymous/ComfyUI/blob/master/comfy/supported_models.py", "quote": "class MOSSImage(supported_models_base.BASE): unet_config { \"image_model\": \"moss_image\" } sampling_settings { \"multiplier\": 1.0, \"shift\": 5.0 }" }
+      ]
+    },
+    "minimax-h3-image": {
+      "steps": 6,
+      "cfg": 1,
+      "sampler": "euler",
+      "schedule": { "kind": "scheduler", "scheduler": "simple" },
+      "negative": false,
+      "note": "Distilled to 6 steps with no classifier-free guidance and no negative prompt (the card's server rejects other values). ComfyUI's plain schedulers land on the model's 6-step grid, as the official template samples it.",
+      "sources": [
+        { "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image", "quote": "The checkpoint is distilled to 6 sampling steps (6 NFEs) with no classifier-free guidance." },
+        { "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image", "quote": "| `num_inference_steps` | Omit or 6 | Omit or 6 | Other values return HTTP 400 |" },
+        { "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image", "quote": "| `negative_prompt` | Not supported | Not supported | Rejected |" },
+        { "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_minimax_h3_image_t2i.json", "quote": "[ 42, \"randomize\", 6, 1, \"euler\", \"simple\", 1 ]" }
+      ]
+    },
+    "z-image": {
+      "steps": 40,
+      "cfg": 4,
+      "sampler": "res_multistep",
+      "schedule": { "kind": "scheduler", "scheduler": "simple" },
+      "negative": true,
+      "note": "Z-Image base (Turbo has its own entry). The card recommends 28 to 50 steps and CFG 3.0 to 5.0; 40 and 4 sit inside that range, and the card's own example is 50 and 4. ComfyUI's ZImage class sets the shift to 3; the official base template adds ModelSamplingAuraFlow 3 and samples 25 steps at CFG 4.",
+      "sources": [
+        { "url": "https://huggingface.co/Tongyi-MAI/Z-Image", "quote": "- **Inference steps:** 28 – 50" },
+        { "url": "https://huggingface.co/Tongyi-MAI/Z-Image", "quote": "- **Guidance scale:** 3.0 – 5.0" },
+        { "url": "https://huggingface.co/Tongyi-MAI/Z-Image", "quote": "| Negative Prompting | ✅ | ❌ |" },
+        { "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_z_image.json", "quote": "[ 677498465340151, \"randomize\", 25, 4, \"res_multistep\", \"simple\", 1 ]" },
+        { "url": "https://github.com/comfyanonymous/ComfyUI/blob/master/comfy/supported_models.py", "quote": "class ZImage(Lumina2): unet_config { \"image_model\": \"lumina2\", \"dim\": 3840 } sampling_settings { \"multiplier\": 1.0, \"shift\": 3.0 }" }
+      ]
+    },
+    "z-image-turbo": {
+      "steps": 8,
+      "cfg": 1,
+      "sampler": "res_multistep",
+      "schedule": { "kind": "scheduler", "scheduler": "simple" },
+      "negative": false,
+      "note": "Distilled: guidance 0 and no negative prompt. The card's 9 diffusers steps are 8 DiT forwards, so the ComfyUI sampler takes 8 steps. The shift of 3 is ComfyUI's built-in ZImage value.",
+      "sources": [
+        { "url": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo", "quote": "num_inference_steps=9,  # This actually results in 8 DiT forwards" },
+        { "url": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo", "quote": "guidance_scale=0.0,     # Guidance should be 0 for the Turbo models" },
+        { "url": "https://huggingface.co/Tongyi-MAI/Z-Image", "quote": "| Negative Prompting | ✅ | ❌ |" },
+        { "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_z_image_turbo.json", "quote": "[ 0, \"randomize\", 8, 1, \"res_multistep\", \"simple\", 1 ]" }
+      ]
+    },
+    "anima": {
+      "steps": 30,
+      "cfg": 4.5,
+      "sampler": "er_sde",
+      "schedule": { "kind": "scheduler", "scheduler": "simple" },
+      "negative": true,
+      "note": "Aesthetic and base (the card gives 30 to 50 steps and CFG 4 to 5). The card's beta57 scheduler needs the RES4LYF node pack, which is not pinned, so simple is used. Turbo is a separate file (see baseModels).",
+      "sources": [
+        { "url": "https://huggingface.co/circlestone-labs/Anima", "quote": "- 30-50 steps, CFG 4-5." },
+        { "url": "https://huggingface.co/circlestone-labs/Anima", "quote": "er_sde: neutral style, flat colors, sharp lines. I use this as a reasonable default." },
+        { "url": "https://huggingface.co/circlestone-labs/Anima", "quote": "Recommended negative: \"worst quality, low quality, score_1, score_2, score_3, artist name, blurry, jpeg artifacts, chromatic aberration\"" },
+        { "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_anima_preview.json", "quote": "[ 875817230929465, \"randomize\", 30, 4, \"er_sde\", \"simple\", 1 ]" }
+      ]
+    },
+    "chroma": {
+      "steps": 26,
+      "cfg": 3.8,
+      "sampler": "euler",
+      "schedule": { "kind": "scheduler", "scheduler": "beta" },
+      "negative": true,
+      "note": "The author's ComfyUI workflow: a BetaSamplingScheduler with alpha and beta 0.45 (the table keeps only the scheduler name), and ModelSamplingAuraFlow 1, the shift the creator intends. The card's diffusers example uses 40 steps at guidance 3.0.",
+      "sources": [
+        { "url": "https://huggingface.co/lodestones/Chroma/blob/2f3b2730d7b5edbd02cdff12f72610af5787300b/ComfyUI_Chroma1-HD_T2I-workflow.json", "quote": "KSamplerSelect widgets_values [\"euler\"]" },
+        { "url": "https://huggingface.co/lodestones/Chroma/blob/2f3b2730d7b5edbd02cdff12f72610af5787300b/ComfyUI_Chroma1-HD_T2I-workflow.json", "quote": "CFGGuider widgets_values [3.8]" },
+        { "url": "https://huggingface.co/lodestones/Chroma/blob/2f3b2730d7b5edbd02cdff12f72610af5787300b/ComfyUI_Chroma1-HD_T2I-workflow.json", "quote": "BetaSamplingScheduler widgets_values [26,0.45000000000000007,0.44999999999999984]" },
+        { "url": "https://huggingface.co/lodestones/Chroma/blob/2f3b2730d7b5edbd02cdff12f72610af5787300b/ComfyUI_Chroma1-HD_T2I-workflow.json", "quote": "Flow Shift node set to 1.0 represents intended shift by the creator of the Chroma model and will produce greater detail." },
+        { "url": "https://huggingface.co/lodestones/Chroma1-HD", "quote": "low quality, ugly, unfinished, out of focus, deformed, disfigure, blurry, smudged, restricted palette, flat colors" }
+      ]
+    },
+    "pony-v7": {
+      "steps": 30,
+      "cfg": null,
+      "sampler": "euler",
+      "schedule": { "kind": "scheduler", "scheduler": "simple" },
+      "note": "The card asks for at least 30 steps. The shift of 1.73 sits in the diffusers scheduler config, and ComfyUI's AuraFlow class applies the same value. Simple is the linear schedule that the diffusers flow-match scheduler also uses. No guidance value is stated on the card, so cfg stays unset.",
+      "sources": [
+        { "url": "https://huggingface.co/purplesmartai/pony-v7-base", "quote": "V7 supports resolutions in the range of 768px to 1536px. It is recommended to go for higher resolutions and at least 30 steps during inference." },
+        { "url": "https://huggingface.co/purplesmartai/pony-v7-base/blob/af688af595b3ed4d482e2997a0804250a06a9e8f/scheduler/scheduler_config.json", "quote": "\"shift\": 1.73" },
+        { "url": "https://huggingface.co/purplesmartai/pony-v7-base/blob/af688af595b3ed4d482e2997a0804250a06a9e8f/model_index.json", "quote": "FlowMatchEulerDiscreteScheduler" },
+        { "url": "https://github.com/comfyanonymous/ComfyUI/blob/master/comfy/supported_models.py", "quote": "class AuraFlow(supported_models_base.BASE): sampling_settings { \"multiplier\": 1.0, \"shift\": 1.73 }" }
+      ]
+    },
+    "ideogram4": {
+      "steps": 48,
+      "cfg": 7,
+      "sampler": "euler",
+      "schedule": null,
+      "negative": false,
+      "note": "Both DiTs (the conditional one and its unconditional twin). The official default is the Quality preset: 48 steps, cfg 7 on the first 45 steps and 3 on the final 3 polish steps, with a logit-normal schedule (mu 0, std 1.5) that the node takes from the preset and adjusts to the size, so no scheduler is named here. The other presets are Default (20 steps, 2 polish steps, std 1.75) and Turbo (12 steps, mu 0.5, std 1.75, 1 polish step). The unconditional branch runs on zeroed text, so there is no negative prompt.",
+      "sources": [
+        { "url": "https://github.com/ideogram-oss/ideogram4/blob/main/docs/inference.md", "quote": "`V4_QUALITY_48` is the default." },
+        { "url": "https://github.com/ideogram-oss/ideogram4/blob/main/docs/inference.md", "quote": "| `V4_QUALITY_48` | 48 | 45 steps @ gw=7, then 3 polish steps @ gw=3 | 0.0 | 1.5 |" },
+        { "url": "https://github.com/ideogram-oss/ideogram4/blob/main/run_inference.py", "quote": "default=\"V4_QUALITY_48\"," },
+        { "url": "https://github.com/ideogram-oss/ideogram4/blob/main/src/ideogram4/scheduler.py", "quote": "Logit-normal schedule and Euler flow-matching sampler." },
+        { "url": "https://github.com/ideogram-oss/ideogram4/blob/main/docs/pipeline.md", "quote": "zeroed text features + noisy image latents" },
+        { "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_ideogram4_t2i.json", "quote": "KSamplerSelect widgets_values [\"euler\"]" }
+      ]
+    },
+    "ideogram4.6": {
+      "steps": 12,
+      "cfg": 1,
+      "sampler": "euler",
+      "schedule": null,
+      "negative": false,
+      "note": "Ideogram 4.6 Dev runs 12 CFG-free steps with Ideogram4Scheduler (mu 1.25, std 2.25, alpha 0.25) and Euler.",
+      "sources": [
+        { "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev", "quote": "12 steps with no CFG using Ideogram4Scheduler (mu=1.25, std=2.25, alpha=0.25) and euler sampler." }
+      ]
+    },
+    "ming-image-0.2": {
+      "steps": 12,
+      "cfg": 1,
+      "sampler": "euler",
+      "schedule": { "kind": "scheduler", "scheduler": "simple" },
+      "negative": false,
+      "sources": [
+        { "url": "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design", "quote": "12 steps, CFG 1.0, euler sampler with simple scheduler." }
+      ]
+    },
+    "ming-image-0.2-layer": {
+      "steps": 12,
+      "cfg": 2,
+      "sampler": "euler",
+      "schedule": { "kind": "scheduler", "scheduler": "simple" },
+      "negative": false,
+      "sources": [
+        { "url": "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design-Layer", "quote": "12 steps, CFG 2.0, euler sampler with simple scheduler." }
+      ]
+    },
+    "sensenova-u1.6": {
+      "steps": 50,
+      "cfg": 4,
+      "sampler": "euler",
+      "schedule": { "kind": "scheduler", "scheduler": "simple" },
+      "negative": true,
+      "note": "Quality mode uses 50 steps at CFG 4.0; pairing with the 8-step LoRA drops to 8 steps at CFG 1.0.",
+      "sources": [
+        { "url": "https://huggingface.co/Comfy-Org/SenseNova-U1", "quote": "Quality Mode: 50 steps, CFG 4.0, euler/simple; Turbo 8-step LoRA: 8 steps, CFG 1.0." }
+      ]
+    }
+  },
+  "baseModels": {
+    "Comfy-Org/SenseNova-U1/loras/sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors": {
+      "steps": 8,
+      "cfg": 1,
+      "sampler": "euler",
+      "schedule": { "kind": "scheduler", "scheduler": "simple" },
+      "negative": false,
+      "leads": true,
+      "loraStrength": 1.0,
+      "sources": [
+        { "url": "https://huggingface.co/Comfy-Org/SenseNova-U1", "quote": "sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors runs 8 steps at CFG 1.0, euler/simple." }
+      ]
+    },
+    "civitai:2416142@3333068": {
+      "steps": 52,
+      "cfg": 3.5,
+      "sampler": null,
+      "schedule": null,
+      "note": "SNOFS merged into Krea 2 Raw (not Turbo): Raw's own recipe, 52 steps at CFG 3.5. Its example images use a turbo LoRA (8 steps, CFG 1), which the card says is only for running it as turbo.",
+      "sources": [
+        { "url": "https://civitai.com/models/2416142", "quote": "These are simply a merged in version of SNOFS on top of Krea 2 Raw or Flux 2 Klein 9b Base or Distilled." },
+        { "url": "https://civitai.com/models/2416142", "quote": "if you want to run the Krea version as turbo on Civitai use one of the turbo extracted loras with it (and then CFG 1, 8 steps with Euler/Simple)" },
+        { "url": "https://github.com/krea-ai/krea-2", "quote": "--checkpoint oss_raw --steps 52 --cfg 3.5" }
+      ]
+    },
+    "Viggle/Qwen-Image-2.1-viggle-turbo": {
+      "steps": 6,
+      "cfg": 1,
+      "sampler": "euler",
+      "schedule": {
+        "kind": "flow",
+        "nodes": [
+          1.0,
+          0.9375,
+          0.875,
+          0.75,
+          0.5,
+          0.25
+        ],
+        "keep": [
+          0.875,
+          0.75,
+          0.5,
+          0.25
+        ],
+        "shift": {
+          "kind": "dynamic",
+          "baseShift": 0.5,
+          "maxShift": 0.9,
+          "baseSeq": 256,
+          "maxSeq": 8192,
+          "tokenDivisor": 16
+        },
+        "terminal": null
+      },
+      "negative": false,
+      "loraStrength": 1.0,
+      "note": "Applies to every file of the repository: the LoRAs and the transformers with the LoRA merged in.",
+      "sources": [
+        {
+          "url": "https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo",
+          "quote": "**6 steps with `sigmas=[1.0, 0.9375, 0.875, 0.75, 0.5, 0.25]`, `true_cfg_scale=1.0`, no negative prompt.** These are raw nodes: the pipeline applies its resolution-dependent shift to them, so pass them as written at every size."
+        },
+        {
+          "url": "https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo",
+          "quote": "**To change the step count, add or remove steps at the high-noise end only**, and keep `0.875, 0.75, 0.5, 0.25`: 5 steps `[1, 0.875, 0.75, 0.5, 0.25]`, 7 steps `[1, 0.9583, 0.9167, 0.875, 0.75, 0.5, 0.25]`."
+        },
+        {
+          "url": "https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo",
+          "quote": "**Use the shipped scheduler config.** The base config's `shift_terminal: 0.02` wrecks the last step."
+        },
+        {
+          "url": "https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo",
+          "quote": "**Keep the LoRA unmerged and at scale 1.0.**"
+        }
+      ]
+    },
+    "Comfy-Org/Qwen-Image-2.1/diffusion_models/qwen_image_2.1_turbo_int8_convrot.safetensors": {
+      "steps": 8,
+      "cfg": 1,
+      "sampler": "euler",
+      "schedule": {
+        "kind": "flow",
+        "nodes": [
+          1.0,
+          0.978453,
+          0.95418,
+          0.926626,
+          0.89508,
+          0.845148,
+          0.704534,
+          0.414568
+        ],
+        "shift": {
+          "kind": "constant",
+          "mu": 0
+        },
+        "terminal": null
+      },
+      "negative": false,
+      "note": "The official Turbo checkpoint (INT8 ConvRot): its own 8 sample_sigmas, unshifted (shift 1.0, no dynamic shifting, no terminal stretch).",
+      "sources": [
+        {
+          "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1",
+          "quote": "Uses 8 steps. You can either use the full turbo model, or the LoRA extraction with the base model."
+        },
+        {
+          "url": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo",
+          "quote": "The checkpoint includes its recommended sampling schedule, so it is ready to use without manually configuring the scheduler. Generation uses CFG=1 by default, and prefix KV caching reuses the text and reference-image context across denoising steps."
+        },
+        {
+          "url": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo",
+          "quote": "The recommended 8-step sampling schedule is saved with the checkpoint and loaded automatically. Setting `num_inference_steps` alone does not override it. For experiments, an explicit call-time `sigmas` argument overrides the saved schedule; other schedules have not been evaluated for this checkpoint."
+        },
+        {
+          "url": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo/blob/main/model_index.json",
+          "quote": "\"sample_sigmas\": [1.0, 0.978453, 0.95418, 0.926626, 0.89508, 0.845148, 0.704534, 0.414568]"
+        },
+        {
+          "url": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo/blob/main/scheduler/scheduler_config.json",
+          "quote": "\"shift\": 1.0, \"shift_terminal\": null, … \"use_dynamic_shifting\": false"
+        }
+      ]
+    },
+    "Comfy-Org/Qwen-Image-2.1/diffusion_models/qwen_image_2.1_turbo_bf16.safetensors": {
+      "steps": 8,
+      "cfg": 1,
+      "sampler": "euler",
+      "schedule": {
+        "kind": "flow",
+        "nodes": [
+          1.0,
+          0.978453,
+          0.95418,
+          0.926626,
+          0.89508,
+          0.845148,
+          0.704534,
+          0.414568
+        ],
+        "shift": {
+          "kind": "constant",
+          "mu": 0
+        },
+        "terminal": null
+      },
+      "negative": false,
+      "note": "The official Turbo checkpoint (bf16): its own 8 sample_sigmas, unshifted (shift 1.0, no dynamic shifting, no terminal stretch).",
+      "sources": [
+        {
+          "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1",
+          "quote": "Uses 8 steps. You can either use the full turbo model, or the LoRA extraction with the base model."
+        },
+        {
+          "url": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo",
+          "quote": "The checkpoint includes its recommended sampling schedule, so it is ready to use without manually configuring the scheduler. Generation uses CFG=1 by default, and prefix KV caching reuses the text and reference-image context across denoising steps."
+        },
+        {
+          "url": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo",
+          "quote": "The recommended 8-step sampling schedule is saved with the checkpoint and loaded automatically. Setting `num_inference_steps` alone does not override it. For experiments, an explicit call-time `sigmas` argument overrides the saved schedule; other schedules have not been evaluated for this checkpoint."
+        },
+        {
+          "url": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo/blob/main/model_index.json",
+          "quote": "\"sample_sigmas\": [1.0, 0.978453, 0.95418, 0.926626, 0.89508, 0.845148, 0.704534, 0.414568]"
+        },
+        {
+          "url": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo/blob/main/scheduler/scheduler_config.json",
+          "quote": "\"shift\": 1.0, \"shift_terminal\": null, … \"use_dynamic_shifting\": false"
+        }
+      ]
+    },
+    "Comfy-Org/Qwen-Image-2.1/loras/qwen_image_2.1_turbo_lora_avg_rank_178_bf16.safetensors": {
+      "steps": 8,
+      "cfg": 1,
+      "sampler": "euler",
+      "schedule": {
+        "kind": "flow",
+        "nodes": [
+          1.0,
+          0.978453,
+          0.95418,
+          0.926626,
+          0.89508,
+          0.845148,
+          0.704534,
+          0.414568
+        ],
+        "shift": {
+          "kind": "constant",
+          "mu": 0
+        },
+        "terminal": null
+      },
+      "negative": false,
+      "leads": true,
+      "note": "The official Turbo as a LoRA over the base model: with it in the stack, runs take the Turbo's 8 steps and schedule. Its strength is not stated; the stack's own strength is kept.",
+      "sources": [
+        {
+          "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1",
+          "quote": "Uses 8 steps. You can either use the full turbo model, or the LoRA extraction with the base model."
+        },
+        {
+          "url": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo",
+          "quote": "The checkpoint includes its recommended sampling schedule, so it is ready to use without manually configuring the scheduler. Generation uses CFG=1 by default, and prefix KV caching reuses the text and reference-image context across denoising steps."
+        },
+        {
+          "url": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo",
+          "quote": "The recommended 8-step sampling schedule is saved with the checkpoint and loaded automatically. Setting `num_inference_steps` alone does not override it. For experiments, an explicit call-time `sigmas` argument overrides the saved schedule; other schedules have not been evaluated for this checkpoint."
+        },
+        {
+          "url": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo/blob/main/model_index.json",
+          "quote": "\"sample_sigmas\": [1.0, 0.978453, 0.95418, 0.926626, 0.89508, 0.845148, 0.704534, 0.414568]"
+        },
+        {
+          "url": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo/blob/main/scheduler/scheduler_config.json",
+          "quote": "\"shift\": 1.0, \"shift_terminal\": null, … \"use_dynamic_shifting\": false"
+        }
+      ]
+    },
+    "black-forest-labs/flux-3-image-klein-comfy/diffusion_models/flux3-image-klein-int8-convrot.safetensors": {
+      "steps": 16,
+      "cfg": 1,
+      "sampler": "euler",
+      "schedule": { "kind": "scheduler", "scheduler": "simple" },
+      "negative": false,
+      "note": "The distilled checkpoint: no guidance, so cfg 1 and no negative prompt. ComfyUI applies the Flux3 class's own shift (mu = ln 6.93); BFL's reference code samples with alpha 16 (src/flux3/pipeline.py). The app runs ComfyUI.",
+      "sources": [
+        { "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein", "quote": "distilled, bfloat16 | 16 | none" },
+        { "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/blob/feef60b0aaf63a4773ace96636ebbcf43b881312/README.md", "quote": "Sample with the defaults of the checkpoint: 16 steps and no guidance for the distilled checkpoint" },
+        { "url": "https://github.com/black-forest-labs/flux-3-image-klein/blob/main/src/flux3/pipeline.py", "quote": "packed = pack([[self.text_encoder.encode(prompt), cond, image]])" },
+        { "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_flux3_klein_distilled_t2i.json", "quote": "605452029419059, 16, \"euler\", \"simple\"" },
+        { "url": "https://github.com/comfyanonymous/ComfyUI/blob/master/comfy/supported_models.py", "quote": "class Flux3(Flux2): unet_config { \"image_model\": \"flux3\" } sampling_settings { \"shift\": 1.93586 }" }
+      ]
+    },
+    "Flux.3 Klein": {
+      "steps": 16,
+      "cfg": 1,
+      "sampler": "euler",
+      "schedule": { "kind": "scheduler", "scheduler": "simple" },
+      "negative": false,
+      "note": "The distilled checkpoint: no guidance, so cfg 1 and no negative prompt. ComfyUI applies the Flux3 class's own shift (mu = ln 6.93); BFL's reference code samples with alpha 16 (src/flux3/pipeline.py). The app runs ComfyUI.",
+      "sources": [
+        { "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein", "quote": "distilled, bfloat16 | 16 | none" },
+        { "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/blob/feef60b0aaf63a4773ace96636ebbcf43b881312/README.md", "quote": "Sample with the defaults of the checkpoint: 16 steps and no guidance for the distilled checkpoint" },
+        { "url": "https://github.com/black-forest-labs/flux-3-image-klein/blob/main/src/flux3/pipeline.py", "quote": "packed = pack([[self.text_encoder.encode(prompt), cond, image]])" },
+        { "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_flux3_klein_distilled_t2i.json", "quote": "605452029419059, 16, \"euler\", \"simple\"" },
+        { "url": "https://github.com/comfyanonymous/ComfyUI/blob/master/comfy/supported_models.py", "quote": "class Flux3(Flux2): unet_config { \"image_model\": \"flux3\" } sampling_settings { \"shift\": 1.93586 }" }
+      ]
+    },
+    "black-forest-labs/flux-3-image-klein-comfy/diffusion_models/flux3-image-klein-base-int8-convrot.safetensors": {
+      "steps": 50,
+      "cfg": 3.5,
+      "sampler": "euler",
+      "schedule": { "kind": "scheduler", "scheduler": "simple" },
+      "negative": true,
+      "note": "The base checkpoint: 50 steps at CFG 3.5 on the card and the repack. BFL's reference code defaults the base to guidance 4.0 (src/flux3/pipeline.py MODELS), a conflict to settle in the render pass. The official edit template samples the base at cfg 1. The shift is as for the distilled file.",
+      "sources": [
+        { "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-base", "quote": "undistilled, bfloat16 | 50 | 3.5" },
+        { "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/blob/feef60b0aaf63a4773ace96636ebbcf43b881312/README.md", "quote": "50 steps and CFG 3.5 for the base checkpoint" },
+        { "url": "https://github.com/black-forest-labs/flux-3-image-klein/blob/main/src/flux3/pipeline.py", "quote": "text = [self.text_encoder.encode(\"\"), self.text_encoder.encode(prompt)]" },
+        { "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_flux3_klein_t2i.json", "quote": "758781618552631, 3.5, 50, \"euler\", \"simple\"" },
+        { "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_flux3_klein_image_edit.json", "quote": "[ 341993890347040, \"randomize\", 50, 1, \"euler\", \"simple\", 1 ]" }
+      ]
+    },
+    "Flux.3 Klein-base": {
+      "steps": 50,
+      "cfg": 3.5,
+      "sampler": "euler",
+      "schedule": { "kind": "scheduler", "scheduler": "simple" },
+      "negative": true,
+      "note": "The base checkpoint: 50 steps at CFG 3.5 on the card and the repack. BFL's reference code defaults the base to guidance 4.0 (src/flux3/pipeline.py MODELS), a conflict to settle in the render pass. The official edit template samples the base at cfg 1. The shift is as for the distilled file.",
+      "sources": [
+        { "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-base", "quote": "undistilled, bfloat16 | 50 | 3.5" },
+        { "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/blob/feef60b0aaf63a4773ace96636ebbcf43b881312/README.md", "quote": "50 steps and CFG 3.5 for the base checkpoint" },
+        { "url": "https://github.com/black-forest-labs/flux-3-image-klein/blob/main/src/flux3/pipeline.py", "quote": "text = [self.text_encoder.encode(\"\"), self.text_encoder.encode(prompt)]" },
+        { "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_flux3_klein_t2i.json", "quote": "758781618552631, 3.5, 50, \"euler\", \"simple\"" },
+        { "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_flux3_klein_image_edit.json", "quote": "[ 341993890347040, \"randomize\", 50, 1, \"euler\", \"simple\", 1 ]" }
+      ]
+    },
+    "circlestone-labs/Anima/split_files/diffusion_models/anima-turbo-v1.1.safetensors": {
+      "steps": 10,
+      "cfg": 1,
+      "sampler": "euler",
+      "schedule": { "kind": "scheduler", "scheduler": "simple" },
+      "note": "Anima-Turbo: CFG 1 and 8 to 12 steps on the card (10 is the middle of that range). The card names euler for Turbo; simple is the scheduler of the official Anima template. CFG 1 means no guidance.",
+      "sources": [
+        { "url": "https://huggingface.co/circlestone-labs/Anima", "quote": "Use at CFG 1 and 8-12 steps." },
+        { "url": "https://huggingface.co/circlestone-labs/Anima", "quote": "Good with the Turbo and Aesthetic versions, since those are naturally more stable." },
+        { "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_anima_base_v1.json", "quote": "[ 755918130909406, \"randomize\", 30, 4, \"euler\", \"simple\", 1 ]" }
+      ]
+    },
+    "circlestone-labs/Anima/split_files/diffusion_models/anima-turbo-v1.0.safetensors": {
+      "steps": 10,
+      "cfg": 1,
+      "sampler": "euler",
+      "schedule": { "kind": "scheduler", "scheduler": "simple" },
+      "note": "Anima-Turbo (v1.0, the earlier file): the card's CFG 1 and 8 to 12 steps; 10 steps is the middle of that range.",
+      "sources": [
+        { "url": "https://huggingface.co/circlestone-labs/Anima", "quote": "Use at CFG 1 and 8-12 steps." },
+        { "url": "https://huggingface.co/circlestone-labs/Anima", "quote": "Good with the Turbo and Aesthetic versions, since those are naturally more stable." }
+      ]
+    },
+    "Laxhar/noobai-XL-Vpred-1.0": {
+      "steps": 30,
+      "cfg": 4.5,
+      "sampler": "euler",
+      "schedule": null,
+      "negative": true,
+      "note": "V-prediction with zero-terminal SNR (the checkpoint holds v_pred and ztsnr). The card names no scheduler, only Euler, and warns that other samplers do not work; so no schedule is set. 30 steps and CFG 4.5 are the middles of the card's ranges.",
+      "sources": [
+        { "url": "https://huggingface.co/Laxhar/noobai-XL-Vpred-1.0", "quote": "- CFG: 4 ~ 5" },
+        { "url": "https://huggingface.co/Laxhar/noobai-XL-Vpred-1.0", "quote": "- Steps: 28 ~ 35" },
+        { "url": "https://huggingface.co/Laxhar/noobai-XL-Vpred-1.0", "quote": "- Sampling Method: **Euler** (⚠️ Other samplers will not work properly)" }
+      ]
+    },
+    "civitai:1789765": {
+      "steps": 40,
+      "cfg": 5,
+      "sampler": "euler",
+      "schedule": { "kind": "flow", "shift": { "kind": "constant", "mu": 0 }, "terminal": null },
+      "negative": true,
+      "note": "bigASP v2.5 (Civitai model 1789765, version 2025412): a flow-matching SDXL, so a host must sample it as a flow model (ComfyUI: ModelSamplingSD3 after the checkpoint; without it the eps sampler draws noise). The card keeps the shift at 1.0 (e^0) with the beta schedule, which a host pairs with it. Steps and CFG come from the author's example workflow (40 steps, CFG 5, with PAG at scale 2); the card gives CFG 4 to 6 without PAG.",
+      "sources": [
+        { "url": "https://huggingface.co/fancyfeast/bigaspv2-5", "quote": "For the sampler, euler is the only one I have found that works reliably." },
+        { "url": "https://huggingface.co/fancyfeast/bigaspv2-5", "quote": "keeping the ModelSampling shift parameter at 1.0 and setting the schedule to \"beta\" works well" },
+        { "url": "https://huggingface.co/fancyfeast/bigaspv2-5", "quote": "If you bypass PAG (connect the ModelSampling node directly to KSampler), then I've generally found CFG should be between 4 and 6." },
+        { "url": "https://huggingface.co/fancyfeast/bigaspv2-5", "quote": "just \"low quality\" performed the best for me" },
+        { "url": "https://huggingface.co/fancyfeast/bigaspv2-5/blob/40195c2a3c7c24121c223ec25fa2b799500b5614/ComfyUI_00389_.png", "quote": "\"steps\": 40, \"cfg\": 5.0, \"sampler_name\": \"euler\", \"scheduler\": \"beta\"" }
+      ]
+    },
+    "HiDream-ai/HiDream-O1-Image-Dev": {
+      "steps": 28,
+      "cfg": 1,
+      "sampler": "lcm",
+      "schedule": { "kind": "flow", "nodes": [0.999, 0.987, 0.974, 0.96, 0.945, 0.929, 0.913, 0.895, 0.877, 0.857, 0.836, 0.814, 0.79, 0.764, 0.737, 0.707, 0.675, 0.64, 0.602, 0.56, 0.515, 0.464, 0.409, 0.347, 0.278, 0.199, 0.11, 0.008], "shift": { "kind": "constant", "mu": 0 } },
+      "negative": false,
+      "note": "HiDream-O1 Dev from HiDream-ai's own repository. Guidance 0 means cfg 1 and no negative prompt. Its sigmas are the official predefined timesteps (the 28 DEFAULT_TIMESTEPS of models/pipeline.py, divided by 1000, shift 1); LCM samples them. ModelNoiseScale is 7.6 as the ComfyUI template sets it (the script's default is 7.5).",
+      "sources": [
+        { "url": "https://huggingface.co/HiDream-ai/HiDream-O1-Image", "quote": "`dev`: 28 steps, guidance scale `0.0`, shift `1.0`, flash scheduler with predefined timesteps." },
+        { "url": "https://github.com/HiDream-ai/HiDream-O1-Image/blob/main/models/pipeline.py", "quote": "999, 987, 974, 960, 945, 929, 913, 895, 877, 857, 836, 814, 790, 764, 737," },
+        { "url": "https://github.com/HiDream-ai/HiDream-O1-Image/blob/main/models/pipeline.py", "quote": "707, 675, 640, 602, 560, 515, 464, 409, 347, 278, 199, 110, 8," },
+        { "url": "https://github.com/HiDream-ai/HiDream-O1-Image/blob/main/models/pipeline.py", "quote": "sigmas = [t.item() / 1000.0 for t in sched.timesteps]" },
+        { "url": "https://github.com/HiDream-ai/HiDream-O1-Image/blob/main/inference.py", "quote": "p.add_argument(\"--noise_scale_start\", type=float, default=7.5)" },
+        { "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_hidream_o1_dev.json", "quote": "SamplerLCM widgets_values [1, 1, 2.5]" },
+        { "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_hidream_o1_dev.json", "quote": "ModelNoiseScale widgets_values [7.6]" }
+      ]
+    },
+    "HiDream-ai/HiDream-O1-Image": {
+      "steps": 50,
+      "cfg": 5,
+      "sampler": "uni_pc_bh2",
+      "schedule": { "kind": "flow", "shift": { "kind": "constant", "mu": 1.0986122886681098 } },
+      "negative": false,
+      "note": "HiDream-O1 Full from HiDream-ai's own repository, the card's default recipe: its UniPC (solver bh2, which ComfyUI names uni_pc_bh2) with shift 3 over the step sigmas, guidance 5 against a blank unconditional prompt (no negative prompt), ModelNoiseScale 8.",
+      "sources": [
+        { "url": "https://huggingface.co/HiDream-ai/HiDream-O1-Image", "quote": "`full`: 50 steps, guidance scale `5.0`, shift `3.0`, default scheduler." },
+        { "url": "https://github.com/HiDream-ai/HiDream-O1-Image/blob/main/models/pipeline.py", "quote": "sched = FlowUniPCMultistepScheduler(use_dynamic_shifting=False, shift=shift)" },
+        { "url": "https://github.com/HiDream-ai/HiDream-O1-Image/blob/main/models/fm_solvers_unipc.py", "quote": "solver_type: str = \"bh2\"," },
+        { "url": "https://github.com/comfyanonymous/ComfyUI/blob/master/comfy/extra_samplers/uni_pc.py", "quote": "return sample_unipc(model, noise, sigmas, extra_args, callback, disable, variant='bh2')" },
+        { "url": "https://github.com/HiDream-ai/HiDream-O1-Image/blob/main/models/pipeline.py", "quote": "NOISE_SCALE = 8.0" },
+        { "url": "https://github.com/HiDream-ai/HiDream-O1-Image/blob/main/models/pipeline.py", "quote": "uncond_sample = build_t2i_text_sample(\" \", height, width, tokenizer, processor, model_config)" }
+      ]
+    },
+    "Comfy-Org/HiDream-O1-Image/checkpoints/hidream_o1_image_dev_fp8_scaled.safetensors": {
+      "steps": 28,
+      "cfg": 1,
+      "sampler": "lcm",
+      "schedule": { "kind": "flow", "nodes": [0.999, 0.987, 0.974, 0.96, 0.945, 0.929, 0.913, 0.895, 0.877, 0.857, 0.836, 0.814, 0.79, 0.764, 0.737, 0.707, 0.675, 0.64, 0.602, 0.56, 0.515, 0.464, 0.409, 0.347, 0.278, 0.199, 0.11, 0.008], "shift": { "kind": "constant", "mu": 0 } },
+      "negative": false,
+      "note": "HiDream-O1 Dev, fp8 scaled file of Comfy-Org's repackaging: the Dev recipe. Keyed by file because that repository's page lists both models, Full first, so the file decides.",
+      "sources": [
+        { "url": "https://huggingface.co/HiDream-ai/HiDream-O1-Image", "quote": "`dev`: 28 steps, guidance scale `0.0`, shift `1.0`, flash scheduler with predefined timesteps." },
+        { "url": "https://github.com/HiDream-ai/HiDream-O1-Image/blob/main/models/pipeline.py", "quote": "999, 987, 974, 960, 945, 929, 913, 895, 877, 857, 836, 814, 790, 764, 737," },
+        { "url": "https://github.com/HiDream-ai/HiDream-O1-Image/blob/main/models/pipeline.py", "quote": "707, 675, 640, 602, 560, 515, 464, 409, 347, 278, 199, 110, 8," },
+        { "url": "https://github.com/HiDream-ai/HiDream-O1-Image/blob/main/models/pipeline.py", "quote": "sigmas = [t.item() / 1000.0 for t in sched.timesteps]" },
+        { "url": "https://github.com/HiDream-ai/HiDream-O1-Image/blob/main/inference.py", "quote": "p.add_argument(\"--noise_scale_start\", type=float, default=7.5)" },
+        { "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_hidream_o1_dev.json", "quote": "SamplerLCM widgets_values [1, 1, 2.5]" },
+        { "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_hidream_o1_dev.json", "quote": "ModelNoiseScale widgets_values [7.6]" }
+      ]
+    },
+    "Comfy-Org/HiDream-O1-Image/checkpoints/hidream_o1_image_dev_bf16.safetensors": {
+      "steps": 28,
+      "cfg": 1,
+      "sampler": "lcm",
+      "schedule": { "kind": "flow", "nodes": [0.999, 0.987, 0.974, 0.96, 0.945, 0.929, 0.913, 0.895, 0.877, 0.857, 0.836, 0.814, 0.79, 0.764, 0.737, 0.707, 0.675, 0.64, 0.602, 0.56, 0.515, 0.464, 0.409, 0.347, 0.278, 0.199, 0.11, 0.008], "shift": { "kind": "constant", "mu": 0 } },
+      "negative": false,
+      "note": "HiDream-O1 Dev, bf16 file of Comfy-Org's repackaging: the Dev recipe of the fp8 scaled file. Keyed by file, as that file is.",
+      "sources": [
+        { "url": "https://huggingface.co/HiDream-ai/HiDream-O1-Image", "quote": "`dev`: 28 steps, guidance scale `0.0`, shift `1.0`, flash scheduler with predefined timesteps." },
+        { "url": "https://github.com/HiDream-ai/HiDream-O1-Image/blob/main/models/pipeline.py", "quote": "999, 987, 974, 960, 945, 929, 913, 895, 877, 857, 836, 814, 790, 764, 737," },
+        { "url": "https://github.com/HiDream-ai/HiDream-O1-Image/blob/main/models/pipeline.py", "quote": "707, 675, 640, 602, 560, 515, 464, 409, 347, 278, 199, 110, 8," },
+        { "url": "https://github.com/HiDream-ai/HiDream-O1-Image/blob/main/models/pipeline.py", "quote": "sigmas = [t.item() / 1000.0 for t in sched.timesteps]" },
+        { "url": "https://github.com/HiDream-ai/HiDream-O1-Image/blob/main/inference.py", "quote": "p.add_argument(\"--noise_scale_start\", type=float, default=7.5)" },
+        { "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_hidream_o1_dev.json", "quote": "SamplerLCM widgets_values [1, 1, 2.5]" },
+        { "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_hidream_o1_dev.json", "quote": "ModelNoiseScale widgets_values [7.6]" }
+      ]
+    },
+    "Comfy-Org/HiDream-O1-Image/checkpoints/hidream_o1_image_dev_mxfp8.safetensors": {
+      "steps": 28,
+      "cfg": 1,
+      "sampler": "lcm",
+      "schedule": { "kind": "flow", "nodes": [0.999, 0.987, 0.974, 0.96, 0.945, 0.929, 0.913, 0.895, 0.877, 0.857, 0.836, 0.814, 0.79, 0.764, 0.737, 0.707, 0.675, 0.64, 0.602, 0.56, 0.515, 0.464, 0.409, 0.347, 0.278, 0.199, 0.11, 0.008], "shift": { "kind": "constant", "mu": 0 } },
+      "negative": false,
+      "note": "HiDream-O1 Dev, mxfp8 file of Comfy-Org's repackaging: the Dev recipe of the fp8 scaled file. Keyed by file, as that file is.",
+      "sources": [
+        { "url": "https://huggingface.co/HiDream-ai/HiDream-O1-Image", "quote": "`dev`: 28 steps, guidance scale `0.0`, shift `1.0`, flash scheduler with predefined timesteps." },
+        { "url": "https://github.com/HiDream-ai/HiDream-O1-Image/blob/main/models/pipeline.py", "quote": "999, 987, 974, 960, 945, 929, 913, 895, 877, 857, 836, 814, 790, 764, 737," },
+        { "url": "https://github.com/HiDream-ai/HiDream-O1-Image/blob/main/models/pipeline.py", "quote": "707, 675, 640, 602, 560, 515, 464, 409, 347, 278, 199, 110, 8," },
+        { "url": "https://github.com/HiDream-ai/HiDream-O1-Image/blob/main/models/pipeline.py", "quote": "sigmas = [t.item() / 1000.0 for t in sched.timesteps]" },
+        { "url": "https://github.com/HiDream-ai/HiDream-O1-Image/blob/main/inference.py", "quote": "p.add_argument(\"--noise_scale_start\", type=float, default=7.5)" },
+        { "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_hidream_o1_dev.json", "quote": "SamplerLCM widgets_values [1, 1, 2.5]" },
+        { "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_hidream_o1_dev.json", "quote": "ModelNoiseScale widgets_values [7.6]" }
+      ]
+    },
+    "Comfy-Org/HiDream-O1-Image/checkpoints/hidream_o1_image_fp8_scaled.safetensors": {
+      "steps": 50,
+      "cfg": 5,
+      "sampler": "uni_pc_bh2",
+      "schedule": { "kind": "flow", "shift": { "kind": "constant", "mu": 1.0986122886681098 } },
+      "negative": false,
+      "note": "HiDream-O1 Full, fp8 scaled file of Comfy-Org's repackaging: the card's Full recipe. Keyed by file, as the Dev files are. The ComfyUI template instead runs 40 steps with dpmpp_2m_sde_gpu on a normal schedule (ModelNoiseScale 8); the card's 50 steps and UniPC are kept.",
+      "sources": [
+        { "url": "https://huggingface.co/HiDream-ai/HiDream-O1-Image", "quote": "`full`: 50 steps, guidance scale `5.0`, shift `3.0`, default scheduler." },
+        { "url": "https://github.com/HiDream-ai/HiDream-O1-Image/blob/main/models/pipeline.py", "quote": "sched = FlowUniPCMultistepScheduler(use_dynamic_shifting=False, shift=shift)" },
+        { "url": "https://github.com/HiDream-ai/HiDream-O1-Image/blob/main/models/fm_solvers_unipc.py", "quote": "solver_type: str = \"bh2\"," },
+        { "url": "https://github.com/comfyanonymous/ComfyUI/blob/master/comfy/extra_samplers/uni_pc.py", "quote": "return sample_unipc(model, noise, sigmas, extra_args, callback, disable, variant='bh2')" },
+        { "url": "https://github.com/HiDream-ai/HiDream-O1-Image/blob/main/models/pipeline.py", "quote": "NOISE_SCALE = 8.0" },
+        { "url": "https://github.com/HiDream-ai/HiDream-O1-Image/blob/main/models/pipeline.py", "quote": "uncond_sample = build_t2i_text_sample(\" \", height, width, tokenizer, processor, model_config)" }
+      ]
+    },
+    "Comfy-Org/HiDream-O1-Image/checkpoints/hidream_o1_image_bf16.safetensors": {
+      "steps": 50,
+      "cfg": 5,
+      "sampler": "uni_pc_bh2",
+      "schedule": { "kind": "flow", "shift": { "kind": "constant", "mu": 1.0986122886681098 } },
+      "negative": false,
+      "note": "HiDream-O1 Full, bf16 file of Comfy-Org's repackaging: the Full recipe of the fp8 scaled file. Keyed by file, as that file is.",
+      "sources": [
+        { "url": "https://huggingface.co/HiDream-ai/HiDream-O1-Image", "quote": "`full`: 50 steps, guidance scale `5.0`, shift `3.0`, default scheduler." },
+        { "url": "https://github.com/HiDream-ai/HiDream-O1-Image/blob/main/models/pipeline.py", "quote": "sched = FlowUniPCMultistepScheduler(use_dynamic_shifting=False, shift=shift)" },
+        { "url": "https://github.com/HiDream-ai/HiDream-O1-Image/blob/main/models/fm_solvers_unipc.py", "quote": "solver_type: str = \"bh2\"," },
+        { "url": "https://github.com/comfyanonymous/ComfyUI/blob/master/comfy/extra_samplers/uni_pc.py", "quote": "return sample_unipc(model, noise, sigmas, extra_args, callback, disable, variant='bh2')" },
+        { "url": "https://github.com/HiDream-ai/HiDream-O1-Image/blob/main/models/pipeline.py", "quote": "NOISE_SCALE = 8.0" },
+        { "url": "https://github.com/HiDream-ai/HiDream-O1-Image/blob/main/models/pipeline.py", "quote": "uncond_sample = build_t2i_text_sample(\" \", height, width, tokenizer, processor, model_config)" }
+      ]
+    },
+    "Comfy-Org/HiDream-O1-Image/checkpoints/hidream_o1_image_mxfp8.safetensors": {
+      "steps": 50,
+      "cfg": 5,
+      "sampler": "uni_pc_bh2",
+      "schedule": { "kind": "flow", "shift": { "kind": "constant", "mu": 1.0986122886681098 } },
+      "negative": false,
+      "note": "HiDream-O1 Full, mxfp8 file of Comfy-Org's repackaging: the Full recipe of the fp8 scaled file. Keyed by file, as that file is.",
+      "sources": [
+        { "url": "https://huggingface.co/HiDream-ai/HiDream-O1-Image", "quote": "`full`: 50 steps, guidance scale `5.0`, shift `3.0`, default scheduler." },
+        { "url": "https://github.com/HiDream-ai/HiDream-O1-Image/blob/main/models/pipeline.py", "quote": "sched = FlowUniPCMultistepScheduler(use_dynamic_shifting=False, shift=shift)" },
+        { "url": "https://github.com/HiDream-ai/HiDream-O1-Image/blob/main/models/fm_solvers_unipc.py", "quote": "solver_type: str = \"bh2\"," },
+        { "url": "https://github.com/comfyanonymous/ComfyUI/blob/master/comfy/extra_samplers/uni_pc.py", "quote": "return sample_unipc(model, noise, sigmas, extra_args, callback, disable, variant='bh2')" },
+        { "url": "https://github.com/HiDream-ai/HiDream-O1-Image/blob/main/models/pipeline.py", "quote": "NOISE_SCALE = 8.0" },
+        { "url": "https://github.com/HiDream-ai/HiDream-O1-Image/blob/main/models/pipeline.py", "quote": "uncond_sample = build_t2i_text_sample(\" \", height, width, tokenizer, processor, model_config)" }
+      ]
+    }
+  },
+  "none": {}
+}

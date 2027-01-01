@@ -1,0 +1,47 @@
+{
+  "description": "Pony V7 img2img: re-draws the source image from a full prompt; denoise sets how much may change (about 0.3 keeps the composition and fixes details, 0.6 changes clothing, hair or expression, 0.8 allows a new pose). The output keeps the source's size; with scale, the source is resized to width x height before it is encoded (crop center crops it to the new shape first). Same model, text encoder, vae, sampling and loras options as ponyv7-generate, with the flow shift as shift (ModelSamplingAuraFlow, 1.73 by the model card). The T5 padding (768 tokens) is set as in ponyv7-generate.",
+  "parameters": {
+    "image": { "type": "image", "required": true },
+    "width": { "type": "integer", "default": 1024, "min": 768, "max": 1536, "multiple": 16 },
+    "height": { "type": "integer", "default": 1024, "min": 768, "max": 1536, "multiple": 16 },
+    "scale": { "type": "boolean", "default": false },
+    "crop": { "type": "string", "default": "disabled" },
+    "prompt": { "type": "string", "required": true },
+    "negative": { "type": "string", "default": "" },
+    "denoise": { "type": "number", "default": 0.6, "min": 0.05, "max": 1 },
+    "steps": { "type": "integer", "default": 30, "min": 1, "max": 100 },
+    "cfg": { "type": "number", "default": 3.5, "min": 0, "max": 10 },
+    "sampler": { "type": "string", "default": "euler" },
+    "scheduler": { "type": "string", "default": "simple" },
+    "shift": { "type": "number", "default": 1.73, "min": 0, "max": 10 },
+    "seed": { "type": "seed" },
+    "model": { "type": "string", "default": "ponyv7/pony-v7-base.safetensors" },
+    "weight_dtype": { "type": "string", "default": "default" },
+    "attention": { "type": "string", "default": "pytorch attention" },
+    "text_encoder": { "type": "string", "default": "ponyv7/pile-t5-xl-fp16.safetensors" },
+    "vae": { "type": "string", "default": "ponyv7/pony-v7-vae-fp16.safetensors" },
+    "loras": { "type": "loras", "default": [] },
+    "merge": { "type": "string" }
+  },
+  "outputs": {
+    "image": { "node": "15", "kind": "images" }
+  },
+  "graph": {
+    "1": { "class_type": "UNETLoader", "inputs": { "unet_name": "{{model}}", "weight_dtype": "{{weight_dtype}}" }, "_meta": { "title": "Loading Pony V7" } },
+    "2": { "class_type": "LoraLoaderModelOnly", "inputs": { "model": ["mg", 0], "lora_name": "{{item.name}}", "strength_model": "{{item.strength}}" }, "_each": "loras", "_chain": { "model": 0 }, "_otherwise": ["model"], "_meta": { "title": "Applying the LoRA stack" } },
+    "2a": { "class_type": "ModelAttentionBackend", "inputs": { "model": ["2", 0], "attention": "{{attention}}" }, "_meta": { "title": "Choosing the attention kernel" } },
+    "2b": { "class_type": "ModelSamplingAuraFlow", "inputs": { "model": ["2a", 0], "shift": "{{shift}}" }, "_meta": { "title": "Setting the AuraFlow sampling shift" } },
+    "3": { "class_type": "CLIPLoader", "inputs": { "clip_name": "{{text_encoder}}", "type": "qwen_image", "device": "default" }, "_meta": { "title": "Loading the Pile-T5 XL text encoder" } },
+    "3a": { "class_type": "T5TokenizerOptions", "inputs": { "clip": ["mg", 1], "min_padding": 768, "min_length": 768 }, "_meta": { "title": "Padding the prompt to 768 tokens" } },
+    "4": { "class_type": "VAELoader", "inputs": { "vae_name": "{{vae}}" }, "_meta": { "title": "Loading the VAE" } },
+    "mg": { "class_type": "AIStudioMerge", "inputs": { "recipe": "{{merge}}", "model": ["1", 0], "clip": ["3", 0], "vae": ["4", 0] }, "_when": "merge", "_otherwise": ["model", "clip", "vae"], "_meta": { "title": "Merging models" } },
+    "5": { "class_type": "LoadImage", "inputs": { "image": "{{image}}" }, "_meta": { "title": "Loading source image" } },
+    "18": { "class_type": "ImageScale", "inputs": { "image": ["5", 0], "upscale_method": "lanczos", "width": "{{width}}", "height": "{{height}}", "crop": "{{crop}}" }, "_when": "scale", "_otherwise": ["image"], "_meta": { "title": "Resizing the source" } },
+    "6": { "class_type": "VAEEncode", "inputs": { "pixels": ["18", 0], "vae": ["mg", 2] }, "_meta": { "title": "Encoding the source" } },
+    "10": { "class_type": "CLIPTextEncode", "inputs": { "clip": ["3a", 0], "text": "{{prompt}}" }, "_meta": { "title": "Encoding the prompt" } },
+    "11": { "class_type": "CLIPTextEncode", "inputs": { "clip": ["3a", 0], "text": "{{negative}}" }, "_meta": { "title": "Encoding the negative prompt" } },
+    "13": { "class_type": "KSampler", "inputs": { "model": ["2b", 0], "positive": ["10", 0], "negative": ["11", 0], "latent_image": ["6", 0], "seed": "{{seed}}", "steps": "{{steps}}", "cfg": "{{cfg}}", "sampler_name": "{{sampler}}", "scheduler": "{{scheduler}}", "denoise": "{{denoise}}" }, "_meta": { "title": "Re-drawing" } },
+    "14": { "class_type": "VAEDecode", "inputs": { "samples": ["13", 0], "vae": ["mg", 2] }, "_meta": { "title": "Decoding the image" } },
+    "15": { "class_type": "PreviewImage", "inputs": { "images": ["14", 0] } }
+  }
+}

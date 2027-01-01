@@ -1,0 +1,152 @@
+{
+  "schema": "aistudio.bodyplan.ligaments/1",
+  "records": [
+    {
+      "id": "radiocarpal_volar", "sides": ["L", "R"], "joint": "wrist",
+      "bundles": [
+        {"name": "radioscaphocapitate", "from": "radius.radial_styloid", "to": "capitate.center", "strain_rest": 0.1596, "strain_limit": 0.05},
+        {"name": "long_radiolunate", "from": "radius.radial_styloid", "to": "lunate.center", "strain_rest": 0.0905, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Palmar radiocarpal ligaments (spec/joints.md §5): the radioscaphocapitate ends extension near 79° and, from the styloid, ulnar deviation near 23°. The palmar rim of the radius is not declared; the radial styloid stands in. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "radiocarpal_dorsal", "sides": ["L", "R"], "joint": "wrist",
+      "bundles": [
+        {"name": "main", "from": "radius.listers_tubercle", "to": "triquetrum.center", "strain_rest": -0.0048, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Dorsal radiocarpal ligament (spec/joints.md §5). No carpal declares a dorsal surface point (the carpals declare centres), so with the triquetrum's centre the bundle peaks near 40° of flexion and cannot end flexion: wrist flexion is left to the finger and wrist extensors. Missing: a dorsal triquetrum (or lunate) landmark. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "ulnocarpal", "sides": ["L", "R"], "joint": "wrist",
+      "bundles": [
+        {"name": "ulnolunate", "from": "ulna.ulnar_styloid", "to": "lunate.center", "strain_rest": 0.1007, "strain_limit": 0.05},
+        {"name": "ulnotriquetral", "from": "ulna.ulnar_styloid", "to": "triquetrum.center", "strain_rest": 0.2613, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Ulnocarpal complex (spec/joints.md §5): ceilings for radial deviation near 21-22°. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "wrist_collateral", "sides": ["L", "R"], "joint": "wrist",
+      "bundles": [
+        {"name": "radial", "from": "radius.radial_styloid", "to": "scaphoid.tubercle", "strain_rest": 0.3572, "strain_limit": 0.05},
+        {"name": "ulnar", "from": "ulna.ulnar_styloid", "to": "pisiform.center", "strain_rest": 0.2058, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Radial and ulnar collateral ligaments of the wrist (spec/joints.md §5): the ulnar one ends radial deviation near 20°, the radial one is the ceiling for ulnar deviation near 30°. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "mcp1_collateral", "sides": ["L", "R"], "joint": "mcp1",
+      "bundles": [
+        {"name": "dorsal", "from": "metacarpal1.knuckle", "to": "finger1_proximal.knuckle", "strain_rest": 0.1238, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Collateral ligament of a finger joint (spec/joints.md §5 'collaterals'). Each phalanx declares its base centre on the joint axis and a dorsal knuckle on its head, so the bundle runs dorsal head to dorsal head, the cam path of a collateral that tightens in flexion; the palmar base points the true insertions and the volar plates need are not declared, so hyperextension is left to bony contact. Ends flexion near 50°. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "ip1_collateral", "sides": ["L", "R"], "joint": "ip1",
+      "bundles": [
+        {"name": "dorsal", "from": "finger1_proximal.knuckle", "to": "finger1_distal.nail_bed", "strain_rest": 0.2143, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Collateral ligament of a finger joint (spec/joints.md §5 'collaterals'). Each phalanx declares its base centre on the joint axis and a dorsal knuckle on its head, so the bundle runs dorsal head to dorsal head, the cam path of a collateral that tightens in flexion; the palmar base points the true insertions and the volar plates need are not declared, so hyperextension is left to bony contact. Ends flexion near 80°. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "mcp2_collateral", "sides": ["L", "R"], "joint": "mcp2",
+      "bundles": [
+        {"name": "dorsal", "from": "metacarpal2.knuckle", "to": "finger2_proximal.knuckle", "strain_rest": 0.1019, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Collateral ligament of a finger joint (spec/joints.md §5 'collaterals'). Each phalanx declares its base centre on the joint axis and a dorsal knuckle on its head, so the bundle runs dorsal head to dorsal head, the cam path of a collateral that tightens in flexion; the palmar base points the true insertions and the volar plates need are not declared, so hyperextension is left to bony contact. Ends flexion near 85-90°, where the length levels off. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "pip2_collateral", "sides": ["L", "R"], "joint": "pip2",
+      "bundles": [
+        {"name": "dorsal", "from": "finger2_proximal.knuckle", "to": "finger2_middle.knuckle", "strain_rest": 0.1333, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Collateral ligament of a finger joint (spec/joints.md §5 'collaterals'). Each phalanx declares its base centre on the joint axis and a dorsal knuckle on its head, so the bundle runs dorsal head to dorsal head, the cam path of a collateral that tightens in flexion; the palmar base points the true insertions and the volar plates need are not declared, so hyperextension is left to bony contact. Ends flexion near 90-100°. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "dip2_collateral", "sides": ["L", "R"], "joint": "dip2",
+      "bundles": [
+        {"name": "dorsal", "from": "finger2_middle.knuckle", "to": "finger2_distal.nail_bed", "strain_rest": 0.1857, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Collateral ligament of a finger joint (spec/joints.md §5 'collaterals'). Each phalanx declares its base centre on the joint axis and a dorsal knuckle on its head, so the bundle runs dorsal head to dorsal head, the cam path of a collateral that tightens in flexion; the palmar base points the true insertions and the volar plates need are not declared, so hyperextension is left to bony contact. Ends flexion near 85°. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "mcp3_collateral", "sides": ["L", "R"], "joint": "mcp3",
+      "bundles": [
+        {"name": "dorsal", "from": "metacarpal3.knuckle", "to": "finger3_proximal.knuckle", "strain_rest": 0.1019, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Collateral ligament of a finger joint (spec/joints.md §5 'collaterals'). Each phalanx declares its base centre on the joint axis and a dorsal knuckle on its head, so the bundle runs dorsal head to dorsal head, the cam path of a collateral that tightens in flexion; the palmar base points the true insertions and the volar plates need are not declared, so hyperextension is left to bony contact. Ends flexion near 85-90°, where the length levels off. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "pip3_collateral", "sides": ["L", "R"], "joint": "pip3",
+      "bundles": [
+        {"name": "dorsal", "from": "finger3_proximal.knuckle", "to": "finger3_middle.knuckle", "strain_rest": 0.1333, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Collateral ligament of a finger joint (spec/joints.md §5 'collaterals'). Each phalanx declares its base centre on the joint axis and a dorsal knuckle on its head, so the bundle runs dorsal head to dorsal head, the cam path of a collateral that tightens in flexion; the palmar base points the true insertions and the volar plates need are not declared, so hyperextension is left to bony contact. Ends flexion near 90-100°. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "dip3_collateral", "sides": ["L", "R"], "joint": "dip3",
+      "bundles": [
+        {"name": "dorsal", "from": "finger3_middle.knuckle", "to": "finger3_distal.nail_bed", "strain_rest": 0.1857, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Collateral ligament of a finger joint (spec/joints.md §5 'collaterals'). Each phalanx declares its base centre on the joint axis and a dorsal knuckle on its head, so the bundle runs dorsal head to dorsal head, the cam path of a collateral that tightens in flexion; the palmar base points the true insertions and the volar plates need are not declared, so hyperextension is left to bony contact. Ends flexion near 85°. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "mcp4_collateral", "sides": ["L", "R"], "joint": "mcp4",
+      "bundles": [
+        {"name": "dorsal", "from": "metacarpal4.knuckle", "to": "finger4_proximal.knuckle", "strain_rest": 0.1019, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Collateral ligament of a finger joint (spec/joints.md §5 'collaterals'). Each phalanx declares its base centre on the joint axis and a dorsal knuckle on its head, so the bundle runs dorsal head to dorsal head, the cam path of a collateral that tightens in flexion; the palmar base points the true insertions and the volar plates need are not declared, so hyperextension is left to bony contact. Ends flexion near 85-90°, where the length levels off. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "pip4_collateral", "sides": ["L", "R"], "joint": "pip4",
+      "bundles": [
+        {"name": "dorsal", "from": "finger4_proximal.knuckle", "to": "finger4_middle.knuckle", "strain_rest": 0.1333, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Collateral ligament of a finger joint (spec/joints.md §5 'collaterals'). Each phalanx declares its base centre on the joint axis and a dorsal knuckle on its head, so the bundle runs dorsal head to dorsal head, the cam path of a collateral that tightens in flexion; the palmar base points the true insertions and the volar plates need are not declared, so hyperextension is left to bony contact. Ends flexion near 90-100°. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "dip4_collateral", "sides": ["L", "R"], "joint": "dip4",
+      "bundles": [
+        {"name": "dorsal", "from": "finger4_middle.knuckle", "to": "finger4_distal.nail_bed", "strain_rest": 0.1857, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Collateral ligament of a finger joint (spec/joints.md §5 'collaterals'). Each phalanx declares its base centre on the joint axis and a dorsal knuckle on its head, so the bundle runs dorsal head to dorsal head, the cam path of a collateral that tightens in flexion; the palmar base points the true insertions and the volar plates need are not declared, so hyperextension is left to bony contact. Ends flexion near 85°. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "mcp5_collateral", "sides": ["L", "R"], "joint": "mcp5",
+      "bundles": [
+        {"name": "dorsal", "from": "metacarpal5.knuckle", "to": "finger5_proximal.knuckle", "strain_rest": 0.119, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Collateral ligament of a finger joint (spec/joints.md §5 'collaterals'). Each phalanx declares its base centre on the joint axis and a dorsal knuckle on its head, so the bundle runs dorsal head to dorsal head, the cam path of a collateral that tightens in flexion; the palmar base points the true insertions and the volar plates need are not declared, so hyperextension is left to bony contact. Ends flexion near 85-90°, where the length levels off. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "pip5_collateral", "sides": ["L", "R"], "joint": "pip5",
+      "bundles": [
+        {"name": "dorsal", "from": "finger5_proximal.knuckle", "to": "finger5_middle.knuckle", "strain_rest": 0.1667, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Collateral ligament of a finger joint (spec/joints.md §5 'collaterals'). Each phalanx declares its base centre on the joint axis and a dorsal knuckle on its head, so the bundle runs dorsal head to dorsal head, the cam path of a collateral that tightens in flexion; the palmar base points the true insertions and the volar plates need are not declared, so hyperextension is left to bony contact. Ends flexion near 90-100°. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    },
+    {
+      "id": "dip5_collateral", "sides": ["L", "R"], "joint": "dip5",
+      "bundles": [
+        {"name": "dorsal", "from": "finger5_middle.knuckle", "to": "finger5_distal.nail_bed", "strain_rest": 0.1857, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Collateral ligament of a finger joint (spec/joints.md §5 'collaterals'). Each phalanx declares its base centre on the joint axis and a dorsal knuckle on its head, so the bundle runs dorsal head to dorsal head, the cam path of a collateral that tightens in flexion; the palmar base points the true insertions and the volar plates need are not declared, so hyperextension is left to bony contact. Ends flexion near 85°. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    }
+  ]
+}

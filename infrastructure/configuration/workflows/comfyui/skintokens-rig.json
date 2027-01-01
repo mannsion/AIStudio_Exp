@@ -1,0 +1,31 @@
+{
+  "description": "SkinTokens/TokenRig (GRPO 1400) on a mesh the job brought: the 3D build's third proposer. Without `skeleton_json` it proposes a skeleton and its weights, named by `convention` (Mixamo, or `none` for its raw names). With `skeleton_json` (our joints as `[{name, parent, head}]`, parents first, heads in the mesh's frame) it reads that skeleton as the mesh's armature and solves only the weights for it, names kept, and refuses an output whose bones differ. The rig is transferred back onto the surface it was given and checked (positions, normalized weights, joint indices, rest pose); the skinned GLB is the output. Weights: Weightroom stage `skintokens`.",
+  "parameters": {
+    "mesh": { "type": "mesh", "required": true },
+    "seed": { "type": "seed" },
+    "skeleton_json": { "type": "string", "default": "" },
+    "convention": { "type": "string", "default": "Mixamo" },
+    "top_k": { "type": "integer", "default": 5, "min": 1, "max": 200 },
+    "top_p": { "type": "number", "default": 0.95, "min": 0, "max": 1 },
+    "temperature": { "type": "number", "default": 1.0, "min": 0.01, "max": 5 },
+    "repetition_penalty": { "type": "number", "default": 2.0, "min": 1, "max": 5 },
+    "num_beams": { "type": "integer", "default": 10, "min": 1, "max": 50 },
+    "use_postprocess": { "type": "boolean", "default": true },
+    "clean_weights": { "type": "boolean", "default": true }
+  },
+  "outputs": {
+    "mesh": { "node": "2", "kind": "files" }
+  },
+  "graph": {
+    "1": { "class_type": "AIStudioSkinTokensLoader", "inputs": {}, "_meta": { "title": "Loading TokenRig" } },
+    "2": {
+      "class_type": "AIStudioSkinTokensRig",
+      "inputs": {
+        "model": ["1", 0], "input_filename": "{{mesh}}", "seed": "{{seed}}", "use_postprocess": "{{use_postprocess}}", "clean_weights": "{{clean_weights}}",
+        "top_k": "{{top_k}}", "top_p": "{{top_p}}", "temperature": "{{temperature}}", "repetition_penalty": "{{repetition_penalty}}", "num_beams": "{{num_beams}}",
+        "convention": "{{convention}}", "skeleton_json": "{{skeleton_json}}"
+      },
+      "_meta": { "title": "Rigging the mesh" }
+    }
+  }
+}

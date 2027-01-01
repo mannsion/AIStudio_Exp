@@ -1,0 +1,17 @@
+{
+  "description": "BiRefNet silhouette: the foreground mask of one picture (white the body, black the backdrop) as a picture of its size, no model but the matting one. Used by 3D Humans' mold to read the silhouette of each drawing. The caller checks the border and inverts a mask that came out the other way round.",
+  "parameters": {
+    "image": { "type": "image", "required": true },
+    "background_removal": { "type": "string", "default": "birefnet.safetensors" }
+  },
+  "outputs": {
+    "image": { "node": "5", "kind": "images" }
+  },
+  "graph": {
+    "1": { "class_type": "LoadImage", "inputs": { "image": "{{image}}" }, "_meta": { "title": "Loading the drawing" } },
+    "2": { "class_type": "LoadBackgroundRemovalModel", "inputs": { "bg_removal_name": "{{background_removal}}" } },
+    "3": { "class_type": "RemoveBackground", "inputs": { "bg_removal_model": ["2", 0], "image": ["1", 0] }, "_meta": { "title": "Finding the body" } },
+    "4": { "class_type": "MaskToImage", "inputs": { "mask": ["3", 0] }, "_meta": { "title": "Making the mask a picture" } },
+    "5": { "class_type": "PreviewImage", "inputs": { "images": ["4", 0] } }
+  }
+}

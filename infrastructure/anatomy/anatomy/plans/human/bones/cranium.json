@@ -1,0 +1,1690 @@
+{
+ "schema": "aistudio.bodyplan.bones/1",
+ "records": [
+  {
+   "id": "skull",
+   "class": "segment",
+   "frame": {
+    "joint": "atlanto_occipital"
+   },
+   "note": "The head's frame: origin between the occipital condyles (the atlanto-occipital joint centre), Frankfurt horizontal (porion-orbitale) level, +Z anterior, +X left. Holds every head dim: `<code>_raw` are the population measures, `<code>` (derived) multiplies them by the ancestry axis (x breadths, y heights, z lengths) and dial.head_size; skull lengths follow dial.head_size, not stature (head size correlates weakly with stature). The craniometric points are derived (skull frame, mm) and published as anchors.",
+   "unverified": true,
+   "dims": {
+    "GOL_raw": {
+     "F": [
+      164.0,
+      5.5
+     ],
+     "M": [
+      172.6,
+      5.5
+     ],
+     "def": "maximum cranial length, glabella-opisthocranion",
+     "src": "Thai crania n 200 (PMC4701702), printed in cm, x10; spec/head.md §1.2",
+     "note": "sd from the spec's guidance (about 4-7 mm large dimensions), not the paper's own",
+     "scale": "A"
+    },
+    "XCB_raw": {
+     "F": [
+      138.7,
+      5.0
+     ],
+     "M": [
+      144.4,
+      5.0
+     ],
+     "def": "maximum cranial breadth, euryon-euryon",
+     "src": "Thai crania n 200 (PMC4701702), printed in cm, x10; spec/head.md §1.2",
+     "note": "sd from the spec's guidance",
+     "scale": "A"
+    },
+    "ZYB_raw": {
+     "F": [
+      124.7,
+      5.0
+     ],
+     "M": [
+      133.8,
+      5.0
+     ],
+     "def": "bizygomatic breadth, zygion-zygion",
+     "src": "Thai crania n 200 (PMC4701702), printed in cm, x10; spec/head.md §1.2",
+     "note": "sd from the spec's guidance",
+     "scale": "A"
+    },
+    "BBH_raw": {
+     "F": [
+      132.2,
+      5.0
+     ],
+     "M": [
+      138.6,
+      5.0
+     ],
+     "def": "basion-bregma height",
+     "src": "Thai crania n 200 (PMC4701702), printed in cm, x10; spec/head.md §1.2",
+     "note": "sd from the spec's guidance",
+     "scale": "A"
+    },
+    "BNL_raw": {
+     "F": [
+      93.1,
+      4.0
+     ],
+     "M": [
+      99.6,
+      4.0
+     ],
+     "def": "cranial base length, nasion-basion",
+     "src": "Thai crania n 200 (PMC4701702), printed in cm, x10; spec/head.md §1.2",
+     "note": "sd from the spec's guidance",
+     "scale": "A"
+    },
+    "AUB_raw": {
+     "F": [
+      120.2,
+      5.0
+     ],
+     "M": [
+      127.0,
+      5.0
+     ],
+     "def": "biauricular breadth, auriculare-auriculare",
+     "src": "Thai crania n 200 (PMC4701702), printed in cm, x10; spec/head.md §1.2",
+     "note": "sd from the spec's guidance",
+     "scale": "A"
+    },
+    "WFB_raw": {
+     "F": [
+      89.4,
+      4.5
+     ],
+     "M": [
+      92.9,
+      4.5
+     ],
+     "def": "minimum frontal breadth, frontotemporale-frontotemporale",
+     "src": "Thai crania n 200 (PMC4701702), printed in cm, x10; spec/head.md §1.2",
+     "note": "sd from the spec's guidance",
+     "scale": "A"
+    },
+    "NLH_raw": {
+     "F": [
+      48.8,
+      3.0
+     ],
+     "M": [
+      53.5,
+      3.0
+     ],
+     "def": "nasal height, nasion-nasospinale",
+     "src": "Thai crania n 200 (PMC4701702), printed in cm, x10; spec/head.md §1.2",
+     "note": "sd from the spec's guidance (1.5-3 mm nasal and orbital)",
+     "scale": "A"
+    },
+    "NLB_raw": {
+     "F": [
+      25.6,
+      2.0
+     ],
+     "M": [
+      27.0,
+      2.0
+     ],
+     "def": "nasal breadth, alare-alare",
+     "src": "Thai crania n 200 (PMC4701702), printed in cm, x10; spec/head.md §1.2",
+     "note": "sd from the spec's guidance",
+     "scale": "A"
+    },
+    "OBB_raw": {
+     "F": [
+      38.2,
+      1.5
+     ],
+     "M": [
+      40.5,
+      1.5
+     ],
+     "def": "orbital breadth, dacryon-ectoconchion (dry bone)",
+     "src": "Thai crania n 200 (PMC4701702), printed in cm, x10; spec/head.md §1.2",
+     "note": "sd from the spec's guidance",
+     "scale": "A"
+    },
+    "OBH_raw": {
+     "F": [
+      33.6,
+      2.0
+     ],
+     "M": [
+      34.7,
+      2.0
+     ],
+     "def": "orbital height (dry bone)",
+     "src": "Thai crania n 200 (PMC4701702), printed in cm, x10; spec/head.md §1.2",
+     "note": "sd from the spec's guidance",
+     "scale": "A"
+    },
+    "EKB_raw": {
+     "F": [
+      92.8,
+      4.0
+     ],
+     "M": [
+      98.5,
+      4.0
+     ],
+     "def": "biorbital breadth, ectoconchion-ectoconchion",
+     "src": "Thai crania n 200 (PMC4701702), printed in cm, x10; spec/head.md §1.2",
+     "note": "sd from the spec's guidance",
+     "scale": "A"
+    },
+    "DKB_raw": {
+     "F": [
+      19.5,
+      2.0
+     ],
+     "M": [
+      20.1,
+      2.0
+     ],
+     "def": "interorbital breadth, dacryon-dacryon",
+     "src": "Thai crania n 200 (PMC4701702), printed in cm, x10; spec/head.md §1.2",
+     "note": "sd from the spec's guidance",
+     "scale": "A"
+    },
+    "FRC_raw": {
+     "F": [
+      108.3,
+      5.0
+     ],
+     "M": [
+      113.5,
+      5.0
+     ],
+     "def": "frontal chord, nasion-bregma",
+     "src": "Thai crania n 200 (PMC4701702), printed in cm, x10; spec/head.md §1.2",
+     "note": "sd from the spec's guidance",
+     "scale": "A"
+    },
+    "mastoid_raw": {
+     "F": [
+      26.9,
+      3.0
+     ],
+     "M": [
+      31.8,
+      3.0
+     ],
+     "def": "mastoid length, read here as the drop of mastoidale below the Frankfurt plane",
+     "src": "Thai crania n 200 (PMC4701702), printed in cm, x10; spec/head.md §1.2",
+     "note": "sd from the spec's guidance; the paper's exact definition (from porion or FH) not checked",
+     "scale": "A"
+    },
+    "FOL_raw": {
+     "F": [
+      33.4,
+      2.5
+     ],
+     "M": [
+      35.7,
+      2.5
+     ],
+     "def": "foramen magnum length, basion-opisthion",
+     "src": "Thai crania n 200 (PMC4701702), printed in cm, x10; spec/head.md §1.2",
+     "note": "sd from the spec's guidance",
+     "scale": "A"
+    },
+    "FOB_raw": {
+     "F": [
+      28.5,
+      2.0
+     ],
+     "M": [
+      30.5,
+      2.0
+     ],
+     "def": "foramen magnum breadth",
+     "unverified": true,
+     "note": "no table in the spec; typical Howells-range values, a FOB table would verify",
+     "scale": "A"
+    },
+    "BPL_raw": {
+     "F": [
+      92.0,
+      4.5
+     ],
+     "M": [
+      97.0,
+      4.5
+     ],
+     "def": "basion-prosthion length",
+     "unverified": true,
+     "note": "listed in spec/head.md §1.1 without means; Howells world means would verify",
+     "scale": "A"
+    },
+    "NPH_raw": {
+     "F": [
+      64.0,
+      3.5
+     ],
+     "M": [
+      69.0,
+      3.5
+     ],
+     "def": "upper facial height, nasion-prosthion",
+     "unverified": true,
+     "note": "listed in spec/head.md §1.1 without means",
+     "scale": "A"
+    },
+    "PAC_raw": {
+     "F": [
+      108.0,
+      5.5
+     ],
+     "M": [
+      113.0,
+      5.5
+     ],
+     "def": "parietal chord, bregma-lambda",
+     "unverified": true,
+     "note": "listed in spec/head.md §1.1 without means",
+     "scale": "A"
+    },
+    "OCC_raw": {
+     "F": [
+      93.0,
+      5.0
+     ],
+     "M": [
+      97.0,
+      5.0
+     ],
+     "def": "occipital chord, lambda-opisthion",
+     "unverified": true,
+     "note": "listed in spec/head.md §1.1 without means",
+     "scale": "A"
+    },
+    "MAB_raw": {
+     "F": [
+      61.0,
+      3.0
+     ],
+     "M": [
+      64.0,
+      3.0
+     ],
+     "def": "maxillo-alveolar breadth, ectomolare-ectomolare",
+     "unverified": true,
+     "note": "listed in spec/head.md §1.1 without means",
+     "scale": "A"
+    },
+    "MAL_raw": {
+     "F": [
+      51.0,
+      3.0
+     ],
+     "M": [
+      54.0,
+      3.0
+     ],
+     "def": "maxillo-alveolar length, prosthion-alveolon",
+     "unverified": true,
+     "note": "listed in spec/head.md §1.1 without means",
+     "scale": "A"
+    },
+    "bigonial_raw": {
+     "F": [
+      94.0,
+      5.0
+     ],
+     "M": [
+      101.0,
+      6.0
+     ],
+     "def": "bigonial breadth, gonion-gonion, dry bone",
+     "unverified": true,
+     "note": "dry-bone estimate: the orthopantomogram means of spec/head.md §1.2 (F 133.6, M 136.7; PMC12653609) are radiographically magnified (~1.27x on panoramic films) and put the gonial angles wider than the zygomatic arches (ZYB 124.7 F); typical dry mandibles measure about 92-96 F / 98-104 M. Phase 0 measures it on CT."
+    },
+    "ramus_height_raw": {
+     "F": [
+      47.7,
+      4.0
+     ],
+     "M": [
+      49.4,
+      4.0
+     ],
+     "def": "ramus height, condylion-gonion (OPG)",
+     "src": "orthopantomogram n 78 (PMC12653609), radiographic magnification applies; spec/head.md §1.2",
+     "note": "sd 4 UNVERIFIED: the spec gives means only",
+     "scale": "A"
+    },
+    "gonial_angle": {
+     "F": [
+      126.3,
+      5.0
+     ],
+     "M": [
+      127.3,
+      5.0
+     ],
+     "def": "mandibular (gonial) angle, degrees (OPG)",
+     "src": "orthopantomogram n 78 (PMC12653609): F 125.7-126.9, M 127.1-127.5; spec/head.md §1.2",
+     "note": "midpoints of the reported ranges; sd 5 UNVERIFIED",
+     "scale": "A"
+    },
+    "bicondylar_raw": {
+     "F": [
+      112.0,
+      5.0
+     ],
+     "M": [
+      120.0,
+      5.0
+     ],
+     "def": "bicondylar breadth, condylion laterale to condylion laterale",
+     "unverified": true,
+     "note": "listed in spec/head.md §1.1 without means",
+     "scale": "A"
+    },
+    "ancestry_x": {
+     "both": [
+      1.0,
+      0.0
+     ],
+     "unverified": true,
+     "note": "ancestry scale, breadth axis (spec/head.md §1.2: population spread exceeds the sex gap); 1 is the Thai sample; the head mold solves it",
+     "scale": "A"
+    },
+    "ancestry_y": {
+     "both": [
+      1.03,
+      0.03
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "height axis matched so head height (vertex to menton) approaches Winter's 0.13 of stature for the ANSUR population; the head mold solves it"
+    },
+    "ancestry_z": {
+     "both": [
+      1.095,
+      0.04
+     ],
+     "scale": "A",
+     "src": "matched to the plan's ANSUR II population: ANSUR head length F 189.8 / M 199.5 mm (TR-15/007) minus the T-Table glabella and opisthocranion depths (5.5 + 6.0 mm, PMC10861615) gives bony GOL ~178 / 188 mm (1.095 puts the mean woman at 179.6, the man at 189.0) against the Thai 164.0 / 172.6 (PMC4701702); the head mold solves the individual value",
+     "note": "length axis of the ancestry scale"
+    },
+    "robusticity": {
+     "F": [
+      0.25,
+      0.0
+     ],
+     "M": [
+      0.75,
+      0.0
+     ],
+     "unverified": true,
+     "note": "sex robusticity 0..1 (spec/head.md §1.2): drives glabella and brow, nuchal lines, inion, mastoid; defaults and every coefficient below are design guesses (Walker scores would calibrate)",
+     "scale": "A"
+    },
+    "basion_rise": {
+     "both": [
+      6.0,
+      0.0
+     ],
+     "unverified": true,
+     "note": "mm basion lies above the condylar joint centre",
+     "scale": "A"
+    },
+    "basion_ahead": {
+     "both": [
+      10.0,
+      0.0
+     ],
+     "unverified": true,
+     "note": "mm basion lies anterior of the condylar joint centre (the condyles flank the foramen's anterior half)",
+     "scale": "A"
+    },
+    "cranial_deflection": {
+     "both": [
+      27.0,
+      0.0
+     ],
+     "unverified": true,
+     "note": "degrees between basion-nasion and the Frankfurt plane (Ricketts' cranial deflection 27 +- 3, recalled)",
+     "scale": "A"
+    },
+    "basion_depth_fraction": {
+     "both": [
+      0.42,
+      0.0
+     ],
+     "unverified": true,
+     "note": "share of the basion-nasion rise that lies below the Frankfurt plane",
+     "scale": "A"
+    },
+    "opisthion_rise": {
+     "both": [
+      3.0,
+      0.0
+     ],
+     "unverified": true,
+     "note": "mm opisthion lies above basion (foramen magnum plane tilt)",
+     "scale": "A"
+    },
+    "glabella_rise": {
+     "both": [
+      12.0,
+      0.0
+     ],
+     "unverified": true,
+     "note": "mm glabella above nasion",
+     "scale": "A"
+    },
+    "glabella_ahead": {
+     "both": [
+      1.5,
+      0.0
+     ],
+     "unverified": true,
+     "note": "mm the vault's front pole lies ahead of nasion (the brow bulge adds to it)",
+     "scale": "A"
+    },
+    "brow_bulge_base": {
+     "both": [
+      1.5,
+      0.0
+     ],
+     "unverified": true,
+     "note": "mm the glabella bulge stands proud of the vault at robusticity 0",
+     "scale": "A"
+    },
+    "brow_bulge_gain": {
+     "both": [
+      3.0,
+      0.0
+     ],
+     "unverified": true,
+     "note": "mm more bulge per unit robusticity",
+     "scale": "A"
+    },
+    "dacryon_drop": {
+     "both": [
+      10.0,
+      0.0
+     ],
+     "unverified": true,
+     "note": "mm dacryon below nasion",
+     "scale": "A"
+    },
+    "dacryon_back": {
+     "both": [
+      8.0,
+      0.0
+     ],
+     "unverified": true,
+     "note": "mm dacryon behind nasion",
+     "scale": "A"
+    },
+    "ectoconchion_slope": {
+     "both": [
+      30.0,
+      0.0
+     ],
+     "unverified": true,
+     "note": "degrees the d-ec line falls below horizontal in its sagittal component (the lateral rim lies lower and further back)",
+     "scale": "A"
+    },
+    "orbitale_ahead": {
+     "both": [
+      3.0,
+      0.0
+     ],
+     "unverified": true,
+     "note": "mm orbitale lies ahead of the orbit centre",
+     "scale": "A"
+    },
+    "frontomalare_out": {
+     "both": [
+      2.0,
+      0.0
+     ],
+     "unverified": true,
+     "note": "mm frontomalare lies lateral of ectoconchion",
+     "scale": "A"
+    },
+    "frontomalare_rise": {
+     "both": [
+      6.0,
+      0.0
+     ],
+     "unverified": true,
+     "note": "mm frontomalare above the orbit centre",
+     "scale": "A"
+    },
+    "frontomalare_ahead": {
+     "both": [
+      2.0,
+      0.0
+     ],
+     "unverified": true,
+     "note": "mm frontomalare ahead of ectoconchion",
+     "scale": "A"
+    },
+    "frontotemporale_rise": {
+     "both": [
+      8.0,
+      0.0
+     ],
+     "unverified": true,
+     "note": "mm frontotemporale above the orbital roof",
+     "scale": "A"
+    },
+    "porion_ahead": {
+     "both": [
+      2.0,
+      0.0
+     ],
+     "unverified": true,
+     "note": "mm porion ahead of basion",
+     "scale": "A"
+    },
+    "porion_inset": {
+     "both": [
+      3.0,
+      0.0
+     ],
+     "unverified": true,
+     "note": "mm porion lies medial of auriculare (the meatus opening is recessed)",
+     "scale": "A"
+    },
+    "auriculare_rise": {
+     "both": [
+      3.0,
+      0.0
+     ],
+     "unverified": true,
+     "note": "mm auriculare above porion",
+     "scale": "A"
+    },
+    "auriculare_ahead": {
+     "both": [
+      3.0,
+      0.0
+     ],
+     "unverified": true,
+     "note": "mm auriculare ahead of porion",
+     "scale": "A"
+    },
+    "tmj_ahead": {
+     "both": [
+      12.0,
+      0.0
+     ],
+     "unverified": true,
+     "note": "mm the condyle centres lie ahead of porion",
+     "scale": "A"
+    },
+    "tmj_drop": {
+     "both": [
+      8.0,
+      0.0
+     ],
+     "unverified": true,
+     "note": "mm the condyle centres lie below the Frankfurt plane",
+     "scale": "A"
+    },
+    "condyle_half_width": {
+     "both": [
+      9.5,
+      0.0
+     ],
+     "unverified": true,
+     "note": "mm from a condyle's lateral pole to its centre (matches the face builder's condyle radius)",
+     "scale": "A"
+    },
+    "zygion_drop": {
+     "both": [
+      5.0,
+      0.0
+     ],
+     "unverified": true,
+     "note": "mm zygion below the Frankfurt plane",
+     "scale": "A"
+    },
+    "zygion_fraction": {
+     "both": [
+      0.45,
+      0.0
+     ],
+     "unverified": true,
+     "note": "zygion's place along the arch from porion to ectoconchion (z)",
+     "scale": "A"
+    },
+    "zt_inset": {
+     "both": [
+      3.0,
+      0.0
+     ],
+     "unverified": true,
+     "note": "mm the arch centre at the zygomaticotemporal suture lies medial of ZYB/2",
+     "scale": "A"
+    },
+    "zt_drop": {
+     "both": [
+      5.0,
+      0.0
+     ],
+     "unverified": true,
+     "note": "mm the zygomaticotemporal suture below the Frankfurt plane",
+     "scale": "A"
+    },
+    "zt_back": {
+     "both": [
+      6.0,
+      0.0
+     ],
+     "unverified": true,
+     "note": "mm the zygomaticotemporal suture behind zygion",
+     "scale": "A"
+    },
+    "pterion_rise": {
+     "both": [
+      20.0,
+      0.0
+     ],
+     "unverified": true,
+     "note": "mm pterion above the Frankfurt plane",
+     "scale": "A"
+    },
+    "pterion_back": {
+     "both": [
+      32.0,
+      0.0
+     ],
+     "unverified": true,
+     "note": "mm pterion behind frontomalare (textbooks: about 3 cm behind the frontozygomatic suture)",
+     "scale": "A"
+    },
+    "asterion_rise": {
+     "both": [
+      8.0,
+      0.0
+     ],
+     "unverified": true,
+     "note": "mm asterion above the Frankfurt plane",
+     "scale": "A"
+    },
+    "asterion_back": {
+     "both": [
+      40.0,
+      0.0
+     ],
+     "unverified": true,
+     "note": "mm asterion behind porion",
+     "scale": "A"
+    },
+    "inion_drop": {
+     "both": [
+      25.0,
+      0.0
+     ],
+     "unverified": true,
+     "note": "mm inion below opisthocranion (kept so opisthocranion stays the farthest point from glabella)",
+     "scale": "A"
+    },
+    "inion_base": {
+     "both": [
+      0.5,
+      0.0
+     ],
+     "unverified": true,
+     "note": "mm the external occipital protuberance stands proud at robusticity 0",
+     "scale": "A"
+    },
+    "inion_gain": {
+     "both": [
+      3.5,
+      0.0
+     ],
+     "unverified": true,
+     "note": "mm more protuberance per unit robusticity",
+     "scale": "A"
+    },
+    "mastoid_inset": {
+     "both": [
+      5.0,
+      0.0
+     ],
+     "unverified": true,
+     "note": "mm mastoidale medial of porion",
+     "scale": "A"
+    },
+    "mastoid_back": {
+     "both": [
+      10.0,
+      0.0
+     ],
+     "unverified": true,
+     "note": "mm mastoidale behind porion",
+     "scale": "A"
+    },
+    "rob_mastoid_gain": {
+     "both": [
+      0.3,
+      0.0
+     ],
+     "unverified": true,
+     "note": "relative mastoid length change per unit robusticity away from the sex default",
+     "scale": "A"
+    },
+    "sella_nasion_ratio": {
+     "both": [
+      0.7,
+      0.0
+     ],
+     "unverified": true,
+     "note": "S-N over BNL (S-N about 68-73 mm, recalled cephalometric norms)",
+     "scale": "A"
+    },
+    "sella_basion_ratio": {
+     "both": [
+      0.45,
+      0.0
+     ],
+     "unverified": true,
+     "note": "S-Ba over BNL (S-Ba about 42-46 mm, recalled)",
+     "scale": "A"
+    },
+    "ecm_rise": {
+     "both": [
+      6.0,
+      0.0
+     ],
+     "unverified": true,
+     "note": "mm the ectomolare level above prosthion",
+     "scale": "A"
+    },
+    "ecm_back_fraction": {
+     "both": [
+      0.7,
+      0.0
+     ],
+     "unverified": true,
+     "note": "ectomolare's depth behind prosthion as a share of MAL",
+     "scale": "A"
+    }
+   },
+   "derived": {
+    "s": "dial.head_size",
+    "GOL": "skull.GOL_raw*skull.ancestry_z*skull.s",
+    "XCB": "skull.XCB_raw*skull.ancestry_x*skull.s",
+    "ZYB": "skull.ZYB_raw*skull.ancestry_x*skull.s",
+    "BBH": "skull.BBH_raw*skull.ancestry_y*skull.s",
+    "BNL": "skull.BNL_raw*skull.ancestry_z*skull.s",
+    "AUB": "skull.AUB_raw*skull.ancestry_x*skull.s",
+    "WFB": "skull.WFB_raw*skull.ancestry_x*skull.s",
+    "NLH": "skull.NLH_raw*skull.ancestry_y*skull.s",
+    "NLB": "skull.NLB_raw*skull.ancestry_x*skull.s",
+    "OBB": "skull.OBB_raw*skull.ancestry_x*skull.s",
+    "OBH": "skull.OBH_raw*skull.ancestry_y*skull.s",
+    "EKB": "skull.EKB_raw*skull.ancestry_x*skull.s",
+    "DKB": "skull.DKB_raw*skull.ancestry_x*skull.s",
+    "FRC": "skull.FRC_raw*skull.ancestry_z*skull.s",
+    "FOL": "skull.FOL_raw*skull.ancestry_z*skull.s",
+    "FOB": "skull.FOB_raw*skull.ancestry_x*skull.s",
+    "BPL": "skull.BPL_raw*skull.ancestry_z*skull.s",
+    "NPH": "skull.NPH_raw*skull.ancestry_y*skull.s",
+    "PAC": "skull.PAC_raw*skull.ancestry_z*skull.s",
+    "OCC": "skull.OCC_raw*skull.ancestry_z*skull.s",
+    "MAB": "skull.MAB_raw*skull.ancestry_x*skull.s",
+    "MAL": "skull.MAL_raw*skull.ancestry_z*skull.s",
+    "bigonial": "skull.bigonial_raw*skull.ancestry_x*skull.s",
+    "bicondylar": "skull.bicondylar_raw*skull.ancestry_x*skull.s",
+    "ramus_height": "skull.ramus_height_raw*skull.ancestry_y*skull.s",
+    "robusticity_ref": "0.25*sex.F + 0.75*sex.M",
+    "mastoid_length": "skull.mastoid_raw*skull.ancestry_y*skull.s*(1 + skull.rob_mastoid_gain*(skull.robusticity - skull.robusticity_ref))",
+    "ba_y": "skull.basion_rise*skull.s",
+    "ba_z": "skull.basion_ahead*skull.s",
+    "n_y": "skull.ba_y + skull.BNL*sin(skull.cranial_deflection)",
+    "n_z": "skull.ba_z + skull.BNL*cos(skull.cranial_deflection)",
+    "fh_y": "skull.ba_y + skull.basion_depth_fraction*(skull.n_y - skull.ba_y)",
+    "br_a": "(skull.BBH**2 - skull.FRC**2 + skull.BNL**2)/(2*skull.BNL)",
+    "br_h": "sqrt(max(skull.BBH**2 - skull.br_a**2, 1))",
+    "b_y": "skull.ba_y + skull.br_a*sin(skull.cranial_deflection) + skull.br_h*cos(skull.cranial_deflection)",
+    "b_z": "skull.ba_z + skull.br_a*cos(skull.cranial_deflection) - skull.br_h*sin(skull.cranial_deflection)",
+    "brow": "(skull.brow_bulge_base + skull.brow_bulge_gain*skull.robusticity)*skull.s",
+    "g_y": "skull.n_y + skull.glabella_rise*skull.s",
+    "g_z": "skull.n_z + skull.glabella_ahead*skull.s + skull.brow",
+    "env_L": "(skull.GOL - skull.brow)/2",
+    "env_A": "skull.XCB/2",
+    "env_cy": "skull.g_y",
+    "env_cz": "skull.g_z - skull.brow - skull.env_L",
+    "env_top": "(skull.b_y - skull.env_cy)/sqrt(max(1 - ((skull.b_z - skull.env_cz)/skull.env_L)**2, 0.05))",
+    "o_y": "skull.ba_y + skull.opisthion_rise*skull.s",
+    "o_z": "skull.ba_z - sqrt(max(skull.FOL**2 - (skull.opisthion_rise*skull.s)**2, 1))",
+    "env_bottom": "(skull.env_cy - skull.o_y)/sqrt(max(1 - ((skull.o_z - skull.env_cz)/skull.env_L)**2, 0.05))",
+    "op_y": "skull.env_cy",
+    "op_z": "skull.env_cz - skull.env_L",
+    "v_y": "skull.env_cy + skull.env_top",
+    "lb_dy": "skull.o_y - skull.b_y",
+    "lb_dz": "skull.o_z - skull.b_z",
+    "lb_d": "sqrt(skull.lb_dy**2 + skull.lb_dz**2)",
+    "lb_a": "(skull.PAC**2 - skull.OCC**2 + skull.lb_d**2)/(2*skull.lb_d)",
+    "lb_h": "sqrt(max(skull.PAC**2 - skull.lb_a**2, 1))",
+    "lam0_y": "skull.b_y + (skull.lb_a*skull.lb_dy - skull.lb_h*skull.lb_dz)/skull.lb_d",
+    "lam0_z": "skull.b_z + (skull.lb_a*skull.lb_dz + skull.lb_h*skull.lb_dy)/skull.lb_d",
+    "lam_rho": "sqrt(((skull.lam0_y - skull.env_cy)/(skull.env_top if skull.lam0_y > skull.env_cy else skull.env_bottom))**2 + ((skull.lam0_z - skull.env_cz)/skull.env_L)**2)",
+    "lam_y": "skull.env_cy + (skull.lam0_y - skull.env_cy)/skull.lam_rho",
+    "lam_z": "skull.env_cz + (skull.lam0_z - skull.env_cz)/skull.lam_rho",
+    "d_x": "skull.DKB/2",
+    "d_y": "skull.n_y - skull.dacryon_drop*skull.s",
+    "d_z": "skull.n_z - skull.dacryon_back*skull.s",
+    "ec_r": "sqrt(max(skull.OBB**2 - (skull.EKB/2 - skull.DKB/2)**2, 1))",
+    "ec_x": "skull.EKB/2",
+    "ec_y": "skull.d_y - skull.ec_r*sin(skull.ectoconchion_slope)",
+    "ec_z": "skull.d_z - skull.ec_r*cos(skull.ectoconchion_slope)",
+    "oc_x": "(skull.d_x + skull.ec_x)/2",
+    "oc_y": "skull.fh_y + skull.OBH/2",
+    "oc_z": "(skull.d_z + skull.ec_z)/2",
+    "fmo_x": "skull.ec_x + skull.frontomalare_out*skull.s",
+    "fmo_y": "skull.oc_y + skull.frontomalare_rise*skull.s",
+    "fmo_z": "skull.ec_z + skull.frontomalare_ahead*skull.s",
+    "ft_y": "skull.fh_y + skull.OBH + skull.frontotemporale_rise*skull.s",
+    "ft_z": "skull.env_cz + skull.env_L*sqrt(max(1 - (skull.WFB/2/skull.env_A)**2 - ((skull.ft_y - skull.env_cy)/(skull.env_top if skull.ft_y > skull.env_cy else skull.env_bottom))**2, 0.01))",
+    "po_x": "skull.AUB/2 - skull.porion_inset*skull.s",
+    "po_z": "skull.ba_z + skull.porion_ahead*skull.s",
+    "au_y": "skull.fh_y + skull.auriculare_rise*skull.s",
+    "au_z": "skull.po_z + skull.auriculare_ahead*skull.s",
+    "tmj_y": "skull.fh_y - skull.tmj_drop*skull.s",
+    "tmj_z": "skull.po_z + skull.tmj_ahead*skull.s",
+    "condyle_x": "skull.bicondylar/2 - skull.condyle_half_width*skull.s",
+    "zy_y": "skull.fh_y - skull.zygion_drop*skull.s",
+    "zy_z": "skull.po_z + skull.zygion_fraction*(skull.ec_z - skull.po_z)",
+    "zt_x": "skull.ZYB/2 - skull.zt_inset*skull.s",
+    "zt_y": "skull.fh_y - skull.zt_drop*skull.s",
+    "zt_z": "skull.zy_z - skull.zt_back*skull.s",
+    "pt_y": "skull.fh_y + skull.pterion_rise*skull.s",
+    "pt_z": "skull.fmo_z - skull.pterion_back*skull.s",
+    "pt_x": "skull.env_A*sqrt(max(1 - ((skull.pt_y - skull.env_cy)/(skull.env_top if skull.pt_y > skull.env_cy else skull.env_bottom))**2 - ((skull.pt_z - skull.env_cz)/skull.env_L)**2, 0.01))",
+    "ast_y": "skull.fh_y + skull.asterion_rise*skull.s",
+    "ast_z": "skull.po_z - skull.asterion_back*skull.s",
+    "ast_x": "skull.env_A*sqrt(max(1 - ((skull.ast_y - skull.env_cy)/(skull.env_top if skull.ast_y > skull.env_cy else skull.env_bottom))**2 - ((skull.ast_z - skull.env_cz)/skull.env_L)**2, 0.01))",
+    "inion_protrusion": "(skull.inion_base + skull.inion_gain*skull.robusticity)*skull.s",
+    "in_y": "skull.op_y - skull.inion_drop*skull.s",
+    "in_z": "skull.env_cz - skull.env_L*sqrt(max(1 - ((skull.in_y - skull.env_cy)/skull.env_bottom)**2, 0.01)) - skull.inion_protrusion",
+    "ms_x": "skull.po_x - skull.mastoid_inset*skull.s",
+    "ms_y": "skull.fh_y - skull.mastoid_length",
+    "ms_z": "skull.po_z - skull.mastoid_back*skull.s",
+    "sn": "skull.sella_nasion_ratio*skull.BNL",
+    "sb": "skull.sella_basion_ratio*skull.BNL",
+    "se_a": "(skull.sb**2 - skull.sn**2 + skull.BNL**2)/(2*skull.BNL)",
+    "se_h": "sqrt(max(skull.sb**2 - skull.se_a**2, 1))",
+    "se_y": "skull.ba_y + skull.se_a*sin(skull.cranial_deflection) + skull.se_h*cos(skull.cranial_deflection)",
+    "se_z": "skull.ba_z + skull.se_a*cos(skull.cranial_deflection) - skull.se_h*sin(skull.cranial_deflection)",
+    "pr_a": "(skull.BPL**2 - skull.NPH**2 + skull.BNL**2)/(2*skull.BNL)",
+    "pr_h": "sqrt(max(skull.BPL**2 - skull.pr_a**2, 1))",
+    "pr_y": "skull.ba_y + skull.pr_a*sin(skull.cranial_deflection) - skull.pr_h*cos(skull.cranial_deflection)",
+    "pr_z": "skull.ba_z + skull.pr_a*cos(skull.cranial_deflection) + skull.pr_h*sin(skull.cranial_deflection)",
+    "npr": "sqrt((skull.pr_y - skull.n_y)**2 + (skull.pr_z - skull.n_z)**2)",
+    "ns_y": "skull.n_y + skull.NLH*(skull.pr_y - skull.n_y)/skull.npr",
+    "ns_z": "skull.n_z + skull.NLH*(skull.pr_z - skull.n_z)/skull.npr",
+    "ecm_y": "skull.pr_y + skull.ecm_rise*skull.s",
+    "ecm_z": "skull.pr_z - skull.ecm_back_fraction*skull.MAL"
+   },
+   "anchors": {
+    "vertex": {
+     "pos": [
+      0,
+      "skull.v_y",
+      "skull.env_cz"
+     ]
+    },
+    "tmj_axis": {
+     "pos": [
+      0,
+      "skull.tmj_y",
+      "skull.tmj_z"
+     ]
+    },
+    "nasion": {
+     "pos": [
+      0,
+      "skull.n_y",
+      "skull.n_z"
+     ]
+    },
+    "glabella": {
+     "pos": [
+      0,
+      "skull.g_y",
+      "skull.g_z"
+     ]
+    },
+    "bregma": {
+     "pos": [
+      0,
+      "skull.b_y",
+      "skull.b_z"
+     ]
+    },
+    "lambda": {
+     "pos": [
+      0,
+      "skull.lam_y",
+      "skull.lam_z"
+     ]
+    },
+    "opisthocranion": {
+     "pos": [
+      0,
+      "skull.op_y",
+      "skull.op_z"
+     ]
+    },
+    "basion": {
+     "pos": [
+      0,
+      "skull.ba_y",
+      "skull.ba_z"
+     ]
+    },
+    "opisthion": {
+     "pos": [
+      0,
+      "skull.o_y",
+      "skull.o_z"
+     ]
+    },
+    "inion": {
+     "pos": [
+      0,
+      "skull.in_y",
+      "skull.in_z"
+     ]
+    },
+    "sella": {
+     "pos": [
+      0,
+      "skull.se_y",
+      "skull.se_z"
+     ]
+    },
+    "porion": {
+     "pos": [
+      "skull.po_x",
+      "skull.fh_y",
+      "skull.po_z"
+     ]
+    },
+    "auriculare": {
+     "pos": [
+      "skull.AUB/2",
+      "skull.au_y",
+      "skull.au_z"
+     ]
+    },
+    "orbitale": {
+     "pos": [
+      "skull.oc_x",
+      "skull.fh_y",
+      "skull.oc_z + skull.orbitale_ahead*skull.s"
+     ]
+    },
+    "orbit_center": {
+     "pos": [
+      "skull.oc_x",
+      "skull.oc_y",
+      "skull.oc_z"
+     ]
+    },
+    "dacryon": {
+     "pos": [
+      "skull.d_x",
+      "skull.d_y",
+      "skull.d_z"
+     ]
+    },
+    "ectoconchion": {
+     "pos": [
+      "skull.ec_x",
+      "skull.ec_y",
+      "skull.ec_z"
+     ]
+    },
+    "frontomalare": {
+     "pos": [
+      "skull.fmo_x",
+      "skull.fmo_y",
+      "skull.fmo_z"
+     ]
+    },
+    "zygion": {
+     "pos": [
+      "skull.ZYB/2",
+      "skull.zy_y",
+      "skull.zy_z"
+     ]
+    },
+    "zygomaticotemporal": {
+     "pos": [
+      "skull.zt_x",
+      "skull.zt_y",
+      "skull.zt_z"
+     ]
+    },
+    "frontotemporale": {
+     "pos": [
+      "skull.WFB/2",
+      "skull.ft_y",
+      "skull.ft_z"
+     ]
+    },
+    "pterion": {
+     "pos": [
+      "skull.pt_x",
+      "skull.pt_y",
+      "skull.pt_z"
+     ]
+    },
+    "asterion": {
+     "pos": [
+      "skull.ast_x",
+      "skull.ast_y",
+      "skull.ast_z"
+     ]
+    },
+    "mastoidale": {
+     "pos": [
+      "skull.ms_x",
+      "skull.ms_y",
+      "skull.ms_z"
+     ]
+    },
+    "euryon": {
+     "pos": [
+      "skull.env_A",
+      "skull.env_cy",
+      "skull.env_cz"
+     ]
+    },
+    "nasospinale": {
+     "pos": [
+      0,
+      "skull.ns_y",
+      "skull.ns_z"
+     ]
+    },
+    "prosthion_level": {
+     "pos": [
+      0,
+      "skull.pr_y",
+      "skull.pr_z"
+     ]
+    },
+    "ectomolare_level": {
+     "pos": [
+      "skull.MAB/2",
+      "skull.ecm_y",
+      "skull.ecm_z"
+     ]
+    }
+   },
+   "shape": {
+    "suture_gap": 0.5,
+    "vault_thickness": 6.0,
+    "base_thickness": 8.5,
+    "middle_floor_drop": 8.0,
+    "posterior_floor_ahead": 1.0,
+    "lesser_wing_ahead": 12.0,
+    "orbit_wall_inset": 2.0,
+    "squama_top": 30.0,
+    "squama_center_drop": 5.0,
+    "sphenosquamosal_back": 10.0,
+    "greater_wing_front": 18.0,
+    "occipital_base_x": 38.0,
+    "occipital_base_drop": 12.0,
+    "middle_ear_inset": 20.0,
+    "meatus_radius": 4.0,
+    "tympanic_cavity": [
+     4.5,
+     7.0,
+     7.0
+    ],
+    "cribriform_half_width": 5.0,
+    "blend": 1.5
+   },
+   "landmarks": {}
+  },
+  {
+   "id": "frontal",
+   "class": "flat",
+   "generator": "cranial_bone",
+   "frame": {
+    "joint": "frontal_fix"
+   },
+   "shape": {
+    "part": "frontal",
+    "glabella_radii": [
+     14.0,
+     9.0
+    ],
+    "glabella_depth": 4.0,
+    "nasal_part": [
+     6.0,
+     6.0
+    ],
+    "rim_radius": [
+     3.0,
+     1.5
+    ],
+    "rim_ahead": 6.0,
+    "superciliary": [
+     14.0,
+     4.0,
+     3.5
+    ],
+    "superciliary_rise": 4.0,
+    "zygomatic_process_radius": 4.5,
+    "orbital_roof_half": 1.0,
+    "eminence": [
+     0.3,
+     14.0,
+     1.2
+    ]
+   },
+   "unverified": true,
+   "note": "shape: glabella and nasal-part sizes, supraorbital margin radius (with robusticity), brow ridge, zygomatic process, orbital roof thickness and the frontal eminence (x share of XCB/2, rise above frontotemporale, height) are design values; the orbits are left open for the face's bones (only the roof is frontal)",
+   "landmarks": {
+    "glabella": {
+     "skin_visible": true,
+     "note": "most anterior midline point of the brow (the bulge's front pole)"
+    },
+    "nasion_point": {
+     "skin_visible": true,
+     "note": "frontonasal suture, midline (front pole of the nasal part)"
+    },
+    "supraorbital_notch": {
+     "skin_visible": false,
+     "note": "left supraorbital notch on the margin, medial third"
+    },
+    "mid_supraorbital": {
+     "skin_visible": true,
+     "note": "left mid supraorbital margin, front of the rim (soft-tissue depth row mid-supraorbital)"
+    },
+    "frontotemporale": {
+     "skin_visible": false,
+     "note": "left, on the temporal line, WFB/2 from the midline"
+    },
+    "frontomalare": {
+     "skin_visible": false,
+     "note": "left frontozygomatic suture on the lateral orbital rim"
+    },
+    "bregma_point": {
+     "skin_visible": false,
+     "note": "coronal-sagittal junction"
+    },
+    "frontal_eminence": {
+     "skin_visible": true,
+     "note": "summit of the left frontal eminence"
+    }
+   }
+  },
+  {
+   "id": "parietal",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "class": "flat",
+   "generator": "cranial_bone",
+   "frame": {
+    "joint": "parietal_fix"
+   },
+   "shape": {
+    "part": "parietal",
+    "eminence": [
+     0.3,
+     -0.15,
+     1.5
+    ]
+   },
+   "unverified": true,
+   "note": "shape: the parietal eminence (height share of the vault's top radius, depth share of its length radius, height mm) is a design value",
+   "landmarks": {
+    "bregma_point": {
+     "skin_visible": false,
+     "note": "the plate's anterior-medial corner"
+    },
+    "lambda_point": {
+     "skin_visible": false,
+     "note": "the plate's posterior-medial corner"
+    },
+    "euryon": {
+     "skin_visible": true,
+     "note": "most lateral point of the vault (XCB/2)"
+    },
+    "parietal_eminence": {
+     "skin_visible": true,
+     "note": "summit of the parietal eminence"
+    },
+    "pterion_point": {
+     "skin_visible": false,
+     "note": "sphenoidal angle: frontal, parietal, sphenoid and temporal meet"
+    },
+    "asterion_point": {
+     "skin_visible": false,
+     "note": "mastoid angle: parietal, occipital and temporal meet"
+    }
+   }
+  },
+  {
+   "id": "temporal",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "class": "irregular",
+   "generator": "cranial_bone",
+   "frame": {
+    "joint": "temporal_fix"
+   },
+   "shape": {
+    "part": "temporal",
+    "zygomatic_root": [
+     6.0,
+     7.0,
+     13.0
+    ],
+    "zygomatic_process": [
+     5.0,
+     2.5
+    ],
+    "glenoid_roof": [
+     12.0,
+     6.0,
+     13.0
+    ],
+    "articular_tubercle": [
+     10.0,
+     4.0,
+     4.5
+    ],
+    "mandibular_fossa": [
+     10.5,
+     6.5,
+     6.0
+    ],
+    "mastoid_radii": [
+     10.0,
+     4.0
+    ],
+    "petrous_radii": [
+     11.0,
+     3.5
+    ],
+    "petrous_apex_x": 12.0,
+    "styloid": [
+     25.0,
+     2.2,
+     0.7
+    ]
+   },
+   "unverified": true,
+   "note": "shape: zygomatic root and process sections, glenoid roof, articular tubercle and fossa radii (the fossa clears the face's condyle radii 9.5/5/4.5 by 1-1.5 mm), mastoid base and tip radii, petrous pyramid, styloid length and radii are design values",
+   "landmarks": {
+    "porion_point": {
+     "skin_visible": false,
+     "note": "top of the external acoustic meatus at its opening"
+    },
+    "auriculare": {
+     "skin_visible": false,
+     "note": "most lateral point of the zygomatic root above the meatus (AUB/2)"
+    },
+    "mastoid_tip": {
+     "skin_visible": true,
+     "note": "mastoidale"
+    },
+    "articular_tubercle": {
+     "skin_visible": false,
+     "note": "lowest point of the articular eminence ahead of the fossa"
+    },
+    "mandibular_fossa": {
+     "skin_visible": false,
+     "note": "roof of the glenoid fossa above the condyle centre"
+    },
+    "zygomatic_process_tip": {
+     "skin_visible": false,
+     "note": "the arch's section centre at the zygomaticotemporal suture"
+    },
+    "styloid_tip": {
+     "skin_visible": false,
+     "note": "tip of the styloid process"
+    },
+    "petrous_apex": {
+     "skin_visible": false,
+     "note": "apex of the petrous pyramid beside the sphenoid body"
+    },
+    "middle_ear": {
+     "skin_visible": false,
+     "note": "centre of the tympanic cavity"
+    },
+    "asterion_point": {
+     "skin_visible": false,
+     "note": "where the squamosal arch meets the lambdoid suture"
+    }
+   }
+  },
+  {
+   "id": "occipital",
+   "class": "flat",
+   "generator": "cranial_bone",
+   "frame": {
+    "joint": "occipital_fix"
+   },
+   "shape": {
+    "part": "occipital",
+    "condyle_radii": [
+     5.5,
+     4.5,
+     11.0
+    ],
+    "condyle_lateral": 2.0,
+    "condyle_convergence": -25.0,
+    "jugular_process": [
+     12.0,
+     6.0,
+     10.0
+    ],
+    "nuchal": [
+     0.8,
+     1.6
+    ],
+    "protuberance": [
+     10.0,
+     7.0
+    ],
+    "basilar_fraction": 0.55,
+    "clivus": [
+     11.0,
+     5.0
+    ]
+   },
+   "unverified": true,
+   "note": "shape: condyle radii, their offset beyond the foramen's half breadth and their anterior convergence (degrees about Y), jugular process, nuchal line radius (base + gain x robusticity), protuberance width/height, the basilar part's share of basion-dorsum and its section are design values",
+   "landmarks": {
+    "inion_point": {
+     "skin_visible": true,
+     "note": "external occipital protuberance's summit"
+    },
+    "opisthion": {
+     "skin_visible": false,
+     "note": "posterior margin of the foramen magnum, midline"
+    },
+    "basion_point": {
+     "skin_visible": false,
+     "note": "anterior margin of the foramen magnum, midline"
+    },
+    "condyle": {
+     "skin_visible": false,
+     "note": "lowest point of the left condyle (the joint surface)"
+    },
+    "opisthocranion_point": {
+     "skin_visible": true,
+     "note": "the vault's most posterior point, GOL from glabella"
+    },
+    "lambda_point": {
+     "skin_visible": false,
+     "note": "apex of the squama at the lambdoid suture"
+    }
+   }
+  },
+  {
+   "id": "sphenoid",
+   "class": "irregular",
+   "generator": "cranial_bone",
+   "frame": {
+    "joint": "sphenoid_fix"
+   },
+   "shape": {
+    "part": "sphenoid",
+    "body_half": [
+     11.0,
+     9.0,
+     11.0
+    ],
+    "sella_radius": 5.5,
+    "dorsum_half": [
+     8.0,
+     4.5,
+     1.5
+    ],
+    "lesser_wing": [
+     1.5,
+     5.0
+    ],
+    "foramen_ovale": [
+     22.0,
+     -1.0,
+     3.0
+    ],
+    "foramen_spinosum": [
+     27.0,
+     -4.0,
+     1.2
+    ],
+    "pterygoid_plates_x": [
+     8.0,
+     15.0
+    ],
+    "pterygoid_back": 48.0
+   },
+   "unverified": true,
+   "note": "shape: body half extents, sella fossa radius, dorsum, lesser wing section, foramina (x, z from sella, radius), pterygoid plate x positions and their foot's depth behind prosthion are design values",
+   "landmarks": {
+    "sella_point": {
+     "skin_visible": false,
+     "note": "centre of the hypophyseal fossa (sella)"
+    },
+    "dorsum_sellae": {
+     "skin_visible": false,
+     "note": "top of the dorsum sellae"
+    },
+    "lesser_wing_tip": {
+     "skin_visible": false,
+     "note": "lateral tip of the left lesser wing"
+    },
+    "foramen_ovale": {
+     "skin_visible": false,
+     "note": "left foramen ovale centre on the middle fossa floor"
+    },
+    "foramen_spinosum": {
+     "skin_visible": false,
+     "note": "left foramen spinosum centre"
+    },
+    "pterygoid_hamulus": {
+     "skin_visible": false,
+     "note": "lower end of the left medial pterygoid plate"
+    },
+    "pterion_point": {
+     "skin_visible": false,
+     "note": "left pterion (the greater wing's upper corner)"
+    }
+   }
+  },
+  {
+   "id": "ethmoid",
+   "class": "irregular",
+   "generator": "cranial_bone",
+   "frame": {
+    "joint": "ethmoid_fix"
+   },
+   "shape": {
+    "part": "ethmoid",
+    "cribriform_drop": 5.0,
+    "crista_height": 12.0,
+    "perpendicular_plate": [
+     32.0,
+     44.0
+    ],
+    "labyrinth": [
+     4.0,
+     1.0,
+     11.0
+    ]
+   },
+   "unverified": true,
+   "note": "shape: cribriform depth below the orbital roofs, crista galli height, perpendicular plate depths, labyrinth inner x, outset beyond dacryon and half height are design values",
+   "landmarks": {
+    "crista_galli": {
+     "skin_visible": false,
+     "note": "tip of the crista galli"
+    },
+    "cribriform_center": {
+     "skin_visible": false,
+     "note": "centre of the cribriform plate"
+    },
+    "orbital_plate": {
+     "skin_visible": false,
+     "note": "centre of the left orbital plate (medial orbital wall)"
+    },
+    "perpendicular_plate_tip": {
+     "skin_visible": false,
+     "note": "lowest point of the perpendicular plate (meets the vomer)"
+    }
+   }
+  },
+  {
+   "id": "malleus",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "class": "irregular",
+   "generator": "ossicle",
+   "frame": {
+    "joint": "malleus_fix"
+   },
+   "shape": {
+    "part": "malleus",
+    "head": [
+     1.5,
+     3.0,
+     0.5
+    ],
+    "head_radius": 1.3,
+    "umbo": [
+     2.5,
+     -2.5,
+     -0.5
+    ],
+    "handle_radius": 0.45
+   },
+   "unverified": true,
+   "note": "shape: offsets (mm, unscaled: ossicles are adult-sized at birth) from the tympanic cavity's centre; head and handle about 8 mm long overall, design values",
+   "landmarks": {
+    "head": {
+     "skin_visible": false,
+     "note": "head of the malleus (incudomallear joint)"
+    },
+    "umbo": {
+     "skin_visible": false,
+     "note": "tip of the handle at the tympanic membrane's umbo"
+    }
+   }
+  },
+  {
+   "id": "incus",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "class": "irregular",
+   "generator": "ossicle",
+   "frame": {
+    "joint": "incus_fix"
+   },
+   "shape": {
+    "part": "incus",
+    "body": [
+     0.5,
+     3.0,
+     -2.0
+    ],
+    "body_radius": 1.35,
+    "short_process": [
+     0.5,
+     3.5,
+     -5.0
+    ],
+    "lenticular_process": [
+     -0.5,
+     -1.5,
+     -2.0
+    ],
+    "process_radius": 0.45
+   },
+   "unverified": true,
+   "note": "shape: offsets (mm, unscaled) from the tympanic cavity's centre; the body touches the malleus head, design values",
+   "landmarks": {
+    "body": {
+     "skin_visible": false,
+     "note": "body of the incus"
+    },
+    "short_process": {
+     "skin_visible": false,
+     "note": "tip of the short process"
+    },
+    "lenticular_process": {
+     "skin_visible": false,
+     "note": "lenticular process (incudostapedial joint)"
+    }
+   }
+  },
+  {
+   "id": "stapes",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "class": "irregular",
+   "generator": "ossicle",
+   "frame": {
+    "joint": "stapes_fix"
+   },
+   "shape": {
+    "part": "stapes",
+    "head": [
+     -1.4,
+     -1.5,
+     -2.0
+    ],
+    "head_radius": 0.45,
+    "footplate": [
+     -3.6,
+     -1.5,
+     -2.0
+    ],
+    "footplate_radii": [
+     0.25,
+     0.7,
+     1.5
+    ],
+    "crus_spread": 1.1,
+    "crus_radius": 0.25
+   },
+   "unverified": true,
+   "note": "shape: offsets (mm, unscaled) from the tympanic cavity's centre; head touching the incus's lenticular process, footplate about 3 x 1.4 mm in the oval window, design values",
+   "landmarks": {
+    "head": {
+     "skin_visible": false,
+     "note": "head of the stapes"
+    },
+    "footplate": {
+     "skin_visible": false,
+     "note": "centre of the footplate (oval window)"
+    }
+   }
+  }
+ ]
+}

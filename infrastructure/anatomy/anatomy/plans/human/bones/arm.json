@@ -1,0 +1,215 @@
+{
+  "schema": "aistudio.bodyplan.bones/1",
+  "records": [
+    {
+      "id": "clavicle", "sides": ["L", "R"], "class": "long", "generator": "clavicle", "frame": { "joint": "sternoclavicular" },
+      "dims": {
+        "max_length": { "F": [139.0], "M": [154.0], "scale": "L", "def": "Martin 1: sternal to acromial end (SD not tabulated)",
+          "src": "Milan collection n 200 + 200, PMC12808299 (spec/skeleton.md §5)" },
+        "retraction_deg": { "both": [20.0, 5.0], "scale": "A", "unverified": true,
+          "note": "acromial end about 20° posterior of the frontal plane at rest; standard anatomy, not in the spec tables; TotalSegmentator clavicle axes would verify it" },
+        "elevation_deg": { "both": [7.5, 2.5], "scale": "A", "unverified": true,
+          "note": "acromial end 5-10° above the horizontal at rest; standard anatomy, not in the spec tables; standing CT or radiographs would verify it" }
+      },
+      "anchors": {
+        "acromial": { "pos": ["clavicle.max_length", 0, 0], "note": "acromioclavicular joint centre on the acromial facet (the clavicle's chord runs along local +X)" }
+      },
+      "shape": {
+        "sternal_radius": "0.085*clavicle.max_length",
+        "medial_bow": "0.065*clavicle.max_length",
+        "lateral_bow": "0.05*clavicle.max_length",
+        "shaft_radius": "0.045*clavicle.max_length",
+        "acromial_width": "0.075*clavicle.max_length"
+      },
+      "unverified": true,
+      "note": "shape fractions (bulb, S-curve depths, shaft and acromial-end sizes) are design values against anatomy atlases; TotalSegmentator clavicle statistics would verify them",
+      "landmarks": {
+        "sternal_end": { "skin_visible": true, "note": "medial articular surface of the bulbous sternal end (sternoclavicular joint)" },
+        "acromial_end": { "skin_visible": true, "note": "lateral facet centre (acromioclavicular joint)" },
+        "conoid_tubercle": { "skin_visible": false, "note": "inferior-posterior surface at 72 % of the length: conoid ligament" },
+        "mid_shaft": { "skin_visible": true, "note": "centreline at half length: pectoralis major, deltoid, trapezius borders" }
+      }
+    },
+    {
+      "id": "scapula", "sides": ["L", "R"], "class": "flat", "generator": "scapula", "frame": { "joint": "acromioclavicular" },
+      "dims": {
+        "height": { "F": [138.0], "M": [159.8], "scale": "L", "def": "superior to inferior angle (SD not tabulated)",
+          "src": "Milan collection n 200 + 200, PMC12808299 (spec/skeleton.md §5)" },
+        "biacromial_breadth": { "F": [365.3, 18.3], "M": [415.7, 19.2], "scale": "B", "def": "biacromial breadth on the skin (mm)",
+          "src": "ANSUR II 2012 means (SD), NATICK/TR-15/007 (spec/skeleton.md §4.1)" },
+        "acromion_skin": { "both": [3.5, 0.75], "scale": "B", "unverified": true,
+          "note": "skin over each acromion tip under the caliper's pressure (the acromion is subcutaneous: 2-5 mm, not the 5-8 mm of a relaxed shoulder): bony breadth = ANSUR breadth - 2 × this; ultrasound or CT would verify it" },
+        "plane_angle": { "both": [32.5, 1.5], "scale": "A", "unverified": true,
+          "note": "plane of the scapula 30-35° anterior of the frontal plane (standard anatomy, not in the spec tables)" },
+        "medial_border_offset": { "both": [60.0, 5.0], "scale": "B", "unverified": true,
+          "note": "medial border 50-70 mm from the spinous processes at rest (standard anatomy, not in the spec tables)" },
+        "glenoid_height": { "both": [37.0, 1.0], "scale": "L", "unverified": true, "src": "spec/joints.md §7 (R): 35-39 mm" },
+        "glenoid_width": { "both": [27.0, 1.0], "scale": "L", "unverified": true, "src": "spec/joints.md §7 (R): 25-29 mm" },
+        "glenoid_retroversion": { "both": [4.0, 1.5], "scale": "A", "unverified": true, "src": "spec/joints.md §7 (R): 1-7°" },
+        "glenoid_tilt": { "both": [4.0, 2.0], "scale": "A", "unverified": true,
+          "note": "superior inclination of the glenoid face (slightly upward); not in the spec tables" }
+      },
+      "derived": {
+        "glenoid_x": "0.04*scapula.height",
+        "glenoid_y": "-0.22*scapula.height",
+        "glenoid_z": "-0.04*scapula.height",
+        "bony_breadth": "scapula.biacromial_breadth*dial.shoulders - 2*scapula.acromion_skin"
+      },
+      "anchors": {
+        "glenoid": { "pos": ["scapula.glenoid_x", "scapula.glenoid_y", "scapula.glenoid_z"],
+          "note": "glenohumeral joint centre (the humeral head centre) relative to the acromioclavicular joint" }
+      },
+      "shape": {
+        "blade_half": 1.6,
+        "superior_angle_above_t2": 10.0,
+        "cartilage_gap": 2.0,
+        "acromion_half": 3.5,
+        "reach_min": 8.0,
+        "reach_max": 40.0,
+        "glenoid_curvature": "humerus.head_radius + 9"
+      },
+      "unverified": true,
+      "note": "the glenoid centre offset from the AC joint (0.04, -0.22, -0.04 × height), the blade outline, spine, acromion and coracoid proportions are design values; the acromion's lateral reach closes the bony biacromial breadth (clamped to reach_min..reach_max); superior angle at the T2 body, inferior angle one scapular height below it",
+      "landmarks": {
+        "acromion_tip": { "skin_visible": true, "note": "most lateral point of the acromion: biacromial breadth, deltoid origin" },
+        "acromial_angle": { "skin_visible": true, "note": "posterolateral corner where the spine turns into the acromion" },
+        "coracoid_tip": { "skin_visible": false, "note": "pectoralis minor, coracobrachialis and biceps short head" },
+        "superior_angle": { "skin_visible": false, "note": "levator scapulae; level with the T2 body" },
+        "inferior_angle": { "skin_visible": true, "note": "teres major, latissimus; about T7-T8" },
+        "medial_border_spine_root": { "skin_visible": true, "note": "root of the spine on the medial border: trapezius, rhomboid minor" },
+        "glenoid_center": { "skin_visible": false, "note": "centre of the articular surface of the glenoid" },
+        "infraglenoid_tubercle": { "skin_visible": false, "note": "triceps long head" },
+        "supraglenoid_tubercle": { "skin_visible": false, "note": "biceps long head" },
+        "spine_mid": { "skin_visible": true, "note": "crest of the spine at its middle: trapezius, deltoid" },
+        "infraspinous_fossa_center": { "skin_visible": false, "note": "infraspinatus" },
+        "supraspinous_fossa_center": { "skin_visible": false, "note": "supraspinatus" },
+        "subscapular_fossa_center": { "skin_visible": false, "note": "subscapularis (costal surface)" }
+      }
+    },
+    {
+      "id": "humerus", "sides": ["L", "R"], "class": "long", "generator": "humerus", "frame": { "joint": "glenohumeral" },
+      "dims": {
+        "max_length": { "F": [317.2, 17.2], "M": [341.2, 17.5], "scale": "L", "unverified": true,
+          "def": "Martin 1: head apex to the trochlea's lowest point",
+          "note": "derived from ANSUR II acromion-radiale 311.2 (17.2) F / 335.2 (17.5) M mm (spec/skeleton.md §4.1) + 6 mm (head apex above the acromion skin point less the trochlea below radiale); cross-check Trotter & Gleser 1952 white male 3.08 L + 70.45 at 175.62 cm gives 341.5 mm (§4.4); no female equation verified" },
+        "head_diameter": { "F": [41.0, 2.0], "M": [46.5, 1.8], "scale": "L", "unverified": true, "src": "spec/joints.md §7 (R): F 37-45, M 43-50 mm" },
+        "neck_shaft_deg": { "both": [135.0, 0.0], "scale": "A", "unverified": true, "src": "spec/joints.md §7 (R)" },
+        "retrotorsion_deg": { "both": [25.0, 2.5], "scale": "A", "unverified": true, "src": "spec/joints.md §7 (R): 20-30°" }
+      },
+      "derived": {
+        "head_radius": "humerus.head_diameter/2",
+        "shaft_x": "0.022*humerus.max_length",
+        "shaft_z": "0.008*humerus.max_length",
+        "trochlea_radius": "0.034*humerus.max_length",
+        "capitulum_radius": "0.031*humerus.max_length",
+        "trochlea_offset": "0.030*humerus.max_length",
+        "capitulum_offset": "0.036*humerus.max_length",
+        "elbow_x": "humerus.shaft_x",
+        "elbow_y": "humerus.head_radius + humerus.trochlea_radius + 1.5 - humerus.max_length",
+        "elbow_z": "humerus.shaft_z + 0.036*humerus.max_length"
+      },
+      "anchors": {
+        "elbow": { "pos": ["humerus.elbow_x", "humerus.elbow_y", "humerus.elbow_z"],
+          "note": "elbow axis centre between the trochlea and the capitulum (humeroulnar joint centre)" }
+      },
+      "shape": {
+        "shaft_radius": "0.034*humerus.max_length",
+        "trochlea_half_width": "0.028*humerus.max_length",
+        "epicondyle_medial": "0.022*humerus.max_length"
+      },
+      "unverified": true,
+      "note": "shaft offset from the head centre, articular radii and offsets at the elbow, tubercle and epicondyle sizes are design fractions of the length; TotalSegmentator humerus statistics would verify them",
+      "landmarks": {
+        "head_center": { "skin_visible": false, "note": "centre of the head sphere (glenohumeral joint centre)" },
+        "greater_tubercle": { "skin_visible": true, "note": "lateral point: supraspinatus, infraspinatus, teres minor" },
+        "lesser_tubercle": { "skin_visible": false, "note": "subscapularis" },
+        "bicipital_groove": { "skin_visible": false, "note": "biceps long head tendon; pectoralis major, latissimus and teres major on its lips" },
+        "deltoid_tuberosity": { "skin_visible": false, "note": "deltoid insertion" },
+        "medial_epicondyle": { "skin_visible": true, "note": "common flexor origin, ulnar collateral ligament" },
+        "lateral_epicondyle": { "skin_visible": true, "note": "common extensor origin, radial collateral ligament" },
+        "capitulum": { "skin_visible": false, "note": "centre of the capitulum sphere (radiohumeral contact)" },
+        "trochlea": { "skin_visible": false, "note": "centre of the trochlea on the elbow axis" }
+      }
+    },
+    {
+      "id": "ulna", "sides": ["L", "R"], "class": "long", "generator": "ulna", "frame": { "joint": "humeroulnar" },
+      "dims": {
+        "max_length": { "F": [250.2, 14.5], "M": [272.2, 15.6], "scale": "L", "def": "olecranon tip to styloid tip",
+          "src": "Croatian skeletal samples, PMC5470124 (spec/skeleton.md §5)" },
+        "carrying_angle": { "both": [12.5, 1.5], "scale": "A", "unverified": true, "src": "spec/joints.md §2, §6 (R): 10-15°" }
+      },
+      "derived": {
+        "tro_x": "-humerus.trochlea_offset*cos(ulna.carrying_angle)",
+        "tro_y": "humerus.trochlea_offset*sin(ulna.carrying_angle)",
+        "cap_x": "humerus.capitulum_offset*cos(ulna.carrying_angle)",
+        "cap_y": "-humerus.capitulum_offset*sin(ulna.carrying_angle)",
+        "olecranon_y": "ulna.tro_y + humerus.trochlea_radius + 0.016*ulna.max_length",
+        "styloid_y": "ulna.olecranon_y - ulna.max_length",
+        "head_radius": "0.032*ulna.max_length",
+        "head_x": "ulna.tro_x + 1.5",
+        "head_y": "ulna.styloid_y + 0.045*ulna.max_length",
+        "head_z": "-2",
+        "rh_x": "ulna.cap_x",
+        "rh_y": "ulna.cap_y - humerus.capitulum_radius - 1.5 - radius.head_half",
+        "rh_z": "0"
+      },
+      "anchors": {
+        "radial_head": { "pos": ["ulna.rh_x", "ulna.rh_y", "ulna.rh_z"],
+          "note": "centre of the radial head under the capitulum, in the ulna's frame (radioulnar pivot origin)" }
+      },
+      "shape": {
+        "shaft_radius": "0.034*ulna.max_length",
+        "notch_gap": 1.5
+      },
+      "unverified": true,
+      "note": "olecranon, coronoid and head proportions are design values; the trochlear notch is carved by the humeral trochlea's cylinder plus notch_gap of cartilage",
+      "landmarks": {
+        "olecranon_tip": { "skin_visible": true, "note": "posterior-superior olecranon: triceps insertion, the point of the elbow" },
+        "coronoid": { "skin_visible": false, "note": "tip of the coronoid process" },
+        "ulnar_head": { "skin_visible": true, "note": "centre of the ulnar head (on the pronation axis)" },
+        "ulnar_styloid": { "skin_visible": true, "note": "styloid tip" },
+        "ulnar_tuberosity": { "skin_visible": false, "note": "brachialis insertion" }
+      }
+    },
+    {
+      "id": "radius", "sides": ["L", "R"], "class": "long", "generator": "radius", "frame": { "joint": "radioulnar" },
+      "dims": {
+        "max_length": { "F": [233.0, 13.5], "M": [255.6, 14.5], "scale": "L", "unverified": true,
+          "def": "head rim to styloid tip",
+          "note": "M from Trotter & Gleser 1952 white male 3.78 L + 79.01 at 175.62 cm (spec/skeleton.md §4.4); F = ulna F × 0.931, the same equations' radius/ulna ratio at the male mean (ulna 3.70 L + 74.05 gives 274.5, the measured 272.2 agrees); ANSUR radiale-stylion (241.3 F / 267.9 M on the skin) overestimates the bone" }
+      },
+      "derived": {
+        "head_radius": "0.045*radius.max_length",
+        "head_half": "0.017*radius.max_length",
+        "top_y": "radius.head_half + 2.5",
+        "styloid_y": "radius.top_y - radius.max_length",
+        "distal_half": "0.055*radius.max_length + 3",
+        "distal_x": "ulna.head_x + ulna.head_radius + 1 + 0.055*radius.max_length - ulna.rh_x",
+        "distal_z": "1.5",
+        "styloid_x": "radius.distal_x + 0.055*radius.max_length + 0.5",
+        "pivot_x": "ulna.head_x - ulna.rh_x",
+        "pivot_y": "ulna.head_y - ulna.rh_y",
+        "pivot_z": "ulna.head_z - ulna.rh_z",
+        "wrist_x": "0.5*(radius.styloid_x + ulna.head_x - 3 - ulna.rh_x)",
+        "wrist_y": "0.5*(radius.styloid_y + ulna.styloid_y - ulna.rh_y)",
+        "wrist_z": "0.5*(radius.distal_z + ulna.head_z - 4 - ulna.rh_z)"
+      },
+      "anchors": {
+        "wrist": { "pos": ["radius.wrist_x", "radius.wrist_y", "radius.wrist_z"],
+          "note": "radiocarpal joint centre: midway between the radial and ulnar styloid tips; rot 0 in the anatomical position (palm forward)" }
+      },
+      "shape": {
+        "shaft_radius": "0.03*radius.max_length",
+        "bow": "0.025*radius.max_length"
+      },
+      "unverified": true,
+      "note": "head, neck, tuberosity, lateral bow and distal-end proportions are design values; the head's fovea is carved by the capitulum and the ulnar notch by the ulnar head, each with 1-1.5 mm of cartilage",
+      "landmarks": {
+        "radial_head": { "skin_visible": true, "note": "centre of the radial head (pronation axis origin); radiale lies on its rim" },
+        "radial_tuberosity": { "skin_visible": false, "note": "biceps brachii insertion" },
+        "radial_styloid": { "skin_visible": true, "note": "styloid tip: brachioradialis" },
+        "listers_tubercle": { "skin_visible": true, "note": "dorsal tubercle: extensor pollicis longus pulley" }
+      }
+    }
+  ]
+}

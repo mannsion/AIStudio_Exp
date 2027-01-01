@@ -1,0 +1,45 @@
+include:
+  # The one local entry point: http://127.0.0.1:3000 (configurable AISTUDIO_PORT). Every service
+  # below is private behind it, routed by path.
+  - path: ./infrastructure/configuration/services/traefik/compose.yaml
+    env_file: ./infrastructure/configuration/services/traefik/local.env
+  - path: ./infrastructure/configuration/services/conductor/compose.yaml
+    env_file:
+      - ${AISTUDIO_WEIGHTROOM_ENV:-./infrastructure/weightroom/configuration/local.env.example}
+  - path: ./infrastructure/configuration/services/app/compose.yaml
+    env_file:
+      - ${AISTUDIO_WEIGHTROOM_ENV:-./infrastructure/weightroom/configuration/local.env.example}
+  # ComfyUI reads its models from weightroom's views (WEIGHTROOM_HOME comes from weightroom's local.env).
+  - path:
+      - ./infrastructure/configuration/services/comfyui/compose.yaml
+      - ./infrastructure/configuration/services/comfyui/${AISTUDIO_COMFYUI_BACKEND:-cuda}/compose.yaml
+    project_directory: ./infrastructure/configuration/services/comfyui
+    env_file:
+      - ${AISTUDIO_WEIGHTROOM_ENV:-./infrastructure/weightroom/configuration/local.env.example}
+      - ./infrastructure/configuration/services/comfyui/local.env
+  - path: ./infrastructure/configuration/services/media/compose.yaml
+    env_file:
+      - ./infrastructure/configuration/services/media/local.env
+  # The 3D People plugin's engines: images only, each run is a one-shot container on a card (Conductor's `engine` lane).
+  - path: ./infrastructure/configuration/services/engines/compose.yaml
+  - path: ./infrastructure/configuration/services/blender/compose.yaml
+  # The anatomy worker: geometry ops (skeleton, muscles, soft tissue, molding), one job at a time, behind the same gateway.
+  - path: ./infrastructure/configuration/services/anatomy/compose.yaml
+    env_file:
+      - ${AISTUDIO_WEIGHTROOM_ENV:-./infrastructure/weightroom/configuration/local.env.example}
+  # Vision reads its weights from weightroom's ComfyUI view (WEIGHTROOM_HOME comes from weightroom's local.env).
+  - path: ./infrastructure/configuration/services/vision/compose.yaml
+    env_file:
+      - ${AISTUDIO_WEIGHTROOM_ENV:-./infrastructure/weightroom/configuration/local.env.example}
+      - ./infrastructure/configuration/services/vision/local.env
+  - path: ./infrastructure/configuration/services/browser/compose.yaml
+    env_file:
+      - ./infrastructure/configuration/services/browser/local.env
+  # weightroom lives in the monorepo (infrastructure/weightroom); its Traefik route override merges
+  # onto its compose definition (see infrastructure/configuration/services/weightroom/traefik.yaml).
+  - path:
+      - ./infrastructure/weightroom/compose.yaml
+      - ./infrastructure/configuration/services/weightroom/traefik.yaml
+    env_file:
+      - ${AISTUDIO_WEIGHTROOM_ENV:-./infrastructure/weightroom/configuration/local.env.example}
+      - ./infrastructure/configuration/services/traefik/local.env

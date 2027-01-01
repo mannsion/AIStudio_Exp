@@ -1,0 +1,843 @@
+{
+  "schema": "aistudio.bodyplan.joints/1",
+  "records": [
+    {
+      "id": "lumbosacral",
+      "type": "intervertebral",
+      "curve": "lumbar",
+      "parent": "sacrum",
+      "child": "l5",
+      "at": "s1_superior",
+      "offset": [0, "spine.disc_l5_s1*closure.stature*dial.torso", 0],
+      "rest": ["- l5.wedge", 0, 0],
+      "dofs": [
+        {
+          "name": "flexion",
+          "axis": "X",
+          "sign": 1,
+          "norm": {"F": [-5.3, 10.7], "M": [-4.6, 11.4]},
+          "src": "White & Panjabi lumbar flexion-extension 12–20° per level (midpoint 16), split by the measured lumbar active flexion / extension F 55.8 / 27.5, M 56.1 / 22.6 (spec/joints.md §3.2–3.3; D)"
+        },
+        {
+          "name": "lateral",
+          "axis": "Z",
+          "sign": -1,
+          "norm": {"both": [-7.0, 7.0]},
+          "src": "White & Panjabi lumbar lateral flexion 6–8° per level per side (midpoint 7) (spec/joints.md §3.3, R)"
+        },
+        {
+          "name": "rotation",
+          "axis": "Y",
+          "sign": 1,
+          "norm": {"both": [-2.0, 2.0]},
+          "src": "White & Panjabi lumbar rotation 1–3° per level per side (midpoint 2) (spec/joints.md §3.3, R)"
+        }
+      ],
+      "ligaments": [],
+      "muscles_limiting": [],
+      "note": "rest X: the segmental angle (superior-to-superior endplate, a share of the regional sum in spine.*_seg; most lordosis at L4–S1) minus the child's wedge plus the parent's, so frame angles sum to the regional measures; the per-level shares are design values (Bernhardt-type distribution), unverified; offset: the L5–S1 disc along the S1 endplate normal"
+    },
+    {
+      "id": "l4_l5",
+      "type": "intervertebral",
+      "curve": "lumbar",
+      "parent": "l5",
+      "child": "l4",
+      "at": "superior",
+      "rest": ["- l4.wedge + l5.wedge", 0, 0],
+      "dofs": [
+        {
+          "name": "flexion",
+          "axis": "X",
+          "sign": 1,
+          "norm": {"F": [-5.3, 10.7], "M": [-4.6, 11.4]},
+          "src": "White & Panjabi lumbar flexion-extension 12–20° per level (midpoint 16), split by the measured lumbar active flexion / extension F 55.8 / 27.5, M 56.1 / 22.6 (spec/joints.md §3.2–3.3; D)"
+        },
+        {
+          "name": "lateral",
+          "axis": "Z",
+          "sign": -1,
+          "norm": {"both": [-7.0, 7.0]},
+          "src": "White & Panjabi lumbar lateral flexion 6–8° per level per side (midpoint 7) (spec/joints.md §3.3, R)"
+        },
+        {
+          "name": "rotation",
+          "axis": "Y",
+          "sign": 1,
+          "norm": {"both": [-2.0, 2.0]},
+          "src": "White & Panjabi lumbar rotation 1–3° per level per side (midpoint 2) (spec/joints.md §3.3, R)"
+        }
+      ],
+      "ligaments": [],
+      "muscles_limiting": [],
+      "note": "rest X: the segmental angle (superior-to-superior endplate, a share of the regional sum in spine.*_seg; most lordosis at L4–S1) minus the child's wedge plus the parent's, so frame angles sum to the regional measures; the per-level shares are design values (Bernhardt-type distribution), unverified"
+    },
+    {
+      "id": "l3_l4",
+      "type": "intervertebral",
+      "curve": "lumbar",
+      "parent": "l4",
+      "child": "l3",
+      "at": "superior",
+      "rest": ["- l3.wedge + l4.wedge", 0, 0],
+      "dofs": [
+        {
+          "name": "flexion",
+          "axis": "X",
+          "sign": 1,
+          "norm": {"F": [-5.3, 10.7], "M": [-4.6, 11.4]},
+          "src": "White & Panjabi lumbar flexion-extension 12–20° per level (midpoint 16), split by the measured lumbar active flexion / extension F 55.8 / 27.5, M 56.1 / 22.6 (spec/joints.md §3.2–3.3; D)"
+        },
+        {
+          "name": "lateral",
+          "axis": "Z",
+          "sign": -1,
+          "norm": {"both": [-7.0, 7.0]},
+          "src": "White & Panjabi lumbar lateral flexion 6–8° per level per side (midpoint 7) (spec/joints.md §3.3, R)"
+        },
+        {
+          "name": "rotation",
+          "axis": "Y",
+          "sign": 1,
+          "norm": {"both": [-2.0, 2.0]},
+          "src": "White & Panjabi lumbar rotation 1–3° per level per side (midpoint 2) (spec/joints.md §3.3, R)"
+        }
+      ],
+      "ligaments": [],
+      "muscles_limiting": [],
+      "note": "rest X: the segmental angle (superior-to-superior endplate, a share of the regional sum in spine.*_seg; most lordosis at L4–S1) minus the child's wedge plus the parent's, so frame angles sum to the regional measures; the per-level shares are design values (Bernhardt-type distribution), unverified"
+    },
+    {
+      "id": "l2_l3",
+      "type": "intervertebral",
+      "curve": "lumbar",
+      "parent": "l3",
+      "child": "l2",
+      "at": "superior",
+      "rest": ["- l2.wedge + l3.wedge", 0, 0],
+      "dofs": [
+        {
+          "name": "flexion",
+          "axis": "X",
+          "sign": 1,
+          "norm": {"F": [-5.3, 10.7], "M": [-4.6, 11.4]},
+          "src": "White & Panjabi lumbar flexion-extension 12–20° per level (midpoint 16), split by the measured lumbar active flexion / extension F 55.8 / 27.5, M 56.1 / 22.6 (spec/joints.md §3.2–3.3; D)"
+        },
+        {
+          "name": "lateral",
+          "axis": "Z",
+          "sign": -1,
+          "norm": {"both": [-7.0, 7.0]},
+          "src": "White & Panjabi lumbar lateral flexion 6–8° per level per side (midpoint 7) (spec/joints.md §3.3, R)"
+        },
+        {
+          "name": "rotation",
+          "axis": "Y",
+          "sign": 1,
+          "norm": {"both": [-2.0, 2.0]},
+          "src": "White & Panjabi lumbar rotation 1–3° per level per side (midpoint 2) (spec/joints.md §3.3, R)"
+        }
+      ],
+      "ligaments": [],
+      "muscles_limiting": [],
+      "note": "rest X: the segmental angle (superior-to-superior endplate, a share of the regional sum in spine.*_seg; most lordosis at L4–S1) minus the child's wedge plus the parent's, so frame angles sum to the regional measures; the per-level shares are design values (Bernhardt-type distribution), unverified"
+    },
+    {
+      "id": "l1_l2",
+      "type": "intervertebral",
+      "curve": "lumbar",
+      "parent": "l2",
+      "child": "l1",
+      "at": "superior",
+      "rest": ["- l1.wedge + l2.wedge", 0, 0],
+      "dofs": [
+        {
+          "name": "flexion",
+          "axis": "X",
+          "sign": 1,
+          "norm": {"F": [-5.3, 10.7], "M": [-4.6, 11.4]},
+          "src": "White & Panjabi lumbar flexion-extension 12–20° per level (midpoint 16), split by the measured lumbar active flexion / extension F 55.8 / 27.5, M 56.1 / 22.6 (spec/joints.md §3.2–3.3; D)"
+        },
+        {
+          "name": "lateral",
+          "axis": "Z",
+          "sign": -1,
+          "norm": {"both": [-7.0, 7.0]},
+          "src": "White & Panjabi lumbar lateral flexion 6–8° per level per side (midpoint 7) (spec/joints.md §3.3, R)"
+        },
+        {
+          "name": "rotation",
+          "axis": "Y",
+          "sign": 1,
+          "norm": {"both": [-2.0, 2.0]},
+          "src": "White & Panjabi lumbar rotation 1–3° per level per side (midpoint 2) (spec/joints.md §3.3, R)"
+        }
+      ],
+      "ligaments": [],
+      "muscles_limiting": [],
+      "note": "rest X: the segmental angle (superior-to-superior endplate, a share of the regional sum in spine.*_seg; most lordosis at L4–S1) minus the child's wedge plus the parent's, so frame angles sum to the regional measures; the per-level shares are design values (Bernhardt-type distribution), unverified"
+    },
+    {
+      "id": "t12_l1",
+      "type": "intervertebral",
+      "parent": "l1",
+      "child": "t12",
+      "at": "superior",
+      "rest": ["spine.thoracolumbar - t12.wedge + l1.wedge", 0, 0],
+      "dofs": [
+        {
+          "name": "flexion",
+          "axis": "X",
+          "sign": 1,
+          "norm": {"F": [-5.3, 10.7], "M": [-4.6, 11.4]},
+          "src": "White & Panjabi lumbar flexion-extension 12–20° per level (midpoint 16), split by the measured lumbar active flexion / extension F 55.8 / 27.5, M 56.1 / 22.6 (spec/joints.md §3.2–3.3; D)",
+          "note": "T11–L1: lumbar per-level values (lumbar-type facets at T12), unverified for these levels"
+        },
+        {
+          "name": "lateral",
+          "axis": "Z",
+          "sign": -1,
+          "norm": {"both": [-7.0, 7.0]},
+          "src": "White & Panjabi lumbar lateral flexion 6–8° per level per side (midpoint 7) (spec/joints.md §3.3, R)",
+          "note": "T11–L1: lumbar per-level values (lumbar-type facets at T12), unverified for these levels"
+        },
+        {
+          "name": "rotation",
+          "axis": "Y",
+          "sign": 1,
+          "norm": {"both": [-2.0, 2.0]},
+          "src": "White & Panjabi lumbar rotation 1–3° per level per side (midpoint 2) (spec/joints.md §3.3, R)",
+          "note": "T11–L1: lumbar per-level values (lumbar-type facets at T12), unverified for these levels"
+        }
+      ],
+      "ligaments": [],
+      "muscles_limiting": [],
+      "note": "rest X: the segmental angle (superior-to-superior endplate, a share of the regional sum in spine.*_seg; most lordosis at L4–S1) minus the child's wedge plus the parent's, so frame angles sum to the regional measures; the per-level shares are design values (Bernhardt-type distribution), unverified"
+    },
+    {
+      "id": "t11_t12",
+      "type": "intervertebral",
+      "curve": "thoracic",
+      "parent": "t12",
+      "child": "t11",
+      "at": "superior",
+      "rest": ["- t11.wedge + t12.wedge", 0, 0],
+      "dofs": [
+        {
+          "name": "flexion",
+          "axis": "X",
+          "sign": 1,
+          "norm": {"F": [-5.3, 10.7], "M": [-4.6, 11.4]},
+          "src": "White & Panjabi lumbar flexion-extension 12–20° per level (midpoint 16), split by the measured lumbar active flexion / extension F 55.8 / 27.5, M 56.1 / 22.6 (spec/joints.md §3.2–3.3; D)",
+          "note": "T11–L1: lumbar per-level values (lumbar-type facets at T12), unverified for these levels"
+        },
+        {
+          "name": "lateral",
+          "axis": "Z",
+          "sign": -1,
+          "norm": {"both": [-7.0, 7.0]},
+          "src": "White & Panjabi lumbar lateral flexion 6–8° per level per side (midpoint 7) (spec/joints.md §3.3, R)",
+          "note": "T11–L1: lumbar per-level values (lumbar-type facets at T12), unverified for these levels"
+        },
+        {
+          "name": "rotation",
+          "axis": "Y",
+          "sign": 1,
+          "norm": {"both": [-2.0, 2.0]},
+          "src": "White & Panjabi lumbar rotation 1–3° per level per side (midpoint 2) (spec/joints.md §3.3, R)",
+          "note": "T11–L1: lumbar per-level values (lumbar-type facets at T12), unverified for these levels"
+        }
+      ],
+      "ligaments": [],
+      "muscles_limiting": [],
+      "note": "rest X: the segmental angle (superior-to-superior endplate, a share of the regional sum in spine.*_seg; most lordosis at L4–S1) minus the child's wedge plus the parent's, so frame angles sum to the regional measures; the per-level shares are design values (Bernhardt-type distribution), unverified"
+    },
+    {
+      "id": "t10_t11",
+      "type": "intervertebral",
+      "curve": "thoracic",
+      "parent": "t11",
+      "child": "t10",
+      "at": "superior",
+      "rest": ["- t10.wedge + t11.wedge", 0, 0],
+      "dofs": [
+        {
+          "name": "flexion",
+          "axis": "X",
+          "sign": 1,
+          "norm": {"both": [-2.5, 2.5]},
+          "src": "White & Panjabi T1–T10 flexion-extension 4–6° per segment (midpoint 5, split evenly) (spec/joints.md §3.3, R; D)"
+        },
+        {
+          "name": "lateral",
+          "axis": "Z",
+          "sign": -1,
+          "norm": {"both": [-6.0, 6.0]},
+          "unverified": true,
+          "note": "no per-segment thoracic lateral bending in the spec; 6° per side recalled (White & Panjabi), verify"
+        },
+        {
+          "name": "rotation",
+          "axis": "Y",
+          "sign": 1,
+          "norm": {"both": [-7.5, 7.5]},
+          "src": "White & Panjabi T1–T10 rotation 6–9° per segment per side (midpoint 7.5) (spec/joints.md §3.3, R)"
+        }
+      ],
+      "ligaments": [],
+      "muscles_limiting": [],
+      "note": "rest X: the segmental angle (superior-to-superior endplate, a share of the regional sum in spine.*_seg; most lordosis at L4–S1) minus the child's wedge plus the parent's, so frame angles sum to the regional measures; the per-level shares are design values (Bernhardt-type distribution), unverified"
+    },
+    {
+      "id": "t9_t10",
+      "type": "intervertebral",
+      "curve": "thoracic",
+      "parent": "t10",
+      "child": "t9",
+      "at": "superior",
+      "rest": ["- t9.wedge + t10.wedge", 0, 0],
+      "dofs": [
+        {
+          "name": "flexion",
+          "axis": "X",
+          "sign": 1,
+          "norm": {"both": [-2.5, 2.5]},
+          "src": "White & Panjabi T1–T10 flexion-extension 4–6° per segment (midpoint 5, split evenly) (spec/joints.md §3.3, R; D)"
+        },
+        {
+          "name": "lateral",
+          "axis": "Z",
+          "sign": -1,
+          "norm": {"both": [-6.0, 6.0]},
+          "unverified": true,
+          "note": "no per-segment thoracic lateral bending in the spec; 6° per side recalled (White & Panjabi), verify"
+        },
+        {
+          "name": "rotation",
+          "axis": "Y",
+          "sign": 1,
+          "norm": {"both": [-7.5, 7.5]},
+          "src": "White & Panjabi T1–T10 rotation 6–9° per segment per side (midpoint 7.5) (spec/joints.md §3.3, R)"
+        }
+      ],
+      "ligaments": [],
+      "muscles_limiting": [],
+      "note": "rest X: the segmental angle (superior-to-superior endplate, a share of the regional sum in spine.*_seg; most lordosis at L4–S1) minus the child's wedge plus the parent's, so frame angles sum to the regional measures; the per-level shares are design values (Bernhardt-type distribution), unverified"
+    },
+    {
+      "id": "t8_t9",
+      "type": "intervertebral",
+      "curve": "thoracic",
+      "parent": "t9",
+      "child": "t8",
+      "at": "superior",
+      "rest": ["- t8.wedge + t9.wedge", 0, 0],
+      "dofs": [
+        {
+          "name": "flexion",
+          "axis": "X",
+          "sign": 1,
+          "norm": {"both": [-2.5, 2.5]},
+          "src": "White & Panjabi T1–T10 flexion-extension 4–6° per segment (midpoint 5, split evenly) (spec/joints.md §3.3, R; D)"
+        },
+        {
+          "name": "lateral",
+          "axis": "Z",
+          "sign": -1,
+          "norm": {"both": [-6.0, 6.0]},
+          "unverified": true,
+          "note": "no per-segment thoracic lateral bending in the spec; 6° per side recalled (White & Panjabi), verify"
+        },
+        {
+          "name": "rotation",
+          "axis": "Y",
+          "sign": 1,
+          "norm": {"both": [-7.5, 7.5]},
+          "src": "White & Panjabi T1–T10 rotation 6–9° per segment per side (midpoint 7.5) (spec/joints.md §3.3, R)"
+        }
+      ],
+      "ligaments": [],
+      "muscles_limiting": [],
+      "note": "rest X: the segmental angle (superior-to-superior endplate, a share of the regional sum in spine.*_seg; most lordosis at L4–S1) minus the child's wedge plus the parent's, so frame angles sum to the regional measures; the per-level shares are design values (Bernhardt-type distribution), unverified"
+    },
+    {
+      "id": "t7_t8",
+      "type": "intervertebral",
+      "curve": "thoracic",
+      "parent": "t8",
+      "child": "t7",
+      "at": "superior",
+      "rest": ["- t7.wedge + t8.wedge", 0, 0],
+      "dofs": [
+        {
+          "name": "flexion",
+          "axis": "X",
+          "sign": 1,
+          "norm": {"both": [-2.5, 2.5]},
+          "src": "White & Panjabi T1–T10 flexion-extension 4–6° per segment (midpoint 5, split evenly) (spec/joints.md §3.3, R; D)"
+        },
+        {
+          "name": "lateral",
+          "axis": "Z",
+          "sign": -1,
+          "norm": {"both": [-6.0, 6.0]},
+          "unverified": true,
+          "note": "no per-segment thoracic lateral bending in the spec; 6° per side recalled (White & Panjabi), verify"
+        },
+        {
+          "name": "rotation",
+          "axis": "Y",
+          "sign": 1,
+          "norm": {"both": [-7.5, 7.5]},
+          "src": "White & Panjabi T1–T10 rotation 6–9° per segment per side (midpoint 7.5) (spec/joints.md §3.3, R)"
+        }
+      ],
+      "ligaments": [],
+      "muscles_limiting": [],
+      "note": "rest X: the segmental angle (superior-to-superior endplate, a share of the regional sum in spine.*_seg; most lordosis at L4–S1) minus the child's wedge plus the parent's, so frame angles sum to the regional measures; the per-level shares are design values (Bernhardt-type distribution), unverified"
+    },
+    {
+      "id": "t6_t7",
+      "type": "intervertebral",
+      "curve": "thoracic",
+      "parent": "t7",
+      "child": "t6",
+      "at": "superior",
+      "rest": ["- t6.wedge + t7.wedge", 0, 0],
+      "dofs": [
+        {
+          "name": "flexion",
+          "axis": "X",
+          "sign": 1,
+          "norm": {"both": [-2.5, 2.5]},
+          "src": "White & Panjabi T1–T10 flexion-extension 4–6° per segment (midpoint 5, split evenly) (spec/joints.md §3.3, R; D)"
+        },
+        {
+          "name": "lateral",
+          "axis": "Z",
+          "sign": -1,
+          "norm": {"both": [-6.0, 6.0]},
+          "unverified": true,
+          "note": "no per-segment thoracic lateral bending in the spec; 6° per side recalled (White & Panjabi), verify"
+        },
+        {
+          "name": "rotation",
+          "axis": "Y",
+          "sign": 1,
+          "norm": {"both": [-7.5, 7.5]},
+          "src": "White & Panjabi T1–T10 rotation 6–9° per segment per side (midpoint 7.5) (spec/joints.md §3.3, R)"
+        }
+      ],
+      "ligaments": [],
+      "muscles_limiting": [],
+      "note": "rest X: the segmental angle (superior-to-superior endplate, a share of the regional sum in spine.*_seg; most lordosis at L4–S1) minus the child's wedge plus the parent's, so frame angles sum to the regional measures; the per-level shares are design values (Bernhardt-type distribution), unverified"
+    },
+    {
+      "id": "t5_t6",
+      "type": "intervertebral",
+      "curve": "thoracic",
+      "parent": "t6",
+      "child": "t5",
+      "at": "superior",
+      "rest": ["- t5.wedge + t6.wedge", 0, 0],
+      "dofs": [
+        {
+          "name": "flexion",
+          "axis": "X",
+          "sign": 1,
+          "norm": {"both": [-2.5, 2.5]},
+          "src": "White & Panjabi T1–T10 flexion-extension 4–6° per segment (midpoint 5, split evenly) (spec/joints.md §3.3, R; D)"
+        },
+        {
+          "name": "lateral",
+          "axis": "Z",
+          "sign": -1,
+          "norm": {"both": [-6.0, 6.0]},
+          "unverified": true,
+          "note": "no per-segment thoracic lateral bending in the spec; 6° per side recalled (White & Panjabi), verify"
+        },
+        {
+          "name": "rotation",
+          "axis": "Y",
+          "sign": 1,
+          "norm": {"both": [-7.5, 7.5]},
+          "src": "White & Panjabi T1–T10 rotation 6–9° per segment per side (midpoint 7.5) (spec/joints.md §3.3, R)"
+        }
+      ],
+      "ligaments": [],
+      "muscles_limiting": [],
+      "note": "rest X: the segmental angle (superior-to-superior endplate, a share of the regional sum in spine.*_seg; most lordosis at L4–S1) minus the child's wedge plus the parent's, so frame angles sum to the regional measures; the per-level shares are design values (Bernhardt-type distribution), unverified"
+    },
+    {
+      "id": "t4_t5",
+      "type": "intervertebral",
+      "curve": "thoracic",
+      "parent": "t5",
+      "child": "t4",
+      "at": "superior",
+      "rest": ["- t4.wedge + t5.wedge", 0, 0],
+      "dofs": [
+        {
+          "name": "flexion",
+          "axis": "X",
+          "sign": 1,
+          "norm": {"both": [-2.5, 2.5]},
+          "src": "White & Panjabi T1–T10 flexion-extension 4–6° per segment (midpoint 5, split evenly) (spec/joints.md §3.3, R; D)"
+        },
+        {
+          "name": "lateral",
+          "axis": "Z",
+          "sign": -1,
+          "norm": {"both": [-6.0, 6.0]},
+          "unverified": true,
+          "note": "no per-segment thoracic lateral bending in the spec; 6° per side recalled (White & Panjabi), verify"
+        },
+        {
+          "name": "rotation",
+          "axis": "Y",
+          "sign": 1,
+          "norm": {"both": [-7.5, 7.5]},
+          "src": "White & Panjabi T1–T10 rotation 6–9° per segment per side (midpoint 7.5) (spec/joints.md §3.3, R)"
+        }
+      ],
+      "ligaments": [],
+      "muscles_limiting": [],
+      "note": "rest X: the segmental angle (superior-to-superior endplate, a share of the regional sum in spine.*_seg; most lordosis at L4–S1) minus the child's wedge plus the parent's, so frame angles sum to the regional measures; the per-level shares are design values (Bernhardt-type distribution), unverified"
+    },
+    {
+      "id": "t3_t4",
+      "type": "intervertebral",
+      "parent": "t4",
+      "child": "t3",
+      "at": "superior",
+      "rest": ["spine.upper_kyphosis/3 - t3.wedge + t4.wedge", 0, 0],
+      "dofs": [
+        {
+          "name": "flexion",
+          "axis": "X",
+          "sign": 1,
+          "norm": {"both": [-2.5, 2.5]},
+          "src": "White & Panjabi T1–T10 flexion-extension 4–6° per segment (midpoint 5, split evenly) (spec/joints.md §3.3, R; D)"
+        },
+        {
+          "name": "lateral",
+          "axis": "Z",
+          "sign": -1,
+          "norm": {"both": [-6.0, 6.0]},
+          "unverified": true,
+          "note": "no per-segment thoracic lateral bending in the spec; 6° per side recalled (White & Panjabi), verify"
+        },
+        {
+          "name": "rotation",
+          "axis": "Y",
+          "sign": 1,
+          "norm": {"both": [-7.5, 7.5]},
+          "src": "White & Panjabi T1–T10 rotation 6–9° per segment per side (midpoint 7.5) (spec/joints.md §3.3, R)"
+        }
+      ],
+      "ligaments": [],
+      "muscles_limiting": [],
+      "note": "rest X: the segmental angle (superior-to-superior endplate, a share of the regional sum in spine.*_seg; most lordosis at L4–S1) minus the child's wedge plus the parent's, so frame angles sum to the regional measures; the per-level shares are design values (Bernhardt-type distribution), unverified"
+    },
+    {
+      "id": "t2_t3",
+      "type": "intervertebral",
+      "parent": "t3",
+      "child": "t2",
+      "at": "superior",
+      "rest": ["spine.upper_kyphosis/3 - t2.wedge + t3.wedge", 0, 0],
+      "dofs": [
+        {
+          "name": "flexion",
+          "axis": "X",
+          "sign": 1,
+          "norm": {"both": [-2.5, 2.5]},
+          "src": "White & Panjabi T1–T10 flexion-extension 4–6° per segment (midpoint 5, split evenly) (spec/joints.md §3.3, R; D)"
+        },
+        {
+          "name": "lateral",
+          "axis": "Z",
+          "sign": -1,
+          "norm": {"both": [-6.0, 6.0]},
+          "unverified": true,
+          "note": "no per-segment thoracic lateral bending in the spec; 6° per side recalled (White & Panjabi), verify"
+        },
+        {
+          "name": "rotation",
+          "axis": "Y",
+          "sign": 1,
+          "norm": {"both": [-7.5, 7.5]},
+          "src": "White & Panjabi T1–T10 rotation 6–9° per segment per side (midpoint 7.5) (spec/joints.md §3.3, R)"
+        }
+      ],
+      "ligaments": [],
+      "muscles_limiting": [],
+      "note": "rest X: the segmental angle (superior-to-superior endplate, a share of the regional sum in spine.*_seg; most lordosis at L4–S1) minus the child's wedge plus the parent's, so frame angles sum to the regional measures; the per-level shares are design values (Bernhardt-type distribution), unverified"
+    },
+    {
+      "id": "t1_t2",
+      "type": "intervertebral",
+      "parent": "t2",
+      "child": "t1",
+      "at": "superior",
+      "rest": ["spine.upper_kyphosis/3 - t1.wedge + t2.wedge", 0, 0],
+      "dofs": [
+        {
+          "name": "flexion",
+          "axis": "X",
+          "sign": 1,
+          "norm": {"both": [-2.5, 2.5]},
+          "src": "White & Panjabi T1–T10 flexion-extension 4–6° per segment (midpoint 5, split evenly) (spec/joints.md §3.3, R; D)"
+        },
+        {
+          "name": "lateral",
+          "axis": "Z",
+          "sign": -1,
+          "norm": {"both": [-6.0, 6.0]},
+          "unverified": true,
+          "note": "no per-segment thoracic lateral bending in the spec; 6° per side recalled (White & Panjabi), verify"
+        },
+        {
+          "name": "rotation",
+          "axis": "Y",
+          "sign": 1,
+          "norm": {"both": [-7.5, 7.5]},
+          "src": "White & Panjabi T1–T10 rotation 6–9° per segment per side (midpoint 7.5) (spec/joints.md §3.3, R)"
+        }
+      ],
+      "ligaments": [],
+      "muscles_limiting": [],
+      "note": "rest X: the segmental angle (superior-to-superior endplate, a share of the regional sum in spine.*_seg; most lordosis at L4–S1) minus the child's wedge plus the parent's, so frame angles sum to the regional measures; the per-level shares are design values (Bernhardt-type distribution), unverified"
+    },
+    {
+      "id": "c7_t1",
+      "type": "intervertebral",
+      "parent": "t1",
+      "child": "c7",
+      "at": "superior",
+      "rest": ["spine.cervicothoracic - c7.wedge + t1.wedge", 0, 0],
+      "dofs": [
+        {
+          "name": "flexion",
+          "axis": "X",
+          "sign": 1,
+          "norm": {"both": [-5.8, 4.2]},
+          "unverified": true,
+          "note": "C7–T1: the lower bound (10°) of the C2–C7 per-level range, split like the cervical levels"
+        },
+        {
+          "name": "lateral",
+          "axis": "Z",
+          "sign": -1,
+          "norm": {"both": [-7.5, 7.5]},
+          "src": "AAOS cervical lateral flexion 45° per side averaged over C2–T1, 6 joints (spec/joints.md §3.3, R; D)"
+        },
+        {
+          "name": "rotation",
+          "axis": "Y",
+          "sign": 1,
+          "norm": {"both": [-4.4, 4.4]},
+          "src": "AAOS cervical rotation 60–80° (70) less C1–C2 40–47° (43.5), averaged over C2–T1, 6 joints (spec/joints.md §3.3, R; D)"
+        }
+      ],
+      "ligaments": [],
+      "muscles_limiting": [],
+      "note": "rest X: the segmental angle (superior-to-superior endplate, a share of the regional sum in spine.*_seg; most lordosis at L4–S1) minus the child's wedge plus the parent's, so frame angles sum to the regional measures; the per-level shares are design values (Bernhardt-type distribution), unverified"
+    },
+    {
+      "id": "c6_c7",
+      "type": "intervertebral",
+      "curve": "cervical",
+      "parent": "c7",
+      "child": "c6",
+      "at": "superior",
+      "rest": ["- c6.wedge + c7.wedge", 0, 0],
+      "dofs": [
+        {
+          "name": "flexion",
+          "axis": "X",
+          "sign": 1,
+          "norm": {"both": [-7.8, 5.7]},
+          "src": "White & Panjabi per segment C2–C7 flexion-extension 10–17° (midpoint 13.5), split by the AAOS cervical flexion 45–50 / extension 45–85 (flexion share 0.42) (spec/joints.md §3.3, R; D)"
+        },
+        {
+          "name": "lateral",
+          "axis": "Z",
+          "sign": -1,
+          "norm": {"both": [-7.5, 7.5]},
+          "src": "AAOS cervical lateral flexion 45° per side averaged over C2–T1, 6 joints (spec/joints.md §3.3, R; D)"
+        },
+        {
+          "name": "rotation",
+          "axis": "Y",
+          "sign": 1,
+          "norm": {"both": [-4.4, 4.4]},
+          "src": "AAOS cervical rotation 60–80° (70) less C1–C2 40–47° (43.5), averaged over C2–T1, 6 joints (spec/joints.md §3.3, R; D)"
+        }
+      ],
+      "ligaments": [],
+      "muscles_limiting": [],
+      "note": "rest X: the segmental angle (superior-to-superior endplate, a share of the regional sum in spine.*_seg; most lordosis at L4–S1) minus the child's wedge plus the parent's, so frame angles sum to the regional measures; the per-level shares are design values (Bernhardt-type distribution), unverified"
+    },
+    {
+      "id": "c5_c6",
+      "type": "intervertebral",
+      "curve": "cervical",
+      "parent": "c6",
+      "child": "c5",
+      "at": "superior",
+      "rest": ["- c5.wedge + c6.wedge", 0, 0],
+      "dofs": [
+        {
+          "name": "flexion",
+          "axis": "X",
+          "sign": 1,
+          "norm": {"both": [-7.8, 5.7]},
+          "src": "White & Panjabi per segment C2–C7 flexion-extension 10–17° (midpoint 13.5), split by the AAOS cervical flexion 45–50 / extension 45–85 (flexion share 0.42) (spec/joints.md §3.3, R; D)"
+        },
+        {
+          "name": "lateral",
+          "axis": "Z",
+          "sign": -1,
+          "norm": {"both": [-7.5, 7.5]},
+          "src": "AAOS cervical lateral flexion 45° per side averaged over C2–T1, 6 joints (spec/joints.md §3.3, R; D)"
+        },
+        {
+          "name": "rotation",
+          "axis": "Y",
+          "sign": 1,
+          "norm": {"both": [-4.4, 4.4]},
+          "src": "AAOS cervical rotation 60–80° (70) less C1–C2 40–47° (43.5), averaged over C2–T1, 6 joints (spec/joints.md §3.3, R; D)"
+        }
+      ],
+      "ligaments": [],
+      "muscles_limiting": [],
+      "note": "rest X: the segmental angle (superior-to-superior endplate, a share of the regional sum in spine.*_seg; most lordosis at L4–S1) minus the child's wedge plus the parent's, so frame angles sum to the regional measures; the per-level shares are design values (Bernhardt-type distribution), unverified"
+    },
+    {
+      "id": "c4_c5",
+      "type": "intervertebral",
+      "curve": "cervical",
+      "parent": "c5",
+      "child": "c4",
+      "at": "superior",
+      "rest": ["- c4.wedge + c5.wedge", 0, 0],
+      "dofs": [
+        {
+          "name": "flexion",
+          "axis": "X",
+          "sign": 1,
+          "norm": {"both": [-7.8, 5.7]},
+          "src": "White & Panjabi per segment C2–C7 flexion-extension 10–17° (midpoint 13.5), split by the AAOS cervical flexion 45–50 / extension 45–85 (flexion share 0.42) (spec/joints.md §3.3, R; D)"
+        },
+        {
+          "name": "lateral",
+          "axis": "Z",
+          "sign": -1,
+          "norm": {"both": [-7.5, 7.5]},
+          "src": "AAOS cervical lateral flexion 45° per side averaged over C2–T1, 6 joints (spec/joints.md §3.3, R; D)"
+        },
+        {
+          "name": "rotation",
+          "axis": "Y",
+          "sign": 1,
+          "norm": {"both": [-4.4, 4.4]},
+          "src": "AAOS cervical rotation 60–80° (70) less C1–C2 40–47° (43.5), averaged over C2–T1, 6 joints (spec/joints.md §3.3, R; D)"
+        }
+      ],
+      "ligaments": [],
+      "muscles_limiting": [],
+      "note": "rest X: the segmental angle (superior-to-superior endplate, a share of the regional sum in spine.*_seg; most lordosis at L4–S1) minus the child's wedge plus the parent's, so frame angles sum to the regional measures; the per-level shares are design values (Bernhardt-type distribution), unverified"
+    },
+    {
+      "id": "c3_c4",
+      "type": "intervertebral",
+      "curve": "cervical",
+      "parent": "c4",
+      "child": "c3",
+      "at": "superior",
+      "rest": ["- c3.wedge + c4.wedge", 0, 0],
+      "dofs": [
+        {
+          "name": "flexion",
+          "axis": "X",
+          "sign": 1,
+          "norm": {"both": [-7.8, 5.7]},
+          "src": "White & Panjabi per segment C2–C7 flexion-extension 10–17° (midpoint 13.5), split by the AAOS cervical flexion 45–50 / extension 45–85 (flexion share 0.42) (spec/joints.md §3.3, R; D)"
+        },
+        {
+          "name": "lateral",
+          "axis": "Z",
+          "sign": -1,
+          "norm": {"both": [-7.5, 7.5]},
+          "src": "AAOS cervical lateral flexion 45° per side averaged over C2–T1, 6 joints (spec/joints.md §3.3, R; D)"
+        },
+        {
+          "name": "rotation",
+          "axis": "Y",
+          "sign": 1,
+          "norm": {"both": [-4.4, 4.4]},
+          "src": "AAOS cervical rotation 60–80° (70) less C1–C2 40–47° (43.5), averaged over C2–T1, 6 joints (spec/joints.md §3.3, R; D)"
+        }
+      ],
+      "ligaments": [],
+      "muscles_limiting": [],
+      "note": "rest X: the segmental angle (superior-to-superior endplate, a share of the regional sum in spine.*_seg; most lordosis at L4–S1) minus the child's wedge plus the parent's, so frame angles sum to the regional measures; the per-level shares are design values (Bernhardt-type distribution), unverified"
+    },
+    {
+      "id": "c2_c3",
+      "type": "intervertebral",
+      "curve": "cervical",
+      "parent": "c3",
+      "child": "c2",
+      "at": "superior",
+      "rest": ["- c2.wedge + c3.wedge", 0, 0],
+      "dofs": [
+        {
+          "name": "flexion",
+          "axis": "X",
+          "sign": 1,
+          "norm": {"both": [-7.8, 5.7]},
+          "src": "White & Panjabi per segment C2–C7 flexion-extension 10–17° (midpoint 13.5), split by the AAOS cervical flexion 45–50 / extension 45–85 (flexion share 0.42) (spec/joints.md §3.3, R; D)"
+        },
+        {
+          "name": "lateral",
+          "axis": "Z",
+          "sign": -1,
+          "norm": {"both": [-7.5, 7.5]},
+          "src": "AAOS cervical lateral flexion 45° per side averaged over C2–T1, 6 joints (spec/joints.md §3.3, R; D)"
+        },
+        {
+          "name": "rotation",
+          "axis": "Y",
+          "sign": 1,
+          "norm": {"both": [-4.4, 4.4]},
+          "src": "AAOS cervical rotation 60–80° (70) less C1–C2 40–47° (43.5), averaged over C2–T1, 6 joints (spec/joints.md §3.3, R; D)"
+        }
+      ],
+      "ligaments": [],
+      "muscles_limiting": [],
+      "note": "rest X: the segmental angle (superior-to-superior endplate, a share of the regional sum in spine.*_seg; most lordosis at L4–S1) minus the child's wedge plus the parent's, so frame angles sum to the regional measures; the per-level shares are design values (Bernhardt-type distribution), unverified"
+    },
+    {
+      "id": "atlantoaxial",
+      "type": "pivot",
+      "parent": "c2",
+      "child": "c1",
+      "at": "superior",
+      "rest": ["spine.atlas_tilt", 0, 0],
+      "dofs": [
+        {
+          "name": "rotation",
+          "axis": "Y",
+          "sign": 1,
+          "norm": {"both": [-43.5, 43.5]},
+          "src": "White & Panjabi C1–C2 rotation 40–47° per side (midpoint 43.5) (spec/joints.md §3.3, R)"
+        }
+      ],
+      "ligaments": [],
+      "muscles_limiting": [],
+      "note": "pivot about the dens axis (C1's origin sits on it at the lateral joint level)"
+    }
+  ]
+}

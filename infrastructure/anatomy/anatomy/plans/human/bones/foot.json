@@ -1,0 +1,422 @@
+{
+  "schema": "aistudio.bodyplan.bones/1",
+  "records": [
+    {
+      "id": "foot", "sides": ["L", "R"], "class": "measures",
+      "dims": {
+        "length": { "F": [246.3, 12.4], "M": [271.2, 13.1], "scale": "L", "def": "heel skin to the longest toe tip",
+                    "src": "ANSUR II 2012 foot length, NATICK/TR-15/007 (spec/skeleton.md §4.1)" },
+        "breadth": { "F": [92.6, 4.7], "M": [102.0, 4.9], "scale": "B", "def": "across the 1st and 5th metatarsal heads, skin",
+                     "src": "D: foot breadth / foot length 0.376 × ANSUR II foot length (spec/skeleton.md §4.1)" },
+        "ball_ratio": { "both": [0.74, 0], "def": "heel skin to the 1st metatarsal head / foot length",
+                        "src": "D: ball-of-foot / foot length, ANSUR II (spec/skeleton.md §4.1)" },
+        "arch_ratio": { "both": [0.16, 0.02], "def": "standing navicular tuberosity height / foot length", "unverified": true,
+                        "note": "navicular height ~35-45 mm in standard anatomy (R); phase 0 measures it from TotalSegmentator feet (spec/skeleton.md §7)" },
+        "toe_out_deg": { "both": [7, 4], "unverified": true,
+                         "note": "standing foot progression ~5-8 deg outward (R); a gait or standing-posture table would verify it" },
+        "ankle_height_ratio": { "both": [0.26, 0.01], "unverified": true,
+                                "note": "talocrural centre above the floor / foot length; 0.26 × 246.3 = 64 mm agrees with the Drillis & Contini ankle height 0.039 × stature (spec/skeleton.md §4.2)" },
+        "heel_ratio": { "both": [0.2, 0.01], "unverified": true,
+                        "note": "calcaneal posterior point behind the ankle centre / foot length (standard anatomy, R); TotalSegmentator calcanei would verify it" },
+        "heel_soft_tissue": { "both": [6, 1], "scale": "L", "unverified": true,
+                              "note": "posterior heel soft tissue over the calcaneal tuberosity, used to measure foot length from bone" },
+        "toe_pulp": { "both": [4, 1], "scale": "L", "unverified": true, "note": "soft tissue in front of the longest toe's tuft" },
+        "forefoot_soft_tissue": { "both": [5, 1], "scale": "L", "unverified": true,
+                                  "note": "medial soft tissue over the 1st and lateral over the 5th metatarsal head (foot breadth from bone)" }
+      },
+      "derived": {
+        "scale": "foot.length/246.3",
+        "floor": "-foot.ankle_height_ratio*foot.length",
+        "arch_height": "foot.arch_ratio*foot.length",
+        "ball_length": "foot.ball_ratio*foot.length",
+        "heel_z": "-foot.heel_ratio*foot.length",
+        "heel_skin_z": "foot.heel_z - foot.heel_soft_tissue",
+        "tip_z": "foot.heel_skin_z + foot.length - foot.toe_pulp",
+        "post_x": "0.022*foot.breadth", "post_y": "foot.floor + 36*foot.scale", "post_z": "foot.heel_z",
+        "hc_x": "-0.043*foot.breadth", "hc_y": "foot.floor + 18", "hc_z": "-0.126*foot.length",
+        "sub_x": "0.0216*foot.breadth", "sub_y": "foot.floor + 0.203*foot.length", "sub_z": "-0.0162*foot.length",
+        "tn_x": "-0.0864*foot.breadth", "tn_y": "foot.floor + 1.142*foot.arch_height", "tn_z": "0.1218*foot.length",
+        "nt_x": "foot.tn_x - 25*foot.scale", "nt_y": "foot.floor + foot.arch_height", "nt_z": "foot.tn_z + 13*foot.scale",
+        "cc_x": "0.173*foot.breadth", "cc_y": "foot.floor + 0.85*foot.arch_height", "cc_z": "0.1137*foot.length",
+        "cnm_x": "-0.2*foot.breadth", "cnm_y": "foot.floor + 1.066*foot.arch_height", "cnm_z": "0.2192*foot.length",
+        "cni_x": "-0.0648*foot.breadth", "cni_y": "foot.floor + 1.015*foot.arch_height", "cni_z": "0.2152*foot.length",
+        "cnl_x": "0.054*foot.breadth", "cnl_y": "foot.floor + 0.964*foot.arch_height", "cnl_z": "0.2111*foot.length",
+        "tmt1_x": "-0.221*foot.breadth", "tmt1_y": "foot.floor + 1.015*foot.arch_height", "tmt1_z": "0.3126*foot.length",
+        "tmt2_x": "-0.054*foot.breadth", "tmt2_y": "foot.floor + 0.964*foot.arch_height", "tmt2_z": "0.272*foot.length",
+        "tmt3_x": "0.0756*foot.breadth", "tmt3_y": "foot.floor + 0.888*foot.arch_height", "tmt3_z": "0.2842*foot.length",
+        "tmt4_x": "0.194*foot.breadth", "tmt4_y": "foot.floor + 0.7*foot.arch_height", "tmt4_z": "0.2558*foot.length",
+        "tmt5_x": "0.302*foot.breadth", "tmt5_y": "foot.floor + 0.52*foot.arch_height", "tmt5_z": "0.2233*foot.length",
+        "r1": "0.108*foot.breadth", "r2": "0.0702*foot.breadth", "r3": "0.067*foot.breadth", "r4": "0.0648*foot.breadth",
+        "r5": "0.0648*foot.breadth",
+        "gap": "(foot.breadth - 2*foot.forefoot_soft_tissue - 2*(foot.r1 + foot.r2 + foot.r3 + foot.r4 + foot.r5))/4",
+        "mtp1_x": "-0.5*foot.breadth + foot.forefoot_soft_tissue + foot.r1",
+        "mtp2_x": "foot.mtp1_x + foot.r1 + foot.gap + foot.r2",
+        "mtp3_x": "foot.mtp2_x + foot.r2 + foot.gap + foot.r3",
+        "mtp4_x": "foot.mtp3_x + foot.r3 + foot.gap + foot.r4",
+        "mtp5_x": "foot.mtp4_x + foot.r4 + foot.gap + foot.r5",
+        "mtp1_y": "foot.floor + 10 + foot.r1", "mtp2_y": "foot.floor + 10 + foot.r2", "mtp3_y": "foot.floor + 10 + foot.r3",
+        "mtp4_y": "foot.floor + 10 + foot.r4", "mtp5_y": "foot.floor + 10 + foot.r5",
+        "mtp1_z": "foot.heel_skin_z + foot.ball_length",
+        "mtp2_z": "foot.mtp1_z + 0.012*foot.length", "mtp3_z": "foot.mtp1_z - 0.012*foot.length",
+        "mtp4_z": "foot.mtp1_z - 0.045*foot.length", "mtp5_z": "foot.mtp1_z - 0.1*foot.length",
+        "tuft1": "4.5*foot.scale", "tuft1_w": "7*foot.scale",
+        "d1": "(foot.tip_z - foot.mtp1_z)/cos(1)",
+        "ip1_x": "foot.mtp1_x - 0.55*foot.d1*sin(1)", "ip1_y": "foot.floor + 13*foot.scale", "ip1_z": "foot.mtp1_z + 0.55*foot.d1*cos(1)",
+        "tip1_x": "foot.mtp1_x - foot.d1*sin(1)", "tip1_y": "foot.floor + 6 + foot.tuft1", "tip1_z": "foot.tip_z",
+        "d2": "0.215*foot.length",
+        "pip2_x": "foot.mtp2_x", "pip2_y": "foot.floor + 15.5*foot.scale", "pip2_z": "foot.mtp2_z + 0.59*foot.d2",
+        "dip2_x": "foot.mtp2_x", "dip2_y": "foot.floor + 12.5*foot.scale", "dip2_z": "foot.mtp2_z + 0.79*foot.d2",
+        "tip2_x": "foot.mtp2_x", "tip2_y": "foot.floor + 10*foot.scale", "tip2_z": "foot.mtp2_z + foot.d2",
+        "d3": "0.195*foot.length",
+        "pip3_x": "foot.mtp3_x", "pip3_y": "foot.floor + 15.5*foot.scale", "pip3_z": "foot.mtp3_z + 0.59*foot.d3",
+        "dip3_x": "foot.mtp3_x", "dip3_y": "foot.floor + 12.5*foot.scale", "dip3_z": "foot.mtp3_z + 0.79*foot.d3",
+        "tip3_x": "foot.mtp3_x", "tip3_y": "foot.floor + 10*foot.scale", "tip3_z": "foot.mtp3_z + foot.d3",
+        "d4": "0.175*foot.length",
+        "pip4_x": "foot.mtp4_x - 0.59*foot.d4*sin(1)", "pip4_y": "foot.floor + 15.5*foot.scale", "pip4_z": "foot.mtp4_z + 0.59*foot.d4*cos(1)",
+        "dip4_x": "foot.mtp4_x - 0.79*foot.d4*sin(1)", "dip4_y": "foot.floor + 12.5*foot.scale", "dip4_z": "foot.mtp4_z + 0.79*foot.d4*cos(1)",
+        "tip4_x": "foot.mtp4_x - foot.d4*sin(1)", "tip4_y": "foot.floor + 10*foot.scale", "tip4_z": "foot.mtp4_z + foot.d4*cos(1)",
+        "d5": "0.16*foot.length",
+        "pip5_x": "foot.mtp5_x - 0.56*foot.d5*sin(4)", "pip5_y": "foot.floor + 15*foot.scale", "pip5_z": "foot.mtp5_z + 0.56*foot.d5*cos(4)",
+        "dip5_x": "foot.mtp5_x - 0.76*foot.d5*sin(4)", "dip5_y": "foot.floor + 12*foot.scale", "dip5_z": "foot.mtp5_z + 0.76*foot.d5*cos(4)",
+        "tip5_x": "foot.mtp5_x - foot.d5*sin(4)", "tip5_y": "foot.floor + 10*foot.scale", "tip5_z": "foot.mtp5_z + foot.d5*cos(4)"
+      },
+      "unverified": true,
+      "note": "joint centres in the talus frame (ankle centre, +Z toward the toes): fractions of foot length and breadth and multiples of the arch height read off standard anatomy at the ANSUR female mean (R); per-bone ratios await phase 0 (spec/skeleton.md §7). Toe directions: hallux 1 deg medial, 2nd and 3rd straight, 4th 1 and 5th 4 deg toward the 2nd (the little toe curls in) so neighbours keep ~4 mm bone gaps beside the staggered heads; the gaps widen distally as the phalanges taper. Hallux longest.",
+      "landmarks": {}
+    },
+    {
+      "id": "talus", "sides": ["L", "R"], "class": "short", "generator": "tarsal", "frame": { "joint": "ankle" },
+      "anchors": {
+        "subtalar": { "pos": ["foot.sub_x", "foot.sub_y", "foot.sub_z"] },
+        "talonavicular": { "pos": ["foot.tn_x", "foot.tn_y", "foot.tn_z"] }
+      },
+      "shape": {
+        "blend": 2.0,
+        "parts": [
+          { "type": "intersect", "k": 1.5, "parts": [
+            { "type": "cylinder", "c": [-15, 0, 0], "c2": [15, 0, 0], "r": 20, "round": 2 },
+            { "type": "box", "c": [0, 4, -2], "half": [16, 16, 19], "round": 3 } ] },
+          { "type": "ellipsoid", "c": [1, -6, -4], "r": [14, 7, 16] },
+          { "type": "ellipsoid", "c": [13, -10, -2], "r": [5, 7, 8] },
+          { "type": "ellipsoid", "c": [3, -8, -20], "r": [5, 5, 5] },
+          { "type": "cone", "c": [-2, -5, 10], "r": 10, "to": "talonavicular", "c2": [3, 3, -8], "r2": 9 },
+          { "type": "ellipsoid", "at": "talonavicular", "r": [14, 11, 10] }
+        ],
+        "points": {
+          "trochlea_center": { "c": [0, 0, 0] },
+          "head": { "at": "talonavicular", "c": [-6, 7, 3] }
+        }
+      },
+      "unverified": true,
+      "note": "trochlea radius 20 mm and width 30 mm at the reference foot (R; fits the tibiofibular mortise: the dome top lies 20 mm × foot.scale above tibia.ankle, its sides ±15 mm), lateral and posterior processes, neck declining ~20 deg to the head that carries the navicular",
+      "landmarks": {
+        "trochlea_center": { "skin_visible": false, "note": "centre of the trochlear curvature: the talocrural centre" },
+        "head": { "skin_visible": true, "note": "dorsomedial talar head, palpable in front of the medial malleolus" }
+      }
+    },
+    {
+      "id": "calcaneus", "sides": ["L", "R"], "class": "short", "generator": "tarsal", "frame": { "joint": "subtalar" },
+      "anchors": {
+        "calcaneocuboid": { "pos": ["foot.cc_x - foot.sub_x", "foot.cc_y - foot.sub_y", "foot.cc_z - foot.sub_z"] },
+        "posterior": { "pos": ["foot.post_x - foot.sub_x", "foot.post_y - foot.sub_y", "foot.post_z - foot.sub_z"] },
+        "contact_heel": { "pos": ["foot.hc_x - foot.sub_x", "foot.hc_y - foot.sub_y", "foot.hc_z - foot.sub_z"], "contact": 18 }
+      },
+      "shape": {
+        "blend": 2.5,
+        "parts": [
+          { "type": "ellipsoid", "at": "posterior", "c": [0, 0, 16], "r": [13, 15, 16] },
+          { "type": "ellipsoid", "at": "contact_heel", "c": [0, 5, 0], "r": [8, 5, 9] },
+          { "type": "ellipsoid", "at": "contact_heel", "c": [12, 6, 1], "r": [5, 4, 7] },
+          { "type": "cone", "c": [1, -13, -6], "r": 13, "to": "calcaneocuboid", "c2": [-4, 0, -8], "r2": 11 },
+          { "type": "ellipsoid", "at": "calcaneocuboid", "c": [-2, 0, -7], "r": [10, 11, 6] },
+          { "type": "ellipsoid", "c": [1, -6, 0], "r": [10, 5, 12] },
+          { "type": "ellipsoid", "c": [-14, -12, 2], "r": [8, 4, 10] },
+          { "type": "ellipsoid", "c": [14, -20, 2], "r": [3, 4, 6] }
+        ],
+        "points": {
+          "heel_posterior": { "at": "posterior" },
+          "tuberosity_medial": { "at": "contact_heel", "c": [-8, 5, 0] },
+          "sustentaculum": { "at": "origin", "c": [-22, -12, 2] },
+          "peroneal_trochlea": { "at": "origin", "c": [17, -20, 2] }
+        }
+      },
+      "unverified": true,
+      "note": "tuberosity with medial (lowest: the heel contact, 18 mm plan heel pad) and lateral processes, posterior facet under the talus, sustentaculum tali, peroneal trochlea and the anterior process carrying the cuboid; sizes from standard anatomy (R)",
+      "landmarks": {
+        "heel_posterior": { "skin_visible": true, "note": "most posterior point of the tuberosity; foot length is measured from here plus foot.heel_soft_tissue" },
+        "tuberosity_medial": { "skin_visible": true, "note": "medial process of the tuberosity (plantar fascia, abductor hallucis origin)" },
+        "sustentaculum": { "skin_visible": true, "note": "medial tip of the sustentaculum tali, a finger's breadth below the medial malleolus" },
+        "peroneal_trochlea": { "skin_visible": true, "note": "lateral calcaneal tubercle between the peroneal tendons" }
+      }
+    },
+    {
+      "id": "navicular", "sides": ["L", "R"], "class": "short", "generator": "tarsal", "frame": { "joint": "talonavicular" },
+      "anchors": {
+        "cuneonavicular_medial": { "pos": ["foot.cnm_x - foot.tn_x", "foot.cnm_y - foot.tn_y", "foot.cnm_z - foot.tn_z"] },
+        "cuneonavicular_intermediate": { "pos": ["foot.cni_x - foot.tn_x", "foot.cni_y - foot.tn_y", "foot.cni_z - foot.tn_z"] },
+        "cuneonavicular_lateral": { "pos": ["foot.cnl_x - foot.tn_x", "foot.cnl_y - foot.tn_y", "foot.cnl_z - foot.tn_z"] },
+        "tuberosity": { "pos": ["foot.nt_x - foot.tn_x", "foot.nt_y - foot.tn_y", "foot.nt_z - foot.tn_z"] }
+      },
+      "shape": {
+        "blend": 2.0,
+        "parts": [
+          { "type": "ellipsoid", "c": [-3, 0, 16], "r": [16, 12, 6.5] },
+          { "type": "ellipsoid", "at": "tuberosity", "c": [6, 0, 0], "r": [6, 6, 6] }
+        ],
+        "cuts": [ { "type": "ellipsoid", "r": [14.8, 11.8, 10.8] } ],
+        "points": { "tuberosity": { "at": "tuberosity" } }
+      },
+      "unverified": true,
+      "note": "boat-shaped disc cupped over the talar head (the cut is the head plus 0.8 mm cartilage); its medial tuberosity stands at foot.arch_height",
+      "landmarks": {
+        "tuberosity": { "skin_visible": true, "note": "most medial point of the navicular tuberosity; its height above the floor is the arch height (tibialis posterior insertion)" }
+      }
+    },
+    {
+      "id": "cuboid", "sides": ["L", "R"], "class": "short", "generator": "tarsal", "frame": { "joint": "calcaneocuboid" },
+      "anchors": {
+        "tmt4": { "pos": ["foot.tmt4_x - foot.cc_x", "foot.tmt4_y - foot.cc_y", "foot.tmt4_z - foot.cc_z"] },
+        "tmt5": { "pos": ["foot.tmt5_x - foot.cc_x", "foot.tmt5_y - foot.cc_y", "foot.tmt5_z - foot.cc_z"] }
+      },
+      "shape": {
+        "blend": 3.0,
+        "parts": [
+          { "type": "span", "c": [-1, 0, 0], "to": "tmt4", "rx": 6, "ry": 10, "power": 3, "cap": 0.4 },
+          { "type": "span", "c": [3, -2, 0], "to": "tmt5", "rx": 6, "ry": 8.5, "power": 3, "cap": 0.4 },
+          { "type": "ellipsoid", "c": [6, -11, 14], "r": [7, 4, 6] }
+        ],
+        "points": { "lateral": { "c": [13, -7, 12] } }
+      },
+      "unverified": true,
+      "note": "the lateral column: calcaneus to the 4th and 5th metatarsal bases with the plantar tuberosity before the peroneal groove; low lateral arch (standard anatomy, R)",
+      "landmarks": {
+        "lateral": { "skin_visible": true, "note": "lateral cuboid surface behind the 5th metatarsal tuberosity" }
+      }
+    },
+    {
+      "id": "cuneiform_medial", "sides": ["L", "R"], "class": "short", "generator": "tarsal", "frame": { "joint": "cuneonavicular_medial" },
+      "anchors": { "tmt1": { "pos": ["foot.tmt1_x - foot.cnm_x", "foot.tmt1_y - foot.cnm_y", "foot.tmt1_z - foot.cnm_z"] } },
+      "shape": {
+        "parts": [ { "type": "span", "c": [0, -2, 0], "to": "tmt1", "c2": [0, -2, 0], "rx": 7.5, "ry": 15, "power": 3.5, "cap": 0.3 } ],
+        "points": { "medial": { "c": [-8.5, -2, 11.5] } }
+      },
+      "unverified": true,
+      "note": "the tallest cuneiform (~30 mm dorsoplantar, ~23 mm long at the reference foot, R)",
+      "landmarks": { "medial": { "skin_visible": true, "note": "medial surface (tibialis anterior insertion)" } }
+    },
+    {
+      "id": "cuneiform_intermediate", "sides": ["L", "R"], "class": "short", "generator": "tarsal", "frame": { "joint": "cuneonavicular_intermediate" },
+      "anchors": { "tmt2": { "pos": ["foot.tmt2_x - foot.cni_x", "foot.tmt2_y - foot.cni_y", "foot.tmt2_z - foot.cni_z"] } },
+      "shape": {
+        "parts": [ { "type": "span", "to": "tmt2", "rx": 5, "ry": 10, "power": 3.5, "cap": 0.3 } ],
+        "points": { "dorsal": { "c": [0.5, 9, 7] } }
+      },
+      "unverified": true,
+      "note": "the shortest cuneiform (~14 mm long, R): the 2nd metatarsal base is recessed between its neighbours",
+      "landmarks": { "dorsal": { "skin_visible": false, "note": "middle of the dorsal surface" } }
+    },
+    {
+      "id": "cuneiform_lateral", "sides": ["L", "R"], "class": "short", "generator": "tarsal", "frame": { "joint": "cuneonavicular_lateral" },
+      "anchors": { "tmt3": { "pos": ["foot.tmt3_x - foot.cnl_x", "foot.tmt3_y - foot.cnl_y", "foot.tmt3_z - foot.cnl_z"] } },
+      "shape": {
+        "parts": [ { "type": "span", "c": [1, 0, 0], "to": "tmt3", "rx": 5, "ry": 10, "power": 3.5, "cap": 0.3 } ],
+        "points": { "dorsal": { "c": [1.5, 8.5, 9] } }
+      },
+      "unverified": true,
+      "note": "~18 mm long between navicular and 3rd metatarsal, beside the cuboid (R)",
+      "landmarks": { "dorsal": { "skin_visible": false, "note": "middle of the dorsal surface" } }
+    },
+    {
+      "id": "metatarsal1", "sides": ["L", "R"], "class": "digit", "generator": "metatarsal", "frame": { "joint": "tmt1" },
+      "anchors": {
+        "mtp": { "pos": ["foot.mtp1_x - foot.tmt1_x", "foot.mtp1_y - foot.tmt1_y", "foot.mtp1_z - foot.tmt1_z"] },
+        "contact": { "pos": ["foot.mtp1_x - foot.tmt1_x", "foot.floor + 10 - foot.tmt1_y", "foot.mtp1_z - foot.tmt1_z"], "contact": 10 }
+      },
+      "shape": { "ray": 1, "base": [8.5, 13], "base_len": 7, "shaft": [6.5, 7], "head": ["foot.r1", "foot.r1", "1.05*foot.r1"],
+                 "bow": 1.5, "head_side": "medial" },
+      "unverified": true,
+      "note": "short and thick (~63 mm), declined ~20 deg (R) from the medial cuneiform to its head on the forefoot pad (contact pad 10 mm, unverified)",
+      "landmarks": {
+        "mt1_head": { "skin_visible": true, "note": "medial prominence of the 1st metatarsal head (the ball's medial edge; foot breadth)" },
+        "mt1_base": { "skin_visible": true, "note": "dorsal base at the first tarsometatarsal joint" }
+      }
+    },
+    {
+      "id": "metatarsal2", "sides": ["L", "R"], "class": "digit", "generator": "metatarsal", "frame": { "joint": "tmt2" },
+      "anchors": { "mtp": { "pos": ["foot.mtp2_x - foot.tmt2_x", "foot.mtp2_y - foot.tmt2_y", "foot.mtp2_z - foot.tmt2_z"] } },
+      "shape": { "ray": 2, "base": [5, 9], "base_len": 6, "shaft": [3.5, 4], "head": ["foot.r2", "foot.r2", "1.1*foot.r2"],
+                 "bow": 2, "head_side": "dorsal" },
+      "unverified": true,
+      "note": "the longest metatarsal (~73 mm, R), base recessed between the medial and lateral cuneiforms",
+      "landmarks": {
+        "mt2_head": { "skin_visible": true, "note": "dorsal 2nd metatarsal head" },
+        "mt2_base": { "skin_visible": false, "note": "dorsal base" }
+      }
+    },
+    {
+      "id": "metatarsal3", "sides": ["L", "R"], "class": "digit", "generator": "metatarsal", "frame": { "joint": "tmt3" },
+      "anchors": { "mtp": { "pos": ["foot.mtp3_x - foot.tmt3_x", "foot.mtp3_y - foot.tmt3_y", "foot.mtp3_z - foot.tmt3_z"] } },
+      "shape": { "ray": 3, "base": [5, 8.5], "base_len": 6, "shaft": [3.4, 3.9], "head": ["foot.r3", "foot.r3", "1.1*foot.r3"],
+                 "bow": 2, "head_side": "dorsal" },
+      "unverified": true,
+      "note": "~64 mm (R)",
+      "landmarks": {
+        "mt3_head": { "skin_visible": true, "note": "dorsal 3rd metatarsal head" },
+        "mt3_base": { "skin_visible": false, "note": "dorsal base" }
+      }
+    },
+    {
+      "id": "metatarsal4", "sides": ["L", "R"], "class": "digit", "generator": "metatarsal", "frame": { "joint": "tmt4" },
+      "anchors": { "mtp": { "pos": ["foot.mtp4_x - foot.tmt4_x", "foot.mtp4_y - foot.tmt4_y", "foot.mtp4_z - foot.tmt4_z"] } },
+      "shape": { "ray": 4, "base": [4.5, 8], "base_len": 6, "shaft": [3.3, 3.8], "head": ["foot.r4", "foot.r4", "1.1*foot.r4"],
+                 "bow": 2, "head_side": "dorsal" },
+      "unverified": true,
+      "note": "~60 mm (R), on the cuboid",
+      "landmarks": {
+        "mt4_head": { "skin_visible": true, "note": "dorsal 4th metatarsal head" },
+        "mt4_base": { "skin_visible": false, "note": "dorsal base" }
+      }
+    },
+    {
+      "id": "metatarsal5", "sides": ["L", "R"], "class": "digit", "generator": "metatarsal", "frame": { "joint": "tmt5" },
+      "anchors": {
+        "mtp": { "pos": ["foot.mtp5_x - foot.tmt5_x", "foot.mtp5_y - foot.tmt5_y", "foot.mtp5_z - foot.tmt5_z"] },
+        "contact": { "pos": ["foot.mtp5_x - foot.tmt5_x", "foot.floor + 10 - foot.tmt5_y", "foot.mtp5_z - foot.tmt5_z"], "contact": 10 }
+      },
+      "shape": { "ray": 5, "base": [5.5, 7], "base_len": 6, "shaft": [3.5, 3.8], "head": ["foot.r5", "foot.r5", "1.1*foot.r5"],
+                 "bow": 1.5, "head_side": "lateral", "tuberosity": { "c": [9, -3, 0], "r": [4.5, 4.5, 6.5] } },
+      "unverified": true,
+      "note": "~55 mm shaft plus the styloid tuberosity projecting laterally behind the cuboid joint (R); head on the forefoot pad (10 mm, unverified)",
+      "landmarks": {
+        "mt5_head": { "skin_visible": true, "note": "lateral prominence of the 5th metatarsal head (foot breadth)" },
+        "mt5_base": { "skin_visible": true, "note": "dorsal base" },
+        "mt5_tuberosity": { "skin_visible": true, "note": "lateral tip of the 5th metatarsal tuberosity (peroneus brevis insertion)" }
+      }
+    },
+    {
+      "id": "toe1_proximal", "sides": ["L", "R"], "class": "digit", "generator": "toe_phalanx", "frame": { "joint": "mtp1" },
+      "anchors": { "ip": { "pos": ["foot.ip1_x - foot.mtp1_x", "foot.ip1_y - foot.mtp1_y", "foot.ip1_z - foot.mtp1_z"] } },
+      "shape": { "digit": 1, "end": "ip", "start": "foot.r1 + 0.8", "base": [9.7, 7.5], "head": [7.5, 5.8] },
+      "unverified": true, "note": "hallux proximal phalanx ~29 mm (R)",
+      "landmarks": {
+        "base": { "skin_visible": false, "note": "dorsal base (extensor hallucis brevis)" },
+        "head": { "skin_visible": true, "note": "dorsal head: the hallux knuckle" }
+      }
+    },
+    {
+      "id": "toe1_distal", "sides": ["L", "R"], "class": "digit", "generator": "toe_phalanx", "frame": { "joint": "ip_toe1" },
+      "anchors": {
+        "tip": { "pos": ["foot.tip1_x - foot.ip1_x", "foot.tip1_y - foot.ip1_y", "foot.tip1_z - foot.ip1_z"] },
+        "contact": { "pos": ["foot.tip1_x + 0.5*(foot.tuft1_w + foot.tuft1)*sin(1) - foot.ip1_x", "foot.floor + 6 - foot.ip1_y",
+                             "foot.tip1_z - 0.5*(foot.tuft1_w + foot.tuft1)*cos(1) - foot.ip1_z"], "contact": 6 }
+      },
+      "shape": { "digit": 1, "end": "tip", "tip": true, "start": "6.65*foot.scale + 0.8", "base": [7.5, 5.8], "head": ["foot.tuft1_w", "foot.tuft1"] },
+      "unverified": true, "note": "hallux distal phalanx ~21 mm with a broad tuft; its pulp (6 mm contact pad, unverified) rests on the floor",
+      "landmarks": {
+        "base": { "skin_visible": false, "note": "dorsal base (extensor hallucis longus)" },
+        "toe1_tip": { "skin_visible": true, "note": "front of the hallux tuft: the big-toe keypoint; foot length is measured to it plus foot.toe_pulp" },
+        "nail_bed": { "skin_visible": true, "note": "dorsal tuft under the nail" }
+      }
+    },
+    {
+      "id": "toe2_proximal", "sides": ["L", "R"], "class": "digit", "generator": "toe_phalanx", "frame": { "joint": "mtp2" },
+      "anchors": { "pip": { "pos": ["foot.pip2_x - foot.mtp2_x", "foot.pip2_y - foot.mtp2_y", "foot.pip2_z - foot.mtp2_z"] } },
+      "shape": { "digit": 2, "end": "pip", "start": "foot.r2 + 0.8", "base": [6.2, 5.0], "head": [4.4, 3.7] },
+      "unverified": true, "note": "lesser-toe phalanx proportions 0.59 / 0.20 / 0.21 of the head-to-tip distance (R)",
+      "landmarks": { "base": { "skin_visible": false, "note": "dorsal base" }, "head": { "skin_visible": true, "note": "dorsal knuckle" } }
+    },
+    {
+      "id": "toe2_middle", "sides": ["L", "R"], "class": "digit", "generator": "toe_phalanx", "frame": { "joint": "pip_toe2" },
+      "anchors": { "dip": { "pos": ["foot.dip2_x - foot.pip2_x", "foot.dip2_y - foot.pip2_y", "foot.dip2_z - foot.pip2_z"] } },
+      "shape": { "digit": 2, "end": "dip", "start": "4.05*foot.scale + 0.8", "base": [4.4, 3.7], "head": [3.8, 3.2] },
+      "unverified": true, "note": "small middle phalanx (R)",
+      "landmarks": { "base": { "skin_visible": false, "note": "dorsal base" }, "head": { "skin_visible": true, "note": "dorsal head" } }
+    },
+    {
+      "id": "toe2_distal", "sides": ["L", "R"], "class": "digit", "generator": "toe_phalanx", "frame": { "joint": "dip_toe2" },
+      "anchors": { "tip": { "pos": ["foot.tip2_x - foot.dip2_x", "foot.tip2_y - foot.dip2_y", "foot.tip2_z - foot.dip2_z"] } },
+      "shape": { "digit": 2, "end": "tip", "tip": true, "start": "3.5*foot.scale + 0.8", "base": [3.8, 3.2], "head": [4.2, 3.3] },
+      "unverified": true, "note": "small distal phalanx with its tuft (R)",
+      "landmarks": {
+        "base": { "skin_visible": false, "note": "dorsal base" },
+        "toe2_tip": { "skin_visible": true, "note": "front of the 2nd toe tuft" },
+        "nail_bed": { "skin_visible": true, "note": "dorsal tuft under the nail" }
+      }
+    },
+    {
+      "id": "toe3_proximal", "sides": ["L", "R"], "class": "digit", "generator": "toe_phalanx", "frame": { "joint": "mtp3" },
+      "anchors": { "pip": { "pos": ["foot.pip3_x - foot.mtp3_x", "foot.pip3_y - foot.mtp3_y", "foot.pip3_z - foot.mtp3_z"] } },
+      "shape": { "digit": 3, "end": "pip", "start": "foot.r3 + 0.8", "base": [5.9, 4.75], "head": [4.2, 3.5] },
+      "unverified": true, "note": "lesser-toe phalanx proportions 0.59 / 0.20 / 0.21 (R)",
+      "landmarks": { "base": { "skin_visible": false, "note": "dorsal base" }, "head": { "skin_visible": true, "note": "dorsal knuckle" } }
+    },
+    {
+      "id": "toe3_middle", "sides": ["L", "R"], "class": "digit", "generator": "toe_phalanx", "frame": { "joint": "pip_toe3" },
+      "anchors": { "dip": { "pos": ["foot.dip3_x - foot.pip3_x", "foot.dip3_y - foot.pip3_y", "foot.dip3_z - foot.pip3_z"] } },
+      "shape": { "digit": 3, "end": "dip", "start": "3.85*foot.scale + 0.8", "base": [4.2, 3.5], "head": [3.6, 3.05] },
+      "unverified": true, "note": "small middle phalanx (R)",
+      "landmarks": { "base": { "skin_visible": false, "note": "dorsal base" }, "head": { "skin_visible": true, "note": "dorsal head" } }
+    },
+    {
+      "id": "toe3_distal", "sides": ["L", "R"], "class": "digit", "generator": "toe_phalanx", "frame": { "joint": "dip_toe3" },
+      "anchors": { "tip": { "pos": ["foot.tip3_x - foot.dip3_x", "foot.tip3_y - foot.dip3_y", "foot.tip3_z - foot.dip3_z"] } },
+      "shape": { "digit": 3, "end": "tip", "tip": true, "start": "3.325*foot.scale + 0.8", "base": [3.6, 3.05], "head": [4.0, 3.15] },
+      "unverified": true, "note": "small distal phalanx with its tuft (R)",
+      "landmarks": {
+        "base": { "skin_visible": false, "note": "dorsal base" },
+        "toe3_tip": { "skin_visible": true, "note": "front of the 3rd toe tuft" },
+        "nail_bed": { "skin_visible": true, "note": "dorsal tuft under the nail" }
+      }
+    },
+    {
+      "id": "toe4_proximal", "sides": ["L", "R"], "class": "digit", "generator": "toe_phalanx", "frame": { "joint": "mtp4" },
+      "anchors": { "pip": { "pos": ["foot.pip4_x - foot.mtp4_x", "foot.pip4_y - foot.mtp4_y", "foot.pip4_z - foot.mtp4_z"] } },
+      "shape": { "digit": 4, "end": "pip", "start": "foot.r4 + 0.8", "base": [5.7, 4.5], "head": [4.0, 3.35] },
+      "unverified": true, "note": "lesser-toe phalanx proportions 0.59 / 0.20 / 0.21 (R)",
+      "landmarks": { "base": { "skin_visible": false, "note": "dorsal base" }, "head": { "skin_visible": true, "note": "dorsal knuckle" } }
+    },
+    {
+      "id": "toe4_middle", "sides": ["L", "R"], "class": "digit", "generator": "toe_phalanx", "frame": { "joint": "pip_toe4" },
+      "anchors": { "dip": { "pos": ["foot.dip4_x - foot.pip4_x", "foot.dip4_y - foot.pip4_y", "foot.dip4_z - foot.pip4_z"] } },
+      "shape": { "digit": 4, "end": "dip", "start": "3.675*foot.scale + 0.8", "base": [4.0, 3.35], "head": [3.4, 2.9] },
+      "unverified": true, "note": "small middle phalanx (R)",
+      "landmarks": { "base": { "skin_visible": false, "note": "dorsal base" }, "head": { "skin_visible": true, "note": "dorsal head" } }
+    },
+    {
+      "id": "toe4_distal", "sides": ["L", "R"], "class": "digit", "generator": "toe_phalanx", "frame": { "joint": "dip_toe4" },
+      "anchors": { "tip": { "pos": ["foot.tip4_x - foot.dip4_x", "foot.tip4_y - foot.dip4_y", "foot.tip4_z - foot.dip4_z"] } },
+      "shape": { "digit": 4, "end": "tip", "tip": true, "start": "3.15*foot.scale + 0.8", "base": [3.4, 2.9], "head": [3.8, 3.0] },
+      "unverified": true, "note": "small distal phalanx with its tuft (R)",
+      "landmarks": {
+        "base": { "skin_visible": false, "note": "dorsal base" },
+        "toe4_tip": { "skin_visible": true, "note": "front of the 4th toe tuft" },
+        "nail_bed": { "skin_visible": true, "note": "dorsal tuft under the nail" }
+      }
+    },
+    {
+      "id": "toe5_proximal", "sides": ["L", "R"], "class": "digit", "generator": "toe_phalanx", "frame": { "joint": "mtp5" },
+      "anchors": { "pip": { "pos": ["foot.pip5_x - foot.mtp5_x", "foot.pip5_y - foot.mtp5_y", "foot.pip5_z - foot.mtp5_z"] } },
+      "shape": { "digit": 5, "end": "pip", "start": "foot.r5 + 0.8", "base": [5.7, 4.3], "head": [3.7, 3.1] },
+      "unverified": true, "note": "little-toe proportions 0.56 / 0.20 / 0.24 (R; middle and distal are often fused, kept separate here)",
+      "landmarks": { "base": { "skin_visible": false, "note": "dorsal base" }, "head": { "skin_visible": true, "note": "dorsal knuckle" } }
+    },
+    {
+      "id": "toe5_middle", "sides": ["L", "R"], "class": "digit", "generator": "toe_phalanx", "frame": { "joint": "pip_toe5" },
+      "anchors": { "dip": { "pos": ["foot.dip5_x - foot.pip5_x", "foot.dip5_y - foot.pip5_y", "foot.dip5_z - foot.pip5_z"] } },
+      "shape": { "digit": 5, "end": "dip", "start": "3.4*foot.scale + 0.8", "base": [3.7, 3.1], "head": [3.2, 2.7] },
+      "unverified": true, "note": "tiny middle phalanx (R)",
+      "landmarks": { "base": { "skin_visible": false, "note": "dorsal base" }, "head": { "skin_visible": true, "note": "dorsal head" } }
+    },
+    {
+      "id": "toe5_distal", "sides": ["L", "R"], "class": "digit", "generator": "toe_phalanx", "frame": { "joint": "dip_toe5" },
+      "anchors": { "tip": { "pos": ["foot.tip5_x - foot.dip5_x", "foot.tip5_y - foot.dip5_y", "foot.tip5_z - foot.dip5_z"] } },
+      "shape": { "digit": 5, "end": "tip", "tip": true, "start": "2.95*foot.scale + 0.8", "base": [3.2, 2.7], "head": [3.6, 2.8] },
+      "unverified": true, "note": "small distal phalanx with its tuft (R)",
+      "landmarks": {
+        "base": { "skin_visible": false, "note": "dorsal base" },
+        "toe5_tip": { "skin_visible": true, "note": "front of the little-toe tuft: the small-toe keypoint" },
+        "nail_bed": { "skin_visible": true, "note": "dorsal tuft under the nail" }
+      }
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "schema": "aistudio.bodyplan.joints/1",
+  "records": [
+    {
+      "id": "sternoclavicular", "sides": ["L", "R"], "type": "saddle", "parent": "sternum", "child": "clavicle",
+      "at": "clavicular_notch",
+      "rest_world": [0, "clavicle.retraction_deg", "clavicle.elevation_deg"],
+      "note": "rest_world points the clavicle's chord (local +X) lateral, retraction_deg posterior and elevation_deg superior, whatever the sternum's inclination",
+      "dofs": [
+        { "name": "elevation", "axis": "Z", "sign": 1, "norm": { "both": [-10, 45] }, "unverified": true,
+          "note": "SC ranges are not in the spec sheets; joints.md §6 (R) gives the clavicle's share of arm elevation: elevation 11-15°" },
+        { "name": "protraction", "axis": "Y", "sign": -1, "norm": { "both": [-25, 25] }, "unverified": true,
+          "note": "not in the spec sheets; joints.md §6 (R): the clavicle retracts 15-20° in arm elevation" },
+        { "name": "rotation", "axis": "X", "sign": -1, "norm": { "both": [-5, 45] }, "unverified": true,
+          "note": "posterior rotation about the long axis; not in the spec sheets; joints.md §6 (R): 15-30° in arm elevation" }
+      ],
+      "ligaments": [],
+      "muscles_limiting": ["subclavius", "pectoralis_major", "trapezius"]
+    },
+    {
+      "id": "acromioclavicular", "sides": ["L", "R"], "type": "plane", "parent": "clavicle", "child": "scapula",
+      "at": "acromial",
+      "rest_world": [0, 0, 0],
+      "note": "the scapula is authored world-aligned in the anatomical position; this joint carries the scapula's motion on the thorax (upward rotation about the normal of the scapular plane, tilt about its lateral axis)",
+      "dofs": [
+        { "name": "upward_rotation", "axis": ["-sin(scapula.plane_angle)", 0, "cos(scapula.plane_angle)"], "sign": 1,
+          "norm": { "both": [-5, 60] }, "unverified": true,
+          "note": "glenoid turns up, inferior angle swings laterally; the upper bound is 180° of arm elevation shared by the scapulohumeral rhythm (180 / (1 + 2.38) ≈ 53°, joints.md §1, §6)" },
+        { "name": "tilt", "axis": ["cos(scapula.plane_angle)", 0, "sin(scapula.plane_angle)"], "sign": -1,
+          "norm": { "both": [-10, 20] }, "unverified": true,
+          "note": "posterior tilt positive (superior border back, inferior angle forward); not in the spec sheets" }
+      ],
+      "ligaments": [],
+      "muscles_limiting": ["trapezius", "serratus_anterior", "rhomboid_major", "levator_scapulae", "pectoralis_minor"]
+    },
+    {
+      "id": "glenohumeral", "sides": ["L", "R"], "type": "ball",
+      "limits": {"swing_cone": 180, "twist": {"dof": "rotation", "range": [-150, 110]}, "src": "swing: the humerus cannot pass behind the scapular plane past a half turn; twist: the widest trained external and the internal rotation of the DOF (spec/joints.md §3.3, §4, R, unverified)"}, "parent": "scapula", "child": "humerus",
+      "at": "glenoid",
+      "rest_world": [0, 0, 0],
+      "dofs": [
+        { "name": "flexion", "axis": "X", "sign": -1, "share": "2.2/3.2", "norm": { "F": [-60, 172.0], "M": [-60, 168.8] },
+          "trained": { "both": [-60, 200] },
+          "src": "Soucie / CDC 20-44 shoulder flexion (joints.md §3.1); extension 60 AAOS (R, §3.3); trained 200+ (R, §4)",
+          "note": "whole-arm (thoracohumeral) values; the scapulohumeral rhythm below shares them between this joint and the scapula" },
+        { "name": "abduction", "axis": "Z", "sign": 1, "share": "2.2/3.2", "norm": { "both": [-30, 180] }, "unverified": true,
+          "src": "abduction 180 AAOS (R, joints.md §3.3)", "note": "adduction -30 is a design bound (not in the spec sheets)" },
+        { "name": "rotation", "axis": "Y", "sign": -1, "norm": { "both": [-90, 70] }, "trained": { "both": [-135, 70] }, "unverified": true,
+          "src": "internal / external rotation 70 / 90 AAOS (R, joints.md §3.3); trained external 130-140 (R, §4)" }
+      ],
+      "coupling": [
+        { "joint": "acromioclavicular", "dof": "upward_rotation", "from": "flexion", "ratio": 0.3125,
+          "note": "the DOF is whole-arm elevation: the joint turns its share 2.2/3.2 and the scapula the rest, 1/3.2 (rhythm 2.2: the low end of the published 2.2-2.7 and the 2.24 measured past 90° (coupling_model's phases), where the scapula's share grows; the control median 2.38 over rest-120° left the humerus turning 127° at full elevation, the tuberosity meeting the acromion near 160°)" },
+        { "joint": "acromioclavicular", "dof": "upward_rotation", "from": "abduction", "ratio": 0.3125,
+          "note": "the same rhythm in abduction" },
+        { "joint": "glenohumeral", "dof": "rotation", "from": "abduction", "ratio": -0.33, "unverified": true,
+          "note": "the humerus turns out as the arm rises sideways (obligatory external rotation, about 60° by full abduction, R), which carries the greater tuberosity behind the acromion; without it the tuberosity meets the acromion near 140° (spec/joints.md §8: bony shape sets the ceiling in abduction). Past -0.36 per degree the middle glenohumeral ligament ends abduction near 60°" },
+        { "joint": "sternoclavicular", "dof": "elevation", "from": "flexion", "ratio": 0.072,
+          "note": "13° over 180° of elevation (coupling_model drives, joints.md §6)" },
+        { "joint": "sternoclavicular", "dof": "protraction", "from": "flexion", "ratio": -0.097,
+          "note": "-17.5° over 180° (coupling_model drives)" },
+        { "joint": "sternoclavicular", "dof": "rotation", "from": "flexion", "ratio": 0.125,
+          "note": "22.5° over 180° (coupling_model drives)" }
+      ],
+      "coupling_model": [
+        { "rule": "scapulohumeral_rhythm", "of": "arm elevation (flexion or abduction)",
+          "ratio": { "both": [2.38, 0.0], "src": "control median over rest-120°, PMC12828192 (joints.md §1)" },
+          "range": { "both": [2.2, 2.7], "src": "Braman 2009, Giphart 2013, Matsuki 2011 via PMC12828192 (joints.md §1)" },
+          "phases": [ { "from": 0, "to": 30, "ratio": 1.99 }, { "from": 30, "to": 60, "ratio": 3.34 },
+                      { "from": 60, "to": 90, "ratio": 3.23 }, { "from": 90, "to": 120, "ratio": 2.24 } ],
+          "phases_src": "PMC12828192 (joints.md §1)",
+          "drives": [
+            { "joint": "acromioclavicular", "dof": "upward_rotation", "share": "elevation / (1 + ratio)" },
+            { "joint": "sternoclavicular", "dof": "elevation", "over_full_elevation": [11, 15] },
+            { "joint": "sternoclavicular", "dof": "protraction", "over_full_elevation": [-20, -15] },
+            { "joint": "sternoclavicular", "dof": "rotation", "over_full_elevation": [15, 30] }
+          ],
+          "drives_src": "joints.md §6 (R)",
+          "note": "data only: the rig splits arm elevation between this joint and the scapula by the phase ratio" }
+      ],
+      "ligaments": [],
+      "muscles_limiting": ["pectoralis_major", "latissimus_dorsi", "teres_major", "subscapularis", "infraspinatus", "teres_minor"]
+    },
+    {
+      "id": "humeroulnar", "sides": ["L", "R"], "type": "hinge",
+      "limits": {"dofs": {"flexion": [-15, 165]}, "src": "the backstop outside the trained range (flexion 0-145 average, hyperextension to -10) with the carrying angle fixed (docs/design.md §4.2; spec/joints.md §3.1, §3.3)"}, "parent": "humerus", "child": "ulna",
+      "at": "elbow",
+      "rest": [0, 0, "ulna.carrying_angle"],
+      "note": "rest turns the forearm laterally by the carrying angle; flexion is about the humerus's transverse (epicondylar) axis expressed in the ulna's frame",
+      "dofs": [
+        { "name": "flexion", "axis": ["cos(ulna.carrying_angle)", "-sin(ulna.carrying_angle)", 0], "sign": -1,
+          "norm": { "F": [-4.7, 150.0], "M": [-0.8, 144.6] },
+          "src": "Soucie / CDC 20-44 elbow flexion and extension (joints.md §3.1)" }
+      ],
+      "ligaments": [],
+      "muscles_limiting": ["biceps_brachii", "brachialis", "triceps_brachii"]
+    },
+    {
+      "id": "radioulnar", "sides": ["L", "R"], "type": "pivot",
+      "limits": {"dofs": {"pronation": [-100, 100]}, "src": "the backstop outside the trained range of the 160 degrees of total pronation-supination (docs/design.md §4.2; AAOS 80/80, spec/joints.md §3.3)"}, "parent": "ulna", "child": "radius",
+      "at": "radial_head",
+      "rest": [0, 0, 0],
+      "note": "the anatomical position is full supination at 0 (palm forward, forearm bones parallel); the axis runs from the radial head centre to the ulnar head centre (joints.md §2, §6)",
+      "dofs": [
+        { "name": "pronation", "axis": ["radius.pivot_x", "radius.pivot_y", "radius.pivot_z"], "sign": 1,
+          "norm": { "F": [-90.6, 82.0], "M": [-85.0, 76.9] },
+          "src": "Soucie / CDC 20-44 pronation and supination (joints.md §3.1)" }
+      ],
+      "ligaments": [],
+      "muscles_limiting": ["pronator_teres", "pronator_quadratus", "supinator", "biceps_brachii"]
+    }
+  ]
+}

@@ -1,0 +1,851 @@
+{
+ "sourcePath": "upscale_models/4xNomos8k_atd_jpg.safetensors",
+ "format": "safetensors",
+ "metadata": {},
+ "tensorCountReal": 1025,
+ "tensors": [
+  {
+   "name": "relative_position_index_SA",
+   "dtype": "I64",
+   "shape": [
+    256,
+    256
+   ]
+  },
+  {
+   "name": "conv_after_body.bias",
+   "dtype": "F32",
+   "shape": [
+    210
+   ]
+  },
+  {
+   "name": "conv_after_body.weight",
+   "dtype": "F32",
+   "shape": [
+    210,
+    210,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "conv_before_upsample.0.bias",
+   "dtype": "F32",
+   "shape": [
+    64
+   ]
+  },
+  {
+   "name": "conv_before_upsample.0.weight",
+   "dtype": "F32",
+   "shape": [
+    64,
+    210,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "conv_first.bias",
+   "dtype": "F32",
+   "shape": [
+    210
+   ]
+  },
+  {
+   "name": "conv_first.weight",
+   "dtype": "F32",
+   "shape": [
+    210,
+    3,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "conv_last.bias",
+   "dtype": "F32",
+   "shape": [
+    3
+   ]
+  },
+  {
+   "name": "conv_last.weight",
+   "dtype": "F32",
+   "shape": [
+    3,
+    64,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "layers.0.conv.bias",
+   "dtype": "F32",
+   "shape": [
+    210
+   ]
+  },
+  {
+   "name": "layers.0.conv.weight",
+   "dtype": "F32",
+   "shape": [
+    210,
+    210,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.0.attn_aca.logit_scale",
+   "dtype": "F32",
+   "shape": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.0.attn_aca.proj.bias",
+   "dtype": "F32",
+   "shape": [
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.0.attn_aca.proj.weight",
+   "dtype": "F32",
+   "shape": [
+    210,
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.0.attn_atd.scale",
+   "dtype": "F32",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.0.attn_atd.wk.bias",
+   "dtype": "F32",
+   "shape": [
+    20
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.0.attn_atd.wk.weight",
+   "dtype": "F32",
+   "shape": [
+    20,
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.0.attn_atd.wq.bias",
+   "dtype": "F32",
+   "shape": [
+    20
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.0.attn_atd.wq.weight",
+   "dtype": "F32",
+   "shape": [
+    20,
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.0.attn_atd.wv.bias",
+   "dtype": "F32",
+   "shape": [
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.0.attn_atd.wv.weight",
+   "dtype": "F32",
+   "shape": [
+    210,
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.0.attn_win.proj.bias",
+   "dtype": "F32",
+   "shape": [
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.0.attn_win.proj.weight",
+   "dtype": "F32",
+   "shape": [
+    210,
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.0.attn_win.relative_position_bias_table",
+   "dtype": "F32",
+   "shape": [
+    961,
+    6
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.0.convffn.dwconv.depthwise_conv.0.bias",
+   "dtype": "F32",
+   "shape": [
+    420
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.0.convffn.dwconv.depthwise_conv.0.weight",
+   "dtype": "F32",
+   "shape": [
+    420,
+    1,
+    5,
+    5
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.0.convffn.fc1.bias",
+   "dtype": "F32",
+   "shape": [
+    420
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.0.convffn.fc1.weight",
+   "dtype": "F32",
+   "shape": [
+    420,
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.0.convffn.fc2.bias",
+   "dtype": "F32",
+   "shape": [
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.0.convffn.fc2.weight",
+   "dtype": "F32",
+   "shape": [
+    210,
+    420
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.0.norm1.bias",
+   "dtype": "F32",
+   "shape": [
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.0.norm1.weight",
+   "dtype": "F32",
+   "shape": [
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.0.norm2.bias",
+   "dtype": "F32",
+   "shape": [
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.0.norm2.weight",
+   "dtype": "F32",
+   "shape": [
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.0.norm3.bias",
+   "dtype": "F32",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.0.norm3.weight",
+   "dtype": "F32",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.0.sigma",
+   "dtype": "F32",
+   "shape": [
+    128,
+    1
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.0.wqkv.bias",
+   "dtype": "F32",
+   "shape": [
+    630
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.0.wqkv.weight",
+   "dtype": "F32",
+   "shape": [
+    630,
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.1.attn_aca.logit_scale",
+   "dtype": "F32",
+   "shape": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.1.attn_aca.proj.bias",
+   "dtype": "F32",
+   "shape": [
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.1.attn_aca.proj.weight",
+   "dtype": "F32",
+   "shape": [
+    210,
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.1.attn_atd.scale",
+   "dtype": "F32",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.1.attn_atd.wk.bias",
+   "dtype": "F32",
+   "shape": [
+    20
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.1.attn_atd.wk.weight",
+   "dtype": "F32",
+   "shape": [
+    20,
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.1.attn_atd.wq.bias",
+   "dtype": "F32",
+   "shape": [
+    20
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.1.attn_atd.wq.weight",
+   "dtype": "F32",
+   "shape": [
+    20,
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.1.attn_atd.wv.bias",
+   "dtype": "F32",
+   "shape": [
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.1.attn_atd.wv.weight",
+   "dtype": "F32",
+   "shape": [
+    210,
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.1.attn_win.proj.bias",
+   "dtype": "F32",
+   "shape": [
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.1.attn_win.proj.weight",
+   "dtype": "F32",
+   "shape": [
+    210,
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.1.attn_win.relative_position_bias_table",
+   "dtype": "F32",
+   "shape": [
+    961,
+    6
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.1.convffn.dwconv.depthwise_conv.0.bias",
+   "dtype": "F32",
+   "shape": [
+    420
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.1.convffn.dwconv.depthwise_conv.0.weight",
+   "dtype": "F32",
+   "shape": [
+    420,
+    1,
+    5,
+    5
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.1.convffn.fc1.bias",
+   "dtype": "F32",
+   "shape": [
+    420
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.1.convffn.fc1.weight",
+   "dtype": "F32",
+   "shape": [
+    420,
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.1.convffn.fc2.bias",
+   "dtype": "F32",
+   "shape": [
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.1.convffn.fc2.weight",
+   "dtype": "F32",
+   "shape": [
+    210,
+    420
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.1.norm1.bias",
+   "dtype": "F32",
+   "shape": [
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.1.norm1.weight",
+   "dtype": "F32",
+   "shape": [
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.1.norm2.bias",
+   "dtype": "F32",
+   "shape": [
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.1.norm2.weight",
+   "dtype": "F32",
+   "shape": [
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.1.norm3.bias",
+   "dtype": "F32",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.1.norm3.weight",
+   "dtype": "F32",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.1.sigma",
+   "dtype": "F32",
+   "shape": [
+    128,
+    1
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.1.wqkv.bias",
+   "dtype": "F32",
+   "shape": [
+    630
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.1.wqkv.weight",
+   "dtype": "F32",
+   "shape": [
+    630,
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.2.attn_aca.logit_scale",
+   "dtype": "F32",
+   "shape": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.2.attn_aca.proj.bias",
+   "dtype": "F32",
+   "shape": [
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.2.attn_aca.proj.weight",
+   "dtype": "F32",
+   "shape": [
+    210,
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.2.attn_atd.scale",
+   "dtype": "F32",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.2.attn_atd.wk.bias",
+   "dtype": "F32",
+   "shape": [
+    20
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.2.attn_atd.wk.weight",
+   "dtype": "F32",
+   "shape": [
+    20,
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.2.attn_atd.wq.bias",
+   "dtype": "F32",
+   "shape": [
+    20
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.2.attn_atd.wq.weight",
+   "dtype": "F32",
+   "shape": [
+    20,
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.2.attn_atd.wv.bias",
+   "dtype": "F32",
+   "shape": [
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.2.attn_atd.wv.weight",
+   "dtype": "F32",
+   "shape": [
+    210,
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.2.attn_win.proj.bias",
+   "dtype": "F32",
+   "shape": [
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.2.attn_win.proj.weight",
+   "dtype": "F32",
+   "shape": [
+    210,
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.2.attn_win.relative_position_bias_table",
+   "dtype": "F32",
+   "shape": [
+    961,
+    6
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.2.convffn.dwconv.depthwise_conv.0.bias",
+   "dtype": "F32",
+   "shape": [
+    420
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.2.convffn.dwconv.depthwise_conv.0.weight",
+   "dtype": "F32",
+   "shape": [
+    420,
+    1,
+    5,
+    5
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.2.convffn.fc1.bias",
+   "dtype": "F32",
+   "shape": [
+    420
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.2.convffn.fc1.weight",
+   "dtype": "F32",
+   "shape": [
+    420,
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.2.convffn.fc2.bias",
+   "dtype": "F32",
+   "shape": [
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.2.convffn.fc2.weight",
+   "dtype": "F32",
+   "shape": [
+    210,
+    420
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.2.norm1.bias",
+   "dtype": "F32",
+   "shape": [
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.2.norm1.weight",
+   "dtype": "F32",
+   "shape": [
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.2.norm2.bias",
+   "dtype": "F32",
+   "shape": [
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.2.norm2.weight",
+   "dtype": "F32",
+   "shape": [
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.2.norm3.bias",
+   "dtype": "F32",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.2.norm3.weight",
+   "dtype": "F32",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.2.sigma",
+   "dtype": "F32",
+   "shape": [
+    128,
+    1
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.2.wqkv.bias",
+   "dtype": "F32",
+   "shape": [
+    630
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.layers.2.wqkv.weight",
+   "dtype": "F32",
+   "shape": [
+    630,
+    210
+   ]
+  },
+  {
+   "name": "layers.0.residual_group.td",
+   "dtype": "F32",
+   "shape": [
+    128,
+    210
+   ]
+  },
+  {
+   "name": "layers.1.conv.bias",
+   "dtype": "F32",
+   "shape": [
+    210
+   ]
+  },
+  {
+   "name": "layers.1.conv.weight",
+   "dtype": "F32",
+   "shape": [
+    210,
+    210,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "layers.1.residual_group.td",
+   "dtype": "F32",
+   "shape": [
+    128,
+    210
+   ]
+  },
+  {
+   "name": "layers.2.conv.bias",
+   "dtype": "F32",
+   "shape": [
+    210
+   ]
+  },
+  {
+   "name": "layers.2.conv.weight",
+   "dtype": "F32",
+   "shape": [
+    210,
+    210,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "layers.2.residual_group.td",
+   "dtype": "F32",
+   "shape": [
+    128,
+    210
+   ]
+  },
+  {
+   "name": "norm.bias",
+   "dtype": "F32",
+   "shape": [
+    210
+   ]
+  },
+  {
+   "name": "norm.weight",
+   "dtype": "F32",
+   "shape": [
+    210
+   ]
+  },
+  {
+   "name": "patch_embed.norm.bias",
+   "dtype": "F32",
+   "shape": [
+    210
+   ]
+  },
+  {
+   "name": "patch_embed.norm.weight",
+   "dtype": "F32",
+   "shape": [
+    210
+   ]
+  },
+  {
+   "name": "upsample.0.bias",
+   "dtype": "F32",
+   "shape": [
+    256
+   ]
+  },
+  {
+   "name": "upsample.0.weight",
+   "dtype": "F32",
+   "shape": [
+    256,
+    64,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "upsample.2.bias",
+   "dtype": "F32",
+   "shape": [
+    256
+   ]
+  },
+  {
+   "name": "upsample.2.weight",
+   "dtype": "F32",
+   "shape": [
+    256,
+    64,
+    3,
+    3
+   ]
+  }
+ ]
+}

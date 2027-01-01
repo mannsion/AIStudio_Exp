@@ -1,0 +1,24 @@
+{
+  "schema": "aistudio.bodyplan.rig/1",
+  "records": [
+    {
+      "id": "human",
+      "collapse": [
+        "patellofemoral", "sacrococcygeal", "costovertebral*",
+        "subtalar", "talonavicular", "calcaneocuboid", "cuneonavicular_*", "tmt*",
+        "cmc2", "cmc3", "cmc4", "cmc5"
+      ],
+      "rings": ["glenohumeral", "humeroulnar", "wrist", "hip", "knee", "ankle", "c4_c5", "l2_l3"],
+      "density": [
+        { "point": { "joint": "mcp3" }, "radius": 110, "scale": 3 },
+        { "point": { "joint": "tmt2" }, "radius": 140, "scale": 2 },
+        { "point": { "landmark": "skull.nasion" }, "radius": 120, "scale": 3 },
+        { "point": { "segment": ["hip_L", "hip_R"], "t": 0.5, "around": 90 }, "radius": 90, "scale": 3 }
+      ],
+      "breadth": { "wrist": "hand.breadth", "ankle": "foot.breadth" },
+      "tets": 40000,
+      "unverified": true,
+      "note": "design values: which joints the skin follows (patellofemoral tracks the knee, the midfoot and CMC2-5 move the skin too little to be skinned; ribs ride their thoracic segment), the guide-ring joints (neck at C4/C5, waist at L2/L3), the density radii and boosts (spec/geometry.md §4 budgets, UNVERIFIED) and the tet budget; checked by posing at joint extremes and measuring edge-length ratios"
+    }
+  ]
+}

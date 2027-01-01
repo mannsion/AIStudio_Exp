@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "pool": {
+    "maxSessions": 8,
+    "sessionIdleMs": 600000,
+    "browserIdleMs": 300000,
+    "sessionWaitMs": 120000,
+    "hostGapMs": 1000,
+    "hostCacheEntries": 1000,
+    "blockedResources": [
+      "image",
+      "media",
+      "font"
+    ],
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "locale": "en-US"
+  },
+  "page": {
+    "maxChars": 400000,
+    "titleChars": 300,
+    "readDefaultChars": 6000,
+    "readMaxChars": 20000,
+    "findDefaultResults": 10,
+    "findMaxResults": 20,
+    "searchDefaultResults": 8,
+    "searchMaxResults": 20,
+    "navigationMs": 30000,
+    "networkIdleMs": 3000,
+    "actionMs": 10000,
+    "errorChars": 240,
+    "findContextChars": 200,
+    "botCheckContentChars": 3000,
+    "botCheckTitleChars": 60
+  },
+  "request": {
+    "bodyBytes": 65536,
+    "sessionIdChars": 128,
+    "queryChars": 400,
+    "urlChars": 4000,
+    "findChars": 200,
+    "typeChars": 2000
+  },
+  "search": {
+    "engines": [
+      "duckduckgo",
+      "bing"
+    ]
+  },
+  "network": {
+    "dnsCacheMs": 60000,
+    "blockedHosts": [
+      "localhost"
+    ],
+    "blockedSuffixes": [
+      ".localhost",
+      ".local",
+      ".internal",
+      ".lan",
+      ".home.arpa"
+    ],
+    "blockedIPv4": [
+      "127.0.0.0/8",
+      "10.0.0.0/8",
+      "172.16.0.0/12",
+      "192.168.0.0/16",
+      "169.254.0.0/16",
+      "100.64.0.0/10",
+      "0.0.0.0/8",
+      "224.0.0.0/4",
+      "240.0.0.0/4"
+    ],
+    "blockedIPv6": [
+      "::/128",
+      "::1/128",
+      "fc00::/7",
+      "fe80::/10",
+      "ff00::/8"
+    ]
+  }
+}

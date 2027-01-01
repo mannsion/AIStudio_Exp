@@ -1,0 +1,24 @@
+{
+  "schema": "aistudio.bodyplan.dials/1",
+  "records": [
+    { "id": "lordosis_cervical", "group": "proportions", "label": "Cervical lordosis", "kind": "number", "unit": "deg", "min": 0, "max": 50, "step": 0.5, "auto": true,
+      "note": "the angle the neck's tangent turns from C7 to C2 (the spine's sagittal cubic, skeleton.py curve_shares); unset = the measured Cobb angle (bones/spine.json, spec/skeleton.md §6.3) with the individual's variation",
+      "applies": [ { "set": "spine.cervical_lordosis" } ] },
+    { "id": "kyphosis_thoracic", "group": "proportions", "label": "Thoracic kyphosis", "kind": "number", "unit": "deg", "min": 10, "max": 60, "step": 0.5, "auto": true,
+      "note": "the angle the back's tangent turns from T12 to T4; unset = the measured Cobb angle (bones/spine.json, spec/skeleton.md §6.3 mean 30) with the individual's variation",
+      "applies": [ { "set": "spine.thoracic_kyphosis" } ] },
+    { "id": "lordosis_lumbar", "group": "proportions", "label": "Lumbar lordosis", "kind": "number", "unit": "deg", "min": 30, "max": 80, "step": 0.5, "auto": true,
+      "note": "the angle the lower back's tangent turns from S1 to L1, mostly at L4-S1; unset = the measured Cobb angle (bones/spine.json: F 59.0, M 52.5, spec/skeleton.md §6.3) with the individual's variation",
+      "applies": [ { "set": "spine.lumbar_lordosis" } ] },
+    { "id": "neck_shaft_angle", "group": "proportions", "label": "Femoral neck angle", "kind": "number", "unit": "deg", "min": 110, "max": 150, "step": 0.5, "auto": true,
+      "note": "the angle between the femoral neck and shaft axes; unset = the measured 132.1 (SD 5.2) at 18 y (bones/leg.json, spec/skeleton.md §5) with the individual's variation",
+      "applies": [ { "set": "femur.neck_shaft" } ] },
+    { "id": "femoral_anteversion", "group": "proportions", "label": "Femoral anteversion", "kind": "number", "unit": "deg", "min": -10, "max": 35, "step": 0.5, "auto": true,
+      "note": "the neck axis turned forward of the posterior condylar axis; unset = the measured 8.8 (SD 8.6) at 18 y (bones/leg.json, spec/skeleton.md §5) with the individual's variation",
+      "applies": [ { "set": "femur.anteversion" } ] },
+    { "id": "cortical_thickness", "group": "proportions", "label": "Cortical thickness", "kind": "number", "unit": "mm", "min": 0, "max": 12, "step": 0.1,
+      "default": 0,
+      "note": "the diaphysis wall of the femur, tibia, fibula, humerus, radius and ulna: the medullary canal is carved inside the shaft so that much cortex remains (never thinner than a quarter of the shaft radius); 0 keeps the shaft solid",
+      "read_by": "bones/__init__.py hollow_diaphysis (the long-bone generators carve the canal)" }
+  ]
+}

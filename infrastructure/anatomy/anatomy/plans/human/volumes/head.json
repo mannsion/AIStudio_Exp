@@ -1,0 +1,1584 @@
+{
+ "schema": "aistudio.bodyplan.volumes/1",
+ "records": [
+  {
+   "id": "face_envelope",
+   "generator": "face_envelope",
+   "tags": [
+    "face"
+   ],
+   "dims": {
+    "d_opisthocranion": {
+     "both": [
+      6.0,
+      2.0
+     ],
+     "n": 2273,
+     "scale": "A",
+     "src": "Hona & Stephan 2024 pooled T-Table 2023, 139 studies (PMC10861615), spec/head.md §2.1",
+     "modality": "pooled",
+     "def": "opisthocranion → skin, perpendicular to the bone"
+    },
+    "d_vertex": {
+     "both": [
+      5.0,
+      1.5
+     ],
+     "n": 2272,
+     "scale": "A",
+     "src": "Hona & Stephan 2024 pooled T-Table 2023, 139 studies (PMC10861615), spec/head.md §2.1",
+     "modality": "pooled",
+     "def": "vertex → skin, perpendicular to the bone"
+    },
+    "d_glabella": {
+     "both": [
+      5.5,
+      1.0
+     ],
+     "n": 15937,
+     "scale": "A",
+     "src": "Hona & Stephan 2024 pooled T-Table 2023, 139 studies (PMC10861615), spec/head.md §2.1",
+     "modality": "pooled",
+     "def": "glabella → skin, perpendicular to the bone"
+    },
+    "d_nasion": {
+     "both": [
+      6.0,
+      1.5
+     ],
+     "n": 16300,
+     "scale": "A",
+     "src": "Hona & Stephan 2024 pooled T-Table 2023, 139 studies (PMC10861615), spec/head.md §2.1",
+     "modality": "pooled",
+     "def": "nasion → skin, perpendicular to the bone"
+    },
+    "d_mid_nasal": {
+     "both": [
+      4.5,
+      1.5
+     ],
+     "n": 3065,
+     "scale": "A",
+     "src": "Hona & Stephan 2024 pooled T-Table 2023, 139 studies (PMC10861615), spec/head.md §2.1",
+     "modality": "pooled",
+     "def": "mid_nasal → skin, perpendicular to the bone"
+    },
+    "d_rhinion": {
+     "both": [
+      3.0,
+      1.0
+     ],
+     "n": 15401,
+     "scale": "A",
+     "src": "Hona & Stephan 2024 pooled T-Table 2023, 139 studies (PMC10861615), spec/head.md §2.1",
+     "modality": "pooled",
+     "def": "rhinion → skin, perpendicular to the bone"
+    },
+    "d_subspinale": {
+     "both": [
+      13.5,
+      3.5
+     ],
+     "n": 8897,
+     "scale": "A",
+     "src": "Hona & Stephan 2024 pooled T-Table 2023, 139 studies (PMC10861615), spec/head.md §2.1",
+     "modality": "pooled",
+     "def": "subspinale → subnasale, anterior in the Frankfurt plane"
+    },
+    "d_mid_philtrum": {
+     "both": [
+      11.5,
+      2.5
+     ],
+     "n": 10717,
+     "scale": "A",
+     "src": "Hona & Stephan 2024 pooled T-Table 2023, 139 studies (PMC10861615), spec/head.md §2.1",
+     "modality": "pooled",
+     "def": "midway subspinale–prosthion, anterior"
+    },
+    "d_prosthion": {
+     "both": [
+      12.0,
+      3.0
+     ],
+     "n": 14894,
+     "scale": "A",
+     "src": "Hona & Stephan 2024 pooled T-Table 2023, 139 studies (PMC10861615), spec/head.md §2.1",
+     "modality": "pooled",
+     "def": "prosthion → labiale superius, anterior"
+    },
+    "d_infradentale": {
+     "both": [
+      13.5,
+      3.0
+     ],
+     "n": 14425,
+     "scale": "A",
+     "src": "Hona & Stephan 2024 pooled T-Table 2023, 139 studies (PMC10861615), spec/head.md §2.1",
+     "modality": "pooled",
+     "def": "infradentale → labiale inferius, anterior"
+    },
+    "d_supramentale": {
+     "both": [
+      11.0,
+      2.0
+     ],
+     "n": 15238,
+     "scale": "A",
+     "src": "Hona & Stephan 2024 pooled T-Table 2023, 139 studies (PMC10861615), spec/head.md §2.1",
+     "modality": "pooled",
+     "def": "supramentale → skin, perpendicular to the bone"
+    },
+    "d_pogonion": {
+     "both": [
+      11.0,
+      2.5
+     ],
+     "n": 17075,
+     "scale": "A",
+     "src": "Hona & Stephan 2024 pooled T-Table 2023, 139 studies (PMC10861615), spec/head.md §2.1",
+     "modality": "pooled",
+     "def": "pogonion → skin, perpendicular to the bone"
+    },
+    "d_gnathion": {
+     "both": [
+      7.5,
+      2.5
+     ],
+     "n": 3259,
+     "scale": "A",
+     "src": "Hona & Stephan 2024 pooled T-Table 2023, 139 studies (PMC10861615), spec/head.md §2.1",
+     "modality": "pooled",
+     "def": "gnathion → skin, perpendicular to the bone"
+    },
+    "d_menton": {
+     "both": [
+      7.0,
+      2.5
+     ],
+     "n": 13583,
+     "scale": "A",
+     "src": "Hona & Stephan 2024 pooled T-Table 2023, 139 studies (PMC10861615), spec/head.md §2.1",
+     "modality": "pooled",
+     "def": "menton → skin, perpendicular to the bone"
+    },
+    "d_mid_supraorbital": {
+     "both": [
+      7.0,
+      2.0
+     ],
+     "n": 8966,
+     "scale": "A",
+     "src": "Hona & Stephan 2024 pooled T-Table 2023, 139 studies (PMC10861615), spec/head.md §2.1",
+     "modality": "pooled",
+     "def": "mid_supraorbital → skin, perpendicular to the bone"
+    },
+    "d_mid_infraorbital": {
+     "both": [
+      6.5,
+      3.0
+     ],
+     "n": 8966,
+     "scale": "A",
+     "src": "Hona & Stephan 2024 pooled T-Table 2023, 139 studies (PMC10861615), spec/head.md §2.1",
+     "modality": "pooled",
+     "def": "mid_infraorbital → skin, perpendicular to the bone"
+    },
+    "d_alare": {
+     "both": [
+      10.0,
+      3.0
+     ],
+     "n": 3417,
+     "scale": "A",
+     "src": "Hona & Stephan 2024 pooled T-Table 2023, 139 studies (PMC10861615), spec/head.md §2.1",
+     "modality": "pooled",
+     "def": "alare curvature, anterior of the aperture's lateral point"
+    },
+    "d_gonion": {
+     "both": [
+      12.5,
+      6.0
+     ],
+     "n": 9827,
+     "scale": "A",
+     "src": "Hona & Stephan 2024 pooled T-Table 2023, 139 studies (PMC10861615), spec/head.md §2.1",
+     "modality": "pooled",
+     "def": "gonion → skin, perpendicular to the bone"
+    },
+    "d_zygion": {
+     "both": [
+      7.5,
+      3.0
+     ],
+     "n": 10399,
+     "scale": "A",
+     "src": "Hona & Stephan 2024 pooled T-Table 2023, 139 studies (PMC10861615), spec/head.md §2.1",
+     "modality": "pooled",
+     "def": "zygion → skin, perpendicular to the bone"
+    },
+    "d_supra_canine": {
+     "both": [
+      10.5,
+      2.5
+     ],
+     "n": 6439,
+     "scale": "A",
+     "src": "Hona & Stephan 2024 pooled T-Table 2023, 139 studies (PMC10861615), spec/head.md §2.1",
+     "modality": "pooled",
+     "def": "supra_canine → skin, perpendicular to the bone"
+    },
+    "d_infra_canine": {
+     "both": [
+      11.0,
+      2.5
+     ],
+     "n": 3904,
+     "scale": "A",
+     "src": "Hona & Stephan 2024 pooled T-Table 2023, 139 studies (PMC10861615), spec/head.md §2.1",
+     "modality": "pooled",
+     "def": "infra_canine → skin, perpendicular to the bone"
+    },
+    "d_supra_m2": {
+     "both": [
+      26.0,
+      7.0
+     ],
+     "n": 6203,
+     "scale": "A",
+     "src": "Hona & Stephan 2024 pooled T-Table 2023, 139 studies (PMC10861615), spec/head.md §2.1",
+     "modality": "pooled",
+     "def": "supra_m2 → skin, perpendicular to the bone"
+    },
+    "d_infra_m2": {
+     "both": [
+      22.0,
+      6.5
+     ],
+     "n": 4756,
+     "scale": "A",
+     "src": "Hona & Stephan 2024 pooled T-Table 2023, 139 studies (PMC10861615), spec/head.md §2.1",
+     "modality": "pooled",
+     "def": "infra_m2 → skin, perpendicular to the bone"
+    },
+    "d_mid_ramus": {
+     "both": [
+      19.5,
+      5.0
+     ],
+     "n": 6344,
+     "scale": "A",
+     "src": "Hona & Stephan 2024 pooled T-Table 2023, 139 studies (PMC10861615), spec/head.md §2.1",
+     "modality": "pooled",
+     "def": "mid_ramus → skin, perpendicular to the bone"
+    },
+    "d_mid_mandibular_border": {
+     "both": [
+      11.0,
+      4.0
+     ],
+     "n": 4573,
+     "scale": "A",
+     "src": "Hona & Stephan 2024 pooled T-Table 2023, 139 studies (PMC10861615), spec/head.md §2.1",
+     "modality": "pooled",
+     "def": "mid_mandibular_border → skin, perpendicular to the bone"
+    }
+   },
+   "shape": {
+    "rows": [
+     {
+      "id": "opisthocranion",
+      "lm": "skull.opisthocranion",
+      "dim": "d_opisthocranion",
+      "dir": "normal",
+      "sex_delta": -0.1,
+      "sex_src": "Iranian MRI 25–45 y M − F (opendentistryjournal 11:375, spec/head.md §2.2)"
+     },
+     {
+      "id": "vertex",
+      "lm": "skull.vertex",
+      "dim": "d_vertex",
+      "dir": "normal",
+      "sex_delta": 0.9,
+      "sex_src": "Iranian MRI 25–45 y M − F (opendentistryjournal 11:375, spec/head.md §2.2)"
+     },
+     {
+      "id": "glabella",
+      "lm": "skull.glabella",
+      "dim": "d_glabella",
+      "dir": "normal",
+      "sex_delta": 0.47,
+      "sex_src": "Cha 2013 Korean CT M − F (spec/head.md §2.2)",
+      "groups": [
+       "brow"
+      ]
+     },
+     {
+      "id": "nasion",
+      "lm": "skull.nasion",
+      "dim": "d_nasion",
+      "dir": "normal",
+      "sex_delta": 0.89,
+      "sex_src": "Cha 2013 Korean CT M − F (spec/head.md §2.2)"
+     },
+     {
+      "id": "mid_nasal",
+      "lm": "nasal.mid_nasal",
+      "dim": "d_mid_nasal",
+      "dir": "normal"
+     },
+     {
+      "id": "rhinion",
+      "lm": "nasal.rhinion",
+      "dim": "d_rhinion",
+      "dir": {"across": ["skull.nasion", "nasal.rhinion"]},
+      "dir_note": "perpendicular to the nasal dorsum (nasion to rhinion) in the midsagittal plane: the bone's normal at the tip of the nasal bones tips down along it and read the dorsum obliquely (design value)",
+      "sex_delta": 0.63,
+      "sex_src": "Cha 2013 Korean CT M − F (spec/head.md §2.2)"
+     },
+     {
+      "id": "subspinale",
+      "lm": "maxilla.subspinale",
+      "dim": "d_subspinale",
+      "dir": "anterior"
+     },
+     {
+      "id": "mid_philtrum",
+      "lm": [
+       "maxilla.subspinale",
+       "maxilla.prosthion"
+      ],
+      "dim": "d_mid_philtrum",
+      "dir": "anterior",
+      "sex_delta": 1.69,
+      "sex_src": "Cha 2013 Korean CT M − F (spec/head.md §2.2)"
+     },
+     {
+      "id": "prosthion",
+      "lm": "maxilla.prosthion",
+      "dim": "d_prosthion",
+      "dir": "anterior",
+      "sex_delta": 2.05,
+      "sex_src": "Cha 2013 Korean CT M − F (spec/head.md §2.2) (supradentale)"
+     },
+     {
+      "id": "infradentale",
+      "lm": "mandible.infradentale",
+      "dim": "d_infradentale",
+      "dir": "anterior",
+      "sex_delta": 0.87,
+      "sex_src": "Cha 2013 Korean CT M − F (spec/head.md §2.2)"
+     },
+     {
+      "id": "supramentale",
+      "lm": "mandible.supramentale",
+      "dim": "d_supramentale",
+      "dir": "anterior",
+      "sex_delta": -0.06,
+      "sex_src": "Cha 2013 Korean CT M − F (spec/head.md §2.2)"
+     },
+     {
+      "id": "pogonion",
+      "lm": "mandible.pogonion",
+      "dim": "d_pogonion",
+      "dir": "anterior",
+      "sex_delta": 0.1,
+      "sex_src": "Cha 2013 Korean CT M − F (spec/head.md §2.2) (mental eminence)"
+     },
+     {
+      "id": "gnathion",
+      "lm": "mandible.gnathion",
+      "dim": "d_gnathion",
+      "dir": "normal"
+     },
+     {
+      "id": "menton",
+      "lm": "mandible.menton",
+      "dim": "d_menton",
+      "dir": "inferior",
+      "sex_delta": 1.5,
+      "sex_src": "Iranian MRI 25–45 y M − F (opendentistryjournal 11:375, spec/head.md §2.2) (beneath chin)"
+     },
+     {
+      "id": "mid_supraorbital",
+      "lm": "frontal.mid_supraorbital",
+      "dim": "d_mid_supraorbital",
+      "dir": "normal",
+      "paired": true,
+      "sex_delta": -0.65,
+      "sex_src": "Cha 2013 Korean CT M − F (spec/head.md §2.2) (supraorbital)",
+      "groups": [
+       "brow"
+      ]
+     },
+     {
+      "id": "mid_infraorbital",
+      "lm": "zygomatic.mid_infraorbital",
+      "dim": "d_mid_infraorbital",
+      "dir": "normal",
+      "paired": true,
+      "groups": [
+       "cheek"
+      ]
+     },
+     {
+      "id": "alare",
+      "lm": "maxilla.alare",
+      "dim": "d_alare",
+      "dir": "anterior",
+      "paired": true
+     },
+     {
+      "id": "gonion",
+      "lm": "mandible.gonion",
+      "dim": "d_gonion",
+      "dir": "normal",
+      "paired": true,
+      "sex_delta": -1.56,
+      "sex_src": "Cha 2013 Korean CT M − F (spec/head.md §2.2)",
+      "jaw": 1.0
+     },
+     {
+      "id": "zygion",
+      "lm": "skull.zygion",
+      "dim": "d_zygion",
+      "dir": "normal",
+      "paired": true,
+      "sex_delta": -0.25,
+      "sex_src": "Cha 2013 Korean CT M − F (spec/head.md §2.2) (zygomatic arch)",
+      "groups": [
+       "cheek"
+      ]
+     },
+     {
+      "id": "supra_canine",
+      "lm": "maxilla.supra_canine",
+      "dim": "d_supra_canine",
+      "dir": [0.55, 0.0, 0.84],
+      "dir_note": "anterolateral in the Frankfurt plane, 33° out from the front: the built maxilla's normal at the canine eminence leaves upward toward the canine fossa and read the layers stretched (design value)",
+      "paired": true
+     },
+     {
+      "id": "infra_canine",
+      "lm": "mandible.infra_canine",
+      "dim": "d_infra_canine",
+      "dir": "normal",
+      "paired": true
+     },
+     {
+      "id": "supra_m2",
+      "lm": "maxilla.supra_m2",
+      "dim": "d_supra_m2",
+      "dir": "normal",
+      "paired": true,
+      "sex_delta": 0.53,
+      "sex_src": "Cha 2013 Korean CT M − F (spec/head.md §2.2)",
+      "groups": [
+       "buccal"
+      ]
+     },
+     {
+      "id": "infra_m2",
+      "lm": "mandible.infra_m2",
+      "dim": "d_infra_m2",
+      "dir": "normal",
+      "paired": true,
+      "sex_delta": -0.95,
+      "sex_src": "Cha 2013 Korean CT M − F (spec/head.md §2.2) (sub-M2)",
+      "groups": [
+       "buccal"
+      ]
+     },
+     {
+      "id": "mid_ramus",
+      "lm": "mandible.mid_ramus",
+      "dim": "d_mid_ramus",
+      "dir": "normal",
+      "paired": true,
+      "jaw": 0.8,
+      "groups": [
+       "buccal"
+      ]
+     },
+     {
+      "id": "mid_mandibular_border",
+      "lm": "mandible.mid_mandibular_border",
+      "dim": "d_mid_mandibular_border",
+      "dir": "normal",
+      "paired": true,
+      "jaw": 0.5
+     }
+    ],
+    "ridge": 0.05,
+    "min_depth_mm": 1.5,
+    "mass_sd_per_10kg": 0.25
+   },
+   "unverified": true,
+   "note": "T-Table rows sourced (CT target; pooled modality). Design values UNVERIFIED: the blend width sigma_mm (a dense CT depth PCA replaces the interpolation, spec/head.md §2.3), the ridge damping, the depth beyond every row (base_depth_mm = the vertex/opisthocranion mean), the mass slope (0.25 sd per 10 kg from the plan's mean mass for the sex: the source says mass predicts depth but gives no slope, spec/head.md §9), and which rows the brow, cheekbone and jaw dials move."
+  },
+  {
+   "id": "eye",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "generator": "eye",
+   "tags": [
+    "eye",
+    "bare"
+   ],
+   "dims": {
+    "globe_transverse": {
+     "both": [
+      24.2
+     ],
+     "scale": "A",
+     "src": "Wikipedia Human eye (spec/head.md §1.4)"
+    },
+    "globe_vertical": {
+     "both": [
+      23.7
+     ],
+     "scale": "A",
+     "src": "Wikipedia Human eye (spec/head.md §1.4)"
+    },
+    "globe_axial": {
+     "both": [
+      24.0
+     ],
+     "scale": "A",
+     "src": "Wikipedia Human eye (spec/head.md §1.4)",
+     "note": "≈ 24 mm"
+    },
+    "cornea_d": {
+     "both": [
+      11.5
+     ],
+     "scale": "A",
+     "src": "Wikipedia Human eye (spec/head.md §1.4)"
+    },
+    "iris_r_max": {
+     "both": [
+      7.0
+     ],
+     "scale": "A",
+     "src": "Bérard 2014 (spec/head.md §1.4)"
+    }
+   },
+   "shape": {
+    "offset_superior": 1.5,
+    "offset_lateral": 1.5,
+    "apex_ahead_mm": 16,
+    "cornea_radius": 7.8,
+    "size": "dial.eye_size",
+    "density": 1.01
+   },
+   "unverified": true,
+   "note": "offset_superior/lateral: the globe centre 1.5 mm superior and lateral of the orbit centre (AAFS 2008 Stephan, spec/head.md §1.4, F). UNVERIFIED: apex_ahead_mm (corneal apex in front of the lateral orbital rim, the usual exophthalmometry value; a Hertel series would verify), cornea_radius (anterior corneal curvature), density"
+  },
+  {
+   "id": "eyelid",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "generator": "eyelid",
+   "tags": [
+    "eyelid"
+   ],
+   "shape": {
+    "fissure_width": 30,
+    "fissure_height": 10,
+    "canthal_tilt_deg": 4,
+    "gap": 0.75,
+    "upper_thickness": 3.0,
+    "lower_thickness": 2.5,
+    "cap_back": 2.0,
+    "fold_above": 8,
+    "size": "dial.eye_size"
+   },
+   "unverified": true,
+   "note": "palpebral fissure length/height, canthal tilt, lid thickness and the supratarsal fold height are design values (Farkas eye norms are on the ledger); gap 0.75 mm keeps the lid off the globe above the head voxel"
+  },
+  {
+   "id": "tooth_U1",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "generator": "tooth",
+   "tags": [
+    "tooth",
+    "bare"
+   ],
+   "note": "upper central incisor; mesiodistal and the missing buccolingual widths from the maxilla's arch dims where it holds them (n = 400 adolescents (spec/head.md §1.3); adults UNVERIFIED); design values UNVERIFIED: cej_mm (alveolar crest to the cemento-enamel junction), density (dentin 2.1–enamel 2.9 g/cm³ mixed)",
+   "dims": {
+    "crown_h": {
+     "both": [
+      10.5,
+      0.8
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "crown height and root length: typical textbook values (Wheeler's dental anatomy, recalled); UNVERIFIED until a measured series is in the spec"
+    },
+    "root_l": {
+     "both": [
+      13,
+      1.5
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "crown height and root length: typical textbook values (Wheeler's dental anatomy, recalled); UNVERIFIED until a measured series is in the spec"
+    }
+   },
+   "shape": {
+    "jaw": 0,
+    "index": 1,
+    "cej_mm": 1.5,
+    "density": 2.2
+   },
+   "unverified": true
+  },
+  {
+   "id": "tooth_U2",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "generator": "tooth",
+   "tags": [
+    "tooth",
+    "bare"
+   ],
+   "note": "upper lateral incisor; mesiodistal and the missing buccolingual widths from the maxilla's arch dims where it holds them (n = 400 adolescents (spec/head.md §1.3); adults UNVERIFIED)",
+   "dims": {
+    "bl": {
+     "both": [
+      6.2,
+      0.6
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "not in the spec's table (it gives one value per tooth class); a measured series would verify"
+    },
+    "crown_h": {
+     "both": [
+      9.0,
+      0.8
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "crown height and root length: typical textbook values (Wheeler's dental anatomy, recalled); UNVERIFIED until a measured series is in the spec"
+    },
+    "root_l": {
+     "both": [
+      13,
+      1.5
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "crown height and root length: typical textbook values (Wheeler's dental anatomy, recalled); UNVERIFIED until a measured series is in the spec"
+    }
+   },
+   "shape": {
+    "jaw": 0,
+    "index": 2,
+    "cej_mm": 1.5,
+    "density": 2.2
+   },
+   "unverified": true
+  },
+  {
+   "id": "tooth_U3",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "generator": "tooth",
+   "tags": [
+    "tooth",
+    "bare"
+   ],
+   "note": "upper canine; mesiodistal and the missing buccolingual widths from the maxilla's arch dims where it holds them (n = 400 adolescents (spec/head.md §1.3); adults UNVERIFIED)",
+   "dims": {
+    "crown_h": {
+     "both": [
+      10.0,
+      0.8
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "crown height and root length: typical textbook values (Wheeler's dental anatomy, recalled); UNVERIFIED until a measured series is in the spec"
+    },
+    "root_l": {
+     "both": [
+      17,
+      1.5
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "crown height and root length: typical textbook values (Wheeler's dental anatomy, recalled); UNVERIFIED until a measured series is in the spec"
+    }
+   },
+   "shape": {
+    "jaw": 0,
+    "index": 3,
+    "cej_mm": 1.5,
+    "density": 2.2
+   },
+   "unverified": true
+  },
+  {
+   "id": "tooth_U4",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "generator": "tooth",
+   "tags": [
+    "tooth",
+    "bare"
+   ],
+   "note": "upper first premolar; mesiodistal and the missing buccolingual widths from the maxilla's arch dims where it holds them (n = 400 adolescents (spec/head.md §1.3); adults UNVERIFIED)",
+   "dims": {
+    "bl": {
+     "both": [
+      9.5,
+      0.6
+     ],
+     "scale": "A",
+     "src": "buccolingual widths (spec/head.md §1.3)",
+     "note": "the spec's range for the class, its end value for this tooth; sd UNVERIFIED"
+    },
+    "crown_h": {
+     "both": [
+      8.5,
+      0.8
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "crown height and root length: typical textbook values (Wheeler's dental anatomy, recalled); UNVERIFIED until a measured series is in the spec"
+    },
+    "root_l": {
+     "both": [
+      14,
+      1.5
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "crown height and root length: typical textbook values (Wheeler's dental anatomy, recalled); UNVERIFIED until a measured series is in the spec"
+    }
+   },
+   "shape": {
+    "jaw": 0,
+    "index": 4,
+    "cej_mm": 1.5,
+    "density": 2.2
+   },
+   "unverified": true
+  },
+  {
+   "id": "tooth_U5",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "generator": "tooth",
+   "tags": [
+    "tooth",
+    "bare"
+   ],
+   "note": "upper second premolar; mesiodistal and the missing buccolingual widths from the maxilla's arch dims where it holds them (n = 400 adolescents (spec/head.md §1.3); adults UNVERIFIED)",
+   "dims": {
+    "bl": {
+     "both": [
+      9.4,
+      0.6
+     ],
+     "scale": "A",
+     "src": "buccolingual widths (spec/head.md §1.3)",
+     "note": "the spec's range for the class, its end value for this tooth; sd UNVERIFIED"
+    },
+    "crown_h": {
+     "both": [
+      7.5,
+      0.8
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "crown height and root length: typical textbook values (Wheeler's dental anatomy, recalled); UNVERIFIED until a measured series is in the spec"
+    },
+    "root_l": {
+     "both": [
+      14,
+      1.5
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "crown height and root length: typical textbook values (Wheeler's dental anatomy, recalled); UNVERIFIED until a measured series is in the spec"
+    }
+   },
+   "shape": {
+    "jaw": 0,
+    "index": 5,
+    "cej_mm": 1.5,
+    "density": 2.2
+   },
+   "unverified": true
+  },
+  {
+   "id": "tooth_U6",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "generator": "tooth",
+   "tags": [
+    "tooth",
+    "bare"
+   ],
+   "note": "upper first molar; mesiodistal and the missing buccolingual widths from the maxilla's arch dims where it holds them (n = 400 adolescents (spec/head.md §1.3); adults UNVERIFIED)",
+   "dims": {
+    "crown_h": {
+     "both": [
+      7.5,
+      0.8
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "crown height and root length: typical textbook values (Wheeler's dental anatomy, recalled); UNVERIFIED until a measured series is in the spec"
+    },
+    "root_l": {
+     "both": [
+      13,
+      1.5
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "crown height and root length: typical textbook values (Wheeler's dental anatomy, recalled); UNVERIFIED until a measured series is in the spec"
+    }
+   },
+   "shape": {
+    "jaw": 0,
+    "index": 6,
+    "cej_mm": 1.5,
+    "density": 2.2
+   },
+   "unverified": true
+  },
+  {
+   "id": "tooth_U7",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "generator": "tooth",
+   "tags": [
+    "tooth",
+    "bare"
+   ],
+   "note": "upper second molar; mesiodistal and the missing buccolingual widths from the maxilla's arch dims where it holds them (n = 400 adolescents (spec/head.md §1.3); adults UNVERIFIED)",
+   "dims": {
+    "bl": {
+     "both": [
+      10.6,
+      0.6
+     ],
+     "scale": "A",
+     "src": "buccolingual widths (spec/head.md §1.3)",
+     "note": "the spec's range for the class, its end value for this tooth; sd UNVERIFIED"
+    },
+    "crown_h": {
+     "both": [
+      7.0,
+      0.8
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "crown height and root length: typical textbook values (Wheeler's dental anatomy, recalled); UNVERIFIED until a measured series is in the spec"
+    },
+    "root_l": {
+     "both": [
+      12,
+      1.5
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "crown height and root length: typical textbook values (Wheeler's dental anatomy, recalled); UNVERIFIED until a measured series is in the spec"
+    }
+   },
+   "shape": {
+    "jaw": 0,
+    "index": 7,
+    "cej_mm": 1.5,
+    "density": 2.2
+   },
+   "unverified": true
+  },
+  {
+   "id": "tooth_U8",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "generator": "tooth",
+   "tags": [
+    "tooth",
+    "bare"
+   ],
+   "note": "upper third molar; mesiodistal and the missing buccolingual widths from the maxilla's arch dims where it holds them (n = 400 adolescents (spec/head.md §1.3); adults UNVERIFIED)",
+   "dims": {
+    "md": {
+     "both": [
+      8.5,
+      0.6
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "third-molar mesiodistal width, not in the spec's table; a measured series would verify"
+    },
+    "bl": {
+     "both": [
+      10.0,
+      0.6
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "not in the spec's table (it gives one value per tooth class); a measured series would verify"
+    },
+    "crown_h": {
+     "both": [
+      6.5,
+      0.8
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "crown height and root length: typical textbook values (Wheeler's dental anatomy, recalled); UNVERIFIED until a measured series is in the spec"
+    },
+    "root_l": {
+     "both": [
+      11,
+      1.5
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "crown height and root length: typical textbook values (Wheeler's dental anatomy, recalled); UNVERIFIED until a measured series is in the spec"
+    }
+   },
+   "shape": {
+    "jaw": 0,
+    "index": 8,
+    "cej_mm": 1.5,
+    "density": 2.2,
+    "present": "dial.third_molars"
+   },
+   "unverified": true
+  },
+  {
+   "id": "tooth_L1",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "generator": "tooth",
+   "tags": [
+    "tooth",
+    "bare"
+   ],
+   "note": "lower central incisor; mesiodistal and the missing buccolingual widths from the mandible's arch dims where it holds them (n = 400 adolescents (spec/head.md §1.3); adults UNVERIFIED)",
+   "dims": {
+    "crown_h": {
+     "both": [
+      9.0,
+      0.8
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "crown height and root length: typical textbook values (Wheeler's dental anatomy, recalled); UNVERIFIED until a measured series is in the spec"
+    },
+    "root_l": {
+     "both": [
+      12.5,
+      1.5
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "crown height and root length: typical textbook values (Wheeler's dental anatomy, recalled); UNVERIFIED until a measured series is in the spec"
+    }
+   },
+   "shape": {
+    "jaw": 1,
+    "index": 1,
+    "cej_mm": 1.5,
+    "density": 2.2
+   },
+   "unverified": true
+  },
+  {
+   "id": "tooth_L2",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "generator": "tooth",
+   "tags": [
+    "tooth",
+    "bare"
+   ],
+   "note": "lower lateral incisor; mesiodistal and the missing buccolingual widths from the mandible's arch dims where it holds them (n = 400 adolescents (spec/head.md §1.3); adults UNVERIFIED)",
+   "dims": {
+    "bl": {
+     "both": [
+      6.5,
+      0.6
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "not in the spec's table (it gives one value per tooth class); a measured series would verify"
+    },
+    "crown_h": {
+     "both": [
+      9.5,
+      0.8
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "crown height and root length: typical textbook values (Wheeler's dental anatomy, recalled); UNVERIFIED until a measured series is in the spec"
+    },
+    "root_l": {
+     "both": [
+      14,
+      1.5
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "crown height and root length: typical textbook values (Wheeler's dental anatomy, recalled); UNVERIFIED until a measured series is in the spec"
+    }
+   },
+   "shape": {
+    "jaw": 1,
+    "index": 2,
+    "cej_mm": 1.5,
+    "density": 2.2
+   },
+   "unverified": true
+  },
+  {
+   "id": "tooth_L3",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "generator": "tooth",
+   "tags": [
+    "tooth",
+    "bare"
+   ],
+   "note": "lower canine; mesiodistal and the missing buccolingual widths from the mandible's arch dims where it holds them (n = 400 adolescents (spec/head.md §1.3); adults UNVERIFIED)",
+   "dims": {
+    "crown_h": {
+     "both": [
+      11.0,
+      0.8
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "crown height and root length: typical textbook values (Wheeler's dental anatomy, recalled); UNVERIFIED until a measured series is in the spec"
+    },
+    "root_l": {
+     "both": [
+      16,
+      1.5
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "crown height and root length: typical textbook values (Wheeler's dental anatomy, recalled); UNVERIFIED until a measured series is in the spec"
+    }
+   },
+   "shape": {
+    "jaw": 1,
+    "index": 3,
+    "cej_mm": 1.5,
+    "density": 2.2
+   },
+   "unverified": true
+  },
+  {
+   "id": "tooth_L4",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "generator": "tooth",
+   "tags": [
+    "tooth",
+    "bare"
+   ],
+   "note": "lower first premolar; mesiodistal and the missing buccolingual widths from the mandible's arch dims where it holds them (n = 400 adolescents (spec/head.md §1.3); adults UNVERIFIED)",
+   "dims": {
+    "bl": {
+     "both": [
+      8.1,
+      0.6
+     ],
+     "scale": "A",
+     "src": "buccolingual widths (spec/head.md §1.3)",
+     "note": "the spec's range for the class, its end value for this tooth; sd UNVERIFIED"
+    },
+    "crown_h": {
+     "both": [
+      8.5,
+      0.8
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "crown height and root length: typical textbook values (Wheeler's dental anatomy, recalled); UNVERIFIED until a measured series is in the spec"
+    },
+    "root_l": {
+     "both": [
+      14,
+      1.5
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "crown height and root length: typical textbook values (Wheeler's dental anatomy, recalled); UNVERIFIED until a measured series is in the spec"
+    }
+   },
+   "shape": {
+    "jaw": 1,
+    "index": 4,
+    "cej_mm": 1.5,
+    "density": 2.2
+   },
+   "unverified": true
+  },
+  {
+   "id": "tooth_L5",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "generator": "tooth",
+   "tags": [
+    "tooth",
+    "bare"
+   ],
+   "note": "lower second premolar; mesiodistal and the missing buccolingual widths from the mandible's arch dims where it holds them (n = 400 adolescents (spec/head.md §1.3); adults UNVERIFIED)",
+   "dims": {
+    "bl": {
+     "both": [
+      8.7,
+      0.6
+     ],
+     "scale": "A",
+     "src": "buccolingual widths (spec/head.md §1.3)",
+     "note": "the spec's range for the class, its end value for this tooth; sd UNVERIFIED"
+    },
+    "crown_h": {
+     "both": [
+      8.0,
+      0.8
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "crown height and root length: typical textbook values (Wheeler's dental anatomy, recalled); UNVERIFIED until a measured series is in the spec"
+    },
+    "root_l": {
+     "both": [
+      14.5,
+      1.5
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "crown height and root length: typical textbook values (Wheeler's dental anatomy, recalled); UNVERIFIED until a measured series is in the spec"
+    }
+   },
+   "shape": {
+    "jaw": 1,
+    "index": 5,
+    "cej_mm": 1.5,
+    "density": 2.2
+   },
+   "unverified": true
+  },
+  {
+   "id": "tooth_L6",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "generator": "tooth",
+   "tags": [
+    "tooth",
+    "bare"
+   ],
+   "note": "lower first molar; mesiodistal and the missing buccolingual widths from the mandible's arch dims where it holds them (n = 400 adolescents (spec/head.md §1.3); adults UNVERIFIED)",
+   "dims": {
+    "crown_h": {
+     "both": [
+      7.5,
+      0.8
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "crown height and root length: typical textbook values (Wheeler's dental anatomy, recalled); UNVERIFIED until a measured series is in the spec"
+    },
+    "root_l": {
+     "both": [
+      14,
+      1.5
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "crown height and root length: typical textbook values (Wheeler's dental anatomy, recalled); UNVERIFIED until a measured series is in the spec"
+    }
+   },
+   "shape": {
+    "jaw": 1,
+    "index": 6,
+    "cej_mm": 1.5,
+    "density": 2.2
+   },
+   "unverified": true
+  },
+  {
+   "id": "tooth_L7",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "generator": "tooth",
+   "tags": [
+    "tooth",
+    "bare"
+   ],
+   "note": "lower second molar; mesiodistal and the missing buccolingual widths from the mandible's arch dims where it holds them (n = 400 adolescents (spec/head.md §1.3); adults UNVERIFIED)",
+   "dims": {
+    "bl": {
+     "both": [
+      10.0,
+      0.6
+     ],
+     "scale": "A",
+     "src": "buccolingual widths (spec/head.md §1.3)",
+     "note": "the spec's range for the class, its end value for this tooth; sd UNVERIFIED"
+    },
+    "crown_h": {
+     "both": [
+      7.0,
+      0.8
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "crown height and root length: typical textbook values (Wheeler's dental anatomy, recalled); UNVERIFIED until a measured series is in the spec"
+    },
+    "root_l": {
+     "both": [
+      13,
+      1.5
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "crown height and root length: typical textbook values (Wheeler's dental anatomy, recalled); UNVERIFIED until a measured series is in the spec"
+    }
+   },
+   "shape": {
+    "jaw": 1,
+    "index": 7,
+    "cej_mm": 1.5,
+    "density": 2.2
+   },
+   "unverified": true
+  },
+  {
+   "id": "tooth_L8",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "generator": "tooth",
+   "tags": [
+    "tooth",
+    "bare"
+   ],
+   "note": "lower third molar; mesiodistal and the missing buccolingual widths from the mandible's arch dims where it holds them (n = 400 adolescents (spec/head.md §1.3); adults UNVERIFIED)",
+   "dims": {
+    "md": {
+     "both": [
+      10.0,
+      0.6
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "third-molar mesiodistal width, not in the spec's table; a measured series would verify"
+    },
+    "bl": {
+     "both": [
+      9.5,
+      0.6
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "not in the spec's table (it gives one value per tooth class); a measured series would verify"
+    },
+    "crown_h": {
+     "both": [
+      6.5,
+      0.8
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "crown height and root length: typical textbook values (Wheeler's dental anatomy, recalled); UNVERIFIED until a measured series is in the spec"
+    },
+    "root_l": {
+     "both": [
+      11,
+      1.5
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "crown height and root length: typical textbook values (Wheeler's dental anatomy, recalled); UNVERIFIED until a measured series is in the spec"
+    }
+   },
+   "shape": {
+    "jaw": 1,
+    "index": 8,
+    "cej_mm": 1.5,
+    "density": 2.2,
+    "present": "dial.third_molars"
+   },
+   "unverified": true
+  },
+  {
+   "id": "gums",
+   "generator": "gum",
+   "tags": [
+    "gum",
+    "bare"
+   ],
+   "shape": {
+    "height_mm": 3.5,
+    "cuff_mm": 1.2,
+    "density": 1.1
+   },
+   "unverified": true,
+   "note": "gingival cuff height and thickness are design values"
+  },
+  {
+   "id": "tongue",
+   "generator": "tongue",
+   "tags": [
+    "tongue",
+    "bare"
+   ],
+   "dims": {
+    "length": {
+     "both": [
+      100
+     ],
+     "scale": "L",
+     "src": "spec/head.md §4 (F): length ≈ 100 mm"
+    },
+    "mass_g": {
+     "F": [
+      79
+     ],
+     "M": [
+      99
+     ],
+     "scale": "V",
+     "src": "spec/head.md §4 (F): 99 g M / 79 g F"
+    }
+   },
+   "shape": {
+    "tip_behind_mm": 3,
+    "root_above_hyoid_mm": 8,
+    "dorsum_rise_mm": 12,
+    "half_width_mm": 24,
+    "half_thickness_mm": 11,
+    "density": 1.05
+   },
+   "unverified": true,
+   "note": "width and thickness UNVERIFIED (spec/head.md §4); they set the cross-section's shape, its size follows the mass; path control points and density are design values"
+  },
+  {
+   "id": "lips",
+   "generator": "lips",
+   "tags": [
+    "lips"
+   ],
+   "dims": {
+    "stomion_gap": {
+     "both": [
+      1.5,
+      0.3
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "lips apart at rest by 1–2 mm (design value above the 0.75 mm head voxel); a measured rest-lip gap would verify"
+    }
+   },
+   "shape": {
+    "rule_ratio": 0.75,
+    "incisor_display_mm": 2.0,
+    "corner_setback_mm": 5.5,
+    "upper_height_mm": 8,
+    "upper_thickness_mm": 9,
+    "lower_height_mm": 10,
+    "lower_thickness_mm": 10,
+    "philtrum_half_width_mm": 5.5,
+    "philtral_column_radius_mm": 1.1,
+    "teeth_gap": 0.75
+   },
+   "unverified": true,
+   "note": "rule_ratio: mouth width = intercanine width / 0.75 (S Stephan, spec/head.md §3). UNVERIFIED design values: incisor display at rest, cheilion setback, vermilion height and thickness (lip thickness vs incisor crown height is an unverified rule, §3), philtrum width, the teeth clearance"
+  },
+  {
+   "id": "nose",
+   "generator": "nose",
+   "tags": [
+    "nose"
+   ],
+   "shape": {
+    "proj_a": 0.83,
+    "proj_b": -3.5,
+    "down_a": 0.9,
+    "down_b": -2,
+    "height_F_a": 0.63,
+    "height_F_b": 17,
+    "height_M_a": 0.78,
+    "height_M_b": 9.5,
+    "depth_F_a": 0.5,
+    "depth_F_b": 1.5,
+    "depth_M_a": 0.4,
+    "depth_M_b": 5,
+    "ala_radius": 5,
+    "ala_drop_mm": 5,
+    "tip_radius": 5.5,
+    "lobule_spread": 3.0,
+    "supratip_up": 6,
+    "supratip_back": 2,
+    "dorsum_half_width_nasion": 6,
+    "dorsum_half_width_rhinion": 6.5,
+    "dorsum_half_width_supratip": 8,
+    "columella_radius": 3.0,
+    "nostril_half_width": 3.0,
+    "nostril_half_height": 2.2,
+    "nostril_half_length": 5.5,
+    "blend": 1.5,
+    "septum_half_mm": 1.0,
+    "lateral_half_mm": 0.6
+   },
+   "unverified": true,
+   "note": "proj (pronasale anterior projection = 0.83 Y − 3.5, from nasospinale), down (pronasale height below nasion = 0.9 X − 2), height (nasion → subnasale, F 0.63 Z + 17, M 0.78 Z + 9.5), depth (pronasale → subnasale, F 0.5 Y + 1.5, M 0.4 Y + 5): Rynn 2010 as printed in Bulut 2019 (spec/head.md §3, F); X = n–ns, Y = rhi–ss, Z = n–ss: the exact pairing is UNVERIFIED; the Frankfurt-plane projection (0.93 Y − 6) and length (0.74 Z + 3.5) forms are not used, the point is fixed by the first two. Alae as 5 mm balls 5 mm below the aperture floor (Gerasimov via F Wikipedia). UNVERIFIED design values: tip, dorsum, columella, nostril and cartilage sizes and the blend"
+  },
+  {
+   "id": "ear",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "generator": "ear",
+   "tags": [
+    "ear"
+   ],
+   "dims": {
+    "length": {
+     "F": [
+      58.7,
+      4.2
+     ],
+     "M": [
+      63.1,
+      5.0
+     ],
+     "scale": "L",
+     "src": "Vietnamese adults n = 2,000, 18–25 y (acta-chirurgiae-plasticae 2025, spec/head.md §1.5)"
+    },
+    "breadth": {
+     "F": [
+      29.8
+     ],
+     "M": [
+      30.8
+     ],
+     "scale": "L",
+     "src": "Vietnamese adults n = 2,000, 18–25 y (acta-chirurgiae-plasticae 2025, spec/head.md §1.5)",
+     "note": "sd not in the spec"
+    },
+    "concha_length": {
+     "F": [
+      26.9
+     ],
+     "M": [
+      29.0
+     ],
+     "scale": "L",
+     "src": "Vietnamese adults n = 2,000, 18–25 y (acta-chirurgiae-plasticae 2025, spec/head.md §1.5)"
+    },
+    "concha_breadth": {
+     "F": [
+      15.9
+     ],
+     "M": [
+      16.0
+     ],
+     "scale": "L",
+     "src": "Vietnamese adults n = 2,000, 18–25 y (acta-chirurgiae-plasticae 2025, spec/head.md §1.5)"
+    }
+   },
+   "shape": {
+    "tilt_deg": 15,
+    "meatus_out_mm": 10,
+    "front_frac": 0.12,
+    "bottom_frac": 0.42,
+    "plate_half_mm": 1.5,
+    "helix_radius_mm": 3.2,
+    "antihelix_radius_mm": 2.0
+   },
+   "unverified": true,
+   "note": "placement on porion with a posterior tilt of the long axis: the tilt, the meatus's lateral offset, the meatus's place in the auricle and the parts' sizes are design values (Farkas ear norms and the placement rule are on the ledger, spec/head.md §1.5, §9)"
+  },
+  {
+   "id": "buccal_fat_pad",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "generator": "ellipsoid",
+   "tags": [
+    "fat",
+    "buccal_fat"
+   ],
+   "at": {
+    "landmark": "maxilla.supra_m2"
+   },
+   "dims": {
+    "volume_ml": {
+     "both": [
+      13.8,
+      5.4
+     ],
+     "scale": "V",
+     "src": "spec/head.md §4 (S): buccal fat pad ≈ 13.8 ± 5.4 mL, 73 × 21 mm"
+    }
+   },
+   "shape": {
+    "radii": [
+     "3*buccal_fat_pad.volume_ml*1000*0.5/(4*3.14159265*20*11)",
+     20,
+     11
+    ],
+    "shift": [
+     10,
+     6,
+     -4
+    ],
+    "density": 0.92
+   },
+   "unverified": true,
+   "note": "an ellipsoid standing for the pad's body and buccal extension (half the measured volume: the pterygoid and temporal extensions run deep into the fossae and are not modelled), its long axis vertical, 20 x 11 mm half-axes up and forward, the lateral one from the volume; centred over the buccinator 10 mm lateral, 6 mm above and 4 mm behind the alveolar bone over the second upper molar, so it lies medial to the zygomatic arch and inside the soft envelope; placement and the half are design values"
+  }
+ ]
+}

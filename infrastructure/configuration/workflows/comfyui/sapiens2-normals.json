@@ -1,0 +1,21 @@
+{
+  "description": "Sapiens2 (Meta, 2026; human-specific) on one picture of a person: body-part labels from seg-1b, then surface normals from the chosen normal model at the picture's own size. The picture's long edge is worked at size and covered by Sapiens2's 1024 x 768 windows, blended where they overlap. normal is a PNG in the OpenGL camera space (+x right, +y up, +z toward the camera) encoded (n + 1) / 2, with (0.5, 0.5, 1.0) outside the person; parts draws each pixel's class as gray class x 9 (0 the background, 1 apparel, 3 face and neck, 4 hair, 22 torso; the full table is in the Sapiens2 Parts node). The person mask from the parts keeps the normals to the person.",
+  "parameters": {
+    "image": {"type": "image", "required": true},
+    "model": {"type": "string", "default": "normal-1b"},
+    "size": {"type": "integer", "default": 2048, "min": 1024, "max": 8192, "multiple": 16}
+  },
+  "outputs": {
+    "normal": {"node": "6", "kind": "images"},
+    "parts": {"node": "7", "kind": "images"}
+  },
+  "graph": {
+    "1": {"class_type": "LoadImage", "inputs": {"image": "{{image}}"}, "_meta": {"title": "Loading the picture"}},
+    "2": {"class_type": "AIStudioSapiens2Load", "inputs": {"model": "seg-1b"}, "_meta": {"title": "Loading Sapiens2 body parts"}},
+    "3": {"class_type": "AIStudioSapiens2Parts", "inputs": {"model": ["2", 0], "image": ["1", 0]}, "_meta": {"title": "Finding the body parts"}},
+    "4": {"class_type": "AIStudioSapiens2Load", "inputs": {"model": "{{model}}"}, "_meta": {"title": "Loading Sapiens2 normals"}},
+    "5": {"class_type": "AIStudioSapiens2Normal", "inputs": {"model": ["4", 0], "image": ["1", 0], "size": "{{size}}", "mask": ["3", 1]}, "_meta": {"title": "Estimating the normals"}},
+    "6": {"class_type": "PreviewImage", "inputs": {"images": ["5", 0]}},
+    "7": {"class_type": "PreviewImage", "inputs": {"images": ["3", 0]}}
+  }
+}

@@ -1,0 +1,71 @@
+services:
+  conductor:
+    image: aistudio-conductor:local
+    pull_policy: build
+    build:
+      context: ../../../conductor
+      # jobs.ts imports the media service's API contract (infrastructure/media/contracts); the anatomy job imports the anatomy worker's
+      additional_contexts:
+        media: ../../../media
+        blender: ../../../blender
+        anatomy: ../../../anatomy
+    restart: unless-stopped
+    depends_on:
+      traefik:
+        condition: service_healthy
+    user: "${AISTUDIO_UID:?Initialize the shared service account}:${AISTUDIO_GID:?Initialize the shared service account}"
+    group_add:
+      - "${AISTUDIO_DOCKER_GID:?Initialize the Docker socket group}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: [/tmp]
+    environment:
+      CONDUCTOR_DATA: /data
+      CONDUCTOR_BIND: 0.0.0.0
+      CONDUCTOR_PORT: "8791"
+      CONDUCTOR_POLICY: /config/policy.json
+      AISTUDIO_STACK_ROOT: /stack
+      AISTUDIO_GATEWAY_URL: http://traefik:3000
+      WEIGHTROOM_HOME: /model-store
+      AISTUDIO_NATIVE_WEIGHTROOM_HOME: "${WEIGHTROOM_HOME}"
+      AISTUDIO_NATIVE_STACK_ROOT: "${AISTUDIO_NATIVE_STACK_ROOT:-}"
+      AISTUDIO_WEIGHTROOM_HOME_SOURCE: "${AISTUDIO_WEIGHTROOM_HOME_SOURCE:-configured}"
+      AISTUDIO_UID: "${AISTUDIO_UID}"
+      AISTUDIO_GID: "${AISTUDIO_GID}"
+      AISTUDIO_DOCKER_GID: "${AISTUDIO_DOCKER_GID}"
+      AISTUDIO_WEIGHTROOM_ENV: "${AISTUDIO_WEIGHTROOM_ENV:-./infrastructure/weightroom/configuration/local.env.example}"
+    volumes:
+      - type: bind
+        source: ../../../conductor/data
+        target: /data
+      - type: bind
+        source: ./policy.json
+        target: /config/policy.json
+        read_only: true
+        bind: { create_host_path: false }
+      - type: bind
+        source: ../../../..
+        target: /stack
+        read_only: true
+      - type: bind
+        source: ${WEIGHTROOM_HOME:?Set WEIGHTROOM_HOME in infrastructure/weightroom/configuration/local.env}
+        target: /model-store
+        read_only: true
+        bind: { create_host_path: false }
+      - type: bind
+        source: /var/run/docker.sock
+        target: /var/run/docker.sock
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.aistudio-conductor.rule: "PathPrefix(`/conductor`)"
+      traefik.http.routers.aistudio-conductor.entrypoints: web
+      traefik.http.routers.aistudio-conductor.priority: "10"
+      traefik.http.routers.aistudio-conductor.middlewares: aistudio-conductor-stripprefix
+      traefik.http.middlewares.aistudio-conductor-stripprefix.stripprefix.prefixes: /conductor
+      traefik.http.services.aistudio-conductor.loadbalancer.server.port: "8791"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8791/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 5

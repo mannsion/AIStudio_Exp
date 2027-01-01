@@ -1,0 +1,21 @@
+{
+  "description": "Kandinsky ImageSR 2.0 diffusion super-resolution: one-step tiled diffusion upscaling (x1/x2/x4) using the local INT8 ConvRot transformer and VAE bundle, followed by exact lanczos sizing to width x height.",
+  "parameters": {
+    "image": { "type": "image", "required": true },
+    "scale": { "type": "string", "default": "x2" },
+    "creativity": { "type": "integer", "default": 4, "min": 0, "max": 8 },
+    "width": { "type": "integer", "default": 2048, "min": 64, "max": 8192, "multiple": 8 },
+    "height": { "type": "integer", "default": 2048, "min": 64, "max": 8192, "multiple": 8 },
+    "crop": { "type": "string", "default": "disabled" }
+  },
+  "outputs": {
+    "image": { "node": "5", "kind": "images" }
+  },
+  "graph": {
+    "1": { "class_type": "LoadImage", "inputs": { "image": "{{image}}" }, "_meta": { "title": "Loading source image" } },
+    "2": { "class_type": "LoadKandinskyImageSR", "inputs": { "model": "/models/diffusers/kandinsky-imagesr", "transformer_weights": "/models/diffusion_models/Kandinsky-ImageSR-2.0-INT8-ConvRot.safetensors", "compile_vae_decoder": false, "compile_vae_encoder": false, "compile_dit": false, "attention": "native" }, "_meta": { "title": "Loading Kandinsky ImageSR 2.0" } },
+    "3": { "class_type": "KandinskyImageSRUpscale", "inputs": { "imagesr_model": ["2", 0], "image": ["1", 0], "scale": "{{scale}}", "creativity": "{{creativity}}" }, "_meta": { "title": "Upscaling with Kandinsky ImageSR 2.0" } },
+    "4": { "class_type": "ImageScale", "inputs": { "image": ["3", 0], "upscale_method": "lanczos", "width": "{{width}}", "height": "{{height}}", "crop": "{{crop}}" }, "_meta": { "title": "Scaling to target box" } },
+    "5": { "class_type": "PreviewImage", "inputs": { "images": ["4", 0] } }
+  }
+}

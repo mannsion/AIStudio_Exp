@@ -1,0 +1,44 @@
+diff --git a/skintokens/transfer.py b/skintokens/transfer.py
+index ab8f9e0..b197dc7 100644
+--- a/skintokens/transfer.py
++++ b/skintokens/transfer.py
+@@ -252,6 +252,8 @@ def transfer_rigging(
+             N = np.linalg.inv(R).T
+         except np.linalg.LinAlgError:
+             N = R
++        # AIStudio: a mirroring transform flips the tangent frame and the triangle winding.
++        mirrored = bool(np.linalg.det(R) < 0)
+         for prim in g.meshes[node.mesh].primitives:
+             pos = _read_accessor(g, blob, prim.attributes.POSITION).astype(np.float64)
+             world = (R @ pos.T).T + M[:3, 3]
+@@ -262,7 +264,18 @@ def transfer_rigging(
+                 norm = np.linalg.norm(wn, axis=1, keepdims=True)
+                 norm[norm == 0] = 1.0
+                 nrm = (wn / norm).astype(np.float32)
+-            parts.append({"node": node_i, "prim": prim, "world": world, "normal": nrm})
++            tng = None
++            if prim.attributes.TANGENT is not None:
++                lt = _read_accessor(g, blob, prim.attributes.TANGENT).astype(np.float64)
++                wt = (R @ lt[:, :3].T).T
++                norm = np.linalg.norm(wt, axis=1, keepdims=True)
++                norm[norm == 0] = 1.0
++                handedness = lt[:, 3:4] * (-1.0 if mirrored else 1.0)
++                tng = np.concatenate([wt / norm, handedness], axis=1).astype(np.float32)
++            faces = None
++            if mirrored and prim.indices is not None and prim.mode in (None, 4):
++                faces = _read_accessor(g, blob, prim.indices).reshape(-1, 3)[:, [0, 2, 1]].astype(np.uint32)
++            parts.append({"node": node_i, "prim": prim, "world": world, "normal": nrm, "tangent": tng, "faces": faces})
+         _identity_node(node)
+ 
+     if not parts:
+@@ -304,6 +317,10 @@ def transfer_rigging(
+         if part["normal"] is not None:
+             a_nrm = _accessor(g, blob, part["normal"], _FLOAT, "VEC3", 34962)
+             prim.attributes.NORMAL = a_nrm
++        if part["tangent"] is not None:
++            prim.attributes.TANGENT = _accessor(g, blob, part["tangent"], _FLOAT, "VEC4", 34962)
++        if part["faces"] is not None:
++            prim.indices = _accessor(g, blob, part["faces"].reshape(-1), _UNSIGNED_INT, "SCALAR", 34963)
+         a_jnt = _accessor(g, blob, joints_0, _UNSIGNED_SHORT, "VEC4", 34962)
+         a_wgt = _accessor(g, blob, weights_0, _FLOAT, "VEC4", 34962)
+         prim.attributes.JOINTS_0 = a_jnt

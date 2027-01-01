@@ -1,0 +1,12 @@
+{
+  "description": "Merge Exp (Model Studio): measures models with AIStudioMergeAnalyze (the model_merge node pack). spec is the analysis JSON: compare (per-tensor norms, relative difference, cosine, task-vector numbers and sign conflict, plus whole-model pairs), decompose (least-squares coefficients of a target's task vector over its parents) or contribution (a candidate against each source), on a seeded sample of each tensor's elements, from model files or merge recipes. The result is written to ComfyUI's temp folder as aistudio-merge/analysis-<key>.json; nothing is written to the model library.",
+  "parameters": {
+    "spec": { "type": "string", "required": true }
+  },
+  "outputs": {
+    "analysis": { "node": "1", "kind": "files" }
+  },
+  "graph": {
+    "1": { "class_type": "AIStudioMergeAnalyze", "inputs": { "spec": "{{spec}}" }, "_meta": { "title": "Analyzing the models" } }
+  }
+}

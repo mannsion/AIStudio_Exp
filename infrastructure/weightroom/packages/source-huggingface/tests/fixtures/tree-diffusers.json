@@ -1,0 +1,164 @@
+[
+  {
+    "type": "file",
+    "oid": "637fa167e56685c01bc97f08a420ea76330cf6df",
+    "size": 1384,
+    "path": ".gitattributes"
+  },
+  {
+    "type": "file",
+    "oid": "17eb834fbd92593c2c5520b1c806ce14ae3008f3",
+    "size": 195,
+    "path": "README.md"
+  },
+  {
+    "type": "file",
+    "oid": "5294955ff7801083f720b34b55d0f1f51313c5c5",
+    "size": 342,
+    "path": "feature_extractor/preprocessor_config.json"
+  },
+  {
+    "type": "file",
+    "oid": "1043b890ee9afe5717d7ba714ded0856d6f05e5d",
+    "size": 566,
+    "path": "model_index.json"
+  },
+  {
+    "type": "file",
+    "oid": "fb04a6b53c71cb8e9b59694e82ed2f04bcfccbce",
+    "size": 8332,
+    "path": "safety_checker/config.json"
+  },
+  {
+    "type": "file",
+    "oid": "7e298416f1e7d637fb6372d17f29c29a304675ee",
+    "size": 211918,
+    "lfs": {
+      "oid": "33728b1a1a6c789f271eb8f784841a7ba31dc5ff5cbddf85dba8d9ff660a1b9d",
+      "size": 211918,
+      "pointerSize": 131
+    },
+    "xetHash": "9002f3b6d5381c307f7cb0edc9f2dc2df494ccd4cd7af61c4d6d3ccb5648f497",
+    "path": "safety_checker/pytorch_model.bin"
+  },
+  {
+    "type": "file",
+    "oid": "9e62adbcc1557aa252534776a786f498b6ec967e",
+    "size": 237,
+    "path": "scheduler/scheduler_config.json"
+  },
+  {
+    "type": "file",
+    "oid": "de1413b5376eafea1c49afa15a54e478f66c8eb8",
+    "size": 534,
+    "path": "text_encoder/config.json"
+  },
+  {
+    "type": "file",
+    "oid": "b03760a9c6827f3db87b660875f8e5ab50e42b9a",
+    "size": 276381,
+    "lfs": {
+      "oid": "e0f56336d7bb3ca2c416bb9d74d452c67d9443609084e712e59e57de96dac918",
+      "size": 276381,
+      "pointerSize": 131
+    },
+    "xetHash": "40ec46d74480d2e7234d3687bb1234b7aba4ac70dd5e40845d7ab19798e2e19b",
+    "path": "text_encoder/flax_model.msgpack"
+  },
+  {
+    "type": "file",
+    "oid": "5cbf0a3ecd42f15a218f8867bfe5c943767c1286",
+    "size": 300646,
+    "lfs": {
+      "oid": "9d56720d7eb5270ea803289848671ddcc3de5c80a56641e88148136d2de28ed8",
+      "size": 300646,
+      "pointerSize": 131
+    },
+    "xetHash": "610eaa69813d26b41b3a731a94bf978cf33b3a8ff0bd7eb3e542a7d6f9404f32",
+    "path": "text_encoder/pytorch_model.bin"
+  },
+  {
+    "type": "file",
+    "oid": "e9193d6fc11f7b6e281b4686221363b6cdc4e576",
+    "size": 4780,
+    "path": "tokenizer/merges.txt"
+  },
+  {
+    "type": "file",
+    "oid": "9bfb42aa97dcd61e89f279ccaee988bccb4fabae",
+    "size": 389,
+    "path": "tokenizer/special_tokens_map.json"
+  },
+  {
+    "type": "file",
+    "oid": "7532cd4b194060007a910f5796d3a45ed8015fac",
+    "size": 978,
+    "path": "tokenizer/tokenizer_config.json"
+  },
+  {
+    "type": "file",
+    "oid": "67c203f550a5c376198d25e6d2b22f9e7c008b9f",
+    "size": 13551,
+    "path": "tokenizer/vocab.json"
+  },
+  {
+    "type": "file",
+    "oid": "23816800ebb5473658990794f728b323b5c98c75",
+    "size": 438,
+    "path": "unet/config.json"
+  },
+  {
+    "type": "file",
+    "oid": "3c0b650935cf749dba4f9d986c7547ffe66c740d",
+    "size": 5717642,
+    "lfs": {
+      "oid": "4a3ba952bae0f47933a072f7a050999855be2f6b7824334246f9f50e79110f10",
+      "size": 5717642,
+      "pointerSize": 132
+    },
+    "xetHash": "3372b9ddb0f50c71b7d645b4cfb7cc01a06cc0070268a06be24db5f31f9fb14d",
+    "path": "unet/diffusion_flax_model.msgpack"
+  },
+  {
+    "type": "file",
+    "oid": "b013dae0e831890d888f174a29dc73908cdd1c94",
+    "size": 5824609,
+    "lfs": {
+      "oid": "228772f10e985dbe23aa818dc665754ad635d043e2d18c1a5cf1b1b8d34961a4",
+      "size": 5824609,
+      "pointerSize": 132
+    },
+    "xetHash": "c7e1befaae0b66ed555e35888cad2580c4989c6b6afcd3bf0a734aa49c27bf3e",
+    "path": "unet/diffusion_pytorch_model.bin"
+  },
+  {
+    "type": "file",
+    "oid": "08790c0388b59d2a88718a67239ce384a1415cbd",
+    "size": 435,
+    "path": "vae/config.json"
+  },
+  {
+    "type": "file",
+    "oid": "30e401f64974e5941c21f8c2f31e70e69f5f5566",
+    "size": 2637326,
+    "lfs": {
+      "oid": "f660614068b8211de0076bbf4739ed5b4bb34a1d752ebfd6b350bf142643883a",
+      "size": 2637326,
+      "pointerSize": 132
+    },
+    "xetHash": "eae4d3b38218f985a29aa7fd6e9c2290a3edce4de7e35ad155e0daa696778aa4",
+    "path": "vae/diffusion_flax_model.msgpack"
+  },
+  {
+    "type": "file",
+    "oid": "f40cbbed5f3e037de0ba0673343e454c19337193",
+    "size": 2678089,
+    "lfs": {
+      "oid": "56861600bf1a29357ccb828f66ed2a1747b9026c894ab47aaacb082b20673f41",
+      "size": 2678089,
+      "pointerSize": 132
+    },
+    "xetHash": "5d318df3246d2136f2e5af2fe01e59b9a7bbf505fd9cfcf5260e3a3d994fe6ec",
+    "path": "vae/diffusion_pytorch_model.bin"
+  }
+]

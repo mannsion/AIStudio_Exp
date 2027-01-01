@@ -1,0 +1,2290 @@
+{
+  "last_node_id": 741.0,
+  "last_link_id": 44,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "AIStudioCharacterCheckpoint",
+      "pos": [
+        480,
+        80
+      ],
+      "size": [
+        410,
+        160
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "ckpt_name",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "ckpt_name"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            17
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "links": [
+            7,
+            14
+          ],
+          "slot_index": 1
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "links": [
+            23,
+            28
+          ],
+          "slot_index": 2
+        },
+        {
+          "name": "checkpoint",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 3
+        }
+      ],
+      "title": "MODEL — shared across every view",
+      "properties": {
+        "Node name for S&R": "AIStudioCharacterCheckpoint"
+      },
+      "widgets_values": [
+        "sdxl/illustrious/realismIllustriousBy_v55FP16.safetensors"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "EmptyLatentImage",
+      "pos": [
+        480,
+        1010
+      ],
+      "size": [
+        320,
+        170
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "link": 1,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": 2,
+          "widget": {
+            "name": "height"
+          }
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "batch_size"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            20
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "RESOLUTION — generated image",
+      "properties": {
+        "Node name for S&R": "EmptyLatentImage"
+      },
+      "widgets_values": [
+        1024,
+        1024,
+        1
+      ]
+    },
+    {
+      "id": 3,
+      "type": "CLIPTextEncodeSDXL",
+      "pos": [
+        1880,
+        1580
+      ],
+      "size": [
+        410,
+        440
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 7
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "link": 3,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": 6,
+          "widget": {
+            "name": "height"
+          }
+        },
+        {
+          "name": "crop_w",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "crop_w"
+          }
+        },
+        {
+          "name": "crop_h",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "crop_h"
+          }
+        },
+        {
+          "name": "target_width",
+          "type": "INT",
+          "link": 5,
+          "widget": {
+            "name": "target_width"
+          }
+        },
+        {
+          "name": "target_height",
+          "type": "INT",
+          "link": 8,
+          "widget": {
+            "name": "target_height"
+          }
+        },
+        {
+          "name": "text_g",
+          "type": "STRING",
+          "link": 9,
+          "widget": {
+            "name": "text_g"
+          }
+        },
+        {
+          "name": "text_l",
+          "type": "STRING",
+          "link": 4,
+          "widget": {
+            "name": "text_l"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            30
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Shared exclusions: clothed adult, clean separated silhouette",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncodeSDXL"
+      },
+      "widgets_values": [
+        1024,
+        1024,
+        0,
+        0,
+        1024,
+        1024,
+        "",
+        ""
+      ]
+    },
+    {
+      "id": 4,
+      "type": "CLIPTextEncodeSDXL",
+      "pos": [
+        1420,
+        1580
+      ],
+      "size": [
+        410,
+        440
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 14
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "link": 10,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": 13,
+          "widget": {
+            "name": "height"
+          }
+        },
+        {
+          "name": "crop_w",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "crop_w"
+          }
+        },
+        {
+          "name": "crop_h",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "crop_h"
+          }
+        },
+        {
+          "name": "target_width",
+          "type": "INT",
+          "link": 12,
+          "widget": {
+            "name": "target_width"
+          }
+        },
+        {
+          "name": "target_height",
+          "type": "INT",
+          "link": 15,
+          "widget": {
+            "name": "target_height"
+          }
+        },
+        {
+          "name": "text_g",
+          "type": "STRING",
+          "link": 16,
+          "widget": {
+            "name": "text_g"
+          }
+        },
+        {
+          "name": "text_l",
+          "type": "STRING",
+          "link": 11,
+          "widget": {
+            "name": "text_l"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            27
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Photorealistic adult reference: neutral standing pose",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncodeSDXL"
+      },
+      "widgets_values": [
+        1024,
+        1024,
+        0,
+        0,
+        1024,
+        1024,
+        "",
+        ""
+      ]
+    },
+    {
+      "id": 5,
+      "type": "KSampler",
+      "pos": [
+        40,
+        1010
+      ],
+      "size": [
+        410,
+        350
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 17
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": 21,
+          "widget": {
+            "name": "seed"
+          }
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "steps"
+          }
+        },
+        {
+          "name": "cfg",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "cfg"
+          }
+        },
+        {
+          "name": "sampler_name",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "sampler_name"
+          }
+        },
+        {
+          "name": "scheduler",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "scheduler"
+          }
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 18
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 19
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 20
+        },
+        {
+          "name": "denoise",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "denoise"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            22
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "GENERATION — steps / CFG / sampler",
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        0,
+        "fixed",
+        25,
+        5.5,
+        "dpmpp_2m",
+        "karras",
+        1
+      ]
+    },
+    {
+      "id": 6,
+      "type": "VAEDecode",
+      "pos": [
+        40,
+        3490
+      ],
+      "size": [
+        410,
+        260
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 22
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 23
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            36
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Decode reference",
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 15,
+      "type": "AIStudioSaveCharacterImage",
+      "pos": [
+        1370,
+        80
+      ],
+      "size": [
+        500,
+        580
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 24
+        },
+        {
+          "name": "filename_prefix",
+          "type": "STRING",
+          "link": 25,
+          "widget": {
+            "name": "filename_prefix"
+          }
+        }
+      ],
+      "outputs": [],
+      "title": "SAVE — selected view to output/ (overwrite)",
+      "properties": {
+        "Node name for S&R": "AIStudioSaveCharacterImage"
+      },
+      "widgets_values": [
+        "image"
+      ]
+    },
+    {
+      "id": 32,
+      "type": "ControlNetLoader",
+      "pos": [
+        40,
+        2980
+      ],
+      "size": [
+        410,
+        320
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "control_net_name",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "control_net_name"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONTROL_NET",
+          "type": "CONTROL_NET",
+          "links": [
+            26
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Illustrious depth ControlNet: 3D camera and body structure",
+      "properties": {
+        "Node name for S&R": "ControlNetLoader"
+      },
+      "widgets_values": [
+        "noob-sdxl-controlnet-depth_midas-v1-1.fp16.safetensors"
+      ]
+    },
+    {
+      "id": 38,
+      "type": "ControlNetApplyAdvanced",
+      "pos": [
+        500,
+        2980
+      ],
+      "size": [
+        410,
+        320
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 27
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 30
+        },
+        {
+          "name": "control_net",
+          "type": "CONTROL_NET",
+          "link": 26
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 29
+        },
+        {
+          "name": "strength",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "strength"
+          }
+        },
+        {
+          "name": "start_percent",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "start_percent"
+          }
+        },
+        {
+          "name": "end_percent",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "end_percent"
+          }
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 28
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            18
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "links": [
+            19
+          ],
+          "slot_index": 1
+        }
+      ],
+      "title": "Keep the reference head and feet inside the same full-body framing",
+      "properties": {
+        "Node name for S&R": "ControlNetApplyAdvanced"
+      },
+      "widgets_values": [
+        0.8,
+        0.0,
+        0.9
+      ]
+    },
+    {
+      "id": 101,
+      "type": "Load3DAdvanced",
+      "pos": [
+        40,
+        2210
+      ],
+      "size": [
+        410,
+        580
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model_file",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "model_file"
+          }
+        },
+        {
+          "name": "viewport_state",
+          "type": "LOAD_3D",
+          "link": null,
+          "widget": {
+            "name": "viewport_state"
+          }
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "height"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model_3d",
+          "type": "FILE_3D",
+          "links": [
+            31
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "model_3d_info",
+          "type": "LOAD3D_MODEL_INFO",
+          "links": [],
+          "slot_index": 1
+        },
+        {
+          "name": "camera_info",
+          "type": "LOAD3D_CAMERA",
+          "links": [],
+          "slot_index": 2
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [],
+          "slot_index": 3
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [],
+          "slot_index": 4
+        }
+      ],
+      "title": "One static MakeHuman body for every view",
+      "properties": {
+        "Node name for S&R": "Load3DAdvanced"
+      },
+      "widgets_values": [
+        "pose-guides/makehuman-body.obj",
+        {},
+        1200,
+        1200
+      ]
+    },
+    {
+      "id": 102,
+      "type": "Get3DComponents",
+      "pos": [
+        500,
+        2210
+      ],
+      "size": [
+        410,
+        580
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model_3d",
+          "type": "FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_OBJ,FILE_3D_STL,FILE_3D",
+          "link": 31
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mesh",
+          "type": "MESH",
+          "links": [
+            33
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Get3DComponents",
+      "properties": {
+        "Node name for S&R": "Get3DComponents"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 103,
+      "type": "CreateCameraInfo",
+      "pos": [
+        960,
+        2210
+      ],
+      "size": [
+        410,
+        580
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "widget": {
+            "name": "mode"
+          }
+        },
+        {
+          "name": "mode.yaw",
+          "type": "FLOAT",
+          "link": 32,
+          "widget": {
+            "name": "mode.yaw"
+          }
+        },
+        {
+          "name": "mode.pitch",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "mode.pitch"
+          }
+        },
+        {
+          "name": "mode.distance",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "mode.distance"
+          }
+        },
+        {
+          "name": "target_x",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "target_x"
+          }
+        },
+        {
+          "name": "target_y",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "target_y"
+          }
+        },
+        {
+          "name": "target_z",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "target_z"
+          }
+        },
+        {
+          "name": "roll",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "roll"
+          }
+        },
+        {
+          "name": "fov",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "fov"
+          }
+        },
+        {
+          "name": "zoom",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "zoom"
+          }
+        },
+        {
+          "name": "camera_type",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "camera_type"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "camera_info",
+          "type": "LOAD3D_CAMERA",
+          "links": [
+            34
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Front camera",
+      "properties": {
+        "Node name for S&R": "CreateCameraInfo"
+      },
+      "widgets_values": [
+        "orbit",
+        [
+          "730",
+          1
+        ],
+        0.0,
+        12.650861968714942,
+        0.0,
+        0.85,
+        0.0,
+        0.0,
+        10.0,
+        1.0,
+        "perspective"
+      ]
+    },
+    {
+      "id": 104,
+      "type": "RenderMesh",
+      "pos": [
+        1420,
+        2210
+      ],
+      "size": [
+        410,
+        580
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mesh",
+          "type": "MESH",
+          "link": 33
+        },
+        {
+          "name": "mode",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "mode"
+          }
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "height"
+          }
+        },
+        {
+          "name": "background",
+          "type": "COLOR",
+          "link": null
+        },
+        {
+          "name": "model_3d_info",
+          "type": "LOAD3D_MODEL_INFO",
+          "link": null
+        },
+        {
+          "name": "camera_info",
+          "type": "LOAD3D_CAMERA",
+          "link": 34
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            29
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "title": "RenderMesh",
+      "properties": {
+        "Node name for S&R": "RenderMesh"
+      },
+      "widgets_values": [
+        "depth",
+        1200,
+        1200
+      ]
+    },
+    {
+      "id": 201,
+      "type": "LoadBackgroundRemovalModel",
+      "pos": [
+        40,
+        4490
+      ],
+      "size": [
+        410,
+        350
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "bg_removal_name",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "bg_removal_name"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "bg_model",
+          "type": "BACKGROUND_REMOVAL",
+          "links": [
+            39
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Shared BiRefNet foreground extraction",
+      "properties": {
+        "Node name for S&R": "LoadBackgroundRemovalModel"
+      },
+      "widgets_values": [
+        "birefnet.safetensors"
+      ]
+    },
+    {
+      "id": 500,
+      "type": "UpscaleModelLoader",
+      "pos": [
+        840,
+        1010
+      ],
+      "size": [
+        350,
+        120
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model_name",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "model_name"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "UPSCALE_MODEL",
+          "type": "UPSCALE_MODEL",
+          "links": [
+            35
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "UPSCALER — select model",
+      "properties": {
+        "Node name for S&R": "UpscaleModelLoader"
+      },
+      "widgets_values": [
+        "4xNomos8k_atd_jpg.safetensors"
+      ]
+    },
+    {
+      "id": 504,
+      "type": "EmptyImage",
+      "pos": [
+        500,
+        4490
+      ],
+      "size": [
+        410,
+        350
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "height"
+          }
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "batch_size"
+          }
+        },
+        {
+          "name": "color",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "color"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            42
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "EmptyImage",
+      "properties": {
+        "Node name for S&R": "EmptyImage"
+      },
+      "widgets_values": [
+        2048,
+        2048,
+        1,
+        14737632
+      ]
+    },
+    {
+      "id": 510,
+      "type": "ImageUpscaleWithModel",
+      "pos": [
+        500,
+        3490
+      ],
+      "size": [
+        410,
+        260
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "upscale_model",
+          "type": "UPSCALE_MODEL",
+          "link": 35
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 36
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            37
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Upscale the selected view",
+      "properties": {
+        "Node name for S&R": "ImageUpscaleWithModel"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 511,
+      "type": "ImageScale",
+      "pos": [
+        840,
+        1170
+      ],
+      "size": [
+        350,
+        190
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 37
+        },
+        {
+          "name": "upscale_method",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "upscale_method"
+          }
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "height"
+          }
+        },
+        {
+          "name": "crop",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "crop"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            38,
+            40
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "OUTPUT RESOLUTION — final image",
+      "properties": {
+        "Node name for S&R": "ImageScale"
+      },
+      "widgets_values": [
+        "lanczos",
+        2048,
+        2048,
+        "disabled"
+      ]
+    },
+    {
+      "id": 530,
+      "type": "RemoveBackground",
+      "pos": [
+        960,
+        4490
+      ],
+      "size": [
+        410,
+        350
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "bg_removal_model",
+          "type": "BACKGROUND_REMOVAL",
+          "link": 39
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 38
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": [
+            41
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "RemoveBackground",
+      "properties": {
+        "Node name for S&R": "RemoveBackground"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 531,
+      "type": "ImageCompositeMasked",
+      "pos": [
+        1420,
+        4490
+      ],
+      "size": [
+        410,
+        350
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "IMAGE",
+          "link": 42
+        },
+        {
+          "name": "source",
+          "type": "IMAGE",
+          "link": 40
+        },
+        {
+          "name": "x",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "x"
+          }
+        },
+        {
+          "name": "y",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "y"
+          }
+        },
+        {
+          "name": "resize_source",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "resize_source"
+          }
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 41
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            24
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "ImageCompositeMasked",
+      "properties": {
+        "Node name for S&R": "ImageCompositeMasked"
+      },
+      "widgets_values": [
+        0,
+        0,
+        false
+      ]
+    },
+    {
+      "id": 700,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        40,
+        410
+      ],
+      "size": [
+        570,
+        390
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "value"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            44
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "POSITIVE — edit once, reused for EVERY view",
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "1girl 20 year old, blonde, cute, attractive, extremely detailed, full body, entire head and feet visible, centered, standing upright in neutral A-pose, arms slightly away from torso, elbows straight, legs straight, feet shoulder-width apart, head aligned with torso, relaxed open hands, fingers naturally separated"
+      ],
+      "color": "#304d40",
+      "bgcolor": "#20252b"
+    },
+    {
+      "id": 701,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        660,
+        410
+      ],
+      "size": [
+        570,
+        390
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "value"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            4,
+            9
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "NEGATIVE — edit once, reused for EVERY view",
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "color": "#53363d",
+      "bgcolor": "#20252b"
+    },
+    {
+      "id": 702,
+      "type": "StringConcatenate",
+      "pos": [
+        960,
+        1580
+      ],
+      "size": [
+        410,
+        440
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "string_a",
+          "type": "STRING",
+          "link": 44,
+          "widget": {
+            "name": "string_a"
+          }
+        },
+        {
+          "name": "string_b",
+          "type": "STRING",
+          "link": 43,
+          "widget": {
+            "name": "string_b"
+          }
+        },
+        {
+          "name": "delimiter",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "delimiter"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            11,
+            16
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Assemble reference positive",
+      "properties": {
+        "Node name for S&R": "StringConcatenate"
+      },
+      "widgets_values": [
+        "",
+        "",
+        ", "
+      ]
+    },
+    {
+      "id": 710,
+      "type": "PrimitiveInt",
+      "pos": [
+        930,
+        80
+      ],
+      "size": [
+        270,
+        160
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 23,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "value"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            21
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "SEED — keep fixed for four views",
+      "properties": {
+        "Node name for S&R": "PrimitiveInt"
+      },
+      "widgets_values": [
+        31103000,
+        "fixed"
+      ]
+    },
+    {
+      "id": 730,
+      "type": "AIStudioCharacterView",
+      "pos": [
+        40,
+        80
+      ],
+      "size": [
+        410,
+        160
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 24,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "view",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "view"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "view_prompt",
+          "type": "STRING",
+          "links": [
+            43
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "camera_yaw",
+          "type": "FLOAT",
+          "links": [
+            32
+          ],
+          "slot_index": 1
+        },
+        {
+          "name": "filename",
+          "type": "STRING",
+          "links": [
+            25
+          ],
+          "slot_index": 2
+        }
+      ],
+      "title": "1. PICK VIEW — then press Run",
+      "properties": {
+        "Node name for S&R": "AIStudioCharacterView"
+      },
+      "widgets_values": [
+        "front view"
+      ],
+      "color": "#304d40",
+      "bgcolor": "#20252b"
+    },
+    {
+      "id": 740,
+      "type": "PrimitiveInt",
+      "pos": [
+        40,
+        1580
+      ],
+      "size": [
+        410,
+        440
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 25,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "value"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            1,
+            3,
+            5,
+            10,
+            12
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "WIDTH — generation and SDXL conditioning",
+      "properties": {
+        "Node name for S&R": "PrimitiveInt"
+      },
+      "widgets_values": [
+        1200,
+        "fixed"
+      ]
+    },
+    {
+      "id": 741,
+      "type": "PrimitiveInt",
+      "pos": [
+        500,
+        1580
+      ],
+      "size": [
+        410,
+        440
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 26,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "value"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            2,
+            6,
+            8,
+            13,
+            15
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "HEIGHT — generation and SDXL conditioning",
+      "properties": {
+        "Node name for S&R": "PrimitiveInt"
+      },
+      "widgets_values": [
+        1200,
+        "fixed"
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      740,
+      0,
+      2,
+      0,
+      "INT"
+    ],
+    [
+      2,
+      741,
+      0,
+      2,
+      1,
+      "INT"
+    ],
+    [
+      3,
+      740,
+      0,
+      3,
+      1,
+      "INT"
+    ],
+    [
+      4,
+      701,
+      0,
+      3,
+      8,
+      "STRING"
+    ],
+    [
+      5,
+      740,
+      0,
+      3,
+      5,
+      "INT"
+    ],
+    [
+      6,
+      741,
+      0,
+      3,
+      2,
+      "INT"
+    ],
+    [
+      7,
+      1,
+      1,
+      3,
+      0,
+      "CLIP"
+    ],
+    [
+      8,
+      741,
+      0,
+      3,
+      6,
+      "INT"
+    ],
+    [
+      9,
+      701,
+      0,
+      3,
+      7,
+      "STRING"
+    ],
+    [
+      10,
+      740,
+      0,
+      4,
+      1,
+      "INT"
+    ],
+    [
+      11,
+      702,
+      0,
+      4,
+      8,
+      "STRING"
+    ],
+    [
+      12,
+      740,
+      0,
+      4,
+      5,
+      "INT"
+    ],
+    [
+      13,
+      741,
+      0,
+      4,
+      2,
+      "INT"
+    ],
+    [
+      14,
+      1,
+      1,
+      4,
+      0,
+      "CLIP"
+    ],
+    [
+      15,
+      741,
+      0,
+      4,
+      6,
+      "INT"
+    ],
+    [
+      16,
+      702,
+      0,
+      4,
+      7,
+      "STRING"
+    ],
+    [
+      17,
+      1,
+      0,
+      5,
+      0,
+      "MODEL"
+    ],
+    [
+      18,
+      38,
+      0,
+      5,
+      6,
+      "CONDITIONING"
+    ],
+    [
+      19,
+      38,
+      1,
+      5,
+      7,
+      "CONDITIONING"
+    ],
+    [
+      20,
+      2,
+      0,
+      5,
+      8,
+      "LATENT"
+    ],
+    [
+      21,
+      710,
+      0,
+      5,
+      1,
+      "INT"
+    ],
+    [
+      22,
+      5,
+      0,
+      6,
+      0,
+      "LATENT"
+    ],
+    [
+      23,
+      1,
+      2,
+      6,
+      1,
+      "VAE"
+    ],
+    [
+      24,
+      531,
+      0,
+      15,
+      0,
+      "IMAGE"
+    ],
+    [
+      25,
+      730,
+      2,
+      15,
+      1,
+      "STRING"
+    ],
+    [
+      26,
+      32,
+      0,
+      38,
+      2,
+      "CONTROL_NET"
+    ],
+    [
+      27,
+      4,
+      0,
+      38,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      28,
+      1,
+      2,
+      38,
+      7,
+      "VAE"
+    ],
+    [
+      29,
+      104,
+      0,
+      38,
+      3,
+      "IMAGE"
+    ],
+    [
+      30,
+      3,
+      0,
+      38,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      31,
+      101,
+      0,
+      102,
+      0,
+      "FILE_3D"
+    ],
+    [
+      32,
+      730,
+      1,
+      103,
+      1,
+      "FLOAT"
+    ],
+    [
+      33,
+      102,
+      0,
+      104,
+      0,
+      "MESH"
+    ],
+    [
+      34,
+      103,
+      0,
+      104,
+      6,
+      "LOAD3D_CAMERA"
+    ],
+    [
+      35,
+      500,
+      0,
+      510,
+      0,
+      "UPSCALE_MODEL"
+    ],
+    [
+      36,
+      6,
+      0,
+      510,
+      1,
+      "IMAGE"
+    ],
+    [
+      37,
+      510,
+      0,
+      511,
+      0,
+      "IMAGE"
+    ],
+    [
+      38,
+      511,
+      0,
+      530,
+      1,
+      "IMAGE"
+    ],
+    [
+      39,
+      201,
+      0,
+      530,
+      0,
+      "BACKGROUND_REMOVAL"
+    ],
+    [
+      40,
+      511,
+      0,
+      531,
+      1,
+      "IMAGE"
+    ],
+    [
+      41,
+      530,
+      0,
+      531,
+      5,
+      "MASK"
+    ],
+    [
+      42,
+      504,
+      0,
+      531,
+      0,
+      "IMAGE"
+    ],
+    [
+      43,
+      730,
+      0,
+      702,
+      1,
+      "STRING"
+    ],
+    [
+      44,
+      700,
+      0,
+      702,
+      0,
+      "STRING"
+    ]
+  ],
+  "groups": [
+    {
+      "title": "PROMPTS — write ONCE, use for ALL four views",
+      "bounding": [
+        0,
+        330,
+        1230,
+        530
+      ],
+      "color": "#356b50",
+      "font_size": 26,
+      "flags": {}
+    },
+    {
+      "title": "PICK FRONT / LEFT / BACK / RIGHT → RUN",
+      "bounding": [
+        0,
+        0,
+        1230,
+        280
+      ],
+      "color": "#405b74",
+      "font_size": 26,
+      "flags": {}
+    },
+    {
+      "title": "GENERATION SETTINGS",
+      "bounding": [
+        0,
+        930,
+        1230,
+        490
+      ],
+      "color": "#405b74",
+      "font_size": 26,
+      "flags": {}
+    },
+    {
+      "title": "RESULT — selected view",
+      "bounding": [
+        1330,
+        0,
+        580,
+        750
+      ],
+      "color": "#65523e",
+      "font_size": 26,
+      "flags": {}
+    },
+    {
+      "title": "SDXL CONDITIONING — shared prompts and dimensions",
+      "bounding": [
+        0,
+        1500,
+        2340,
+        560
+      ],
+      "color": "#373d44",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "title": "POSE GUIDE — body mesh → selected camera → depth render",
+      "bounding": [
+        0,
+        2130,
+        1880,
+        700
+      ],
+      "color": "#373d44",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "title": "POSE CONDITIONING — depth ControlNet",
+      "bounding": [
+        0,
+        2900,
+        1230,
+        440
+      ],
+      "color": "#373d44",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "title": "IMAGE PROCESSING — decode → upscale → resize (above)",
+      "bounding": [
+        0,
+        3410,
+        1230,
+        380
+      ],
+      "color": "#373d44",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "title": "BACKGROUND — remove → composite",
+      "bounding": [
+        0,
+        3860,
+        1230,
+        480
+      ],
+      "color": "#373d44",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "offset": [
+        60,
+        60
+      ],
+      "scale": 0.75
+    },
+    "workflowRendererVersion": "LG"
+  },
+  "version": 0.4
+}

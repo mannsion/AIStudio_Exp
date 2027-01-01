@@ -1,0 +1,8 @@
+{
+  "$schema": "aistudio.settings/v1",
+  "id": "workspace/image-learning",
+  "version": 1,
+  "value": {
+    "models": []
+  }
+}

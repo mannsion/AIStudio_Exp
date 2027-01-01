@@ -1,0 +1,1159 @@
+{
+ "schema": "aistudio.bodyplan.fat/1",
+ "law": {
+  "bf_floor": 5,
+  "bf_ref": {
+   "F": 30,
+   "M": 20
+  },
+  "definition_threshold_mm": 7,
+  "age_ref": 30,
+  "age_trunk_shift": 0.1,
+  "age_limb_shift": -0.05,
+  "note": "body fat in %; t = max(0, t_ref + bf_slope·(bf − bf_ref)) with a region's slope (the table's rows), else t_ref·max(0, (bf − bf_floor)/(bf_ref − bf_floor)); trunk regions gain age_trunk_shift per decade above age_ref, the others age_limb_shift (the trunk shift with age, R); definition shows under 6–8 mm (R). All UNVERIFIED modelling values (spec/soft-tissue.md §2, §7)",
+  "unverified": true
+ },
+ "envelope": {
+  "voxel_mm": 2.5,
+  "blend_mm": 10,
+  "default": "trunk",
+  "min_cover_mm": 1.0,
+  "under": {
+   "muscle_groups": [
+    "face"
+   ],
+   "volume_tags": [
+    "buccal_fat"
+   ],
+   "within_tags": [
+    "face"
+   ],
+   "cover_mm": 0.5
+  },
+  "exact": [
+   {
+    "volume_tags": [
+     "face",
+     "eyelid",
+     "lips"
+    ],
+    "blend_mm": 3
+   },
+   {
+    "volume_tags": [
+     "breast"
+    ],
+    "blend_mm": 12
+   }
+  ],
+  "segments": [
+   {
+    "id": "trunk",
+    "closing_mm": 26,
+    "opening_mm": 4,
+    "smooth_mm": 12,
+    "fat_scale": 1.0,
+    "cover_mm": 3.5,
+    "split": true
+   },
+   {
+    "id": "breast",
+    "volume_tags": [
+     "breast"
+    ],
+    "reach_mm": 28,
+    "closing_mm": 10,
+    "smooth_mm": 5,
+    "fat_scale": 1.0,
+    "cover_mm": 3.5
+   },
+   {
+    "id": "neck",
+    "roots": [
+     "c7_t1"
+    ],
+    "closing_mm": 22,
+    "opening_mm": 3,
+    "smooth_mm": 10,
+    "fat_scale": 0.85,
+    "cover_mm": 3.5,
+    "split": true
+   },
+   {
+    "id": "head",
+    "roots": [
+     "atlanto_occipital"
+    ],
+    "closing_mm": 24,
+    "opening_mm": 3,
+    "smooth_mm": 12,
+    "fat_scale": 0.80,
+    "cover_mm": 3.2,
+    "split": false
+   },
+   {
+    "id": "upper_arm",
+    "roots": [
+     "glenohumeral"
+    ],
+    "closing_mm": 22,
+    "opening_mm": 3,
+    "smooth_mm": 10,
+    "fat_scale": 1.0,
+    "cover_mm": 3.5
+   },
+   {
+    "id": "forearm",
+    "roots": [
+     "humeroulnar"
+    ],
+    "closing_mm": 18,
+    "opening_mm": 2.5,
+    "smooth_mm": 8,
+    "fat_scale": 1.0,
+    "cover_mm": 3.5
+   },
+   {
+    "id": "hand",
+    "roots": [
+     "wrist"
+    ],
+    "closing_mm": 12,
+    "smooth_mm": 3.5,
+    "fat_scale": 1.0,
+    "cover_mm": 3.5
+   },
+   {
+    "id": "finger1",
+    "roots": [
+     "mcp1"
+    ],
+    "closing_mm": 4,
+    "smooth_mm": 1.25,
+    "fat_scale": 1.0,
+    "cover_mm": 3.5
+   },
+   {
+    "id": "finger2",
+    "roots": [
+     "mcp2"
+    ],
+    "closing_mm": 4,
+    "smooth_mm": 1.25,
+    "fat_scale": 1.0,
+    "cover_mm": 3.5
+   },
+   {
+    "id": "finger3",
+    "roots": [
+     "mcp3"
+    ],
+    "closing_mm": 4,
+    "smooth_mm": 1.25,
+    "fat_scale": 1.0,
+    "cover_mm": 3.5
+   },
+   {
+    "id": "finger4",
+    "roots": [
+     "mcp4"
+    ],
+    "closing_mm": 4,
+    "smooth_mm": 1.25,
+    "fat_scale": 1.0,
+    "cover_mm": 3.5
+   },
+   {
+    "id": "finger5",
+    "roots": [
+     "mcp5"
+    ],
+    "closing_mm": 4,
+    "smooth_mm": 1.25,
+    "fat_scale": 1.0,
+    "cover_mm": 3.5
+   },
+   {
+    "id": "thigh",
+    "roots": [
+     "hip"
+    ],
+    "closing_mm": 28,
+    "opening_mm": 4,
+    "smooth_mm": 12,
+    "fat_scale": 1.0,
+    "cover_mm": 4.0
+   },
+   {
+    "id": "shank",
+    "roots": [
+     "knee"
+    ],
+    "closing_mm": 20,
+    "opening_mm": 3,
+    "smooth_mm": 9,
+    "fat_scale": 1.0,
+    "cover_mm": 4.0
+   },
+   {
+    "id": "foot",
+    "roots": [
+     "ankle"
+    ],
+    "closing_mm": 12,
+    "smooth_mm": 3,
+    "fat_scale": 1.0,
+    "cover_mm": 3.5
+   },
+   {
+    "id": "toe1",
+    "roots": [
+     "mtp1"
+    ],
+    "closing_mm": 4,
+    "smooth_mm": 1.25,
+    "fat_scale": 1.0,
+    "cover_mm": 3.5
+   },
+   {
+    "id": "toe2",
+    "roots": [
+     "mtp2"
+    ],
+    "closing_mm": 4,
+    "smooth_mm": 1.25,
+    "fat_scale": 1.0,
+    "cover_mm": 3.5
+   },
+   {
+    "id": "toe3",
+    "roots": [
+     "mtp3"
+    ],
+    "closing_mm": 4,
+    "smooth_mm": 1.25,
+    "fat_scale": 1.0,
+    "cover_mm": 3.5
+   },
+   {
+    "id": "toe4",
+    "roots": [
+     "mtp4"
+    ],
+    "closing_mm": 4,
+    "smooth_mm": 1.25,
+    "fat_scale": 1.0,
+    "cover_mm": 3.5
+   },
+   {
+    "id": "toe5",
+    "roots": [
+     "mtp5"
+    ],
+    "closing_mm": 4,
+    "smooth_mm": 1.25,
+    "fat_scale": 1.0,
+    "cover_mm": 3.5
+   }
+  ],
+  "note": "the soft-tissue envelope (anatomy/plan/envelope.py): per segment the hollow its fat and fascia fill (closing_mm), the specks and splinters standing off the closed tissue its fascia does not follow (opening_mm: protrusions narrower than twice it), how far the fat rounds what it covers (smooth_mm, a Gaussian σ), the fat thickness multiplier (fat_scale) and the least soft tissue over the envelope (cover_mm: fingers, toes and shins have skin, pulp and tendon sheaths over the bone however thin their fat); split segments close each half on its own, so the midline grooves stay; the breasts are a segment of their own volumes, so the inframammary fold stays a fold. UNVERIFIED design values, set by measuring the built body against the ANSUR II girths and body volume (spec/skeleton.md §4.1)",
+  "unverified": true
+ },
+ "records": [
+  {
+   "id": "abdomen",
+   "sex": "both",
+   "at": {
+    "segment": [
+     "lumbosacral",
+     "t12_l1"
+    ],
+    "t": 0.2,
+    "around": 0,
+    "from": "outside",
+    "reach": 400
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      22,
+      6.6
+     ],
+     "M": [
+      12,
+      3.6
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "modelling table, spec/soft-tissue.md §2 (F 30 % / M 20 % columns); UNVERIFIED as measurement: phase 0 replaces it with ultrasound/MRI subcutaneous thickness by site"
+    }
+   },
+   "bf_slope": {
+    "F": 0.8,
+    "M": 0.8
+   },
+   "sigma_mm": 90,
+   "dial": "dial.fat_belly",
+   "trunk": true
+  },
+  {
+   "id": "flank",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "at": {
+    "segment": [
+     "lumbosacral",
+     "t12_l1"
+    ],
+    "t": 0.4,
+    "around": 100,
+    "from": "outside",
+    "reach": 260
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      18,
+      5.4
+     ],
+     "M": [
+      10,
+      3.0
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "modelling table, spec/soft-tissue.md §2 (F 30 % / M 20 % columns); UNVERIFIED as measurement: phase 0 replaces it with ultrasound/MRI subcutaneous thickness by site"
+    }
+   },
+   "bf_slope": {
+    "F": 0.7,
+    "M": 0.7
+   },
+   "sigma_mm": 70,
+   "dial": "dial.fat_flanks",
+   "trunk": true
+  },
+  {
+   "id": "back_lower",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "at": {
+    "segment": [
+     "lumbosacral",
+     "t12_l1"
+    ],
+    "t": 0.5,
+    "around": 155,
+    "from": "outside",
+    "reach": 260
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      14,
+      4.2
+     ],
+     "M": [
+      9,
+      2.7
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "estimated between neighbouring rows of the modelling table, spec/soft-tissue.md §2; UNVERIFIED: ultrasound/MRI subcutaneous thickness by site would verify"
+    }
+   },
+   "bf_slope": {
+    "F": 0.5,
+    "M": 0.5
+   },
+   "sigma_mm": 80,
+   "dial": "dial.fat_back",
+   "trunk": true
+  },
+  {
+   "id": "back_upper",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "at": {
+    "segment": [
+     "t12_l1",
+     "c7_t1"
+    ],
+    "t": 0.45,
+    "around": 155,
+    "from": "outside",
+    "reach": 260
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      11,
+      3.3
+     ],
+     "M": [
+      7,
+      2.1
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "modelling table, spec/soft-tissue.md §2 (F 30 % / M 20 % columns); UNVERIFIED as measurement: phase 0 replaces it with ultrasound/MRI subcutaneous thickness by site"
+    }
+   },
+   "bf_slope": {
+    "F": 0.4,
+    "M": 0.4
+   },
+   "sigma_mm": 90,
+   "dial": "dial.fat_back",
+   "trunk": true
+  },
+  {
+   "id": "chest",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "at": {
+    "segment": [
+     "t12_l1",
+     "c7_t1"
+    ],
+    "t": 0.8,
+    "around": 30,
+    "from": "outside",
+    "reach": 320
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      8,
+      2.4
+     ],
+     "M": [
+      5,
+      1.5
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "estimated between neighbouring rows of the modelling table, spec/soft-tissue.md §2; UNVERIFIED: ultrasound/MRI subcutaneous thickness by site would verify"
+    }
+   },
+   "bf_slope": {
+    "F": 0.3,
+    "M": 0.3
+   },
+   "sigma_mm": 70,
+   "dial": "dial.fat_chest",
+   "trunk": true
+  },
+  {
+   "id": "pec",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "M",
+   "at": {
+    "segment": [
+     "t12_l1",
+     "c7_t1"
+    ],
+    "t": 0.5,
+    "around": 25,
+    "from": "outside",
+    "reach": 320
+   },
+   "dims": {
+    "t_ref_mm": {
+     "both": [
+      6,
+      1.8
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "pectoral fat at the nipple level (men; women's breasts are volumes), estimated between neighbouring rows of the modelling table, spec/soft-tissue.md §2; UNVERIFIED: ultrasound/MRI subcutaneous thickness by site would verify"
+    }
+   },
+   "bf_slope": {
+    "M": 0.3
+   },
+   "sigma_mm": 60,
+   "dial": [
+    "dial.fat_chest",
+    "dial.pec_fat"
+   ],
+   "trunk": true
+  },
+  {
+   "id": "shoulder",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "at": {
+    "segment": [
+     "glenohumeral",
+     "humeroulnar"
+    ],
+    "t": 0.12,
+    "around": 90
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      7,
+      2.1
+     ],
+     "M": [
+      4,
+      1.2
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "estimated between neighbouring rows of the modelling table, spec/soft-tissue.md §2; UNVERIFIED: ultrasound/MRI subcutaneous thickness by site would verify"
+    }
+   },
+   "bf_slope": {
+    "F": 0.25,
+    "M": 0.15
+   },
+   "sigma_mm": 50,
+   "dial": "dial.fat_arms"
+  },
+  {
+   "id": "upper_arm_front",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "at": {
+    "segment": [
+     "glenohumeral",
+     "humeroulnar"
+    ],
+    "t": 0.5,
+    "around": 0
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      7,
+      2.1
+     ],
+     "M": [
+      3,
+      0.9
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "estimated between neighbouring rows of the modelling table, spec/soft-tissue.md §2; UNVERIFIED: ultrasound/MRI subcutaneous thickness by site would verify"
+    }
+   },
+   "bf_slope": {
+    "F": 0.25,
+    "M": 0.15
+   },
+   "sigma_mm": 60,
+   "dial": "dial.fat_arms"
+  },
+  {
+   "id": "upper_arm_back",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "at": {
+    "segment": [
+     "glenohumeral",
+     "humeroulnar"
+    ],
+    "t": 0.5,
+    "around": 180
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      12,
+      3.6
+     ],
+     "M": [
+      5,
+      1.5
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "modelling table, spec/soft-tissue.md §2 (F 30 % / M 20 % columns); UNVERIFIED as measurement: phase 0 replaces it with ultrasound/MRI subcutaneous thickness by site"
+    }
+   },
+   "bf_slope": {
+    "F": 0.4,
+    "M": 0.3
+   },
+   "sigma_mm": 60,
+   "dial": "dial.fat_arms"
+  },
+  {
+   "id": "forearm",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "at": {
+    "segment": [
+     "humeroulnar",
+     "wrist"
+    ],
+    "t": 0.4,
+    "around": 0
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      5,
+      1.5
+     ],
+     "M": [
+      3,
+      0.9
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "estimated between neighbouring rows of the modelling table, spec/soft-tissue.md §2; UNVERIFIED: ultrasound/MRI subcutaneous thickness by site would verify"
+    }
+   },
+   "bf_slope": {
+    "F": 0.15,
+    "M": 0.1
+   },
+   "sigma_mm": 70,
+   "dial": "dial.fat_arms"
+  },
+  {
+   "id": "hand_dorsum",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "at": {
+    "segment": [
+     "wrist",
+     "mcp3"
+    ],
+    "t": 0.5,
+    "around": 180
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      2,
+      0.6
+     ],
+     "M": [
+      1.5,
+      0.4
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "estimated between neighbouring rows of the modelling table, spec/soft-tissue.md §2; UNVERIFIED: ultrasound/MRI subcutaneous thickness by site would verify"
+    }
+   },
+   "bf_slope": {
+    "F": 0.03,
+    "M": 0.03
+   },
+   "sigma_mm": 40
+  },
+  {
+   "id": "buttock",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "at": {
+    "segment": [
+     "hip",
+     "knee"
+    ],
+    "t": 0.14,
+    "around": 175
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      32,
+      8.4
+     ],
+     "M": [
+      12,
+      3.6
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "modelling table, spec/soft-tissue.md §2 (F 30 % / M 20 % columns); UNVERIFIED as measurement: phase 0 replaces it with ultrasound/MRI subcutaneous thickness by site"
+    }
+   },
+   "bf_slope": {
+    "F": 0.8,
+    "M": 0.6
+   },
+   "sigma_mm": 65,
+   "dial": "dial.fat_glutes"
+  },
+  {
+   "id": "hips",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "at": {
+    "segment": [
+     "hip",
+     "knee"
+    ],
+    "t": 0.12,
+    "around": 110
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      25,
+      7.5
+     ],
+     "M": [
+      9,
+      2.7
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "estimated between neighbouring rows of the modelling table, spec/soft-tissue.md §2; UNVERIFIED: ultrasound/MRI subcutaneous thickness by site would verify"
+    }
+   },
+   "bf_slope": {
+    "F": 0.8,
+    "M": 0.4
+   },
+   "sigma_mm": 65,
+   "dial": "dial.fat_glutes"
+  },
+  {
+   "id": "thigh_front",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "at": {
+    "segment": [
+     "hip",
+     "knee"
+    ],
+    "t": 0.4,
+    "around": 0
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      18,
+      5.4
+     ],
+     "M": [
+      7,
+      2.1
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "modelling table, spec/soft-tissue.md §2 (F 30 % / M 20 % columns); UNVERIFIED as measurement: phase 0 replaces it with ultrasound/MRI subcutaneous thickness by site"
+    }
+   },
+   "bf_slope": {
+    "F": 0.6,
+    "M": 0.4
+   },
+   "sigma_mm": 70,
+   "dial": "dial.fat_thighs"
+  },
+  {
+   "id": "thigh_back",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "at": {
+    "segment": [
+     "hip",
+     "knee"
+    ],
+    "t": 0.5,
+    "around": 180
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      18,
+      5.4
+     ],
+     "M": [
+      8,
+      2.4
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "estimated between neighbouring rows of the modelling table, spec/soft-tissue.md §2; UNVERIFIED: ultrasound/MRI subcutaneous thickness by site would verify"
+    }
+   },
+   "bf_slope": {
+    "F": 0.6,
+    "M": 0.4
+   },
+   "sigma_mm": 70,
+   "dial": "dial.fat_thighs"
+  },
+  {
+   "id": "thigh_medial",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "at": {
+    "segment": [
+     "hip",
+     "knee"
+    ],
+    "t": 0.3,
+    "around": 270
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      16,
+      4.8
+     ],
+     "M": [
+      7,
+      2.1
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "estimated between neighbouring rows of the modelling table, spec/soft-tissue.md §2; UNVERIFIED: ultrasound/MRI subcutaneous thickness by site would verify"
+    }
+   },
+   "bf_slope": {
+    "F": 0.6,
+    "M": 0.35
+   },
+   "sigma_mm": 60,
+   "dial": "dial.fat_thighs"
+  },
+  {
+   "id": "thigh_lateral",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "at": {
+    "segment": [
+     "hip",
+     "knee"
+    ],
+    "t": 0.45,
+    "around": 115
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      20,
+      6.0
+     ],
+     "M": [
+      7,
+      2.1
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "estimated between neighbouring rows of the modelling table, spec/soft-tissue.md §2; UNVERIFIED: ultrasound/MRI subcutaneous thickness by site would verify"
+    }
+   },
+   "bf_slope": {
+    "F": 0.7,
+    "M": 0.35
+   },
+   "sigma_mm": 70,
+   "dial": "dial.fat_thighs"
+  },
+  {
+   "id": "knee",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "at": {
+    "segment": [
+     "hip",
+     "knee"
+    ],
+    "t": 0.98,
+    "around": 0
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      6,
+      1.8
+     ],
+     "M": [
+      4,
+      1.2
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "estimated between neighbouring rows of the modelling table, spec/soft-tissue.md §2; UNVERIFIED: ultrasound/MRI subcutaneous thickness by site would verify"
+    }
+   },
+   "bf_slope": {
+    "F": 0.15,
+    "M": 0.1
+   },
+   "sigma_mm": 40
+  },
+  {
+   "id": "calf",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "at": {
+    "segment": [
+     "knee",
+     "ankle"
+    ],
+    "t": 0.3,
+    "around": 180
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      9,
+      2.7
+     ],
+     "M": [
+      4,
+      1.2
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "modelling table, spec/soft-tissue.md §2 (F 30 % / M 20 % columns); UNVERIFIED as measurement: phase 0 replaces it with ultrasound/MRI subcutaneous thickness by site"
+    }
+   },
+   "bf_slope": {
+    "F": 0.3,
+    "M": 0.2
+   },
+   "sigma_mm": 70,
+   "dial": "dial.fat_calves"
+  },
+  {
+   "id": "shin",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "at": {
+    "segment": [
+     "knee",
+     "ankle"
+    ],
+    "t": 0.5,
+    "around": 340
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      3,
+      0.9
+     ],
+     "M": [
+      2,
+      0.6
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "estimated between neighbouring rows of the modelling table, spec/soft-tissue.md §2; UNVERIFIED: ultrasound/MRI subcutaneous thickness by site would verify"
+    }
+   },
+   "bf_slope": {
+    "F": 0.08,
+    "M": 0.05
+   },
+   "sigma_mm": 50,
+   "dial": "dial.fat_calves"
+  },
+  {
+   "id": "neck",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "at": {
+    "segment": [
+     "c7_t1",
+     "atlanto_occipital"
+    ],
+    "t": 0.4,
+    "around": 90,
+    "from": "outside",
+    "reach": 150
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      6,
+      1.8
+     ],
+     "M": [
+      5,
+      1.5
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "estimated between neighbouring rows of the modelling table, spec/soft-tissue.md §2; UNVERIFIED: ultrasound/MRI subcutaneous thickness by site would verify"
+    }
+   },
+   "bf_slope": {
+    "F": 0.2,
+    "M": 0.2
+   },
+   "sigma_mm": 60
+  },
+  {
+   "id": "foot_dorsum",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "at": {
+    "segment": [
+     "ankle",
+     "mtp2"
+    ],
+    "t": 0.5,
+    "around": 0
+   },
+   "dims": {
+    "t_ref_mm": {
+     "F": [
+      2.5,
+      0.8
+     ],
+     "M": [
+      2,
+      0.6
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "estimated between neighbouring rows of the modelling table, spec/soft-tissue.md §2; UNVERIFIED: ultrasound/MRI subcutaneous thickness by site would verify"
+    }
+   },
+   "bf_slope": {
+    "F": 0.04,
+    "M": 0.04
+   },
+   "sigma_mm": 40
+  },
+  {
+   "id": "mons_pubis",
+   "sex": "F",
+   "at": {
+    "segment": [
+     "hip_L",
+     "hip_R"
+    ],
+    "t": 0.5,
+    "around": 0,
+    "offset": [
+     0,
+     "0.02*stature",
+     0
+    ],
+    "from": "outside",
+    "reach": 250
+   },
+   "dims": {
+    "t_ref_mm": {
+     "both": [
+      6,
+      1.8
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "the subcutaneous fat over the mons: the pad itself (a few centimetres, R) is the `mons` volume (volumes/pelvic.json), so this region adds only the layer over it; UNVERIFIED: MRI of the mons would verify"
+    }
+   },
+   "bf_slope": {
+    "F": 0.15
+   },
+   "sigma_mm": 30,
+   "trunk": true
+  },
+  {
+   "id": "perineum",
+   "sex": "both",
+   "at": {
+    "segment": [
+     "hip_L",
+     "hip_R"
+    ],
+    "t": 0.5,
+    "around": 0,
+    "offset": [
+     0,
+     "-0.025*stature",
+     0
+    ],
+    "from": "outside",
+    "reach": 250
+   },
+   "dims": {
+    "t_ref_mm": {
+     "both": [
+      2,
+      0.6
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "thin fat between the thighs at the vulva or the scrotum's root: the genital parts are surface parts (volumes/pelvic.json) and the cleft between them stays open only if the thighs' fat does not fill it (the density-weighted blend lets this narrow site lead there); UNVERIFIED design value"
+    }
+   },
+   "bf_slope": {
+    "F": 0.03,
+    "M": 0.03
+   },
+   "sigma_mm": 15,
+   "trunk": true
+  }
+ ]
+}

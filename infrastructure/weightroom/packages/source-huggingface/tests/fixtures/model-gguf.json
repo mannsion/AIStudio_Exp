@@ -1,0 +1,143 @@
+{
+  "_id": "6802f2b7efc14bb04bc27c8e",
+  "id": "bartowski/google_gemma-3-1b-it-qat-GGUF",
+  "private": false,
+  "pipeline_tag": "text-generation",
+  "tags": [
+    "gguf",
+    "gemma3",
+    "gemma",
+    "google",
+    "text-generation",
+    "base_model:google/gemma-3-1b-it-qat-q4_0-unquantized",
+    "base_model:quantized:google/gemma-3-1b-it-qat-q4_0-unquantized",
+    "license:gemma",
+    "endpoints_compatible",
+    "region:us",
+    "conversational"
+  ],
+  "downloads": 2594,
+  "likes": 8,
+  "modelId": "bartowski/google_gemma-3-1b-it-qat-GGUF",
+  "author": "bartowski",
+  "sha": "074329a7942d6a61a3748a80ed1bbc9e2d7d0e18",
+  "lastModified": "2025-04-19T14:43:25.000Z",
+  "gated": false,
+  "disabled": false,
+  "cardData": {
+    "quantized_by": "bartowski",
+    "pipeline_tag": "text-generation",
+    "tags": [
+      "gemma3",
+      "gemma",
+      "google"
+    ],
+    "license": "gemma",
+    "extra_gated_button_content": "Acknowledge license",
+    "base_model_relation": "quantized",
+    "extra_gated_heading": "Access Gemma on Hugging Face",
+    "extra_gated_prompt": "To access Gemma on Hugging Face, you\u2019re required to review and agree to Google\u2019s usage license. To do this, please ensure you\u2019re logged in to Hugging Face and click below. Requests are processed immediately.",
+    "base_model": "google/gemma-3-1b-it-qat-q4_0-unquantized"
+  },
+  "gguf": {
+    "total": 999885952,
+    "architecture": "gemma3",
+    "context_length": 32768,
+    "chat_template": "{{ bos_token }}\n{%- if messages[0]['role'] == 'system' -%}\n    {%- if messages[0]['content'] is string -%}\n        {%- set first_user_prefix = messages[0]['content'] + '\n\n' -%}\n    {%- else -%}\n        {%- set first_user_prefix = messages[0]['content'][0]['text'] + '\n\n' -%}\n    {%- endif -%}\n    {%- set loop_messages = messages[1:] -%}\n{%- else -%}\n    {%- set first_user_prefix = \"\" -%}\n    {%- set loop_messages = messages -%}\n{%- endif -%}\n{%- for message in loop_messages -%}\n    {%- if (message['role'] == 'user') != (loop.index0 % 2 == 0) -%}\n        {{ raise_exception(\"Conversation roles must alternate user/assistant/user/assistant/...\") }}\n    {%- endif -%}\n    {%- if (message['role'] == 'assistant') -%}\n        {%- set role = \"model\" -%}\n    {%- else -%}\n        {%- set role = message['role'] -%}\n    {%- endif -%}\n    {{ '<start_of_turn>' + role + '\n' + (first_user_prefix if loop.first else \"\") }}\n    {%- if message['content'] is string -%}\n        {{ message['content'] | trim }}\n    {%- elif message['content'] is iterable -%}\n        {%- for item in message['content'] -%}\n            {%- if item['type'] == 'image' -%}\n                {{ '<start_of_image>' }}\n            {%- elif item['type'] == 'text' -%}\n                {{ item['text'] | trim }}\n            {%- endif -%}\n        {%- endfor -%}\n    {%- else -%}\n        {{ raise_exception(\"Invalid content type\") }}\n    {%- endif -%}\n    {{ '<end_of_turn>\n' }}\n{%- endfor -%}\n{%- if add_generation_prompt -%}\n    {{'<start_of_turn>model\n'}}\n{%- endif -%}\n",
+    "bos_token": "<bos>",
+    "eos_token": "<eos>",
+    "totalFileSize": 2006573600
+  },
+  "siblings": [
+    {
+      "rfilename": ".gitattributes"
+    },
+    {
+      "rfilename": "README.md"
+    },
+    {
+      "rfilename": "google_gemma-3-1b-it-qat-IQ2_M.gguf"
+    },
+    {
+      "rfilename": "google_gemma-3-1b-it-qat-IQ3_M.gguf"
+    },
+    {
+      "rfilename": "google_gemma-3-1b-it-qat-IQ3_XS.gguf"
+    },
+    {
+      "rfilename": "google_gemma-3-1b-it-qat-IQ3_XXS.gguf"
+    },
+    {
+      "rfilename": "google_gemma-3-1b-it-qat-IQ4_NL.gguf"
+    },
+    {
+      "rfilename": "google_gemma-3-1b-it-qat-IQ4_XS.gguf"
+    },
+    {
+      "rfilename": "google_gemma-3-1b-it-qat-Q2_K.gguf"
+    },
+    {
+      "rfilename": "google_gemma-3-1b-it-qat-Q2_K_L.gguf"
+    },
+    {
+      "rfilename": "google_gemma-3-1b-it-qat-Q3_K_L.gguf"
+    },
+    {
+      "rfilename": "google_gemma-3-1b-it-qat-Q3_K_M.gguf"
+    },
+    {
+      "rfilename": "google_gemma-3-1b-it-qat-Q3_K_S.gguf"
+    },
+    {
+      "rfilename": "google_gemma-3-1b-it-qat-Q3_K_XL.gguf"
+    },
+    {
+      "rfilename": "google_gemma-3-1b-it-qat-Q4_0.gguf"
+    },
+    {
+      "rfilename": "google_gemma-3-1b-it-qat-Q4_1.gguf"
+    },
+    {
+      "rfilename": "google_gemma-3-1b-it-qat-Q4_K_L.gguf"
+    },
+    {
+      "rfilename": "google_gemma-3-1b-it-qat-Q4_K_M.gguf"
+    },
+    {
+      "rfilename": "google_gemma-3-1b-it-qat-Q4_K_S.gguf"
+    },
+    {
+      "rfilename": "google_gemma-3-1b-it-qat-Q5_K_L.gguf"
+    },
+    {
+      "rfilename": "google_gemma-3-1b-it-qat-Q5_K_M.gguf"
+    },
+    {
+      "rfilename": "google_gemma-3-1b-it-qat-Q5_K_S.gguf"
+    },
+    {
+      "rfilename": "google_gemma-3-1b-it-qat-Q6_K.gguf"
+    },
+    {
+      "rfilename": "google_gemma-3-1b-it-qat-Q6_K_L.gguf"
+    },
+    {
+      "rfilename": "google_gemma-3-1b-it-qat-Q8_0.gguf"
+    },
+    {
+      "rfilename": "google_gemma-3-1b-it-qat-bf16.gguf"
+    },
+    {
+      "rfilename": "google_gemma-3-1b-it-qat.imatrix"
+    }
+  ],
+  "spaces": [
+    "tardellirs/model-pulse",
+    "sdgzalama/radiomonitor",
+    "WeilJimmer/VoxSum",
+    "Luigi/Live-Radio-Karaoke",
+    "sdgzalama/Hamasa_Radio_Monitor"
+  ],
+  "createdAt": "2025-04-19T00:47:51.000Z",
+  "usedStorage": 15875534644
+}

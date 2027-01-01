@@ -1,0 +1,31 @@
+{
+  "schema": "aistudio.bodyplan.joints/1",
+  "records": [
+    {
+      "id": "atlanto_occipital",
+      "type": "condyloid",
+      "parent": "c1",
+      "child": "skull",
+      "at": "occiput",
+      "rest_world": [0, 0, 0],
+      "dofs": [
+        { "name": "flexion", "axis": "X", "sign": 1, "norm": { "both": [-20, 5] }, "trained": { "both": [-25, 8] },
+          "src": "White & Panjabi (R), spec/joints.md §3: C0-C1 flexion-extension 25 degrees in all",
+          "unverified": true, "note": "the split 5 flexion / 20 extension and the trained column are recalled, not fetched" },
+        { "name": "lateral", "axis": "Z", "sign": -1, "norm": { "both": [-5, 5] }, "trained": { "both": [-7, 7] },
+          "unverified": true, "note": "C0-C1 lateral bending about 5 degrees per side (White & Panjabi, recalled); not in the spec" }
+      ],
+      "ligaments": [],
+      "muscles_limiting": []
+    },
+    { "id": "frontal_fix", "type": "fixed", "parent": "skull", "child": "frontal", "at": "origin", "dofs": [], "ligaments": [], "muscles_limiting": [] },
+    { "id": "parietal_fix", "sides": ["L", "R"], "type": "fixed", "parent": "skull", "child": "parietal", "at": "origin", "dofs": [], "ligaments": [], "muscles_limiting": [] },
+    { "id": "temporal_fix", "sides": ["L", "R"], "type": "fixed", "parent": "skull", "child": "temporal", "at": "origin", "dofs": [], "ligaments": [], "muscles_limiting": [] },
+    { "id": "occipital_fix", "type": "fixed", "parent": "skull", "child": "occipital", "at": "origin", "dofs": [], "ligaments": [], "muscles_limiting": [] },
+    { "id": "sphenoid_fix", "type": "fixed", "parent": "skull", "child": "sphenoid", "at": "origin", "dofs": [], "ligaments": [], "muscles_limiting": [] },
+    { "id": "ethmoid_fix", "type": "fixed", "parent": "skull", "child": "ethmoid", "at": "origin", "dofs": [], "ligaments": [], "muscles_limiting": [] },
+    { "id": "malleus_fix", "sides": ["L", "R"], "type": "fixed", "parent": "temporal", "child": "malleus", "at": "origin", "dofs": [], "ligaments": [], "muscles_limiting": [] },
+    { "id": "incus_fix", "sides": ["L", "R"], "type": "fixed", "parent": "temporal", "child": "incus", "at": "origin", "dofs": [], "ligaments": [], "muscles_limiting": [] },
+    { "id": "stapes_fix", "sides": ["L", "R"], "type": "fixed", "parent": "temporal", "child": "stapes", "at": "origin", "dofs": [], "ligaments": [], "muscles_limiting": [] }
+  ]
+}

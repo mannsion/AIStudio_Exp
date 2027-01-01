@@ -1,0 +1,68 @@
+services:
+  browser:
+    profiles: [managed]
+    image: aistudio-browser:local
+    build:
+      context: ../../../browser
+    init: true
+    restart: unless-stopped
+    # Your host user, like the other services, so data/api.token (mode 0600) stays readable by the app.
+    # Chromium needs no home of its own: HOME is the RAM-only /tmp below.
+    user: "${AISTUDIO_UID:-${BROWSER_UID:-1000}}:${AISTUDIO_GID:-${BROWSER_GID:-1000}}"
+    # No published port: private behind the Traefik gateway (infrastructure/traefik), reached at
+    # <gateway>/browser. Traefik reaches it on the "egress" network below (its only network), the
+    # same way it reaches every other routed container; that network still has no route to other services,
+    # so this is an inbound-only exception to the isolation note below.
+    read_only: true
+    tmpfs:
+      # Chromium profile directories (one per session) and its $HOME; both RAM-only and gone
+      # with the container. Sized well above what a handful of concurrent sessions need.
+      - /tmp:size=1g
+    shm_size: 1gb
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 4g
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.aistudio-browser.rule: "PathPrefix(`/browser`)"
+      traefik.http.routers.aistudio-browser.entrypoints: web
+      traefik.http.routers.aistudio-browser.priority: "10"
+      traefik.http.routers.aistudio-browser.middlewares: aistudio-browser-stripprefix
+      traefik.http.middlewares.aistudio-browser-stripprefix.stripprefix.prefixes: /browser
+      traefik.http.services.aistudio-browser.loadbalancer.server.port: "${BROWSER_PORT:-8792}"
+      # Tell Traefik to use this network (the container's only one) rather
+      # than guessing when it discovers containers that sit on more than one network.
+      traefik.docker.network: aistudio_egress
+    volumes:
+      - type: bind
+        source: ./policy.json
+        target: /config/policy.json
+        read_only: true
+      # Only api.token is ever written here; every session (cookies, history, pages) lives in
+      # Chromium's RAM-only profile under /tmp and is gone when the session closes.
+      - type: bind
+        source: ../../../browser/data
+        target: /data
+    environment:
+      BROWSER_PORT: "${BROWSER_PORT:-8792}"
+      BROWSER_BIND: "0.0.0.0"
+      BROWSER_DATA: /data
+      BROWSER_POLICY: /config/policy.json
+      HOME: /tmp
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:${BROWSER_PORT:-8792}/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: "3"
+    # Isolation: this service reaches the internet (to browse) but must not reach the other
+    # AIStudio containers (comfyui sits on the project's default network). Its own
+    # network gives it that boundary without touching anything else's compose file.
+    networks: [egress]
+
+networks:
+  egress: {}

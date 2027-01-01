@@ -1,0 +1,86 @@
+[
+  {
+    "type": "file",
+    "oid": "f98ea6f1b204ab893a8b21ca3abda70ba06c20c1",
+    "size": 3328,
+    "path": ".gitattributes"
+  },
+  {
+    "type": "file",
+    "oid": "23efe3ea9f8dee3720e9aca8115e5392756715d2",
+    "size": 14539,
+    "path": "README.md"
+  },
+  {
+    "type": "file",
+    "oid": "4cd731c6c48d79a0d6bd86af6b90c1829a0917f6",
+    "size": 689814848,
+    "lfs": {
+      "oid": "c8365821d70902ba93c06938b183fcea4c76fc81edbe90cf06d83af9600da88e",
+      "size": 689814848,
+      "pointerSize": 134
+    },
+    "xetHash": "0daf77e6be7d4fc7fbb4f250d7ba1862841c47c6ca1159f0ba70b19d22415c06",
+    "path": "google_gemma-3-1b-it-qat-IQ3_XS.gguf"
+  },
+  {
+    "type": "file",
+    "oid": "35217c12e18ea736addf94a65906ed3aaedd7f89",
+    "size": 806058560,
+    "lfs": {
+      "oid": "4aea34b9d91719baa6e0d9e8775fb36f545415bffca93bafa33650849f26ada9",
+      "size": 806058560,
+      "pointerSize": 134
+    },
+    "xetHash": "2aaec2804908013335d9cf34c7b9683fc4b5611759a6ab88ad65731d28e17e3a",
+    "path": "google_gemma-3-1b-it-qat-Q4_K_M.gguf"
+  },
+  {
+    "type": "file",
+    "oid": "fc5f6f088a2cd3661d42156fce2a9c52c6f3fbe8",
+    "size": 851345984,
+    "lfs": {
+      "oid": "d44be61f26b870592c22b680d432b1fac5452f4d4c553f10dbb56ae7caaa6bc5",
+      "size": 851345984,
+      "pointerSize": 134
+    },
+    "xetHash": "68dd810c1efa48c30b1a835434f9808bccb543e79bf78f8afcbcc2399217e105",
+    "path": "google_gemma-3-1b-it-qat-Q5_K_M.gguf"
+  },
+  {
+    "type": "file",
+    "oid": "94963194870e1797f7f36f2c1d8b5cd2284dc156",
+    "size": 1069306688,
+    "lfs": {
+      "oid": "069c65ac05055fc13f615d22c4b7ddeebda45c9c0409b33ca6b130263d9f9aa9",
+      "size": 1069306688,
+      "pointerSize": 135
+    },
+    "xetHash": "18071ceee5f703b71520f27229ceff89d8e311c20d1436ec4cddea38dfe30aaa",
+    "path": "google_gemma-3-1b-it-qat-Q8_0.gguf"
+  },
+  {
+    "type": "file",
+    "oid": "887f0ead4cd72193eb19e3c6ebbd631b60a0fc84",
+    "size": 2006573600,
+    "lfs": {
+      "oid": "a9f369ab5c1129381dcbf4c4daf80607044185f384dd05d61df4602d0854c98a",
+      "size": 2006573600,
+      "pointerSize": 135
+    },
+    "xetHash": "a2751ef4206d6b238dca5531c0df4167713a8a9eaa4133a9f3d5960ec6881a41",
+    "path": "google_gemma-3-1b-it-qat-bf16.gguf"
+  },
+  {
+    "type": "file",
+    "oid": "db410ed8a68c6e7185cdf1c6b979e092c704b157",
+    "size": 1430420,
+    "lfs": {
+      "oid": "bea3509cd18d61c3acef5dcdd98d42bbfffb2c629bf8c07281dffe8b142d8a4f",
+      "size": 1430420,
+      "pointerSize": 132
+    },
+    "xetHash": "61042d390856a4ce4a4a930bf28124151333f51bc61b6382ae75d908ae690dbd",
+    "path": "google_gemma-3-1b-it-qat.imatrix"
+  }
+]

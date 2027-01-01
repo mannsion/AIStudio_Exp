@@ -1,0 +1,642 @@
+{
+  "$comment": "Recommended generation sizes: per family (Weightroom family ids, inherited down the lineage) and per source base model (Civitai `baseModel` strings, and Hugging Face base-model repos, which contain a '/'). Sizes are [width, height]; `native` is the default and comes first in `sizes`. `edge` bounds each side and `megapixels` the area (1 MP = 1024 x 1024 pixels), only where a source states them. Every number is quoted from the official source cited with it (model card, official repository, paper or vendor announcement). `none` lists Civitai base models deliberately left without sizes. See docs/compatibility.md section 8.",
+  "checked": "2026-10-19",
+  "families": {
+    "sd15": {
+      "native": [512, 512],
+      "sizes": [[512, 512]],
+      "sources": [
+        { "url": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5", "quote": "fine-tuned on 595k steps at resolution 512x512 on \"laion-aesthetics v2 5+\"" }
+      ]
+    },
+    "sdxl": {
+      "native": [1024, 1024],
+      "sizes": [[1024, 1024], [896, 1152], [1152, 896], [832, 1216], [1216, 832], [768, 1344], [1344, 768], [640, 1536], [1536, 640]],
+      "multipleOf": 64,
+      "sources": [
+        { "url": "https://github.com/Stability-AI/generative-models", "quote": "The base model was trained on a variety of aspect ratios on images with resolution 1024^2." },
+        { "url": "https://arxiv.org/abs/2307.01952", "quote": "partition the data into buckets of different aspect ratios, where we keep the pixel count as close to 1024² pixels as possibly, varying height and width accordingly in multiples of 64." },
+        { "url": "https://arxiv.org/abs/2307.01952", "quote": "Appendix I, Multi-Aspect Training Hyperparameters (height, width): 1024 1024, 1152 896, 896 1152, 1216 832, 832 1216, 1344 768, 768 1344, 1536 640, 640 1536" }
+      ]
+    },
+    "illustrious": {
+      "native": [1216, 1216],
+      "sizes": [[1216, 1216], [1024, 1536], [1536, 1024], [1152, 1408], [1408, 1152], [1024, 1024], [896, 1152], [1152, 896], [832, 1216], [1216, 832]],
+      "multipleOf": 64,
+      "note": "Default raised to 1216 x 1216 (about 1.5 MP) on measured output: these fine-tunes draw cleaner detail above SDXL's trained 1024 x 1024, and 1200-class squares are how they are run by hand (AIStudio, 2026-10-21). Most Illustrious fine-tunes build on v0.1, trained at 1024 x 1024 (SDXL's sizes); v1.0, v1.1 and v2.0 are trained at 1536 x 1536 (their own base-model entries).",
+      "sources": [
+        { "url": "https://arxiv.org/abs/2409.19946", "quote": "Illustrious v0.1 SDXL 1.0 781,250 192 7.5M Tag based Original Prompt + Reorganized / Manual Filtering 1024 x 1024" },
+        { "url": "https://arxiv.org/abs/2307.01952", "quote": "varying height and width accordingly in multiples of 64." }
+      ]
+    },
+    "noobai": {
+      "native": [1216, 1216],
+      "sizes": [[1216, 1216], [1024, 1536], [1536, 1024], [1152, 1408], [1408, 1152], [1024, 1024], [896, 1152], [1152, 896], [832, 1216], [1216, 832]],
+      "multipleOf": 64,
+      "note": "Default raised to 1216 x 1216 (about 1.5 MP) on measured output: these fine-tunes draw cleaner detail above SDXL's trained 1024 x 1024, and 1200-class squares are how they are run by hand (AIStudio, 2026-10-21).",
+      "sources": [
+        { "url": "https://huggingface.co/Laxhar/noobai-XL-1.1", "quote": "Resolution: Total area around 1024x1024. Best to choose from: 768x1344, **832x1216**, 896x1152, 1024x1024, 1152x896, 1216x832, 1344x768" }
+      ]
+    },
+    "pony": {
+      "native": [1216, 1216],
+      "sizes": [[1216, 1216], [1024, 1536], [1536, 1024], [1152, 1408], [1408, 1152], [1024, 1024], [896, 1152], [1152, 896], [832, 1216], [1216, 832]],
+      "multipleOf": 64,
+      "note": "Default raised to 1216 x 1216 (about 1.5 MP) on measured output: these fine-tunes draw cleaner detail above SDXL's trained 1024 x 1024, and 1200-class squares are how they are run by hand (AIStudio, 2026-10-21).",
+      "sources": [
+        { "url": "https://civitai.com/models/257749", "quote": "Using Euler a with 25 steps and resolution of 1024px is recommended although model generally can do most supported SDXL resolution" }
+      ]
+    },
+    "krea2": {
+      "native": [1024, 1024],
+      "sizes": [[1024, 1024]],
+      "edge": { "min": 1024, "max": 2048 },
+      "multipleOf": 16,
+      "note": "Raw is trained up to 1k; Turbo generates 1k to 2k (its reference command uses 2048 x 2048).",
+      "sources": [
+        { "url": "https://github.com/krea-ai/krea-2", "quote": "The model has been trained to generate upto 1k resolution." },
+        { "url": "https://github.com/krea-ai/krea-2", "quote": "The model can generate images from 1k ~ 2k resolution." },
+        { "url": "https://github.com/krea-ai/krea-2", "quote": "| `--width` / `--height` | `1024` ~ `2048` | Output resolution; padded up to a multiple of 16 if needed. |" }
+      ]
+    },
+    "flux1": {
+      "native": [1024, 1024],
+      "sizes": [[1024, 1024]],
+      "megapixels": { "min": 0.1, "max": 2 },
+      "multipleOf": 16,
+      "sources": [
+        { "url": "https://bfl.ai/announcements/24-08-01-bfl", "quote": "All FLUX.1 model variants support a diverse range of aspect ratios and resolutions in 0.1 and 2.0 megapixels" },
+        { "url": "https://github.com/black-forest-labs/flux/blob/main/src/flux/cli.py", "quote": "height: height of the sample in pixels (should be a multiple of 16)" },
+        { "url": "https://huggingface.co/black-forest-labs/FLUX.1-dev", "quote": "height=1024, width=1024" }
+      ]
+    },
+    "flux1-kontext": {
+      "native": [1024, 1024],
+      "sizes": [[1024, 1024], [672, 1568], [688, 1504], [720, 1456], [752, 1392], [800, 1328], [832, 1248], [880, 1184], [944, 1104], [1104, 944], [1184, 880], [1248, 832], [1328, 800], [1392, 752], [1456, 720], [1504, 688], [1568, 672]],
+      "multipleOf": 16,
+      "sources": [
+        { "url": "https://github.com/black-forest-labs/flux/blob/main/src/flux/util.py", "quote": "PREFERED_KONTEXT_RESOLUTIONS = [(672, 1568), (688, 1504), (720, 1456), (752, 1392), (800, 1328), (832, 1248), (880, 1184), (944, 1104), (1024, 1024), (1104, 944), (1184, 880), (1248, 832), (1328, 800), (1392, 752), (1456, 720), (1504, 688), (1568, 672)]" }
+      ]
+    },
+    "flux2": {
+      "native": [1024, 1024],
+      "sizes": [[1024, 1024]],
+      "megapixels": { "max": 4 },
+      "note": "FLUX.2 [dev]'s own card is gated; 1024 x 1024 is the open Klein cards' example size.",
+      "sources": [
+        { "url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B", "quote": "height=1024, width=1024," },
+        { "url": "https://bfl.ai/blog/flux-2", "quote": "Higher Resolution & Flexible Input/Output Ratios: Image editing on resolutions up to 4MP." }
+      ]
+    },
+    "flux3-klein": {
+      "native": [2048, 2048],
+      "sizes": [[2048, 2048], [2304, 1792], [1792, 2304], [2432, 1664], [1664, 2432], [2688, 1536], [1536, 2688]],
+      "multipleOf": 16,
+      "megapixels": { "max": 4 },
+      "note": "The card says 'up to 4K' and the pipeline pads references up to 4 MP: 2K is the size it draws at here, 1024x1024 only being the reference pipeline's text-to-image default; 4 MP is the ceiling.",
+      "sources": [
+        { "url": "https://github.com/black-forest-labs/flux-3-image-klein", "quote": "| [FLUX 3 Image Klein](https://huggingface.co/black-forest-labs/flux-3-image-klein) | 16 | none | up to 4K |" },
+        { "url": "https://github.com/black-forest-labs/flux-3-image-klein/blob/main/src/flux3/pipeline.py", "quote": "MATCH_MAX_PIXELS = 4 * 1024 * 1024  # first reference, padded canvas included" },
+        { "url": "https://github.com/black-forest-labs/flux-3-image-klein/blob/main/src/flux3/pipeline.py", "quote": "1024x1024 for text-to-image; the first (prepared) reference's own size otherwise." },
+        { "url": "https://github.com/comfyanonymous/ComfyUI/blob/master/comfy_extras/nodes_flux.py", "quote": "io.Int.Input(\"width\", default=1024, min=16, max=nodes.MAX_RESOLUTION, step=16)," }
+      ]
+    },
+    "moss-image": {
+      "native": [1024, 1024],
+      "sizes": [[1024, 1024]],
+      "multipleOf": 16,
+      "megapixels": { "max": 2 },
+      "note": "The guide recommends 1, 1.5 or 2 MP and extrapolates up to 4 MP; 2 MP is the ceiling used here.",
+      "sources": [
+        { "url": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT", "quote": "height=1024," },
+        { "url": "https://github.com/OpenMOSS/MOSS-Image/blob/main/USERGUIDE.md", "quote": "We recommend outputs with **1M, 1.5M, or 2M** total pixels. The model can also extrapolate to arbitrary resolutions from 0.25M (`512×512`) to 4M (2K)." },
+        { "url": "https://github.com/OpenMOSS/MOSS-Image/blob/main/USERGUIDE.md", "quote": "In the Python API, or when entering dimensions manually, use positive multiples of 16; invalid dimensions raise an error." }
+      ]
+    },
+    "minimax-h3-image": {
+      "native": [4096, 4096],
+      "sizes": [[4096, 4096], [4736, 3552], [3552, 4736], [5024, 3360], [3360, 5024], [5472, 3072], [3072, 5472], [6272, 2688], [2048, 2048], [2368, 1792], [1792, 2368], [2528, 1696], [1696, 2528], [2752, 1536], [1536, 2752], [3136, 1344]],
+      "multipleOf": 32,
+      "megapixels": { "max": 20 },
+      "note": "The card's working range is about 4 to 20 MP, best near 16 MP (its own size table, listed here after the 4 MP sizes); below about 4 MP it draws poorly, but the card's server only enlarges a smaller canvas and ComfyUI's node takes any size, so 4 MP is advice, not a bound. 4096x4096 (16.8 MP), the card's best range, is the default; the 4 MP sizes stay offered for speed. The 4 MP sizes at other aspect ratios are the card's 16 MP ratios at the nearest multiples of 32 at or above 4 MP (not stated by a source).",
+      "sources": [
+        { "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image", "quote": "The effective working range of MiniMax-H3-Image is about 4 MP to 20 MP, and it generally gives the best results at around 16 MP." },
+        { "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image", "quote": "| 1:1 | 4096x4096 |" },
+        { "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image", "quote": "| 4:3 / 3:4 | 4736x3552 / 3552x4736 |" },
+        { "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image", "quote": "| 3:2 / 2:3 | 5024x3360 / 3360x5024 |" },
+        { "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image", "quote": "| 16:9 / 9:16 | 5472x3072 / 3072x5472 |" },
+        { "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image", "quote": "| 21:9 | 6272x2688 |" },
+        { "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image", "quote": "Minimum generated area in pixels, 1024-16777216, default 4194304 (2048x2048)." },
+        { "url": "https://github.com/comfyanonymous/ComfyUI/blob/v0.45.2/comfy_extras/nodes_minimax_h3.py", "quote": "0 uses the width of image_1 after its reference scaling, or 2048 without images. The model is tuned for 2048x2048 pixels of area" },
+        { "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_minimax_h3_image_t2i.json", "quote": "This workflow starts at a reduced default resolution(4MP). Raise the size if your GPU has enough memory." }
+      ]
+    },
+    "fibo2": {
+      "native": [1024, 1024],
+      "sizes": [[1024, 1024], [1424, 800], [1248, 832]],
+      "multipleOf": 16,
+      "note": "Multiples of 16 at about 1 MP, the area Fibo 2.0 was trained at; the card names three sizes. An edit given no width and height (Dev or Edit Turbo) takes the size trained for its first image's aspect ratio, about 1 MP, not 1024x1024. ComfyUI's template says to stay near 1 MP: above that the prompt text leaks into the corner and adherence collapses.",
+      "sources": [
+        { "url": "https://huggingface.co/briaai/Fibo-2.0-dev", "quote": "`width` and `height` set the output size. Use multiples of 16 at about one megapixel, the area Fibo 2.0 was trained at: for example `1024×1024` (the default), `1424×800` (16:9) or `1248×832` (3:2)." },
+        { "url": "https://github.com/huggingface/diffusers/blob/main/src/diffusers/pipelines/bria_fibo2/pipeline_bria_fibo2.py", "quote": "The width in pixels of the generated image. Must be divisible by 16. Defaults like `height`." },
+        { "url": "https://github.com/comfyanonymous/ComfyUI/blob/master/comfy_extras/nodes_fibo2.py", "quote": "io.Int.Input(\"width\", default=0, min=0, max=nodes.MAX_RESOLUTION, step=16, tooltip=\"Width of the result. 0 = the size Fibo 2.0 was trained at for the first image's aspect ratio, about 1 megapixel, or 1024 without images.\")," },
+        { "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_fibo2_edit_dev_pe.json", "quote": "Trained at ~1 MP. Stay near 1 MP: above that the coordinate origin stays top-left, so the prompt text leaks into the corner and adherence collapses." }
+      ]
+    },
+    "anima": {
+      "native": [1024, 1024],
+      "sizes": [[1024, 1024]],
+      "edge": { "min": 512, "max": 1536 },
+      "sources": [
+        { "url": "https://huggingface.co/circlestone-labs/Anima", "quote": "Works at resolutions between 512^2 and 1536^2 pixels." },
+        { "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_anima_base_v1.json", "quote": "EmptyLatentImage widgets_values [1024, 1024, 1]" }
+      ]
+    },
+    "z-image": {
+      "native": [1024, 1024],
+      "sizes": [[1024, 1024]],
+      "megapixels": { "min": 0.25, "max": 4 },
+      "sources": [
+        { "url": "https://huggingface.co/Tongyi-MAI/Z-Image", "quote": "**Resolution:** 512×512 to 2048×2048 (total pixel area, any aspect ratio)" },
+        { "url": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo", "quote": "height=1024," }
+      ]
+    },
+    "hidream-o1": {
+      "native": [2048, 2048],
+      "sizes": [[2048, 2048]],
+      "multipleOf": 32,
+      "edge": { "max": 2048 },
+      "note": "The model's patch size is 32 (its pipeline floors each side to whole patches), so sizes are multiples of 32.",
+      "sources": [
+        { "url": "https://huggingface.co/HiDream-ai/HiDream-O1-Image", "quote": "Direct synthesis up to 2,048 × 2,048 with sharp fine-grained detail." },
+        { "url": "https://github.com/HiDream-ai/HiDream-O1-Image/blob/main/models/pipeline.py", "quote": "PATCH_SIZE = 32" },
+        { "url": "https://github.com/HiDream-ai/HiDream-O1-Image/blob/main/models/pipeline.py", "quote": "image_len = (height // PATCH_SIZE) * (width // PATCH_SIZE)" },
+        { "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_hidream_o1.json", "quote": "floor(a/32)*32" }
+      ]
+    },
+    "ideogram4": {
+      "native": [1024, 1024],
+      "sizes": [[1024, 1024]],
+      "multipleOf": 16,
+      "edge": { "min": 256, "max": 2048 },
+      "note": "The card's CLI defaults to 2048 x 2048; the ComfyUI template starts at 1024 x 1024.",
+      "sources": [
+        { "url": "https://huggingface.co/ideogram-ai/ideogram-4-fp8", "quote": "Native support for any resolution from 256 to 2048 (multiples of 16), with aspect ratios up to 6:1." },
+        { "url": "https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_ideogram4_t2i.json", "quote": "EmptyFlux2LatentImage widgets_values [1024, 1024, 1]" }
+      ]
+    },
+    "ideogram4.6": {
+      "native": [1024, 1024],
+      "sizes": [[1024, 1024], [2048, 2048], [1280, 768], [768, 1280], [1152, 896], [896, 1152]],
+      "multipleOf": 32,
+      "edge": { "min": 256, "max": 4096 },
+      "sources": [
+        { "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev", "quote": "Supports generation and editing up to 4K resolution; ComfyUI ResizeImageMaskNode uses multiple 32 and EmptyFlux2LatentImage starts at 1024x1024." }
+      ]
+    },
+    "ming-image-0.2": {
+      "native": [2048, 2048],
+      "sizes": [[2048, 2048], [2560, 1440], [1440, 2560], [2432, 1824], [1824, 2432], [1664, 2496], [2496, 1664], [1024, 1024]],
+      "multipleOf": 8,
+      "sources": [
+        { "url": "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design", "quote": "Recommended high-resolution design buckets: 2048x2048, 2560x1440, 2432x1824, 1664x2496, or 1024x1024 for fast drafts." }
+      ]
+    },
+    "ming-image-0.2-layer": {
+      "native": [1024, 1024],
+      "sizes": [[1024, 1024], [512, 512]],
+      "multipleOf": 8,
+      "sources": [
+        { "url": "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design-Layer", "quote": "Working-resolution bucket: 1024 (recommended), or 512 for faster layer decomposition." }
+      ]
+    },
+    "sensenova-u1.6": {
+      "native": [1024, 1024],
+      "sizes": [[1024, 1024], [2048, 1152], [1152, 2048], [1536, 1024], [1024, 1536]],
+      "multipleOf": 32,
+      "sources": [
+        { "url": "https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT", "quote": "SenseNova U1.6 Comfy-Org templates use 1024x1024 / 2048x1152 with scale to multiple 32." }
+      ]
+    },
+    "pony-v7": {
+      "native": [1024, 1024],
+      "sizes": [[1024, 1024]],
+      "edge": { "min": 768, "max": 1536 },
+      "multipleOf": 16,
+      "note": "1024 x 1024 is a default inside the stated range; the card recommends going higher. The multiple of 16 is diffusers' AuraFlow check: its VAE scale factor is 8 (four block channels) and the divisor is that times 2.",
+      "sources": [
+        { "url": "https://huggingface.co/purplesmartai/pony-v7-base", "quote": "V7 supports resolutions in the range of 768px to 1536px. It is recommended to go for higher resolutions and at least 30 steps during inference." },
+        { "url": "https://huggingface.co/purplesmartai/pony-v7-base", "quote": "Resolution up to 1536x1536 pixels" },
+        { "url": "https://github.com/huggingface/diffusers/blob/main/src/diffusers/pipelines/aura_flow/pipeline_aura_flow.py", "quote": "`height` and `width` have to be divisible by {self.vae_scale_factor * 2} but are {height} and {width}." }
+      ]
+    },
+    "chroma": {
+      "native": [1152, 1152],
+      "sizes": [[1152, 1152]],
+      "multipleOf": 16,
+      "note": "The card gives no size. The author's ComfyUI workflow starts at 1152 x 1152; diffusers' ChromaPipeline defaults to 128 latent cells, which is 1024 px. No megapixel bound is stated for Chroma, so the Flux.1 family's bound does not carry over.",
+      "sources": [
+        { "url": "https://huggingface.co/lodestones/Chroma/blob/2f3b2730d7b5edbd02cdff12f72610af5787300b/ComfyUI_Chroma1-HD_T2I-workflow.json", "quote": "\"widgets_values\": [ 1152, 1152, 1 ]" },
+        { "url": "https://github.com/huggingface/diffusers/blob/main/src/diffusers/pipelines/chroma/pipeline_chroma.py", "quote": "`height` and `width` have to be divisible by {self.vae_scale_factor * 2} but are {height} and {width}." }
+      ]
+    },
+    "qwen-image": {
+      "native": [1328, 1328],
+      "sizes": [[1328, 1328], [1664, 928], [928, 1664], [1472, 1104], [1104, 1472], [1584, 1056], [1056, 1584]],
+      "note": "The first Qwen-Image card lists 4:3 as 1472 x 1140; the Qwen-Image-2512 card lists 1472 x 1104.",
+      "sources": [
+        { "url": "https://huggingface.co/Qwen/Qwen-Image-2512", "quote": "\"1:1\": (1328, 1328), \"16:9\": (1664, 928), \"9:16\": (928, 1664), \"4:3\": (1472, 1104), \"3:4\": (1104, 1472), \"3:2\": (1584, 1056), \"2:3\": (1056, 1584)," },
+        { "url": "https://huggingface.co/Qwen/Qwen-Image", "quote": "\"1:1\": (1328, 1328), \"16:9\": (1664, 928), \"9:16\": (928, 1664), \"4:3\": (1472, 1140), \"3:4\": (1140, 1472), \"3:2\": (1584, 1056), \"2:3\": (1056, 1584)," }
+      ]
+    },
+    "qwen-image-2.1": {
+      "native": [2048, 2048],
+      "sizes": [[2048, 2048], [2400, 1792], [1792, 2400], [2528, 1696], [1696, 2528], [2752, 1536], [1536, 2752]],
+      "multipleOf": 32,
+      "sources": [
+        { "url": "https://github.com/huggingface/diffusers/blob/80c7ed262aeffbeb43ef13ae04baeb9b84515a69/src/diffusers/pipelines/qwenimage21/pipeline_qwenimage21.py", "quote": "`height` and `width` have to be divisible by {self.vae_scale_factor * 2} but are {height} and {width}. Dimensions will be resized accordingly" },
+        { "url": "https://github.com/huggingface/diffusers/blob/80c7ed262aeffbeb43ef13ae04baeb9b84515a69/src/diffusers/pipelines/qwenimage21/pipeline_qwenimage21.py", "quote": "self.vae_scale_factor = 16" },
+        { "url": "https://github.com/QwenLM/Qwen-Image-2.1", "quote": "Qwen-Image-2.1 natively supports 2K resolution. Recommended sizes:" },
+        { "url": "https://huggingface.co/Qwen/Qwen-Image-2.1", "quote": "\"1:1\":  (2048, 2048), \"4:3\":  (2400, 1792), \"3:4\":  (1792, 2400), \"3:2\":  (2528, 1696), \"2:3\":  (1696, 2528), \"16:9\": (2752, 1536), \"9:16\": (1536, 2752)," }
+      ]
+    },
+    "wan": {
+      "native": [832, 480],
+      "sizes": [[832, 480], [480, 832]],
+      "note": "480P is the size every Wan 2.1 and Wan 2.2 A14B model supports; 720P and the 5B's 1280 x 704 are in their base-model entries.",
+      "sources": [
+        { "url": "https://github.com/Wan-Video/Wan2.1/blob/main/wan/configs/__init__.py", "quote": "'t2v-1.3B': ('480*832', '832*480')," }
+      ]
+    },
+    "svd": {
+      "native": [1024, 576],
+      "sizes": [[1024, 576]],
+      "sources": [
+        { "url": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid", "quote": "This model was trained to generate 14 frames at resolution 576x1024 given a context frame of the same size." }
+      ]
+    },
+    "ltxv": {
+      "native": [1216, 704],
+      "sizes": [[1216, 704]],
+      "multipleOf": 32,
+      "sources": [
+        { "url": "https://huggingface.co/Lightricks/LTX-Video", "quote": "It produces 30 FPS videos at a 1216×704 resolution" },
+        { "url": "https://huggingface.co/Lightricks/LTX-Video", "quote": "works on resolutions that are divisible by 32" }
+      ]
+    },
+    "hunyuan-video": {
+      "native": [1280, 720],
+      "sizes": [[1280, 720], [720, 1280], [832, 1104], [1104, 832], [960, 960]],
+      "sources": [
+        { "url": "https://huggingface.co/tencent/HunyuanVideo", "quote": "| 720p (recommended) | 720px1280px129f | 1280px720px129f | 1104px832px129f | 832px1104px129f | 960px960px129f |" }
+      ]
+    }
+  },
+  "baseModels": {
+    "SD 2.0": {
+      "native": [512, 512],
+      "sizes": [[512, 512]],
+      "sources": [{ "url": "https://stability.ai/news-updates/stable-diffusion-v2-release", "quote": "The text-to-image models in this release can generate images with default resolutions of 512x512 pixels and 768x768 pixels." }]
+    },
+    "SD 2.1": {
+      "native": [512, 512],
+      "sizes": [[512, 512]],
+      "sources": [{ "url": "https://stability.ai/news-updates/stable-diffusion-v2-release", "quote": "The text-to-image models in this release can generate images with default resolutions of 512x512 pixels and 768x768 pixels." }]
+    },
+    "SD 2.0 768": {
+      "native": [768, 768],
+      "sizes": [[768, 768]],
+      "sources": [{ "url": "https://stability.ai/news-updates/stable-diffusion-v2-release", "quote": "Examples of images produced using Stable Diffusion 2.0, at 768x768 image resolution." }]
+    },
+    "SD 2.1 768": {
+      "native": [768, 768],
+      "sizes": [[768, 768]],
+      "sources": [{ "url": "https://stability.ai/news-updates/stable-diffusion-v2-release", "quote": "The text-to-image models in this release can generate images with default resolutions of 512x512 pixels and 768x768 pixels." }]
+    },
+    "SD 3": {
+      "native": [1024, 1024],
+      "sizes": [[1024, 1024]],
+      "sources": [{ "url": "https://arxiv.org/abs/2403.03206", "quote": "After the shifted training at resolution 1024×1024, we align" }]
+    },
+    "SD 3.5": {
+      "native": [1024, 1024],
+      "sizes": [[1024, 1024]],
+      "megapixels": { "max": 1 },
+      "sources": [{ "url": "https://stability.ai/news-updates/introducing-stable-diffusion-3-5", "quote": "This model is ideal for professional use cases at 1 megapixel resolution." }]
+    },
+    "SD 3.5 Large": {
+      "native": [1024, 1024],
+      "sizes": [[1024, 1024]],
+      "megapixels": { "max": 1 },
+      "sources": [{ "url": "https://stability.ai/news-updates/introducing-stable-diffusion-3-5", "quote": "This model is ideal for professional use cases at 1 megapixel resolution." }]
+    },
+    "SD 3.5 Large Turbo": {
+      "native": [1024, 1024],
+      "sizes": [[1024, 1024]],
+      "megapixels": { "max": 1 },
+      "sources": [
+        { "url": "https://stability.ai/news-updates/introducing-stable-diffusion-3-5", "quote": "A distilled version of Stable Diffusion 3.5 Large generates high-quality images with exceptional prompt adherence in just 4 steps" },
+        { "url": "https://stability.ai/news-updates/introducing-stable-diffusion-3-5", "quote": "This model is ideal for professional use cases at 1 megapixel resolution." }
+      ]
+    },
+    "SD 3.5 Medium": {
+      "native": [1024, 1024],
+      "sizes": [[1024, 1024]],
+      "megapixels": { "min": 0.25, "max": 2 },
+      "note": "1024 x 1024 is a default inside the stated range.",
+      "sources": [{ "url": "https://stability.ai/news-updates/introducing-stable-diffusion-3-5", "quote": "It is capable of generating images ranging between 0.25 and 2 megapixel resolution." }]
+    },
+    "SDXL Turbo": {
+      "native": [512, 512],
+      "sizes": [[512, 512]],
+      "sources": [{ "url": "https://huggingface.co/stabilityai/sdxl-turbo", "quote": "Preferably, the model generates images of size 512x512 but higher image sizes work as well." }]
+    },
+    "SDXL Distilled": {
+      "native": [1024, 1024],
+      "sizes": [[1024, 1024], [1152, 896], [896, 1152], [1216, 832], [832, 1216], [1344, 768], [768, 1344], [1536, 640], [640, 1536]],
+      "note": "Civitai files Segmind SSD-1B and its fine-tunes under \"SDXL Distilled\".",
+      "sources": [{ "url": "https://huggingface.co/segmind/SSD-1B", "quote": "SSD-1B can support the following output resolutions. * 1024 x 1024 (1:1 Square) * 1152 x 896 (9:7) * 896 x 1152 (7:9) * 1216 x 832 (19:13) * 832 x 1216 (13:19) * 1344 x 768 (7:4 Horizontal) * 768 x 1344 (4:7 Vertical) * 1536 x 640 (12:5 Horizontal) * 640 x 1536 (5:12 Vertical)" }]
+    },
+    "SVD": {
+      "native": [1024, 576],
+      "sizes": [[1024, 576]],
+      "sources": [{ "url": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid", "quote": "This model was trained to generate 14 frames at resolution 576x1024 given a context frame of the same size." }]
+    },
+    "Playground v2": {
+      "native": [1024, 1024],
+      "sizes": [[1024, 1024]],
+      "sources": [
+        { "url": "https://huggingface.co/playgroundai/playground-v2-1024px-aesthetic", "quote": "This repository contains a model that generates highly aesthetic images of resolution 1024x1024." },
+        { "url": "https://huggingface.co/playgroundai/playground-v2.5-1024px-aesthetic", "quote": "This repository contains a model that generates highly aesthetic images of resolution 1024x1024, as well as portrait and landscape aspect ratios." }
+      ]
+    },
+    "Stable Cascade": {
+      "native": [1024, 1024],
+      "sizes": [[1024, 1024]],
+      "sources": [{ "url": "https://huggingface.co/stabilityai/stable-cascade", "quote": "height=1024, width=1024," }]
+    },
+    "Pony V7": {
+      "native": [1024, 1024],
+      "sizes": [[1024, 1024]],
+      "edge": { "min": 768, "max": 1536 },
+      "multipleOf": 16,
+      "note": "1024 x 1024 is a default inside the stated range; the card recommends going higher. The multiple of 16 is diffusers' AuraFlow check: its VAE scale factor is 8 (four block channels) and the divisor is that times 2.",
+      "sources": [
+        { "url": "https://huggingface.co/purplesmartai/pony-v7-base", "quote": "V7 supports resolutions in the range of 768px to 1536px. It is recommended to go for higher resolutions and at least 30 steps during inference." },
+        { "url": "https://huggingface.co/purplesmartai/pony-v7-base", "quote": "Resolution up to 1536x1536 pixels" },
+        { "url": "https://github.com/huggingface/diffusers/blob/main/src/diffusers/pipelines/aura_flow/pipeline_aura_flow.py", "quote": "`height` and `width` have to be divisible by {self.vae_scale_factor * 2} but are {height} and {width}." }
+      ]
+    },
+    "AuraFlow": {
+      "native": [1024, 1024],
+      "sizes": [[1024, 1024], [1536, 768]],
+      "edge": { "max": 1536 },
+      "multipleOf": 16,
+      "note": "The multiple of 16 is diffusers' AuraFlow check (the VAE scale factor is 8 for its four-block VAE; the divisor is that times 2).",
+      "sources": [
+        { "url": "https://huggingface.co/fal/AuraFlow", "quote": "height=1024, width=1024," },
+        { "url": "https://huggingface.co/fal/AuraFlow-v0.3", "quote": "now supports various aspect ratio, (now width and height up to 1536 pixels)." },
+        { "url": "https://huggingface.co/fal/AuraFlow-v0.3", "quote": "width=1536, height=768," },
+        { "url": "https://github.com/huggingface/diffusers/blob/main/src/diffusers/pipelines/aura_flow/pipeline_aura_flow.py", "quote": "`height` and `width` have to be divisible by {self.vae_scale_factor * 2} but are {height} and {width}." }
+      ]
+    },
+    "ZImageTurbo": {
+      "native": [1024, 1024],
+      "sizes": [[1024, 1024]],
+      "megapixels": { "min": 0.25, "max": 4 },
+      "sources": [
+        { "url": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo", "quote": "height=1024, width=1024," },
+        { "url": "https://github.com/Tongyi-MAI/Z-Image", "quote": "Resolution: 512×512 to 2048×2048 (total pixel area, any aspect ratio)" }
+      ]
+    },
+    "ZImageBase": {
+      "native": [1024, 1024],
+      "sizes": [[1024, 1024]],
+      "megapixels": { "min": 0.25, "max": 4 },
+      "sources": [{ "url": "https://huggingface.co/Tongyi-MAI/Z-Image", "quote": "Resolution: 512×512 to 2048×2048 (total pixel area, any aspect ratio)" }]
+    },
+    "Hunyuan 1": {
+      "native": [1024, 1024],
+      "sizes": [[1024, 1024], [1280, 768]],
+      "sources": [
+        { "url": "https://huggingface.co/Tencent-Hunyuan/HunyuanDiT", "quote": "| `--image-size`  | 1024 1024 |           The size of the generated image           |" },
+        { "url": "https://huggingface.co/Tencent-Hunyuan/HunyuanDiT", "quote": "python sample_t2i.py --prompt \"渔舟唱晚\" --image-size 1280 768" }
+      ]
+    },
+    "Lumina": {
+      "native": [1024, 1024],
+      "sizes": [[1024, 1024]],
+      "sources": [{ "url": "https://huggingface.co/Alpha-VLLM/Lumina-Image-2.0", "quote": "height=1024, width=1024," }]
+    },
+    "PixArt a": {
+      "native": [1024, 1024],
+      "sizes": [[1024, 1024]],
+      "sources": [{ "url": "https://huggingface.co/PixArt-alpha/PixArt-XL-2-1024-MS", "quote": "It can directly generate 1024px images from text prompts within a single sampling process." }]
+    },
+    "PixArt E": {
+      "native": [1024, 1024],
+      "sizes": [[1024, 1024]],
+      "note": "Civitai's \"PixArt E\" is PixArt-Σ (Sigma); its 2K and 4K checkpoints are separate models.",
+      "sources": [{ "url": "https://huggingface.co/PixArt-alpha/PixArt-Sigma-XL-2-1024-MS", "quote": "It can directly generate 1024px, 2K and 4K images from text prompts within a single sampling process." }]
+    },
+    "HiDream": {
+      "native": [1024, 1024],
+      "sizes": [[1024, 1024]],
+      "sources": [{ "url": "https://github.com/HiDream-ai/HiDream-I1", "quote": "height=1024, width=1024," }]
+    },
+    "HiDream-O1": {
+      "native": [2048, 2048],
+      "sizes": [[2048, 2048]],
+      "multipleOf": 32,
+      "edge": { "max": 2048 },
+      "sources": [
+        { "url": "https://huggingface.co/HiDream-ai/HiDream-O1-Image", "quote": "Direct synthesis up to 2,048 × 2,048 with sharp fine-grained detail." },
+        { "url": "https://huggingface.co/HiDream-ai/HiDream-O1-Image", "quote": "--height 2048" },
+        { "url": "https://github.com/HiDream-ai/HiDream-O1-Image/blob/main/models/pipeline.py", "quote": "PATCH_SIZE = 32" }
+      ]
+    },
+    "Ernie": {
+      "native": [1024, 1024],
+      "sizes": [[1024, 1024], [848, 1264], [1264, 848], [768, 1376], [896, 1200], [1376, 768], [1200, 896]],
+      "sources": [{ "url": "https://huggingface.co/baidu/ERNIE-Image", "quote": "- Resolution: - 1024x1024 - 848x1264 - 1264x848 - 768x1376 - 896x1200 - 1376x768 - 1200x896" }]
+    },
+    "Ming Image Design 0.1": {
+      "native": [2048, 2048],
+      "sizes": [[2048, 2048], [1024, 1024]],
+      "sources": [{ "url": "https://huggingface.co/inclusionAI/Ming-Image-0.1-Design", "quote": "Resolution: **2048 x 2048** (recommended), or **1024 x 1024** for faster" }]
+    },
+    "Ming Image Design Layer 0.1": {
+      "native": [1024, 1024],
+      "sizes": [[1024, 1024], [512, 512]],
+      "sources": [{ "url": "https://huggingface.co/inclusionAI/Ming-Image-0.1-Design-Layer", "quote": "Working-resolution bucket: **1024** (recommended), or **512** for faster" }]
+    },
+    "MageFlow": {
+      "native": [1024, 1024],
+      "sizes": [[1024, 1024], [2048, 512], [512, 2048]],
+      "edge": { "min": 512, "max": 2048 },
+      "multipleOf": 16,
+      "sources": [
+        { "url": "https://huggingface.co/mage-flow-community/Mage-Flow", "quote": "**Native resolution.** One checkpoint generates from **512 to 2048** on any aspect ratio, including extreme **4:1** (e.g. `512×2048`, `2048×512`)." },
+        { "url": "https://huggingface.co/mage-flow-community/Mage-Flow", "quote": "per-sample output size, multiple of 16; native resolution`512`–`2048`" }
+      ]
+    },
+    "Boogu": {
+      "native": [1024, 1024],
+      "sizes": [[1024, 1024]],
+      "edge": { "max": 2048 },
+      "sources": [
+        { "url": "https://huggingface.co/Boogu/Boogu-Image-0.1-Base", "quote": "--height 1024 --width 1024" },
+        { "url": "https://huggingface.co/Boogu/Boogu-Image-0.1-Base", "quote": "we recommend running **Boogu-Image-0.1-Base at 2K output resolution** for the best layout fidelity and character accuracy." }
+      ]
+    },
+    "Flux.2 Klein 4B": {
+      "native": [1024, 1024],
+      "sizes": [[1024, 1024]],
+      "sources": [{ "url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B", "quote": "height=1024, width=1024," }]
+    },
+    "Flux.2 Klein 4B-base": {
+      "native": [1024, 1024],
+      "sizes": [[1024, 1024]],
+      "sources": [{ "url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B", "quote": "height=1024, width=1024," }]
+    },
+    "SVD XT": {
+      "native": [1024, 576],
+      "sizes": [[1024, 576]],
+      "sources": [{ "url": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt", "quote": "This model was trained to generate 25 frames at resolution 576x1024 given a context frame of the same size, finetuned from SVD Image-to-Video [14 frames]." }]
+    },
+    "CogVideoX": {
+      "native": [720, 480],
+      "sizes": [[720, 480]],
+      "sources": [{ "url": "https://huggingface.co/THUDM/CogVideoX-5b", "quote": "720 x 480, no support for other resolutions (including fine-tuning)" }]
+    },
+    "Mochi": {
+      "native": [848, 480],
+      "sizes": [[848, 480]],
+      "sources": [{ "url": "https://huggingface.co/genmo/mochi-1-preview", "quote": "height=480, width=848," }]
+    },
+    "LTXV2": {
+      "native": [768, 512],
+      "sizes": [[768, 512]],
+      "multipleOf": 32,
+      "sources": [
+        { "url": "https://huggingface.co/Lightricks/LTX-2", "quote": "width = 768 height = 512" },
+        { "url": "https://huggingface.co/Lightricks/LTX-2", "quote": "Width & height settings must be divisible by 32." }
+      ]
+    },
+    "Wan Video 1.3B t2v": {
+      "native": [832, 480],
+      "sizes": [[832, 480], [480, 832]],
+      "sources": [{ "url": "https://github.com/Wan-Video/Wan2.1/blob/main/wan/configs/__init__.py", "quote": "'t2v-1.3B': ('480*832', '832*480')," }]
+    },
+    "Wan Video 14B t2v": {
+      "native": [1280, 720],
+      "sizes": [[1280, 720], [720, 1280], [832, 480], [480, 832]],
+      "sources": [{ "url": "https://github.com/Wan-Video/Wan2.1/blob/main/wan/configs/__init__.py", "quote": "'t2v-14B': ('720*1280', '1280*720', '480*832', '832*480')," }]
+    },
+    "Wan Video 14B i2v 480p": {
+      "native": [832, 480],
+      "sizes": [[832, 480], [480, 832]],
+      "sources": [{ "url": "https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-480P", "quote": "--size 832*480" }]
+    },
+    "Wan Video 14B i2v 720p": {
+      "native": [1280, 720],
+      "sizes": [[1280, 720], [720, 1280]],
+      "sources": [{ "url": "https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-720P", "quote": "--size 1280*720" }]
+    },
+    "Wan Video 2.2 TI2V-5B": {
+      "native": [1280, 704],
+      "sizes": [[1280, 704], [704, 1280]],
+      "sources": [{ "url": "https://github.com/Wan-Video/Wan2.2/blob/main/wan/configs/__init__.py", "quote": "'ti2v-5B': ('704*1280', '1280*704')," }]
+    },
+    "Wan Video 2.2 I2V-A14B": {
+      "native": [1280, 720],
+      "sizes": [[1280, 720], [720, 1280], [832, 480], [480, 832]],
+      "sources": [{ "url": "https://github.com/Wan-Video/Wan2.2/blob/main/wan/configs/__init__.py", "quote": "'i2v-A14B': ('720*1280', '1280*720', '480*832', '832*480')," }]
+    },
+    "Wan Video 2.2 T2V-A14B": {
+      "native": [1280, 720],
+      "sizes": [[1280, 720], [720, 1280], [832, 480], [480, 832]],
+      "sources": [{ "url": "https://github.com/Wan-Video/Wan2.2/blob/main/wan/configs/__init__.py", "quote": "'t2v-A14B': ('720*1280', '1280*720', '480*832', '832*480')," }]
+    },
+    "Viggle/Qwen-Image-2.1-viggle-turbo": {
+      "native": [1024, 1024],
+      "sizes": [[1024, 1024]],
+      "megapixels": { "max": 4 },
+      "multipleOf": 32,
+      "note": "Viggle's turbo works best near 1 MP; sides are multiples of 32, as Qwen-Image 2.1 requires (Viggle's card says 16).",
+      "sources": [
+        { "url": "https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo", "quote": "About 1 MP is the sweet spot; up to about 4 MP works. Keep width and height at multiples of 16." },
+        { "url": "https://github.com/huggingface/diffusers/blob/80c7ed262aeffbeb43ef13ae04baeb9b84515a69/src/diffusers/pipelines/qwenimage21/pipeline_qwenimage21.py", "quote": "`height` and `width` have to be divisible by {self.vae_scale_factor * 2} but are {height} and {width}. Dimensions will be resized accordingly" }
+      ]
+    },
+    "OnomaAIResearch/Illustrious-XL-v1.0": {
+      "native": [1536, 1536],
+      "sizes": [[1536, 1536], [1248, 1824]],
+      "megapixels": { "min": 0.25, "max": 2.25 },
+      "note": "The stated range is an area: 1248 x 1824 is within 1536 x 1536's pixel count.",
+      "sources": [
+        { "url": "https://huggingface.co/OnomaAIResearch/Illustrious-XL-v1.0", "quote": "First-of-its-kind SDXL model supporting native **1536px resolution**." },
+        { "url": "https://huggingface.co/OnomaAIResearch/Illustrious-XL-v1.0", "quote": "Capable of handling resolutions ranging from **512x512** up to **1536x1536**, including non-standard resolutions like **1248x1824** without additional modifications." }
+      ]
+    },
+    "OnomaAIResearch/Illustrious-XL-v1.1": {
+      "native": [1536, 1536],
+      "sizes": [[1536, 1536]],
+      "sources": [{ "url": "https://arxiv.org/abs/2409.19946", "quote": "Illustrious v1.1 SDXL 1.0 93,750 512 12M Tag based Multi-level Captions 1536 x 1536" }]
+    },
+    "OnomaAIResearch/Illustrious-XL-v2.0": {
+      "native": [1536, 1536],
+      "sizes": [[1536, 1536]],
+      "sources": [{ "url": "https://arxiv.org/abs/2409.19946", "quote": "Illustrious v2.0 SDXL 1.0 78,125 512 20M Tag based Multi-level Captions 1536 x 1536" }]
+    },
+    "OnomaAIResearch/Illustrious-xl-early-release-v0": {
+      "native": [1024, 1024],
+      "sizes": [[1024, 1024]],
+      "sources": [{ "url": "https://arxiv.org/abs/2409.19946", "quote": "Illustrious v0.1 SDXL 1.0 781,250 192 7.5M Tag based Original Prompt + Reorganized / Manual Filtering 1024 x 1024" }]
+    }
+  },
+  "none": {
+    "Grok": "closed, API only",
+    "Ideogram 4.5": "closed, API only",
+    "Imagen4": "closed, API only",
+    "Nano Banana": "closed, API only",
+    "OpenAI": "closed, API only",
+    "Reve": "closed, API only",
+    "Seedream": "closed, API only",
+    "Sora 2": "closed, API only",
+    "Veo 3": "closed, API only",
+    "Kling": "closed, API only",
+    "Seedance": "closed, API only",
+    "Vidu Q1": "closed, API only",
+    "MiniMax H3": "open weights (Comfy-Org/MiniMax-H3, the minimax-h3 family); no official size statement found",
+    "Qwen 2": "Civitai's \"Qwen 2\" is the API-only Qwen Image; open Qwen-Image weights are \"Qwen\" and \"Qwen 2.1\"",
+    "Wan Video 2.5 T2V": "no open weights published (API only)",
+    "Wan Video 2.5 I2V": "no open weights published (API only)",
+    "Flux 3 Video": "no open weights published",
+    "Krea 3": "a new Civitai base model (checked 2026-10-19); no family or official size statement yet",
+    "Wan Image 2.7": "no official size statement found",
+    "Wan Video 2.7": "no official size statement found",
+    "Wan Video 3.0": "no official size statement found",
+    "LTXV 2.3": "the card states only that sides must be divisible by 32",
+    "LTXV 2.5": "card gated; no official size statement found",
+    "SD 2.1 Unclip": "card gated; no official size statement found",
+    "Kolors": "no official size statement found",
+    "Lens": "no official source found",
+    "ODOR": "no official source found",
+    "HappyHorse": "no official source found",
+    "Muse Image": "no official source found",
+    "MAI": "no official source found",
+    "Hunyuan3D": "3D model (takes images, makes meshes)",
+    "Pixal3D": "3D model (takes images, makes meshes)",
+    "Trellis.2": "3D model (takes images, makes meshes)",
+    "PolyGen": "3D model",
+    "Tripo": "3D model",
+    "ACE Audio": "audio model",
+    "MiniMax Music 3": "audio model",
+    "YuE2": "audio model",
+    "Sonilo": "audio model",
+    "Qwen 3": "text model",
+    "Upscaler": "upscalers keep the input's aspect and multiply its size",
+    "Other": "not a model family"
+  }
+}

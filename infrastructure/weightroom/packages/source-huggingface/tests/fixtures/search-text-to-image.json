@@ -1,0 +1,561 @@
+[
+  {
+    "id": "Qwen/Qwen-Image-2.1",
+    "author": "Qwen",
+    "cardData": {
+      "license": "other",
+      "pipeline_tag": "text-to-image",
+      "tags": [
+        "diffusers",
+        "qwen",
+        "image-generation",
+        "image-editing",
+        "rgba"
+      ]
+    },
+    "gated": false,
+    "lastModified": "2026-09-30T02:14:09.000Z",
+    "likes": 3005,
+    "trendingScore": 285,
+    "sha": "d26bb61231c349cf6b7896fa83353113880e1ba3",
+    "downloads": 94556,
+    "safetensors": {
+      "parameters": {
+        "BF16": 7115124736
+      },
+      "total": 7115124736
+    },
+    "tags": [
+      "diffusers",
+      "safetensors",
+      "qwen",
+      "image-generation",
+      "image-editing",
+      "rgba",
+      "text-to-image",
+      "license:other",
+      "diffusers:QwenImage21Pipeline",
+      "region:us"
+    ],
+    "pipeline_tag": "text-to-image",
+    "library_name": "diffusers",
+    "createdAt": "2026-09-14T03:47:26.000Z",
+    "siblings": [
+      {
+        "rfilename": ".gitattributes"
+      },
+      {
+        "rfilename": "LICENSE"
+      },
+      {
+        "rfilename": "README.md"
+      },
+      {
+        "rfilename": "assets/qr.png"
+      },
+      {
+        "rfilename": "model_index.json"
+      },
+      {
+        "rfilename": "processor/added_tokens.json"
+      },
+      {
+        "rfilename": "processor/chat_template.jinja"
+      },
+      {
+        "rfilename": "processor/merges.txt"
+      },
+      {
+        "rfilename": "processor/preprocessor_config.json"
+      },
+      {
+        "rfilename": "processor/special_tokens_map.json"
+      },
+      {
+        "rfilename": "processor/tokenizer.json"
+      },
+      {
+        "rfilename": "processor/tokenizer_config.json"
+      },
+      {
+        "rfilename": "processor/video_preprocessor_config.json"
+      },
+      {
+        "rfilename": "processor/vocab.json"
+      },
+      {
+        "rfilename": "scheduler/scheduler_config.json"
+      },
+      {
+        "rfilename": "text_encoder/config.json"
+      },
+      {
+        "rfilename": "text_encoder/generation_config.json"
+      },
+      {
+        "rfilename": "text_encoder/model-00001-of-00004.safetensors"
+      },
+      {
+        "rfilename": "text_encoder/model-00002-of-00004.safetensors"
+      },
+      {
+        "rfilename": "text_encoder/model-00003-of-00004.safetensors"
+      },
+      {
+        "rfilename": "text_encoder/model-00004-of-00004.safetensors"
+      },
+      {
+        "rfilename": "text_encoder/model.safetensors.index.json"
+      },
+      {
+        "rfilename": "transformer/config.json"
+      },
+      {
+        "rfilename": "transformer/diffusion_pytorch_model-00001-of-00002.safetensors"
+      },
+      {
+        "rfilename": "transformer/diffusion_pytorch_model-00002-of-00002.safetensors"
+      },
+      {
+        "rfilename": "transformer/diffusion_pytorch_model.safetensors.index.json"
+      },
+      {
+        "rfilename": "vae/config.json"
+      },
+      {
+        "rfilename": "vae/diffusion_pytorch_model.safetensors"
+      }
+    ]
+  },
+  {
+    "id": "unsloth/Qwen-Image-2.1-GGUF",
+    "author": "unsloth",
+    "cardData": {
+      "base_model": "Qwen/Qwen-Image-2.1",
+      "base_model_relation": "quantized",
+      "license": "other",
+      "pipeline_tag": "text-to-image",
+      "tags": [
+        "gguf",
+        "quantized",
+        "unsloth",
+        "qwen",
+        "image-generation"
+      ],
+      "widget": [
+        {
+          "text": "Photorealistic editorial photograph of a woman barista making a latte in a moder",
+          "output": {
+            "url": "https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF/resolve/main/assets/cafe.png"
+          }
+        },
+        {
+          "text": "A lone astronaut crossing a dark, frozen lake beneath enormous rings stretching ",
+          "output": {
+            "url": "https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF/resolve/main/assets/spaces.png"
+          }
+        }
+      ]
+    },
+    "gated": false,
+    "lastModified": "2026-09-22T22:34:12.000Z",
+    "likes": 350,
+    "trendingScore": 49,
+    "sha": "2c31ccd392b367a6637841a143813320a02dff55",
+    "downloads": 612660,
+    "gguf": {
+      "total": 7115124736
+    },
+    "tags": [
+      "gguf",
+      "quantized",
+      "unsloth",
+      "qwen",
+      "image-generation",
+      "text-to-image",
+      "en",
+      "zh",
+      "base_model:Qwen/Qwen-Image-2.1",
+      "base_model:quantized:Qwen/Qwen-Image-2.1",
+      "license:other",
+      "region:us"
+    ],
+    "pipeline_tag": "text-to-image",
+    "createdAt": "2026-09-21T13:04:48.000Z",
+    "siblings": [
+      {
+        "rfilename": ".gitattributes"
+      },
+      {
+        "rfilename": "README.md"
+      },
+      {
+        "rfilename": "assets/cafe.png"
+      },
+      {
+        "rfilename": "assets/cardesert.png"
+      },
+      {
+        "rfilename": "assets/cinema.png"
+      },
+      {
+        "rfilename": "assets/robottext.png"
+      },
+      {
+        "rfilename": "assets/spaces.png"
+      },
+      {
+        "rfilename": "qwen-image-2.1-F16.gguf"
+      },
+      {
+        "rfilename": "qwen-image-2.1-Q2_K.gguf"
+      },
+      {
+        "rfilename": "qwen-image-2.1-Q3_K_M.gguf"
+      },
+      {
+        "rfilename": "qwen-image-2.1-Q3_K_S.gguf"
+      },
+      {
+        "rfilename": "qwen-image-2.1-Q3_K_XL.gguf"
+      },
+      {
+        "rfilename": "qwen-image-2.1-Q4_K_M.gguf"
+      },
+      {
+        "rfilename": "qwen-image-2.1-Q4_K_S.gguf"
+      },
+      {
+        "rfilename": "qwen-image-2.1-Q5_K_M.gguf"
+      },
+      {
+        "rfilename": "qwen-image-2.1-Q5_K_S.gguf"
+      },
+      {
+        "rfilename": "qwen-image-2.1-Q6_K.gguf"
+      },
+      {
+        "rfilename": "qwen-image-2.1-Q6_K_XL.gguf"
+      },
+      {
+        "rfilename": "qwen-image-2.1-Q8_0.gguf"
+      }
+    ]
+  },
+  {
+    "id": "WarmBloodAban/Qwen-Image-2.1-LoRAs",
+    "author": "WarmBloodAban",
+    "cardData": {
+      "base_model": "Qwen/Qwen-Image-2.1",
+      "license": "apache-2.0",
+      "tags": [
+        "text-to-image",
+        "lora",
+        "diffusers",
+        "template:diffusion-lora"
+      ],
+      "instance_prompt": null,
+      "widget": [
+        {
+          "text": "-",
+          "output": {
+            "url": "https://huggingface.co/WarmBloodAban/Qwen-Image-2.1-LoRAs/resolve/main/images/2b2fbfd3-e134-4eff-b98a-a5e17c906539.png"
+          }
+        }
+      ]
+    },
+    "gated": false,
+    "lastModified": "2026-09-27T15:33:03.000Z",
+    "likes": 111,
+    "trendingScore": 17,
+    "sha": "c4ab5473bfdf585fc19cfd1e280f79d2b0c79947",
+    "downloads": 16705,
+    "tags": [
+      "diffusers",
+      "text-to-image",
+      "lora",
+      "template:diffusion-lora",
+      "base_model:Qwen/Qwen-Image-2.1",
+      "base_model:adapter:Qwen/Qwen-Image-2.1",
+      "license:apache-2.0",
+      "region:us"
+    ],
+    "pipeline_tag": "text-to-image",
+    "library_name": "diffusers",
+    "createdAt": "2026-09-20T22:48:04.000Z",
+    "siblings": [
+      {
+        "rfilename": ".gitattributes"
+      },
+      {
+        "rfilename": "Qwen2.1_Anime_consistency.safetensors"
+      },
+      {
+        "rfilename": "Qwen2.1_Anything2RealCharacters.safetensors"
+      },
+      {
+        "rfilename": "README.md"
+      },
+      {
+        "rfilename": "images/2b2fbfd3-e134-4eff-b98a-a5e17c906539.png"
+      },
+      {
+        "rfilename": "images/微信图片_2026-09-27_231730_493.png"
+      }
+    ]
+  },
+  {
+    "id": "black-forest-labs/FLUX.1-dev",
+    "author": "black-forest-labs",
+    "cardData": {
+      "license": "other",
+      "tags": [
+        "text-to-image",
+        "image-generation",
+        "flux"
+      ]
+    },
+    "gated": "auto",
+    "lastModified": "2025-06-27T16:22:19.000Z",
+    "likes": 15379,
+    "trendingScore": 48,
+    "sha": "3de623fc3c33e44ffbe2bad470d0f45bccf2eb21",
+    "downloads": 699487,
+    "safetensors": {
+      "parameters": {
+        "BF16": 11901408320
+      },
+      "total": 11901408320
+    },
+    "tags": [
+      "diffusers",
+      "safetensors",
+      "text-to-image",
+      "image-generation",
+      "flux",
+      "en",
+      "license:other",
+      "endpoints_compatible",
+      "diffusers:FluxPipeline",
+      "region:us"
+    ],
+    "pipeline_tag": "text-to-image",
+    "library_name": "diffusers",
+    "createdAt": "2024-07-31T21:13:44.000Z",
+    "siblings": [
+      {
+        "rfilename": ".gitattributes"
+      },
+      {
+        "rfilename": "LICENSE.md"
+      },
+      {
+        "rfilename": "README.md"
+      },
+      {
+        "rfilename": "ae.safetensors"
+      },
+      {
+        "rfilename": "dev_grid.jpg"
+      },
+      {
+        "rfilename": "flux1-dev.safetensors"
+      },
+      {
+        "rfilename": "model_index.json"
+      },
+      {
+        "rfilename": "scheduler/scheduler_config.json"
+      },
+      {
+        "rfilename": "text_encoder/config.json"
+      },
+      {
+        "rfilename": "text_encoder/model.safetensors"
+      },
+      {
+        "rfilename": "text_encoder_2/config.json"
+      },
+      {
+        "rfilename": "text_encoder_2/model-00001-of-00002.safetensors"
+      },
+      {
+        "rfilename": "text_encoder_2/model-00002-of-00002.safetensors"
+      },
+      {
+        "rfilename": "text_encoder_2/model.safetensors.index.json"
+      },
+      {
+        "rfilename": "tokenizer/merges.txt"
+      },
+      {
+        "rfilename": "tokenizer/special_tokens_map.json"
+      },
+      {
+        "rfilename": "tokenizer/tokenizer_config.json"
+      },
+      {
+        "rfilename": "tokenizer/vocab.json"
+      },
+      {
+        "rfilename": "tokenizer_2/special_tokens_map.json"
+      },
+      {
+        "rfilename": "tokenizer_2/spiece.model"
+      },
+      {
+        "rfilename": "tokenizer_2/tokenizer.json"
+      },
+      {
+        "rfilename": "tokenizer_2/tokenizer_config.json"
+      },
+      {
+        "rfilename": "transformer/config.json"
+      },
+      {
+        "rfilename": "transformer/diffusion_pytorch_model-00001-of-00003.safetensors"
+      },
+      {
+        "rfilename": "transformer/diffusion_pytorch_model-00002-of-00003.safetensors"
+      },
+      {
+        "rfilename": "transformer/diffusion_pytorch_model-00003-of-00003.safetensors"
+      },
+      {
+        "rfilename": "transformer/diffusion_pytorch_model.safetensors.index.json"
+      },
+      {
+        "rfilename": "vae/config.json"
+      },
+      {
+        "rfilename": "vae/diffusion_pytorch_model.safetensors"
+      }
+    ]
+  },
+  {
+    "id": "Comfy-Org/Qwen-Image-2.1",
+    "author": "Comfy-Org",
+    "cardData": {
+      "base_model": [
+        "Qwen/Qwen-Image-2.1"
+      ],
+      "license": "other",
+      "tags": [
+        "comfyui",
+        "diffusion-single-file"
+      ]
+    },
+    "downloads": 6612052,
+    "gated": false,
+    "lastModified": "2026-09-29T16:14:55.000Z",
+    "library_name": "diffusion-single-file",
+    "likes": 962,
+    "sha": "cb504a4090723e43f17ad01cec0359490e2de613",
+    "tags": [
+      "diffusion-single-file",
+      "comfyui",
+      "base_model:Qwen/Qwen-Image-2.1",
+      "base_model:finetune:Qwen/Qwen-Image-2.1",
+      "license:other",
+      "region:us"
+    ],
+    "trendingScore": 99,
+    "siblings": [
+      {
+        "rfilename": ".gitattributes"
+      },
+      {
+        "rfilename": "README.md"
+      },
+      {
+        "rfilename": "diffusion_models/qwen_image_2.1_bf16.safetensors"
+      },
+      {
+        "rfilename": "diffusion_models/qwen_image_2.1_int8_convrot.safetensors"
+      },
+      {
+        "rfilename": "model_patches/qwen_image_2.1_fun_controlnet_union_bf16.safetensors"
+      },
+      {
+        "rfilename": "model_patches/qwen_image_2.1_fun_controlnet_union_int8_convrot.safetensors"
+      },
+      {
+        "rfilename": "text_encoders/qwen3.5_9b_qwen_image_2.1_pe_i2i.int8_convrot.safetensors"
+      },
+      {
+        "rfilename": "text_encoders/qwen3.5_9b_qwen_image_2.1_pe_t2i.int8_convrot.safetensors"
+      },
+      {
+        "rfilename": "text_encoders/qwen3vl_8b_bf16.safetensors"
+      },
+      {
+        "rfilename": "text_encoders/qwen3vl_8b_int8_convrot.safetensors"
+      },
+      {
+        "rfilename": "text_encoders/qwen3vl_8b_w4a8.safetensors"
+      },
+      {
+        "rfilename": "vae/qwen_image_2.1_vae_bf16.safetensors"
+      }
+    ],
+    "createdAt": "2026-09-15T19:41:09.000Z"
+  },
+  {
+    "id": "lopi999/Wan2.2-I2V_General-NSFW-LoRA",
+    "author": "lopi999",
+    "cardData": {
+      "base_model": "Wan-AI/Wan2.2-I2V-A14B",
+      "tags": [
+        "text-to-image",
+        "lora",
+        "diffusers",
+        "template:diffusion-lora"
+      ],
+      "instance_prompt": "nsfwsks",
+      "widget": [
+        {
+          "text": "-",
+          "output": {
+            "url": "https://huggingface.co/lopi999/Wan2.2-I2V_General-NSFW-LoRA/resolve/main/images/WanVideo2_2_I2V_00205.webp"
+          }
+        }
+      ]
+    },
+    "downloads": 179066,
+    "gated": false,
+    "lastModified": "2025-09-17T03:18:48.000Z",
+    "library_name": "diffusers",
+    "likes": 136,
+    "pipeline_tag": "text-to-image",
+    "sha": "aeef17d7fa51d753ab7d1004ddb4f218a95d756d",
+    "tags": [
+      "diffusers",
+      "text-to-image",
+      "lora",
+      "template:diffusion-lora",
+      "base_model:Wan-AI/Wan2.2-I2V-A14B",
+      "base_model:adapter:Wan-AI/Wan2.2-I2V-A14B",
+      "region:us",
+      "not-for-all-audiences"
+    ],
+    "trendingScore": 0.6000000000000001,
+    "siblings": [
+      {
+        "rfilename": ".gitattributes"
+      },
+      {
+        "rfilename": "NSFW-22-H-e8.safetensors"
+      },
+      {
+        "rfilename": "NSFW-22-L-e8.safetensors"
+      },
+      {
+        "rfilename": "README.md"
+      },
+      {
+        "rfilename": "images/WanVideo2_2_I2V_00205.webp"
+      }
+    ],
+    "createdAt": "2025-09-17T03:01:26.000Z"
+  }
+]

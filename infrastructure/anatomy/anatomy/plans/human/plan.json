@@ -1,0 +1,41 @@
+{
+  "schema": "aistudio.bodyplan/1",
+  "id": "human",
+  "label": "Human",
+  "clade": ["mammalia", "primates"],
+  "sexes": ["F", "M"],
+  "size": {
+    "stature_mm": { "F": [1628.5, 64.2], "M": [1756.2, 68.6] },
+    "mass_kg": { "F": [67.76, 10.98], "M": [85.52, 14.22] },
+    "src": "ANSUR II 2012 means (SD), NATICK/TR-15/007; F n 1,986, M n 4,082 (spec/skeleton.md §4.1)"
+  },
+  "allometry": {
+    "long_bone_diameter": 0.375, "long_bone_length": 0.30, "muscle_volume": 1.0, "muscle_pcsa": 0.80, "skeletal_mass": 1.1,
+    "src": "research 10: ar5iv physics/0209031, arxiv physics/0303074, PMC6357743 (spec/body-plan-schema.md §1)"
+  },
+  "flexibility": {
+    "average": { "slack": 1.0, "muscle": 1.0, "stiffness": 1.0, "adductors": 1.0, "hamstrings": 1.0, "iliopsoas": 1.0 },
+    "trained": { "slack": 1.05, "muscle": 1.25, "stiffness": 1.0, "adductors": 1.35, "hamstrings": 1.35, "iliopsoas": 1.3 },
+    "hypermobile": { "slack": 1.12, "muscle": 1.3, "stiffness": 0.7, "adductors": 1.4, "hamstrings": 1.4, "iliopsoas": 1.35 },
+    "unverified": true,
+    "note": "design multipliers tuned until derived ranges hit the trained column (spec/joints.md §4)"
+  },
+  "root": {
+    "pos": [0, 0, 0],
+    "floor": 18,
+    "top": "skull.vertex",
+    "scalp": 5.0,
+    "note": "floor: plantar heel pad under the calcaneal tuberosity, UNVERIFIED (ultrasound 13-21 mm reported); scalp: vertex soft-tissue depth 5.0 (1.5) mm, T-Table 2023 (Hona & Stephan 2024, PMC10861615)"
+  },
+  "closure": { "stature": true },
+  "build_groups": {
+    "skeleton": ["identity", "proportions", "head"],
+    "muscles": ["build"],
+    "soft": ["fat", "form", "chest", "genitalia", "states", "aesthetics"],
+    "note": "the dial groups each build step reads: a step's cache key holds its own groups and every earlier step's; a dial whose group is in no list counts as a skeleton dial, and the skin and flesh groups change no geometry. The form and chest dials shape the skin only, so the skeleton stage designs its form from them without growing or extracting its bones again"
+  },
+  "counts": { "bones": 206 },
+  "references": [
+    "spec/skeleton.md", "spec/joints.md", "spec/muscles.md", "spec/soft-tissue.md", "spec/head.md", "spec/pelvis-genitalia.md"
+  ]
+}

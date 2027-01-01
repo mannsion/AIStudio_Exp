@@ -1,0 +1,37 @@
+{
+  "schema": "aistudio.bodyplan.ligaments/1",
+  "records": [
+    {
+      "id": "anterior_atlanto_occipital", "joint": "atlanto_occipital",
+      "bundles": [
+        {"name": "main", "from": "c1.anterior_tubercle", "to": "occipital.basion_point", "strain_rest": 0.1905, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Anterior atlanto-occipital membrane (C0-C1 extension). strain_rest is a design ceiling (the cranium's landmark geometry was not hand-computed): the joint's range is left to condylar contact and the neck muscles. UNVERIFIED; verify with tests/test_plan_ligaments.py"
+    },
+    {
+      "id": "posterior_atlanto_occipital", "joint": "atlanto_occipital",
+      "bundles": [
+        {"name": "main", "from": "c1.posterior_tubercle", "to": "occipital.opisthion", "strain_rest": 0.1905, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Posterior atlanto-occipital membrane (C0-C1 flexion). The C0-C1 capsule is left out: c1.facet_superior and occipital.condyle are the two articular surfaces, a cartilage gap apart, too short a path to carry a limit. strain_rest is a design ceiling (the cranium's landmark geometry was not hand-computed): the joint's range is left to condylar contact and the neck muscles. UNVERIFIED; verify with tests/test_plan_ligaments.py"
+    },
+    {
+      "id": "apical", "joint": "atlanto_occipital",
+      "bundles": [
+        {"name": "main", "from": "c2.dens_tip", "to": "occipital.basion_point", "strain_rest": 0.1905, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Apical ligament of the dens to the basion; it crosses C1-C2 too, where the dens tip lies on the rotation axis. strain_rest is a design ceiling (the cranium's landmark geometry was not hand-computed): the joint's range is left to condylar contact and the neck muscles. UNVERIFIED; verify with tests/test_plan_ligaments.py"
+    },
+    {
+      "id": "tectorial", "joint": "atlanto_occipital",
+      "bundles": [
+        {"name": "main", "from": "c2.body_center", "to": "occipital.basion_point", "strain_rest": 0.1905, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Tectorial membrane (the PLL's continuation from the C2 body to the clivus). The posterior C2 body wall is not declared; the body centre is the nearest. strain_rest is a design ceiling (the cranium's landmark geometry was not hand-computed): the joint's range is left to condylar contact and the neck muscles. UNVERIFIED; verify with tests/test_plan_ligaments.py"
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "schema": "aistudio.bodyplan.skin/1",
+  "records": [],
+  "foot": {
+    "note": "The outside-in foot (anatomy/plan/shell/foot.py): design values of the skin laid over the foot skeleton, from about 40 mm above the ankle joint to the toe tips, standing on the floor plane. Targets are ANSUR II measures (women aged 18-25); every offset from the skeleton's landmarks is a UNVERIFIED design value tuned to the plan's own foot bones (plans/human/bones/foot.json: sizes from standard anatomy), each to be replaced by measured foot shape data when it exists. Left authored; the right is its mirror.",
+    "unverified": true,
+    "floor": 0.0,
+    "floor_note": "the world height of the sole plane: the skeleton is lifted so the lowest contact anchor sits at plan.json root.floor, which is that anchor's own pad (the heel's 18 mm), so the plantar skin touches y = 0",
+    "targets": {
+      "length": 245.8,
+      "length_sd": 12.1,
+      "breadth": 92.5,
+      "breadth_sd": 4.8,
+      "ball_girth": 227.7,
+      "ball_girth_sd": 11.5,
+      "heel_breadth": 66.6,
+      "heel_breadth_sd": 5.0,
+      "heel_ankle_girth": 309.5,
+      "heel_ankle_girth_sd": 14.6,
+      "ankle_girth": 217.0,
+      "ankle_girth_sd": 14.9,
+      "bimalleolar_breadth": 67.2,
+      "src": "ANSUR II 2012 (NATICK/TR-15/007) public female data, women aged 18-25, n=868: footlength, footbreadthhorizontal, balloffootcircumference, heelbreadth, heelanklecircumference, anklecircumference, bimalleolarbreadth (column means and standard deviations)"
+    },
+    "ankle": {
+      "note": "the top of the foot matches the shank's 'ankle+28' station of plans/human/skin/shell.json legs.rows (girth, breadth/depth, back/front depth, edge 32 mm lateral of the bone axis, 4 mm back of it, exponent 2.15): the same numbers, so the foot and the shank meet without a step. The girth is the ANSUR II ankle girth of the targets; the caller passes another to follow a dial.",
+      "girth": 217.0,
+      "aspect": 1.12,
+      "back_ratio": 1.15,
+      "edge": 32.0,
+      "forward": -4.0,
+      "exponent": 2.15,
+      "malleolus_pad": 3.5,
+      "top_above_ankle": 40.0,
+      "bottom_cap": 14.0,
+      "rows": [
+        [40.0, 0.0, 1.0, 0.0],
+        [28.0, 0.0, 1.0, 0.0],
+        [14.0, 0.5, 1.0, 2.0],
+        [0.0, 1.0, 1.0, 7.0],
+        [-14.0, 1.0, 0.93, 14.0]
+      ],
+      "rows_note": "[height above the ankle joint centre in mm, share of the way from the shank's section (0) to the malleoli's (1) in breadth and centre, breadth scale, extra depth behind in mm]; the malleoli's section is the bone landmarks' span plus the malleolus pad"
+    },
+    "hind": {
+      "note": "the loft along the foot (heel to the ball): the stations' z, and the medial edge, lateral edge and top height as polylines through the skeleton's landmarks. Each row is [reference (joint, or bone.landmark), dz mm, offset mm]: z = reference z + dz and the value is the reference x (edges) or y (top) plus the offset. Offsets are the soft tissue over the bone: 4-8 mm on the dorsum and the borders, the heel and ball pads from the bones' own standing height above the floor.",
+      "stations": [
+        ["calcaneus.heel_posterior", 14.0],
+        ["calcaneus.heel_posterior", 28.0],
+        ["ankle", 0.0],
+        ["ankle", 18.0],
+        ["talonavicular", 0.0],
+        ["navicular.tuberosity", 0.0],
+        ["cuneiform_medial.medial", 0.0],
+        ["metatarsal2.mt2_base", 0.0],
+        ["metatarsal1.mt1_base", 0.0],
+        ["metatarsal1.mt1_head", -18.0],
+        ["metatarsal3.mt3_head", 0.0],
+        ["metatarsal1.mt1_head", 6.0],
+        ["metatarsal1.mt1_head", 12.0]
+      ],
+      "medial": [
+        ["calcaneus.heel_posterior", 8.0, -19.0],
+        ["calcaneus.sustentaculum", 0.0, -7.0],
+        ["navicular.tuberosity", 0.0, -5.0],
+        ["cuneiform_medial.medial", 0.0, -5.0],
+        ["metatarsal1.mt1_head", 0.0, -6.5],
+        ["metatarsal1.mt1_head", 13.0, -4.5]
+      ],
+      "lateral": [
+        ["calcaneus.heel_posterior", 8.0, 19.0],
+        ["calcaneus.peroneal_trochlea", 0.0, 8.5],
+        ["cuboid.lateral", 0.0, 11.0],
+        ["metatarsal5.mt5_tuberosity", 0.0, 5.0],
+        ["metatarsal5.mt5_head", 0.0, 6.5],
+        ["mtp4", 4.0, 6.1],
+        ["mtp3", 6.0, 5.9],
+        ["mtp2", 6.0, 5.9],
+        ["mtp2", 11.0, 4.0]
+      ],
+      "top": [
+        ["calcaneus.heel_posterior", 14.0, 22.0],
+        ["ankle", -10.0, 24.0],
+        ["ankle", 10.0, 20.0],
+        ["ankle", 22.0, 10.5],
+        ["talonavicular", 4.0, 22.0],
+        ["navicular.tuberosity", 0.0, 23.0],
+        ["cuneiform_medial.medial", 0.0, 23.0],
+        ["metatarsal2.mt2_base", 0.0, 16.0],
+        ["metatarsal1.mt1_base", 0.0, 10.0],
+        ["metatarsal1.mt1_head", -20.0, 24.5],
+        ["metatarsal1.mt1_head", 0.0, 11.5],
+        ["metatarsal1.mt1_head", 13.0, 8.8]
+      ],
+      "sink": 1.6,
+      "sink_note": "mm the body's lowest line lies below the floor; the floor then cuts it flat, so the sole is flat wherever it would have stood lower (heel, lateral border, ball)",
+      "exponents": [3.0, 3.4],
+      "exponents_note": "[dorsal, plantar] superellipse exponents of the sections: the plantar side is squarer so the sole is broad and flat",
+      "caps": [20.0, 14.0],
+      "heel_back": 6.0,
+      "heel_back_note": "posterior heel soft tissue behind the calcaneal tuberosity, the plan's foot.heel_soft_tissue"
+    },
+    "arch": {
+      "note": "the medial longitudinal arch: an ellipsoid cut from the sole between the heel pad and the first metatarsal head, medial of the second cuneiform, so the lateral border and the heel and ball stay on the floor. Height under the navicular ~ 15-20 mm standing: UNVERIFIED (standard anatomy; the plan's arch_ratio 0.16 of foot length measures the navicular bone's height, not the skin's).",
+      "height": 17.0,
+      "from": ["calcaneus.sustentaculum", 6.0],
+      "to": ["metatarsal1.mt1_head", -18.0],
+      "x_inner": ["navicular.tuberosity", -14.0],
+      "x_outer": ["talonavicular", 8.0],
+      "below_floor": 4.0,
+      "k": 6.0
+    },
+    "toes": {
+      "note": "one loft per toe along mtp -> pip/ip -> dip -> tip (the hallux has no dip). Per stage: half width, and the skin above and below the joint centre line (the bones' own spread at that stage plus the dorsal 3.5 mm and a plantar pad of 4-6 mm). Half widths are limited so neighbours keep the gap: -1.5 mm at the bases (the skins fuse at the web), 1.2 mm from the proximal interphalangeal joint on.",
+      "stages": {"1": ["mtp", "ip", "tip"], "2": ["mtp", "pip", "dip", "tip"], "3": ["mtp", "pip", "dip", "tip"], "4": ["mtp", "pip", "dip", "tip"], "5": ["mtp", "pip", "dip", "tip"]},
+      "halfwidth": {"1": [12.0, 10.6, 9.6], "2": [8.4, 7.2, 6.4, 5.6], "3": [8.0, 7.0, 6.2, 5.4], "4": [7.4, 6.4, 5.8, 5.0], "5": [7.0, 6.1, 5.5, 5.0]},
+      "top": {"1": [7.0, 9.0, 9.5], "2": [7.0, 7.1, 6.9, 6.6], "3": [7.0, 7.1, 6.9, 6.5], "4": [6.8, 6.9, 6.6, 6.3], "5": [6.6, 6.8, 6.7, 6.5]},
+      "bottom": {"1": [14.5, 11.2, 9.2], "2": [11.0, 10.2, 8.7, 7.7], "3": [11.0, 10.2, 8.7, 7.7], "4": [10.5, 9.7, 8.4, 7.4], "5": [10.0, 9.2, 8.2, 7.2]},
+      "pulp": {"1": 4.5, "2": 3.5, "3": 3.5, "4": 3.5, "5": 3.5},
+      "pulp_note": "mm of skin past the bone tip (the plan's foot.toe_pulp is 4)",
+      "pre": 9.5,
+      "pre_note": "mm the loft begins behind the metatarsophalangeal joint, buried in the ball",
+      "gap": {"base": -3.5, "other": 0.85}
+    },
+    "nail": {
+      "note": "toenails as raised plates with groove borders (nail folds), a dome of a flat top and a groove along each side and across the base. UNVERIFIED sizes.",
+      "length": {"1": 11.5, "2": 6.5, "3": 6.0, "4": 5.2, "5": 4.4},
+      "width_share": 0.74,
+      "height": 0.7,
+      "alpha": 0.5,
+      "groove": 0.55,
+      "groove_width": 0.7,
+      "surface": 3.2
+    },
+    "malleoli": {
+      "note": "domes over the tibial (medial) and fibular (lateral) malleoli on the landmarks; the lateral one lower and further back comes from the skeleton. UNVERIFIED sizes.",
+      "height": 2.0,
+      "radius": [9.0, 10.0],
+      "below": 8.0,
+      "above": 10.0,
+      "alpha": 1.3
+    },
+    "achilles": {
+      "note": "the calcaneal tendon as a ridge down to the heel and a hollow either side of it, on the back of the ankle. UNVERIFIED sizes.",
+      "centre_above_ankle": 8.0,
+      "ridge": {"height": 1.4, "width": 4.0, "span": [25.0, -30.0]},
+      "hollow": {"height": -2.0, "width": 4.5, "offset": 10.5, "span": [22.0, -18.0]},
+      "fade": 12.0
+    },
+    "blend": {
+      "hind": 14.0,
+      "toes": 1.3,
+      "ball": 7.5,
+      "floor": 1.2,
+      "note": "quadratic smooth-union radii (swelling at most k/4): generous between the heel, the sole and the ankle, small between the toes, a ball-and-toe-roots radius between"
+    },
+    "lip": 0.9
+  }
+}

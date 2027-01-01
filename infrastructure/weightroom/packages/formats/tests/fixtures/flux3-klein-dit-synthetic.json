@@ -1,0 +1,35 @@
+{
+ "sourcePath": "diffusion_models/flux3-klein/flux3-image-klein-int8-convrot.safetensors",
+ "format": "safetensors",
+ "hub": "black-forest-labs/flux-3-image-klein-comfy@feef60b0aaf63a4773ace96636ebbcf43b881312:diffusion_models/flux3-image-klein-int8-convrot.safetensors",
+ "synthetic": true,
+ "provenance": "SYNTHETIC. The pinned file answers 401 (gated: accept the FLUX Kommunity License on the Hub), so its header could not be read. The tensor names are the ones comfy/model_detection.py (the FLUX.3 branch) tests for; the shapes are placeholders. Replace with the real header once the license is accepted.",
+ "metadata": {},
+ "tensorCountReal": 3,
+ "tensors": [
+  {
+   "name": "content_mode_blocks.image.0.attn_out.weight",
+   "dtype": "BF16",
+   "shape": [
+    8,
+    8
+   ]
+  },
+  {
+   "name": "single_stream_modulations.txt.lin.weight",
+   "dtype": "BF16",
+   "shape": [
+    8,
+    8
+   ]
+  },
+  {
+   "name": "txt_mode_blocks.0.attn_out.weight",
+   "dtype": "BF16",
+   "shape": [
+    8,
+    8
+   ]
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "schema": "aistudio.bodyplan.fascia/1",
+ "sliding_plane": {
+  "close_share": 0.5,
+  "offset_mm": 1.0,
+  "unverified": true,
+  "note": "the fascia closes each segment's tissue by close_share x the local fat thickness (hollows narrower than half the fat fill) and lies offset_mm outside it (docs/design.md section 6 step 1); UNVERIFIED modelling values"
+ },
+ "records": []
+}

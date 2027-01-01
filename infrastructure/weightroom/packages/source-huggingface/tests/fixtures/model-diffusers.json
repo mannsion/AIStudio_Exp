@@ -1,0 +1,113 @@
+{
+  "_id": "632a027aafa9d2dccce01874",
+  "id": "hf-internal-testing/tiny-stable-diffusion-pipe",
+  "private": false,
+  "pipeline_tag": "text-to-image",
+  "library_name": "diffusers",
+  "tags": [
+    "diffusers",
+    "text-to-image",
+    "endpoints_compatible",
+    "diffusers:StableDiffusionPipeline",
+    "region:us"
+  ],
+  "downloads": 74463,
+  "likes": 4,
+  "modelId": "hf-internal-testing/tiny-stable-diffusion-pipe",
+  "author": "hf-internal-testing",
+  "sha": "3ee6c9f225f088ad5d35b624b6514b091e6a4849",
+  "lastModified": "2023-05-05T15:29:33.000Z",
+  "gated": false,
+  "cardData": {
+    "library_name": "diffusers",
+    "tags": [
+      "text-to-image"
+    ]
+  },
+  "disabled": false,
+  "model-index": null,
+  "siblings": [
+    {
+      "rfilename": ".gitattributes"
+    },
+    {
+      "rfilename": "README.md"
+    },
+    {
+      "rfilename": "feature_extractor/preprocessor_config.json"
+    },
+    {
+      "rfilename": "model_index.json"
+    },
+    {
+      "rfilename": "safety_checker/config.json"
+    },
+    {
+      "rfilename": "safety_checker/pytorch_model.bin"
+    },
+    {
+      "rfilename": "scheduler/scheduler_config.json"
+    },
+    {
+      "rfilename": "text_encoder/config.json"
+    },
+    {
+      "rfilename": "text_encoder/flax_model.msgpack"
+    },
+    {
+      "rfilename": "text_encoder/pytorch_model.bin"
+    },
+    {
+      "rfilename": "tokenizer/merges.txt"
+    },
+    {
+      "rfilename": "tokenizer/special_tokens_map.json"
+    },
+    {
+      "rfilename": "tokenizer/tokenizer_config.json"
+    },
+    {
+      "rfilename": "tokenizer/vocab.json"
+    },
+    {
+      "rfilename": "unet/config.json"
+    },
+    {
+      "rfilename": "unet/diffusion_flax_model.msgpack"
+    },
+    {
+      "rfilename": "unet/diffusion_pytorch_model.bin"
+    },
+    {
+      "rfilename": "vae/config.json"
+    },
+    {
+      "rfilename": "vae/diffusion_flax_model.msgpack"
+    },
+    {
+      "rfilename": "vae/diffusion_pytorch_model.bin"
+    }
+  ],
+  "spaces": [
+    "wank3r/minimax-h3",
+    "methuselaschild/minimax-h3",
+    "liangsu9988/test_SD1.5",
+    "NewHeyah/my-space",
+    "Etotipochek/blythe-doll",
+    "Adin019/interior_ai_backend",
+    "gpt-prime/inc-main-space",
+    "gpt-prime/inc-phase3-space",
+    "gpt-prime/inc-phase3b-space",
+    "gpt-prime/inc-phase3a-space",
+    "gpt-prime/inc-identity-space",
+    "gpt-prime/inc-geometry-attention-space",
+    "gpt-prime/inc-semantic-shield-space",
+    "Alicesong/generative-vision-lab-cn",
+    "Cthuunghiacity/nc-ai-money-worker",
+    "surenderbisht/sb15may",
+    "AbinayaDas/CEG_Text2Image",
+    "fgggrrrf/minimax-h3"
+  ],
+  "createdAt": "2022-09-20T18:12:10.000Z",
+  "usedStorage": 26035311
+}

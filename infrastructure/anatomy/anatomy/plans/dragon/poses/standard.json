@@ -1,0 +1,8 @@
+{
+  "schema": "aistudio.bodyplan.poses/1",
+  "records": [
+    {"id": "reference", "label": "Wings spread", "joints": {}, "note": "every DOF 0: wings spread level, legs straight under the hips, neck raised, tail level"},
+    {"id": "folded", "label": "Wings folded", "joints": {"glenohumeral_L": {"flexion": -60, "abduction": 20}, "glenohumeral_R": {"flexion": -60, "abduction": 20}, "elbow_L": {"flexion": 140}, "elbow_R": {"flexion": 140}, "wrist_L": {"flexion": 150}, "wrist_R": {"flexion": 150}, "mcp4_L": {"flexion": 170}, "mcp4_R": {"flexion": 170}, "pteroid_joint_L": {"protraction": -20}, "pteroid_joint_R": {"protraction": -20}, "knee_L": {"flexion": 40}, "knee_R": {"flexion": 40}, "hip_L": {"flexion": 30}, "hip_R": {"flexion": 30}, "ankle_L": {"dorsiflexion": 35}, "ankle_R": {"dorsiflexion": 35}}, "note": "standing at rest (spec §5 ground_pose): humerus swept back, forearm forward, hand and wing finger folded back along it; knees and ankles bent (design angles)"},
+    {"id": "glide", "label": "Gliding", "joints": {"glenohumeral_L": {"flexion": 10, "abduction": 5}, "glenohumeral_R": {"flexion": 10, "abduction": 5}, "elbow_L": {"flexion": 15}, "elbow_R": {"flexion": 15}, "wrist_L": {"flexion": 10}, "wrist_R": {"flexion": 10}, "pteroid_joint_L": {"protraction": 30}, "pteroid_joint_R": {"protraction": 30}, "hip_L": {"flexion": -70}, "hip_R": {"flexion": -70}, "knee_L": {"flexion": 10}, "knee_R": {"flexion": 10}, "ankle_L": {"dorsiflexion": -40}, "ankle_R": {"dorsiflexion": -40}}, "note": "legs trailing back under the membrane, wings swept slightly forward, propatagium spread (design angles)"}
+  ]
+}

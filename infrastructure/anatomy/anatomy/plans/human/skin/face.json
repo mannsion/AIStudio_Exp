@@ -1,0 +1,459 @@
+{
+ "schema": "aistudio.bodyplan.skin/1",
+ "records": [
+  {
+   "id": "face_forehead",
+   "at": {
+    "segment": [
+     "skull.glabella",
+     "skull.bregma"
+    ],
+    "t": 0.35,
+    "around": 0,
+    "from": "outside",
+    "reach": 90
+   },
+   "dims": {
+    "thickness_mm": {
+     "F": [
+      1.1
+     ],
+     "M": [
+      1.45
+     ],
+     "scale": "A",
+     "src": "PMC9205051 (spec/head.md §5): epidermis + dermis, 24 MHz ultrasound, 118 adults 18–44",
+     "note": "forehead F 0.20/0.90, M 0.23/1.22 mm"
+    }
+   },
+   "sigma_mm": 22
+  },
+  {
+   "id": "face_glabella",
+   "at": {
+    "landmark": "skull.glabella"
+   },
+   "dims": {
+    "thickness_mm": {
+     "F": [
+      1.15
+     ],
+     "M": [
+      1.37
+     ],
+     "scale": "A",
+     "src": "PMC9205051 (spec/head.md §5): epidermis + dermis, 24 MHz ultrasound, 118 adults 18–44",
+     "note": "glabella F 0.20/0.95, M 0.21/1.16 mm"
+    }
+   },
+   "sigma_mm": 12
+  },
+  {
+   "id": "face_temple",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "at": {
+    "segment": [
+     "mandible.menton",
+     "skull.vertex"
+    ],
+    "t": 0.6,
+    "around": 75,
+    "from": "outside",
+    "reach": 130
+   },
+   "dims": {
+    "thickness_mm": {
+     "F": [
+      1.0
+     ],
+     "M": [
+      1.26
+     ],
+     "scale": "A",
+     "src": "PMC9205051 (spec/head.md §5): epidermis + dermis, 24 MHz ultrasound, 118 adults 18–44",
+     "note": "temple F 0.18/0.82, M 0.19/1.07 mm"
+    }
+   },
+   "sigma_mm": 18
+  },
+  {
+   "id": "face_eyelid",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "at": {
+    "segment": [
+     "lacrimal.dacryon_bone",
+     "zygomatic.ectoconchion_bone"
+    ],
+    "t": 0.5
+   },
+   "dims": {
+    "thickness_mm": {
+     "F": [
+      0.73
+     ],
+     "M": [
+      0.87
+     ],
+     "scale": "A",
+     "src": "PMC9205051 (spec/head.md §5): epidermis + dermis, 24 MHz ultrasound, 118 adults 18–44",
+     "note": "eyelid F 0.17/0.56, M 0.19/0.68 mm (PMC12693017 gives 0.574 full thickness for the upper lid in women)"
+    }
+   },
+   "sigma_mm": 9
+  },
+  {
+   "id": "face_tear_trough",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "at": {
+    "segment": [
+     "lacrimal.dacryon_bone",
+     "zygomatic.mid_infraorbital"
+    ],
+    "t": 0.5
+   },
+   "dims": {
+    "thickness_mm": {
+     "F": [
+      1.242
+     ],
+     "M": [
+      1.503
+     ],
+     "scale": "A",
+     "src": "PMC12693017 (spec/head.md §5): full thickness, 75 MHz ultrasound, 45 women",
+     "note": "tear trough 1,242 µm; the men's value is the women's × 1.21 (the zygoma M/F ratio of PMC9205051); UNVERIFIED for men",
+     "unverified": true
+    }
+   },
+   "sigma_mm": 9
+  },
+  {
+   "id": "face_infraorbital",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "at": {
+    "landmark": "maxilla.infraorbital_foramen"
+   },
+   "dims": {
+    "thickness_mm": {
+     "F": [
+      1.445
+     ],
+     "M": [
+      1.748
+     ],
+     "scale": "A",
+     "src": "PMC12693017 (spec/head.md §5): full thickness, 75 MHz ultrasound, 45 women",
+     "note": "infraorbital 1,445 µm; the men's value is the women's × 1.21 (the zygoma M/F ratio of PMC9205051); UNVERIFIED for men",
+     "unverified": true
+    }
+   },
+   "sigma_mm": 11
+  },
+  {
+   "id": "face_zygomatic",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "at": {
+    "landmark": "zygomatic.malar_eminence"
+   },
+   "dims": {
+    "thickness_mm": {
+     "F": [
+      1.15
+     ],
+     "M": [
+      1.4
+     ],
+     "scale": "A",
+     "src": "PMC9205051 (spec/head.md §5): epidermis + dermis, 24 MHz ultrasound, 118 adults 18–44",
+     "note": "zygoma F 0.18/0.97, M 0.19/1.21 mm (PMC12693017: 1,304 µm in women)"
+    }
+   },
+   "sigma_mm": 14
+  },
+  {
+   "id": "face_nasal_dorsum",
+   "at": {
+    "landmark": "nasal_L.mid_nasal"
+   },
+   "dims": {
+    "thickness_mm": {
+     "F": [
+      1.12
+     ],
+     "M": [
+      1.18
+     ],
+     "scale": "A",
+     "src": "PMC9205051 (spec/head.md §5): epidermis + dermis, 24 MHz ultrasound, 118 adults 18–44",
+     "note": "nasal dorsum F 0.19/0.93, M 0.20/0.98 mm"
+    }
+   },
+   "sigma_mm": 9
+  },
+  {
+   "id": "face_nasal_apex",
+   "at": {
+    "segment": [
+     "nasal_L.rhinion",
+     "maxilla_L.nasospinale"
+    ],
+    "t": 0.6
+   },
+   "dims": {
+    "thickness_mm": {
+     "F": [
+      1.907
+     ],
+     "M": [
+      2.307
+     ],
+     "scale": "A",
+     "src": "PMC12693017 (spec/head.md §5): full thickness, 75 MHz ultrasound, 45 women",
+     "note": "nasal apex 1,907 µm (anchored under the tip: the tip is soft tissue); the men's value is the women's × 1.21 (the zygoma M/F ratio of PMC9205051); UNVERIFIED for men",
+     "unverified": true
+    }
+   },
+   "sigma_mm": 9
+  },
+  {
+   "id": "face_ala",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "at": {
+    "landmark": "maxilla.alare"
+   },
+   "dims": {
+    "thickness_mm": {
+     "F": [
+      1.744
+     ],
+     "M": [
+      2.11
+     ],
+     "scale": "A",
+     "src": "PMC12693017 (spec/head.md §5): full thickness, 75 MHz ultrasound, 45 women",
+     "note": "nasal ala 1,744 µm; the men's value is the women's × 1.21 (the zygoma M/F ratio of PMC9205051); UNVERIFIED for men",
+     "unverified": true
+    }
+   },
+   "sigma_mm": 8
+  },
+  {
+   "id": "face_nasolabial",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "at": {
+    "segment": [
+     "maxilla.alare",
+     "maxilla.supra_canine"
+    ],
+    "t": 0.6
+   },
+   "dims": {
+    "thickness_mm": {
+     "F": [
+      1.637
+     ],
+     "M": [
+      1.981
+     ],
+     "scale": "A",
+     "src": "PMC12693017 (spec/head.md §5): full thickness, 75 MHz ultrasound, 45 women",
+     "note": "nasolabial fold 1,637 µm; the men's value is the women's × 1.21 (the zygoma M/F ratio of PMC9205051); UNVERIFIED for men",
+     "unverified": true
+    }
+   },
+   "sigma_mm": 9
+  },
+  {
+   "id": "face_commissure",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "at": {
+    "segment": [
+     "mandible.menton",
+     "skull.vertex"
+    ],
+    "t": 0.25,
+    "around": 50,
+    "from": "outside",
+    "reach": 110
+   },
+   "dims": {
+    "thickness_mm": {
+     "F": [
+      1.234
+     ],
+     "M": [
+      1.493
+     ],
+     "scale": "A",
+     "src": "PMC12693017 (spec/head.md §5): full thickness, 75 MHz ultrasound, 45 women",
+     "note": "oral commissure 1,234 µm; the men's value is the women's × 1.21 (the zygoma M/F ratio of PMC9205051); UNVERIFIED for men",
+     "unverified": true
+    }
+   },
+   "sigma_mm": 9
+  },
+  {
+   "id": "face_mandibular_angle",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "at": {
+    "segment": [
+     "mandible.menton",
+     "skull.vertex"
+    ],
+    "t": 0.2,
+    "around": 100,
+    "from": "outside",
+    "reach": 130
+   },
+   "dims": {
+    "thickness_mm": {
+     "F": [
+      1.196
+     ],
+     "M": [
+      1.447
+     ],
+     "scale": "A",
+     "src": "PMC12693017 (spec/head.md §5): full thickness, 75 MHz ultrasound, 45 women",
+     "note": "mandibular angle 1,196 µm; the men's value is the women's × 1.21 (the zygoma M/F ratio of PMC9205051); UNVERIFIED for men",
+     "unverified": true
+    }
+   },
+   "sigma_mm": 15
+  },
+  {
+   "id": "face_submandibular",
+   "at": {
+    "landmark": "mandible.menton"
+   },
+   "dims": {
+    "thickness_mm": {
+     "F": [
+      1.18
+     ],
+     "M": [
+      1.29
+     ],
+     "scale": "A",
+     "src": "PMC9205051 (spec/head.md §5): epidermis + dermis, 24 MHz ultrasound, 118 adults 18–44",
+     "note": "submandibular F 0.18/1.00, M 0.22/1.07 mm"
+    }
+   },
+   "sigma_mm": 16
+  },
+  {
+   "id": "upper_lid_fold",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "path": {
+    "volume": "eyelid",
+    "curve": "fold"
+   },
+   "depth_mm": 1.2,
+   "width_mm": 1.2,
+   "unverified": true,
+   "note": "the supratarsal crease along the upper lid's fold line (volumes/head.py eyelid curve `fold`); depth and width are design values, a measured lid crease profile would verify"
+  },
+  {
+   "id": "scalp_vertex",
+   "at": {
+    "landmark": "skull.vertex"
+   },
+   "dims": {
+    "thickness_mm": {
+     "F": [
+      1.6
+     ],
+     "M": [
+      1.9
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "scalp epidermis + dermis at the vertex; the face values of PMC9205051 run 0.9–1.5 mm and the scalp's dermis is thicker; UNVERIFIED design value"
+    }
+   },
+   "sigma_mm": 45
+  },
+  {
+   "id": "scalp_occipital",
+   "at": {
+    "landmark": "skull.opisthocranion"
+   },
+   "dims": {
+    "thickness_mm": {
+     "F": [
+      1.9
+     ],
+     "M": [
+      2.2
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "occipital scalp epidermis + dermis; UNVERIFIED design value"
+    }
+   },
+   "sigma_mm": 40
+  },
+  {
+   "id": "scalp_parietal",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "at": {
+    "segment": [
+     "mandible.menton",
+     "skull.vertex"
+    ],
+    "t": 0.88,
+    "around": 90,
+    "from": "outside",
+    "reach": 140
+   },
+   "dims": {
+    "thickness_mm": {
+     "F": [
+      1.7
+     ],
+     "M": [
+      2.0
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "parietal scalp epidermis + dermis; UNVERIFIED design value"
+    }
+   },
+   "sigma_mm": 40
+  }
+ ]
+}

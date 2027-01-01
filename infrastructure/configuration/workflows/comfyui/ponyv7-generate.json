@@ -1,0 +1,47 @@
+{
+  "description": "Pony V7 text-to-image from a prompt in the model card's template (special tags, factual description, stylistic description, additional tags; natural sentences work too). One image out. The model is AuraFlow: model is the DiT file alone (no VAE or text encoder), text_encoder is the Pile-T5 XL encoder (the file's config says UMT5EncoderModel, but ComfyUI loads it as Pile-T5 XL, comfy/text_encoders/aura_t5.py; the CLIPLoader type does not change that, and qwen_image is the type the card's basic workflow sends) and vae is the SDXL-architecture VAE the card ships. The card's workflows pad the prompt to 768 tokens (T5TokenizerOptions) and set the flow shift to 1.73 (ModelSamplingAuraFlow, the card's scheduler_config.json), applied after the LoRA chain. cfg 3.5 runs a real negative pass; the card's workflows send an empty negative, which is still encoded. The card asks for 768 to 1536 pixels a side and at least 30 steps; it gives no multiple, so 16 is used (the VAE downscales 8x and the DiT patches 2x2). The empty latent is an EmptySD3LatentImage, which the sampler reshapes to the DiT's 4 channels (comfy/sample.py fix_empty_latent_channels), as the card's LoRA workflow runs it. loras (optional) applies a list of LoRAs, in order, to the model.",
+  "parameters": {
+    "prompt": { "type": "string", "required": true },
+    "negative": { "type": "string", "default": "" },
+    "width": { "type": "integer", "default": 1024, "min": 768, "max": 1536, "multiple": 16 },
+    "height": { "type": "integer", "default": 1024, "min": 768, "max": 1536, "multiple": 16 },
+    "steps": { "type": "integer", "default": 30, "min": 1, "max": 100 },
+    "cfg": { "type": "number", "default": 3.5, "min": 0, "max": 10 },
+    "sampler": { "type": "string", "default": "euler" },
+    "scheduler": { "type": "string", "default": "simple" },
+    "shift": { "type": "number", "default": 1.73, "min": 0, "max": 10 },
+    "seed": { "type": "seed" },
+    "model": { "type": "string", "default": "ponyv7/pony-v7-base.safetensors" },
+    "weight_dtype": { "type": "string", "default": "default" },
+    "attention": { "type": "string", "default": "pytorch attention" },
+    "text_encoder": { "type": "string", "default": "ponyv7/pile-t5-xl-fp16.safetensors" },
+    "vae": { "type": "string", "default": "ponyv7/pony-v7-vae-fp16.safetensors" },
+    "loras": { "type": "loras", "default": [] },
+    "merge": { "type": "string" },
+    "trace": { "type": "boolean", "default": false },
+    "trace_spec": { "type": "string", "default": "{}" },
+    "trace_name": { "type": "string", "default": "trace" }
+  },
+  "outputs": {
+    "image": { "node": "16", "kind": "images" },
+    "trace": { "node": "ts", "kind": "traces" }
+  },
+  "graph": {
+    "1": { "class_type": "UNETLoader", "inputs": { "unet_name": "{{model}}", "weight_dtype": "{{weight_dtype}}" }, "_meta": { "title": "Loading Pony V7" } },
+    "2": { "class_type": "LoraLoaderModelOnly", "inputs": { "model": ["mg", 0], "lora_name": "{{item.name}}", "strength_model": "{{item.strength}}" }, "_each": "loras", "_chain": { "model": 0 }, "_otherwise": ["model"], "_meta": { "title": "Applying the LoRA stack" } },
+    "2a": { "class_type": "ModelAttentionBackend", "inputs": { "model": ["2", 0], "attention": "{{attention}}" }, "_meta": { "title": "Choosing the attention kernel" } },
+    "2b": { "class_type": "ModelSamplingAuraFlow", "inputs": { "model": ["2a", 0], "shift": "{{shift}}" }, "_meta": { "title": "Setting the AuraFlow sampling shift" } },
+    "tr": { "class_type": "AIStudioMergeTrace", "inputs": { "model": ["2b", 0], "spec": "{{trace_spec}}" }, "_when": "trace", "_otherwise": ["model"], "_meta": { "title": "Tracing the activations" } },
+    "3": { "class_type": "CLIPLoader", "inputs": { "clip_name": "{{text_encoder}}", "type": "qwen_image", "device": "default" }, "_meta": { "title": "Loading the Pile-T5 XL text encoder" } },
+    "3a": { "class_type": "T5TokenizerOptions", "inputs": { "clip": ["mg", 1], "min_padding": 768, "min_length": 768 }, "_meta": { "title": "Padding the prompt to 768 tokens" } },
+    "4": { "class_type": "VAELoader", "inputs": { "vae_name": "{{vae}}" }, "_meta": { "title": "Loading the VAE" } },
+    "mg": { "class_type": "AIStudioMerge", "inputs": { "recipe": "{{merge}}", "model": ["1", 0], "clip": ["3", 0], "vae": ["4", 0] }, "_when": "merge", "_otherwise": ["model", "clip", "vae"], "_meta": { "title": "Merging models" } },
+    "10": { "class_type": "CLIPTextEncode", "inputs": { "clip": ["3a", 0], "text": "{{prompt}}" }, "_meta": { "title": "Encoding the prompt" } },
+    "11": { "class_type": "CLIPTextEncode", "inputs": { "clip": ["3a", 0], "text": "{{negative}}" }, "_meta": { "title": "Encoding the negative prompt" } },
+    "13": { "class_type": "EmptySD3LatentImage", "inputs": { "width": "{{width}}", "height": "{{height}}", "batch_size": 1 }, "_meta": { "title": "Empty latent" } },
+    "14": { "class_type": "KSampler", "inputs": { "model": ["tr", 0], "positive": ["10", 0], "negative": ["11", 0], "latent_image": ["13", 0], "seed": "{{seed}}", "steps": "{{steps}}", "cfg": "{{cfg}}", "sampler_name": "{{sampler}}", "scheduler": "{{scheduler}}", "denoise": 1.0 }, "_meta": { "title": "Generating" } },
+    "15": { "class_type": "VAEDecode", "inputs": { "samples": ["14", 0], "vae": ["mg", 2] }, "_meta": { "title": "Decoding the image" } },
+    "ts": { "class_type": "AIStudioMergeTraceSave", "inputs": { "model": ["tr", 0], "image": ["15", 0], "filename_prefix": "{{trace_name}}", "render": "{{trace_name}}", "arch": "ponyv7" }, "_when": "trace", "_meta": { "title": "Saving the trace" } },
+    "16": { "class_type": "PreviewImage", "inputs": { "images": ["15", 0] } }
+  }
+}

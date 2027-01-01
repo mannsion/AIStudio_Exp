@@ -1,0 +1,308 @@
+{
+ "sourcePath": "loras/qwen-image-2.1-consistency.safetensors",
+ "format": "safetensors",
+ "metadata": {
+  "ss_output_name": "<omitted: 21 chars>",
+  "sshs_legacy_hash": "e8829839",
+  "version": "1.0",
+  "instruction": "none (the captions are the edit instructions)",
+  "factory": "uncrop_dataset/factory",
+  "ss_base_model_version": "qwen_image_2",
+  "name": "qwen21_consistency_v1",
+  "format": "pt",
+  "training_info": "{\"step\": 1500, \"epoch\": 1}",
+  "sshs_model_hash": "79964e4344eec824b9022698d2d1ebed65d32eb4e3399e1dbd516eb305afcdec",
+  "software": "{\"name\": \"ai-toolkit\", \"repo\": \"https://github.com/ostris/ai-toolkit\", \"version\": \"0.13.23\"}"
+ },
+ "tensorCountReal": 384,
+ "tensors": [
+  {
+   "name": "diffusion_model.transformer_blocks.0.attn.to_k.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    32,
+    4096
+   ]
+  },
+  {
+   "name": "diffusion_model.transformer_blocks.0.attn.to_k.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    4096,
+    32
+   ]
+  },
+  {
+   "name": "diffusion_model.transformer_blocks.0.attn.to_out.0.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    32,
+    4096
+   ]
+  },
+  {
+   "name": "diffusion_model.transformer_blocks.0.attn.to_out.0.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    4096,
+    32
+   ]
+  },
+  {
+   "name": "diffusion_model.transformer_blocks.0.attn.to_q.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    32,
+    4096
+   ]
+  },
+  {
+   "name": "diffusion_model.transformer_blocks.0.attn.to_q.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    4096,
+    32
+   ]
+  },
+  {
+   "name": "diffusion_model.transformer_blocks.0.attn.to_v.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    32,
+    4096
+   ]
+  },
+  {
+   "name": "diffusion_model.transformer_blocks.0.attn.to_v.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    4096,
+    32
+   ]
+  },
+  {
+   "name": "diffusion_model.transformer_blocks.0.img_mlp.gate_up.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    32,
+    4096
+   ]
+  },
+  {
+   "name": "diffusion_model.transformer_blocks.0.img_mlp.gate_up.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    24576,
+    32
+   ]
+  },
+  {
+   "name": "diffusion_model.transformer_blocks.0.img_mlp.out.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    32,
+    12288
+   ]
+  },
+  {
+   "name": "diffusion_model.transformer_blocks.0.img_mlp.out.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    4096,
+    32
+   ]
+  },
+  {
+   "name": "diffusion_model.transformer_blocks.1.attn.to_k.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    32,
+    4096
+   ]
+  },
+  {
+   "name": "diffusion_model.transformer_blocks.1.attn.to_k.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    4096,
+    32
+   ]
+  },
+  {
+   "name": "diffusion_model.transformer_blocks.1.attn.to_out.0.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    32,
+    4096
+   ]
+  },
+  {
+   "name": "diffusion_model.transformer_blocks.1.attn.to_out.0.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    4096,
+    32
+   ]
+  },
+  {
+   "name": "diffusion_model.transformer_blocks.1.attn.to_q.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    32,
+    4096
+   ]
+  },
+  {
+   "name": "diffusion_model.transformer_blocks.1.attn.to_q.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    4096,
+    32
+   ]
+  },
+  {
+   "name": "diffusion_model.transformer_blocks.1.attn.to_v.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    32,
+    4096
+   ]
+  },
+  {
+   "name": "diffusion_model.transformer_blocks.1.attn.to_v.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    4096,
+    32
+   ]
+  },
+  {
+   "name": "diffusion_model.transformer_blocks.1.img_mlp.gate_up.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    32,
+    4096
+   ]
+  },
+  {
+   "name": "diffusion_model.transformer_blocks.1.img_mlp.gate_up.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    24576,
+    32
+   ]
+  },
+  {
+   "name": "diffusion_model.transformer_blocks.1.img_mlp.out.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    32,
+    12288
+   ]
+  },
+  {
+   "name": "diffusion_model.transformer_blocks.1.img_mlp.out.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    4096,
+    32
+   ]
+  },
+  {
+   "name": "diffusion_model.transformer_blocks.10.attn.to_k.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    32,
+    4096
+   ]
+  },
+  {
+   "name": "diffusion_model.transformer_blocks.10.attn.to_k.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    4096,
+    32
+   ]
+  },
+  {
+   "name": "diffusion_model.transformer_blocks.10.attn.to_out.0.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    32,
+    4096
+   ]
+  },
+  {
+   "name": "diffusion_model.transformer_blocks.10.attn.to_out.0.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    4096,
+    32
+   ]
+  },
+  {
+   "name": "diffusion_model.transformer_blocks.10.attn.to_q.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    32,
+    4096
+   ]
+  },
+  {
+   "name": "diffusion_model.transformer_blocks.10.attn.to_q.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    4096,
+    32
+   ]
+  },
+  {
+   "name": "diffusion_model.transformer_blocks.10.attn.to_v.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    32,
+    4096
+   ]
+  },
+  {
+   "name": "diffusion_model.transformer_blocks.10.attn.to_v.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    4096,
+    32
+   ]
+  },
+  {
+   "name": "diffusion_model.transformer_blocks.10.img_mlp.gate_up.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    32,
+    4096
+   ]
+  },
+  {
+   "name": "diffusion_model.transformer_blocks.10.img_mlp.gate_up.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    24576,
+    32
+   ]
+  },
+  {
+   "name": "diffusion_model.transformer_blocks.10.img_mlp.out.lora_A.weight",
+   "dtype": "BF16",
+   "shape": [
+    32,
+    12288
+   ]
+  },
+  {
+   "name": "diffusion_model.transformer_blocks.10.img_mlp.out.lora_B.weight",
+   "dtype": "BF16",
+   "shape": [
+    4096,
+    32
+   ]
+  }
+ ]
+}

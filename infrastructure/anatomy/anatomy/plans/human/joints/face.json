@@ -1,0 +1,206 @@
+{
+  "schema": "aistudio.bodyplan.joints/1",
+  "records": [
+    {
+      "id": "tmj",
+      "type": "condyloid",
+      "parent": "skull",
+      "child": "mandible",
+      "at": "tmj_axis",
+      "rest": [
+        0,
+        0,
+        0
+      ],
+      "dofs": [
+        {
+          "name": "protrusion",
+          "axis": "TZ",
+          "sign": 1,
+          "norm": {
+            "both": [
+              0,
+              10
+            ]
+          },
+          "unverified": true,
+          "note": "condylar glide forward, mm; range not in the spec sheets (design)"
+        },
+        {
+          "name": "lateral",
+          "axis": "TX",
+          "sign": 1,
+          "norm": {
+            "both": [
+              -10,
+              10
+            ]
+          },
+          "unverified": true,
+          "note": "lateral excursion toward the subject's left, mm; range not in the spec sheets (design)"
+        },
+        {
+          "name": "opening",
+          "axis": "X",
+          "sign": 1,
+          "norm": {
+            "both": [
+              0,
+              28
+            ]
+          },
+          "unverified": true,
+          "note": "degrees about the hinge axis (chin down and back); joints.md §3.3 jaw opening 40-50 mm at the incisors (R): 25-28 degrees of this rotation opens the generated incisors that far (tests/test_plan_face.py)"
+        }
+      ],
+      "ligaments": [],
+      "muscles_limiting": [],
+      "note": "translations apply before the hinge rotation (the condyle glides, then the jaw turns about it)"
+    },
+    {
+      "id": "nasal_fix",
+      "sides": [
+        "L",
+        "R"
+      ],
+      "type": "fixed",
+      "parent": "skull",
+      "child": "nasal",
+      "at": "nasion",
+      "rest": [
+        0,
+        0,
+        0
+      ],
+      "dofs": [],
+      "ligaments": [],
+      "muscles_limiting": []
+    },
+    {
+      "id": "maxilla_fix",
+      "sides": [
+        "L",
+        "R"
+      ],
+      "type": "fixed",
+      "parent": "skull",
+      "child": "maxilla",
+      "at": "orbitale",
+      "rest": [
+        0,
+        0,
+        0
+      ],
+      "dofs": [],
+      "ligaments": [],
+      "muscles_limiting": []
+    },
+    {
+      "id": "lacrimal_fix",
+      "sides": [
+        "L",
+        "R"
+      ],
+      "type": "fixed",
+      "parent": "skull",
+      "child": "lacrimal",
+      "at": "dacryon",
+      "rest": [
+        0,
+        0,
+        0
+      ],
+      "dofs": [],
+      "ligaments": [],
+      "muscles_limiting": []
+    },
+    {
+      "id": "zygomatic_fix",
+      "sides": [
+        "L",
+        "R"
+      ],
+      "type": "fixed",
+      "parent": "skull",
+      "child": "zygomatic",
+      "at": "frontomalare",
+      "rest": [
+        0,
+        0,
+        0
+      ],
+      "dofs": [],
+      "ligaments": [],
+      "muscles_limiting": []
+    },
+    {
+      "id": "palatine_fix",
+      "sides": [
+        "L",
+        "R"
+      ],
+      "type": "fixed",
+      "parent": "skull",
+      "child": "palatine",
+      "at": "orbitale",
+      "rest": [
+        0,
+        0,
+        0
+      ],
+      "dofs": [],
+      "ligaments": [],
+      "muscles_limiting": []
+    },
+    {
+      "id": "inferior_concha_fix",
+      "sides": [
+        "L",
+        "R"
+      ],
+      "type": "fixed",
+      "parent": "skull",
+      "child": "inferior_concha",
+      "at": "orbitale",
+      "rest": [
+        0,
+        0,
+        0
+      ],
+      "dofs": [],
+      "ligaments": [],
+      "muscles_limiting": []
+    },
+    {
+      "id": "vomer_fix",
+      "type": "fixed",
+      "parent": "skull",
+      "child": "vomer",
+      "at": "sella",
+      "rest": [
+        0,
+        0,
+        0
+      ],
+      "dofs": [],
+      "ligaments": [],
+      "muscles_limiting": []
+    },
+    {
+      "id": "hyoid_fix",
+      "type": "fixed",
+      "parent": "c3",
+      "child": "hyoid",
+      "at": "hyoid_level",
+      "rest_world": [
+        0,
+        0,
+        0
+      ],
+      "dofs": [],
+      "ligaments": [],
+      "muscles_limiting": [],
+      "note": "the hyoid hangs level in the anatomical position whatever the cervical lordosis; its suspension (suprahyoid and infrahyoid muscles) moves it in the rig"
+    }
+  ]
+}

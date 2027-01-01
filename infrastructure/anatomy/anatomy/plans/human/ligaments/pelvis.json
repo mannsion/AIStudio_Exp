@@ -1,0 +1,29 @@
+{
+  "schema": "aistudio.bodyplan.ligaments/1",
+  "records": [
+    {
+      "id": "sacrotuberous_L", "joint": "hip_bone_fix_L",
+      "bundles": [
+        {"name": "main", "from": "sacrum.s3_lateral", "to": "hip_bone_L.ischial_tuberosity", "strain_rest": 0.0, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Sacrotuberous ligament (spec/joints.md §5 pelvis). On a fixed joint: never swept for range; the record holds the attachments the pelvic floor and the hip muscles bind to. The sacrum declares only its left lateral margin (s3_lateral), so the record is the left ligament with explicit left instances; the right one needs a mirrored sacral landmark. Design values, not a limiter."
+    },
+    {
+      "id": "sacrospinous_L", "joint": "hip_bone_fix_L",
+      "bundles": [
+        {"name": "main", "from": "sacrum.s3_lateral", "to": "hip_bone_L.ischial_spine", "strain_rest": 0.0, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Sacrospinous ligament (spec/joints.md §5 pelvis). On a fixed joint: never swept for range; the record holds the attachments the pelvic floor and the hip muscles bind to. The sacrum declares only its left lateral margin (s3_lateral), so the record is the left ligament with explicit left instances; the right one needs a mirrored sacral landmark. Design values, not a limiter."
+    },
+    {
+      "id": "iliolumbar_L", "joint": "lumbosacral",
+      "bundles": [
+        {"name": "main", "from": "l5.transverse_tip", "to": "hip_bone_L.psis", "strain_rest": 0.0476, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Left iliolumbar ligament: L5 transverse process to the posterior iliac crest (the PSIS is the nearest declared crest point). It crosses the lumbosacral joint, so it is a ceiling there (flexion, right lateral bending); the vertebrae declare only left-side points, so the right one is missing. strain_rest is a design value tuned by hand from the generators' landmark formulas at the female mean so the bundle reaches L0 (1 + strain_limit) near the target angle; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify by running tests/test_plan_ligaments.py and retune strain_rest against the derived ranges"
+    }
+  ]
+}

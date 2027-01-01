@@ -1,0 +1,13 @@
+{
+  "input_filename": "character.glb",
+  "generation": {
+    "seed": 42,
+    "top_k": 5,
+    "top_p": 0.95,
+    "temperature": 1.0,
+    "repetition_penalty": 2.0,
+    "num_beams": 10
+  },
+  "use_postprocess": true,
+  "clean_weights": true
+}

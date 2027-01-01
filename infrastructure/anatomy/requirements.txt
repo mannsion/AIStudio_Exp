@@ -1,0 +1,46 @@
+# Runtime of the anatomy worker (CPU, Python 3.12). Pinned; bump together and rebuild. Every pin has a cp312 (or pure) wheel.
+# Open3D: the CPU-only build on x86-64 (open3d-cpu ships no aarch64 wheel; open3d's aarch64 wheel is CPU anyway).
+numpy==2.5.4
+scipy==1.18.1
+trimesh==5.2.0
+open3d-cpu==0.20.0; platform_machine == "x86_64"
+open3d==0.20.0; platform_machine != "x86_64"
+libigl==2.6.3
+wildmeshing==0.4.1
+tetgen==0.8.4
+manifold3d==3.5.4
+pymeshlab==2025.7.post1
+xatlas==0.0.11
+networkx==3.7
+potpourri3d==1.4.0
+scikit-image==0.26.0
+pillow==12.3.0
+# Rigged GLB read/write for `human_flesh` (anatomy/gltf_rig.py): pure-Python wheel.
+pygltflib==1.16.5
+# AnyTop (the `anytop` op). torch is installed first from PyTorch's CPU index (Dockerfile); the pin here keeps the same version.
+# transformers/tokenizers as AnyTop's environment pins them; sentencepiece reads t5-base's spiece.model.
+torch==2.8.0
+transformers==4.46.3
+tokenizers==0.20.3
+safetensors==0.5.3
+sentencepiece==0.2.0
+huggingface-hub==0.30.1
+# The GPU stack (anatomy/gpu/device.py reports what imports). torch_scatter is installed first from PyG's index for torch 2.8.0
+# (cu128 on amd64, cpu elsewhere; Dockerfile); the pin keeps that build. cholespy
+# (and so Large Steps) and pyuipc (libuipc) publish x86-64 Linux wheels only. nvdiffrast and continuous remeshing have no
+# wheels and are built or installed by the Dockerfile.
+torch-scatter==2.1.2
+cholespy==2.2.0; platform_machine == "x86_64"
+largesteps==0.2.2; platform_machine == "x86_64"
+pyuipc==0.0.29; platform_machine == "x86_64"
+# Anny (the `body_proxy` op): NAVER's parametric body (code Apache-2.0, MakeHuman CC0 assets) and what it imports besides torch, numpy,
+# trimesh, safetensors and pillow (pinned above/below).
+anny==0.6.2
+roma==1.8.0
+warp-lang==1.19.0
+pyyaml==6.0.3
+requests==2.34.2
+starlette==0.47.3
+uvicorn==0.35.0
+httpx==0.28.1
+pytest==8.4.2

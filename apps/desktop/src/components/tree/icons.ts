@@ -1,0 +1,35 @@
+import {
+  Dot,
+  FileText,
+  Folder,
+  Library,
+  type LucideIcon,
+  Settings,
+  Star,
+  Workflow,
+  UserRound,
+  Image,
+  Images,
+  Search,
+  Download,
+  FolderTree,
+  Target,
+} from 'lucide-react'
+import type { IconName } from './types'
+
+export const treeIcons: Record<IconName, LucideIcon> = {
+  workspace: Workflow,
+  folder: Folder,
+  item: Dot,
+  file: FileText,
+  library: Library,
+  settings: Settings,
+  star: Star,
+  character: UserRound,
+  image: Image,
+  images: Images,
+  search: Search,
+  download: Download,
+  views: FolderTree,
+  target: Target,
+}

@@ -1,0 +1,1175 @@
+{
+ "sourcePath": "diffusion_models/fibo2/fibo2_edit_turbo_int8_convrot.safetensors",
+ "format": "safetensors",
+ "hub": "Comfy-Org/Fibo-2.0@main:diffusion_models/fibo2_edit_turbo_int8_convrot.safetensors",
+ "metadata": {},
+ "tensorCountReal": 1104,
+ "tensors": [
+  {
+   "name": "final_layer.adaLN_modulation.1.bias",
+   "dtype": "BF16",
+   "shape": [
+    3584
+   ]
+  },
+  {
+   "name": "final_layer.adaLN_modulation.1.weight",
+   "dtype": "BF16",
+   "shape": [
+    3584,
+    256
+   ]
+  },
+  {
+   "name": "final_layer.linear.bias",
+   "dtype": "BF16",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "final_layer.linear.weight",
+   "dtype": "BF16",
+   "shape": [
+    128,
+    3584
+   ]
+  },
+  {
+   "name": "layers.0.adaLN_modulation.0.bias",
+   "dtype": "BF16",
+   "shape": [
+    14336
+   ]
+  },
+  {
+   "name": "layers.0.adaLN_modulation.0.weight",
+   "dtype": "BF16",
+   "shape": [
+    14336,
+    256
+   ]
+  },
+  {
+   "name": "layers.0.attention.comfy_attention.config",
+   "dtype": "U8",
+   "shape": [
+    35
+   ]
+  },
+  {
+   "name": "layers.0.attention.k_norm.weight",
+   "dtype": "BF16",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "layers.0.attention.out.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "layers.0.attention.out.weight",
+   "dtype": "I8",
+   "shape": [
+    3584,
+    3584
+   ]
+  },
+  {
+   "name": "layers.0.attention.out.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    3584,
+    1
+   ]
+  },
+  {
+   "name": "layers.0.attention.q_norm.weight",
+   "dtype": "BF16",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "layers.0.attention.qkv.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "layers.0.attention.qkv.weight",
+   "dtype": "I8",
+   "shape": [
+    10752,
+    3584
+   ]
+  },
+  {
+   "name": "layers.0.attention.qkv.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    10752,
+    1
+   ]
+  },
+  {
+   "name": "layers.0.attention_norm1.weight",
+   "dtype": "BF16",
+   "shape": [
+    3584
+   ]
+  },
+  {
+   "name": "layers.0.attention_norm2.weight",
+   "dtype": "BF16",
+   "shape": [
+    3584
+   ]
+  },
+  {
+   "name": "layers.0.feed_forward.w13.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "layers.0.feed_forward.w13.weight",
+   "dtype": "I8",
+   "shape": [
+    19456,
+    3584
+   ]
+  },
+  {
+   "name": "layers.0.feed_forward.w13.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    19456,
+    1
+   ]
+  },
+  {
+   "name": "layers.0.feed_forward.w2.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "layers.0.feed_forward.w2.weight",
+   "dtype": "I8",
+   "shape": [
+    3584,
+    9728
+   ]
+  },
+  {
+   "name": "layers.0.feed_forward.w2.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    3584,
+    1
+   ]
+  },
+  {
+   "name": "layers.0.ffn_norm1.weight",
+   "dtype": "BF16",
+   "shape": [
+    3584
+   ]
+  },
+  {
+   "name": "layers.0.ffn_norm2.weight",
+   "dtype": "BF16",
+   "shape": [
+    3584
+   ]
+  },
+  {
+   "name": "layers.1.adaLN_modulation.0.bias",
+   "dtype": "BF16",
+   "shape": [
+    14336
+   ]
+  },
+  {
+   "name": "layers.1.adaLN_modulation.0.weight",
+   "dtype": "BF16",
+   "shape": [
+    14336,
+    256
+   ]
+  },
+  {
+   "name": "layers.1.attention.comfy_attention.config",
+   "dtype": "U8",
+   "shape": [
+    35
+   ]
+  },
+  {
+   "name": "layers.1.attention.k_norm.weight",
+   "dtype": "BF16",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "layers.1.attention.out.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "layers.1.attention.out.weight",
+   "dtype": "I8",
+   "shape": [
+    3584,
+    3584
+   ]
+  },
+  {
+   "name": "layers.1.attention.out.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    3584,
+    1
+   ]
+  },
+  {
+   "name": "layers.1.attention.q_norm.weight",
+   "dtype": "BF16",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "layers.1.attention.qkv.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "layers.1.attention.qkv.weight",
+   "dtype": "I8",
+   "shape": [
+    10752,
+    3584
+   ]
+  },
+  {
+   "name": "layers.1.attention.qkv.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    10752,
+    1
+   ]
+  },
+  {
+   "name": "layers.14.cross_attention.norm_k.weight",
+   "dtype": "BF16",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "layers.14.cross_attention.norm_q.weight",
+   "dtype": "BF16",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "layers.14.cross_attention.to_kv.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "layers.14.cross_attention.to_kv.weight",
+   "dtype": "I8",
+   "shape": [
+    7168,
+    7680
+   ]
+  },
+  {
+   "name": "layers.14.cross_attention.to_kv.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    7168,
+    1
+   ]
+  },
+  {
+   "name": "layers.14.cross_attention.to_out.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "layers.14.cross_attention.to_out.weight",
+   "dtype": "I8",
+   "shape": [
+    3584,
+    3584
+   ]
+  },
+  {
+   "name": "layers.14.cross_attention.to_out.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    3584,
+    1
+   ]
+  },
+  {
+   "name": "layers.14.cross_attention.to_q.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "layers.14.cross_attention.to_q.weight",
+   "dtype": "I8",
+   "shape": [
+    3584,
+    3584
+   ]
+  },
+  {
+   "name": "layers.14.cross_attention.to_q.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    3584,
+    1
+   ]
+  },
+  {
+   "name": "layers.14.cross_attn_gate",
+   "dtype": "BF16",
+   "shape": [
+    1
+   ]
+  },
+  {
+   "name": "layers.14.cross_attn_norm1.weight",
+   "dtype": "BF16",
+   "shape": [
+    3584
+   ]
+  },
+  {
+   "name": "layers.14.cross_attn_norm2.weight",
+   "dtype": "BF16",
+   "shape": [
+    3584
+   ]
+  },
+  {
+   "name": "layers.22.cross_attention.norm_k.weight",
+   "dtype": "BF16",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "layers.22.cross_attention.norm_q.weight",
+   "dtype": "BF16",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "layers.22.cross_attention.to_kv.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "layers.22.cross_attention.to_kv.weight",
+   "dtype": "I8",
+   "shape": [
+    7168,
+    7680
+   ]
+  },
+  {
+   "name": "layers.22.cross_attention.to_kv.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    7168,
+    1
+   ]
+  },
+  {
+   "name": "layers.22.cross_attention.to_out.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "layers.22.cross_attention.to_out.weight",
+   "dtype": "I8",
+   "shape": [
+    3584,
+    3584
+   ]
+  },
+  {
+   "name": "layers.22.cross_attention.to_out.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    3584,
+    1
+   ]
+  },
+  {
+   "name": "layers.22.cross_attention.to_q.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "layers.22.cross_attention.to_q.weight",
+   "dtype": "I8",
+   "shape": [
+    3584,
+    3584
+   ]
+  },
+  {
+   "name": "layers.22.cross_attention.to_q.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    3584,
+    1
+   ]
+  },
+  {
+   "name": "layers.22.cross_attn_gate",
+   "dtype": "BF16",
+   "shape": [
+    1
+   ]
+  },
+  {
+   "name": "noise_refiner.0.adaLN_modulation.0.bias",
+   "dtype": "BF16",
+   "shape": [
+    14336
+   ]
+  },
+  {
+   "name": "noise_refiner.0.adaLN_modulation.0.weight",
+   "dtype": "BF16",
+   "shape": [
+    14336,
+    256
+   ]
+  },
+  {
+   "name": "noise_refiner.0.attention.k_norm.weight",
+   "dtype": "BF16",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "noise_refiner.0.attention.out.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "noise_refiner.0.attention.out.weight",
+   "dtype": "I8",
+   "shape": [
+    3584,
+    3584
+   ]
+  },
+  {
+   "name": "noise_refiner.0.attention.out.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    3584,
+    1
+   ]
+  },
+  {
+   "name": "noise_refiner.0.attention.q_norm.weight",
+   "dtype": "BF16",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "noise_refiner.0.attention.qkv.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "noise_refiner.0.attention.qkv.weight",
+   "dtype": "I8",
+   "shape": [
+    10752,
+    3584
+   ]
+  },
+  {
+   "name": "noise_refiner.0.attention.qkv.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    10752,
+    1
+   ]
+  },
+  {
+   "name": "noise_refiner.0.attention_norm1.weight",
+   "dtype": "BF16",
+   "shape": [
+    3584
+   ]
+  },
+  {
+   "name": "noise_refiner.0.attention_norm2.weight",
+   "dtype": "BF16",
+   "shape": [
+    3584
+   ]
+  },
+  {
+   "name": "noise_refiner.0.feed_forward.w13.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "noise_refiner.0.feed_forward.w13.weight",
+   "dtype": "I8",
+   "shape": [
+    19456,
+    3584
+   ]
+  },
+  {
+   "name": "noise_refiner.0.feed_forward.w13.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    19456,
+    1
+   ]
+  },
+  {
+   "name": "noise_refiner.0.feed_forward.w2.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "noise_refiner.0.feed_forward.w2.weight",
+   "dtype": "I8",
+   "shape": [
+    3584,
+    9728
+   ]
+  },
+  {
+   "name": "noise_refiner.0.feed_forward.w2.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    3584,
+    1
+   ]
+  },
+  {
+   "name": "noise_refiner.0.ffn_norm1.weight",
+   "dtype": "BF16",
+   "shape": [
+    3584
+   ]
+  },
+  {
+   "name": "noise_refiner.0.ffn_norm2.weight",
+   "dtype": "BF16",
+   "shape": [
+    3584
+   ]
+  },
+  {
+   "name": "noise_refiner.1.adaLN_modulation.0.bias",
+   "dtype": "BF16",
+   "shape": [
+    14336
+   ]
+  },
+  {
+   "name": "noise_refiner.1.adaLN_modulation.0.weight",
+   "dtype": "BF16",
+   "shape": [
+    14336,
+    256
+   ]
+  },
+  {
+   "name": "noise_refiner.1.attention.k_norm.weight",
+   "dtype": "BF16",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "noise_refiner.1.attention.out.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "noise_refiner.1.attention.out.weight",
+   "dtype": "I8",
+   "shape": [
+    3584,
+    3584
+   ]
+  },
+  {
+   "name": "noise_refiner.1.attention.out.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    3584,
+    1
+   ]
+  },
+  {
+   "name": "noise_refiner.1.attention.q_norm.weight",
+   "dtype": "BF16",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "noise_refiner.1.attention.qkv.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "noise_refiner.1.attention.qkv.weight",
+   "dtype": "I8",
+   "shape": [
+    10752,
+    3584
+   ]
+  },
+  {
+   "name": "noise_refiner.1.attention.qkv.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    10752,
+    1
+   ]
+  },
+  {
+   "name": "perceiver.latent_queries",
+   "dtype": "BF16",
+   "shape": [
+    512,
+    3584
+   ]
+  },
+  {
+   "name": "perceiver.layers.0.cross_attention.norm_k.weight",
+   "dtype": "BF16",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "perceiver.layers.0.cross_attention.norm_q.weight",
+   "dtype": "BF16",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "perceiver.layers.0.cross_attention.to_kv.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "perceiver.layers.0.cross_attention.to_kv.weight",
+   "dtype": "I8",
+   "shape": [
+    7168,
+    7680
+   ]
+  },
+  {
+   "name": "perceiver.layers.0.cross_attention.to_kv.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    7168,
+    1
+   ]
+  },
+  {
+   "name": "perceiver.layers.0.cross_attention.to_out.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "perceiver.layers.0.cross_attention.to_out.weight",
+   "dtype": "I8",
+   "shape": [
+    3584,
+    3584
+   ]
+  },
+  {
+   "name": "perceiver.layers.0.cross_attention.to_out.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    3584,
+    1
+   ]
+  },
+  {
+   "name": "perceiver.layers.0.cross_attention.to_q.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "perceiver.layers.0.cross_attention.to_q.weight",
+   "dtype": "I8",
+   "shape": [
+    3584,
+    3584
+   ]
+  },
+  {
+   "name": "perceiver.layers.0.cross_attention.to_q.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    3584,
+    1
+   ]
+  },
+  {
+   "name": "perceiver.layers.0.cross_attn_norm.weight",
+   "dtype": "BF16",
+   "shape": [
+    3584
+   ]
+  },
+  {
+   "name": "perceiver.layers.0.ffn.w13.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "perceiver.layers.0.ffn.w13.weight",
+   "dtype": "I8",
+   "shape": [
+    19456,
+    3584
+   ]
+  },
+  {
+   "name": "perceiver.layers.0.ffn.w13.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    19456,
+    1
+   ]
+  },
+  {
+   "name": "perceiver.layers.0.ffn.w2.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "perceiver.layers.0.ffn.w2.weight",
+   "dtype": "I8",
+   "shape": [
+    3584,
+    9728
+   ]
+  },
+  {
+   "name": "perceiver.layers.0.ffn.w2.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    3584,
+    1
+   ]
+  },
+  {
+   "name": "perceiver.layers.0.ffn_norm.weight",
+   "dtype": "BF16",
+   "shape": [
+    3584
+   ]
+  },
+  {
+   "name": "perceiver.layers.0.self_attention.norm_k.weight",
+   "dtype": "BF16",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "perceiver.layers.0.self_attention.norm_q.weight",
+   "dtype": "BF16",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "perceiver.layers.0.self_attention.to_kv.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "perceiver.layers.0.self_attention.to_kv.weight",
+   "dtype": "I8",
+   "shape": [
+    7168,
+    3584
+   ]
+  },
+  {
+   "name": "perceiver.layers.0.self_attention.to_kv.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    7168,
+    1
+   ]
+  },
+  {
+   "name": "perceiver.layers.0.self_attention.to_out.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "perceiver.layers.0.self_attention.to_out.weight",
+   "dtype": "I8",
+   "shape": [
+    3584,
+    3584
+   ]
+  },
+  {
+   "name": "perceiver.layers.0.self_attention.to_out.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    3584,
+    1
+   ]
+  },
+  {
+   "name": "perceiver.layers.0.self_attention.to_q.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "perceiver.layers.0.self_attention.to_q.weight",
+   "dtype": "I8",
+   "shape": [
+    3584,
+    3584
+   ]
+  },
+  {
+   "name": "perceiver.layers.0.self_attention.to_q.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    3584,
+    1
+   ]
+  },
+  {
+   "name": "perceiver.layers.0.self_attn_norm.weight",
+   "dtype": "BF16",
+   "shape": [
+    3584
+   ]
+  },
+  {
+   "name": "perceiver.layers.1.cross_attention.norm_k.weight",
+   "dtype": "BF16",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "perceiver.layers.1.cross_attention.norm_q.weight",
+   "dtype": "BF16",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "perceiver.layers.1.cross_attention.to_kv.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "perceiver.layers.1.cross_attention.to_kv.weight",
+   "dtype": "I8",
+   "shape": [
+    7168,
+    7680
+   ]
+  },
+  {
+   "name": "perceiver.layers.1.cross_attention.to_kv.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    7168,
+    1
+   ]
+  },
+  {
+   "name": "perceiver.layers.1.cross_attention.to_out.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "perceiver.layers.1.cross_attention.to_out.weight",
+   "dtype": "I8",
+   "shape": [
+    3584,
+    3584
+   ]
+  },
+  {
+   "name": "perceiver.layers.1.cross_attention.to_out.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    3584,
+    1
+   ]
+  },
+  {
+   "name": "perceiver.layers.1.cross_attention.to_q.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "perceiver.layers.1.cross_attention.to_q.weight",
+   "dtype": "I8",
+   "shape": [
+    3584,
+    3584
+   ]
+  },
+  {
+   "name": "perceiver.layers.1.cross_attention.to_q.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    3584,
+    1
+   ]
+  },
+  {
+   "name": "perceiver.layers.1.cross_attn_norm.weight",
+   "dtype": "BF16",
+   "shape": [
+    3584
+   ]
+  },
+  {
+   "name": "perceiver.layers.1.ffn_norm.weight",
+   "dtype": "BF16",
+   "shape": [
+    3584
+   ]
+  },
+  {
+   "name": "perceiver.layers.1.self_attention.norm_k.weight",
+   "dtype": "BF16",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "perceiver.layers.1.self_attention.norm_q.weight",
+   "dtype": "BF16",
+   "shape": [
+    128
+   ]
+  },
+  {
+   "name": "perceiver.layers.1.self_attention.to_kv.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "perceiver.layers.1.self_attention.to_kv.weight",
+   "dtype": "I8",
+   "shape": [
+    7168,
+    3584
+   ]
+  },
+  {
+   "name": "perceiver.layers.1.self_attention.to_kv.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    7168,
+    1
+   ]
+  },
+  {
+   "name": "perceiver.layers.1.self_attention.to_out.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "perceiver.layers.1.self_attention.to_out.weight",
+   "dtype": "I8",
+   "shape": [
+    3584,
+    3584
+   ]
+  },
+  {
+   "name": "perceiver.layers.1.self_attention.to_out.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    3584,
+    1
+   ]
+  },
+  {
+   "name": "perceiver.layers.1.self_attention.to_q.comfy_quant",
+   "dtype": "U8",
+   "shape": [
+    72
+   ]
+  },
+  {
+   "name": "perceiver.layers.1.self_attention.to_q.weight",
+   "dtype": "I8",
+   "shape": [
+    3584,
+    3584
+   ]
+  },
+  {
+   "name": "perceiver.layers.1.self_attention.to_q.weight_scale",
+   "dtype": "F32",
+   "shape": [
+    3584,
+    1
+   ]
+  },
+  {
+   "name": "perceiver.layers.1.self_attn_norm.weight",
+   "dtype": "BF16",
+   "shape": [
+    3584
+   ]
+  },
+  {
+   "name": "perceiver.norm_out.weight",
+   "dtype": "BF16",
+   "shape": [
+    3584
+   ]
+  },
+  {
+   "name": "t_embedder.mlp.0.bias",
+   "dtype": "BF16",
+   "shape": [
+    1024
+   ]
+  },
+  {
+   "name": "t_embedder.mlp.0.weight",
+   "dtype": "BF16",
+   "shape": [
+    1024,
+    256
+   ]
+  },
+  {
+   "name": "t_embedder.mlp.2.bias",
+   "dtype": "BF16",
+   "shape": [
+    256
+   ]
+  },
+  {
+   "name": "t_embedder.mlp.2.weight",
+   "dtype": "BF16",
+   "shape": [
+    256,
+    1024
+   ]
+  },
+  {
+   "name": "x_embedder.bias",
+   "dtype": "BF16",
+   "shape": [
+    3584
+   ]
+  },
+  {
+   "name": "x_embedder.weight",
+   "dtype": "BF16",
+   "shape": [
+    3584,
+    128
+   ]
+  }
+ ]
+}

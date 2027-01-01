@@ -1,0 +1,577 @@
+{
+  "items": [
+    {
+      "id": 1145743,
+      "name": "Smooth Detailer Booster (Anima/SDXL/Pony)",
+      "description": "<p>Short description.</p>",
+      "type": "LORA",
+      "nsfw": false,
+      "nsfwLevel": 31,
+      "availability": "Public",
+      "hasActivePaidAccess": true,
+      "baseModels": [
+        "Anima",
+        "Illustrious",
+        "Pony"
+      ],
+      "allowNoCredit": false,
+      "allowCommercialUse": [
+        "RentCivit",
+        "Image"
+      ],
+      "allowDerivatives": true,
+      "allowDifferentLicense": false,
+      "stats": {
+        "downloadCount": 100972,
+        "thumbsUpCount": 9979,
+        "thumbsDownCount": 8,
+        "commentCount": 0,
+        "tippedAmountCount": 47510
+      },
+      "creator": {
+        "username": "DigitalPastel",
+        "image": null
+      },
+      "tags": [
+        "quality enhancer",
+        "tool",
+        "art style",
+        "quality",
+        "enhancer",
+        "detailer",
+        "details",
+        "more details",
+        "detailed art",
+        "detail enhancer"
+      ],
+      "modelVersions": [
+        {
+          "id": 3367283,
+          "name": "Anima Booster v2.0",
+          "baseModel": "Anima",
+          "baseModelType": "Standard",
+          "publishedAt": "2026-09-29T21:49:32.882Z",
+          "availability": "Public",
+          "paidAccess": {
+            "permanent": false,
+            "endsAt": "2026-10-14T21:49:32.882Z"
+          },
+          "nsfwLevel": 15,
+          "trainedWords": [],
+          "description": null,
+          "stats": {
+            "downloadCount": 31,
+            "thumbsUpCount": 54,
+            "thumbsDownCount": 0
+          },
+          "files": [
+            {
+              "id": 3257832,
+              "sizeKB": 84542.03125,
+              "name": "Smooth_Booster_Anima.safetensors",
+              "type": "Model",
+              "pickleScanResult": "Success",
+              "virusScanResult": "Success",
+              "metadata": {
+                "format": "SafeTensor",
+                "fp": "fp16",
+                "isRequired": false
+              },
+              "hashes": {
+                "SHA256": "9CA46508A59671BC962898EAD3753D8746C502FF4BBB23AA4F747CB9E7CBAE99"
+              },
+              "downloadUrl": "https://civitai.com/api/download/models/3367283",
+              "primary": true
+            }
+          ],
+          "images": [
+            {
+              "url": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/8205d333-8e40-4afa-851d-9e5d516ba744/original=true/144133557.mp4",
+              "nsfwLevel": 1,
+              "width": 1408,
+              "height": 1920,
+              "type": "video",
+              "meta": null
+            }
+          ]
+        },
+        {
+          "id": 3271822,
+          "name": "Anima Booster (Anime)",
+          "baseModel": "Anima",
+          "baseModelType": "Standard",
+          "publishedAt": "2026-08-27T23:22:18.306Z",
+          "availability": "Public",
+          "paidAccess": null,
+          "nsfwLevel": 31,
+          "trainedWords": [
+            "Smooth_Anima_Booster"
+          ],
+          "description": null,
+          "stats": {
+            "downloadCount": 600,
+            "thumbsUpCount": 220,
+            "thumbsDownCount": 0
+          },
+          "files": [
+            {
+              "id": 3155768,
+              "sizeKB": 135413.84375,
+              "name": "Smooth_Booster_Anima_AnimeStyle.safetensors",
+              "type": "Model",
+              "pickleScanResult": "Success",
+              "virusScanResult": "Success",
+              "metadata": {
+                "format": "SafeTensor",
+                "fp": "bf16",
+                "isRequired": false
+              },
+              "hashes": {
+                "SHA256": "9D3ACD927E0252C6C10B7D5683AC94797CCE64455B731D6282A7C22E531CC66C"
+              },
+              "downloadUrl": "https://civitai.com/api/download/models/3271822",
+              "primary": true
+            }
+          ],
+          "images": [
+            {
+              "url": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/1a64a072-670f-41ff-8ee5-e8a11d67b5fb/original=true/141029715.jpeg",
+              "nsfwLevel": 1,
+              "width": 1536,
+              "height": 2304,
+              "type": "image",
+              "meta": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1295569,
+      "name": "RedCraft Models as a Service 红潮 神速短剧生产线 H3 GS",
+      "description": "<p>Short description.</p>",
+      "type": "Checkpoint",
+      "nsfw": false,
+      "nsfwLevel": 31,
+      "availability": "Public",
+      "hasActivePaidAccess": true,
+      "baseModels": [
+        "MiniMax H3",
+        "LTXV 2.5",
+        "Wan Video 14B t2v",
+        "Wan Video 14B i2v 720p",
+        "Wan Video 14B i2v 480p",
+        "Wan Video 1.3B t2v",
+        "Wan Video",
+        "LTXV 2.3"
+      ],
+      "allowNoCredit": true,
+      "allowCommercialUse": [
+        "Image",
+        "RentCivit",
+        "Rent"
+      ],
+      "allowDerivatives": false,
+      "allowDifferentLicense": true,
+      "stats": {
+        "downloadCount": 159154,
+        "thumbsUpCount": 7355,
+        "thumbsDownCount": 20,
+        "commentCount": 0,
+        "tippedAmountCount": 102470
+      },
+      "creator": {
+        "username": "AiMetatron",
+        "image": null
+      },
+      "tags": [
+        "base model",
+        "video",
+        "dit",
+        "basemodel"
+      ],
+      "modelVersions": [
+        {
+          "id": 3375757,
+          "name": "ASOP H3 Director💰",
+          "baseModel": "MiniMax H3",
+          "baseModelType": "Standard",
+          "publishedAt": "2026-10-02T02:48:54.383Z",
+          "availability": "Public",
+          "paidAccess": {
+            "permanent": true,
+            "endsAt": null
+          },
+          "nsfwLevel": 31,
+          "trainedWords": [],
+          "description": null,
+          "stats": {
+            "downloadCount": 1,
+            "thumbsUpCount": 38,
+            "thumbsDownCount": 0
+          },
+          "files": [
+            {
+              "id": 3265509,
+              "sizeKB": 39280208.5,
+              "name": "redcraftModelsAsAService_asopH3Director_bf16.safetensors",
+              "type": "Diffusion Model",
+              "pickleScanResult": "Success",
+              "virusScanResult": "Success",
+              "metadata": {
+                "format": "SafeTensor",
+                "fp": "bf16",
+                "isRequired": false
+              },
+              "hashes": {
+                "SHA256": "DBCCBA43666F7809CDC8EF0546A65D6C31D5EFF2207DA6CECE916B9EDA327DA5"
+              },
+              "downloadUrl": "https://civitai.com/api/download/models/3375757?type=Diffusion%20Model&format=SafeTensor&fp=bf16"
+            }
+          ],
+          "images": [
+            {
+              "url": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/d2dfc231-81e6-4e4f-a3b2-de70b7286022/original=true/144424265.mp4",
+              "nsfwLevel": 1,
+              "width": 1440,
+              "height": 2160,
+              "type": "video",
+              "meta": null
+            }
+          ]
+        },
+        {
+          "id": 3250230,
+          "name": "LTX 2.5 REDGraft（NSFW）",
+          "baseModel": "LTXV 2.5",
+          "baseModelType": "Standard",
+          "publishedAt": "2026-08-21T01:13:05.616Z",
+          "availability": "Public",
+          "paidAccess": null,
+          "nsfwLevel": 27,
+          "trainedWords": [],
+          "description": null,
+          "stats": {
+            "downloadCount": 9865,
+            "thumbsUpCount": 296,
+            "thumbsDownCount": 3
+          },
+          "files": [
+            {
+              "id": 3133242,
+              "sizeKB": 202.923828125,
+              "name": "redcraftModelsAsAService_ltx25RedgraftNSFW.json",
+              "type": "Config",
+              "pickleScanResult": "Success",
+              "virusScanResult": "Success",
+              "metadata": {
+                "format": "Other",
+                "isRequired": true
+              },
+              "hashes": {
+                "SHA256": "C93831D26B05D7170BB8A9BFAE726110E4C2DBE6126812FF2B17F63E4C722C64"
+              },
+              "downloadUrl": "https://civitai.com/api/download/models/3250230?type=Config&format=Other"
+            }
+          ],
+          "images": [
+            {
+              "url": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/672f32d6-fe24-4fcd-b0f6-78b838bc58f5/original=true/140358775.mp4",
+              "nsfwLevel": 1,
+              "width": 768,
+              "height": 1152,
+              "type": "video",
+              "meta": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1609320,
+      "name": "IntoRealism",
+      "description": "<p>Short description.</p>",
+      "type": "Checkpoint",
+      "nsfw": false,
+      "nsfwLevel": 31,
+      "availability": "Public",
+      "hasActivePaidAccess": false,
+      "baseModels": [
+        "ZImageTurbo",
+        "SDXL 1.0"
+      ],
+      "allowNoCredit": false,
+      "allowCommercialUse": [
+        "RentCivit",
+        "Rent"
+      ],
+      "allowDerivatives": false,
+      "allowDifferentLicense": true,
+      "stats": {
+        "downloadCount": 67125,
+        "thumbsUpCount": 2121,
+        "thumbsDownCount": 10,
+        "commentCount": 0,
+        "tippedAmountCount": 2430
+      },
+      "creator": {
+        "username": "enzino",
+        "image": null
+      },
+      "tags": [
+        "base model",
+        "photography",
+        "landscape",
+        "realistic",
+        "photorealistic",
+        "woman",
+        "girls"
+      ],
+      "modelVersions": [
+        {
+          "id": 3354988,
+          "name": "ZIT V10",
+          "baseModel": "ZImageTurbo",
+          "baseModelType": "Standard",
+          "publishedAt": "2026-10-01T15:37:10.083Z",
+          "availability": "Public",
+          "paidAccess": null,
+          "nsfwLevel": 15,
+          "trainedWords": [],
+          "description": null,
+          "stats": {
+            "downloadCount": 1218,
+            "thumbsUpCount": 72,
+            "thumbsDownCount": 0
+          },
+          "files": [
+            {
+              "id": 3242450,
+              "sizeKB": 6010701.90625,
+              "name": "intorealism_zitV10.safetensors",
+              "type": "Model",
+              "pickleScanResult": "Success",
+              "virusScanResult": "Success",
+              "metadata": {
+                "format": "SafeTensor",
+                "fp": "fp8",
+                "isRequired": false
+              },
+              "hashes": {
+                "SHA256": "CD68888AE1B792CCE7871778DD436633A68C579510754E96128839BA5F496DDB"
+              },
+              "downloadUrl": "https://civitai.com/api/download/models/3354988",
+              "primary": true
+            }
+          ],
+          "images": [
+            {
+              "url": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/7bba9752-2ca9-4188-886b-eec30ab24688/original=true/143708389.jpeg",
+              "nsfwLevel": 1,
+              "width": 1512,
+              "height": 2400,
+              "type": "image",
+              "meta": null
+            }
+          ]
+        },
+        {
+          "id": 3258780,
+          "name": "ZIT V9.0",
+          "baseModel": "ZImageTurbo",
+          "baseModelType": "Standard",
+          "publishedAt": "2026-08-23T13:05:09.156Z",
+          "availability": "Public",
+          "paidAccess": null,
+          "nsfwLevel": 15,
+          "trainedWords": [],
+          "description": null,
+          "stats": {
+            "downloadCount": 4309,
+            "thumbsUpCount": 151,
+            "thumbsDownCount": 0
+          },
+          "files": [
+            {
+              "id": 3142051,
+              "sizeKB": 6011211.5859375,
+              "name": "intorealism_zitV90.safetensors",
+              "type": "Model",
+              "pickleScanResult": "Success",
+              "virusScanResult": "Success",
+              "metadata": {
+                "format": "SafeTensor",
+                "fp": "fp8",
+                "isRequired": false
+              },
+              "hashes": {
+                "SHA256": "AF5F62AE42983EAFC37AC4309D22E30EF7606B2A93E4ECD5303369FD5A987818"
+              },
+              "downloadUrl": "https://civitai.com/api/download/models/3258780",
+              "primary": true
+            }
+          ],
+          "images": [
+            {
+              "url": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/a663d268-fac9-492c-aedd-7ae5ae1da44e/original=true/140590718.jpeg",
+              "nsfwLevel": 1,
+              "width": 1512,
+              "height": 2400,
+              "type": "image",
+              "meta": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2268008,
+      "name": "Realistic Snapshot (Z-Image-Turbo + Krea 2)",
+      "description": "<p>Short description.</p>",
+      "type": "LORA",
+      "nsfw": false,
+      "nsfwLevel": 15,
+      "availability": "Public",
+      "hasActivePaidAccess": false,
+      "baseModels": [
+        "Krea 2",
+        "ZImageTurbo"
+      ],
+      "allowNoCredit": true,
+      "allowCommercialUse": [
+        "Image",
+        "RentCivit",
+        "Rent",
+        "Sell",
+        "SellMerge"
+      ],
+      "allowDerivatives": true,
+      "allowDifferentLicense": true,
+      "stats": {
+        "downloadCount": 87842,
+        "thumbsUpCount": 3776,
+        "thumbsDownCount": 13,
+        "commentCount": 95,
+        "tippedAmountCount": 730
+      },
+      "creator": {
+        "username": "MonkeyForever",
+        "image": null
+      },
+      "tags": [
+        "digicam",
+        "photorealistic",
+        "photography",
+        "amateur",
+        "realism",
+        "candid",
+        "style",
+        "beautifulgirl",
+        "ethereal",
+        "selfie",
+        "2000s",
+        "influencer",
+        "amateurphoto"
+      ],
+      "modelVersions": [
+        {
+          "id": 3371723,
+          "name": "Krea2 (v1.0)",
+          "baseModel": "Krea 2",
+          "baseModelType": "Standard",
+          "publishedAt": "2026-10-05T18:02:06.745Z",
+          "availability": "Public",
+          "paidAccess": null,
+          "nsfwLevel": 13,
+          "trainedWords": [],
+          "description": null,
+          "stats": {
+            "downloadCount": 917,
+            "thumbsUpCount": 202,
+            "thumbsDownCount": 0
+          },
+          "files": [
+            {
+              "id": 3260432,
+              "sizeKB": 1525791.3125,
+              "name": "RealisticSnapshotKrea2V2.safetensors",
+              "type": "Model",
+              "pickleScanResult": "Success",
+              "virusScanResult": "Success",
+              "metadata": {
+                "format": "SafeTensor",
+                "fp": "bf16",
+                "isRequired": false
+              },
+              "hashes": {
+                "SHA256": "BC064297DA569E9F25FE362D8210B291093FAD5FA4F59EA982FA4F7C4151E2BC"
+              },
+              "downloadUrl": "https://civitai.com/api/download/models/3371723",
+              "primary": true
+            }
+          ],
+          "images": [
+            {
+              "url": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/1d7a5bf0-5ead-40ca-b2bb-9accd2f50f68/original=true/144298426.jpeg",
+              "nsfwLevel": 1,
+              "width": 1080,
+              "height": 1920,
+              "type": "image",
+              "meta": null
+            }
+          ]
+        },
+        {
+          "id": 3084537,
+          "name": "Krea2 (v0.5)",
+          "baseModel": "Krea 2",
+          "baseModelType": "Standard",
+          "publishedAt": "2026-07-03T17:24:11.641Z",
+          "availability": "Public",
+          "paidAccess": null,
+          "nsfwLevel": 15,
+          "trainedWords": [],
+          "description": null,
+          "stats": {
+            "downloadCount": 36521,
+            "thumbsUpCount": 1636,
+            "thumbsDownCount": 0
+          },
+          "files": [
+            {
+              "id": 2963911,
+              "sizeKB": 223230.1953125,
+              "name": "RealisticSnapshotKrea2.safetensors",
+              "type": "Model",
+              "pickleScanResult": "Success",
+              "virusScanResult": "Success",
+              "metadata": {
+                "format": "SafeTensor",
+                "fp": "bf16",
+                "isRequired": false
+              },
+              "hashes": {
+                "SHA256": "DFD67EB881BEC4CAEB9409E5B7C127ADCB9FB724E6007E1E77165AF51E6F908D"
+              },
+              "downloadUrl": "https://civitai.com/api/download/models/3084537",
+              "primary": true
+            }
+          ],
+          "images": [
+            {
+              "url": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/a5dce976-27b3-4ecf-990f-67287114ddcb/original=true/135642695.jpeg",
+              "nsfwLevel": 1,
+              "width": 720,
+              "height": 1280,
+              "type": "image",
+              "meta": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "nextCursor": "1808|328|442108"
+  }
+}

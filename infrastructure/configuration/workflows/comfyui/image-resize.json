@@ -1,0 +1,19 @@
+{
+  "description": "Plain scaling, no model: ImageScale to width x height. crop \"center\" cuts the target's shape from the middle of the source, \"disabled\" stretches to it (the app picks the box that keeps the shape for a contain resize). Alpha is dropped like every other image workflow's output.",
+  "parameters": {
+    "image": { "type": "image", "required": true },
+    "width": { "type": "integer", "default": 1024, "min": 8, "max": 8192, "multiple": 8 },
+    "height": { "type": "integer", "default": 1024, "min": 8, "max": 8192, "multiple": 8 },
+    "crop": { "type": "string", "default": "disabled" },
+    "method": { "type": "string", "default": "lanczos" }
+  },
+  "outputs": {
+    "image": { "node": "15", "kind": "images" }
+  },
+  "graph": {
+    "10": { "class_type": "LoadImage", "inputs": { "image": "{{image}}" }, "_meta": { "title": "Loading source image" } },
+    "11": { "class_type": "ImageScale", "inputs": { "image": ["10", 0], "upscale_method": "{{method}}", "width": "{{width}}", "height": "{{height}}", "crop": "{{crop}}" }, "_meta": { "title": "Scaling" } },
+    "14": { "class_type": "SplitImageWithAlpha", "inputs": { "image": ["11", 0] } },
+    "15": { "class_type": "PreviewImage", "inputs": { "images": ["14", 0] } }
+  }
+}

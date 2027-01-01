@@ -1,0 +1,301 @@
+# Two ComfyUI workers share this definition and run the same work. `comfyui-video` is the video-first card: MiniMax H3
+# runs only there, and Conductor's pool (infrastructure/conductor/server/jobs/pool.ts) also gives it pictures and every
+# other job while no video waits. `comfyui` is the other card. They differ only in their route, their GPU variable
+# (cuda/compose.yaml), their own user and input folders (two ComfyUIs never share one), ComfyUI Manager (image worker
+# only: one writer to custom_nodes), the video worker's RAM /output and its memory flags (dynamic VRAM and smart memory on, `--fast-disk`)
+# (cuda/compose.yaml).
+x-comfyui-base: &comfyui-base
+  profiles: [managed]
+  image: aistudio-comfyui:local
+  init: true
+  restart: unless-stopped
+  user: "${COMFY_UID:-1000}:${COMFY_GID:-1000}"
+  # Appends `--fast <optimizations>` when setup selects any (AISTUDIO_COMFY_FAST: space-separated ComfyUI performance
+  # features, validated against the catalog's options); none selected adds nothing, because a bare `--fast` enables
+  # every optimization. ComfyUI itself skips a feature the GPU cannot use, so the setting is not tied to one card.
+  # The video worker reads the same variable inside its container; its host setting is AISTUDIO_COMFY_VIDEO_FAST.
+  entrypoint: ["/bin/sh", "-c", "mkdir -p /userdata/default/ComfyUI-Impact-Subpack && cp -f /opt/comfyui/impact-subpack-whitelist.txt /userdata/default/ComfyUI-Impact-Subpack/model-whitelist.txt; exec \"$$@\" $${AISTUDIO_COMFY_FAST:+--fast $$AISTUDIO_COMFY_FAST}", "comfyui"]
+  logging:
+    driver: local
+    options:
+      max-size: 10m
+      max-file: "3"
+
+x-comfyui-environment: &comfyui-environment
+  HF_HUB_OFFLINE: "1"
+  TRANSFORMERS_OFFLINE: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+  PYTHONUNBUFFERED: "1"
+  PYTHONUSERBASE: /userdata/python
+  PIP_CONFIG_FILE: /opt/comfyui/pip.ini
+  PIP_CONSTRAINT: /tmp/comfyui-constraints.txt
+  XDG_CACHE_HOME: /tmp/cache
+  TORCH_HOME: /tmp/torch
+  YOLO_CONFIG_DIR: /tmp/ultralytics
+  YOLO_AUTOINSTALL: "false"
+  # Merge Exp's node pack (nodes/model_merge): RAM budget of cached merge candidates, host RAM it leaves free, and the
+  # merge inbox that saved merges are written to
+  AISTUDIO_MERGE_CACHE_MB: "${AISTUDIO_MERGE_CACHE_MB:-65536}"
+  AISTUDIO_MERGE_RESERVE_MB: "${AISTUDIO_MERGE_RESERVE_MB:-16384}"
+  AISTUDIO_MERGE_ROOT: /output/merge
+
+x-comfyui-pip-ini: &comfyui-pip-ini
+  type: bind
+  source: ./pip.ini
+  target: /opt/comfyui/pip.ini
+  read_only: true
+  bind:
+    create_host_path: false
+
+x-comfyui-model-paths: &comfyui-model-paths
+  type: bind
+  source: ./extra-model-paths.yaml
+  target: /opt/comfyui/extra-model-paths.yaml
+  read_only: true
+
+x-comfyui-model-paths-local: &comfyui-model-paths-local
+  type: bind
+  source: ./extra-model-paths.local.yaml
+  target: /opt/comfyui/extra-model-paths.local.yaml
+  read_only: true
+  bind:
+    create_host_path: false
+
+x-comfyui-models: &comfyui-models
+  type: bind
+  # weightroom's ComfyUI view: hard links into its store, laid out like a ComfyUI models folder
+  source: ${WEIGHTROOM_HOME:?Set WEIGHTROOM_HOME in infrastructure/weightroom/configuration/local.env}/views/comfyui
+  target: /models
+  read_only: true
+  bind:
+    create_host_path: false
+
+# Impact Subpack loads a pickled detector (stage face-detail's face_yolov8m.pt) only when its base name is in ComfyUI's
+# user folder `default/ComfyUI-Impact-Subpack/model-whitelist.txt`. The repository's list is mounted read-only and the
+# entrypoint copies it there at every start (as the container's own user, so the folder is never root-owned).
+x-comfyui-impact-whitelist: &comfyui-impact-whitelist
+  type: bind
+  source: ./impact-subpack-whitelist.txt
+  target: /opt/comfyui/impact-subpack-whitelist.txt
+  read_only: true
+
+services:
+  comfyui:
+    <<: *comfyui-base
+    # No published port: private behind the Traefik gateway (infrastructure/traefik), reached at
+    # <gateway>/comfyui (including /comfyui/ws, its WebSocket progress stream).
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.aistudio-comfyui.rule: "Path(`/comfyui`) || PathPrefix(`/comfyui/`)"
+      traefik.http.routers.aistudio-comfyui.entrypoints: web
+      traefik.http.routers.aistudio-comfyui.priority: "10"
+      traefik.http.routers.aistudio-comfyui.middlewares: aistudio-comfyui-stripprefix
+      traefik.http.middlewares.aistudio-comfyui-stripprefix.stripprefix.prefixes: /comfyui
+      traefik.http.services.aistudio-comfyui.loadbalancer.server.port: "8188"
+    environment:
+      <<: *comfyui-environment
+      AISTUDIO_COMFY_FAST: "${AISTUDIO_COMFY_FAST:-}"
+    volumes:
+      - *comfyui-pip-ini
+      - *comfyui-model-paths
+      - *comfyui-model-paths-local
+      - *comfyui-models
+      - *comfyui-impact-whitelist
+      - type: bind
+        source: ../../../comfyui/data/input
+        target: /input
+      - type: bind
+        source: ../../../comfyui/data/user
+        target: /userdata
+      - type: bind
+        source: ../../../comfyui/data/custom_nodes
+        target: /opt/comfyui/custom_nodes
+      - type: bind
+        source: ../../../comfyui/nodes/character_multiview
+        target: /opt/aistudio-plugins/aistudio-character-multiview
+        read_only: true
+      - type: bind
+        source: ../../../comfyui/nodes/pixal3d
+        target: /opt/aistudio-plugins/aistudio-pixal3d
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../../../comfyui/nodes/character_mesh
+        target: /opt/aistudio-plugins/aistudio-character-mesh
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../../../comfyui/nodes/ultrashape
+        target: /opt/aistudio-plugins/aistudio-ultrashape
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../../../comfyui/nodes/hunyuan_character
+        target: /opt/aistudio-plugins/aistudio-hunyuan-character
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../../../comfyui/nodes/unirig_character
+        target: /opt/aistudio-plugins/aistudio-unirig-character
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../../../comfyui/nodes/skintokens
+        target: /opt/aistudio-plugins/aistudio-skintokens
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../../../comfyui/nodes/lora_forge
+        target: /opt/aistudio-plugins/aistudio-lora-forge
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../../../comfyui/nodes/model_merge
+        target: /opt/aistudio-plugins/aistudio-model-merge
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../../../comfyui/nodes/sapiens2
+        target: /opt/aistudio-plugins/aistudio-sapiens2
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../../../../output
+        target: /output
+      # Model Studio's LoRA Forge: forged LoRAs land in Weightroom's inbox (AIStudioForgeCompose writes them, the forge
+      # runtime reads drafts from it). Traces go to the RAM temp folder like every other result.
+      - type: bind
+        source: ${WEIGHTROOM_HOME:?Set WEIGHTROOM_HOME in infrastructure/weightroom/configuration/local.env}/inbox/forge
+        target: /output/forge
+      # Model Studio's Merge Exp: saved merges land in Weightroom's merge inbox (AIStudioMergeSave writes them).
+      - type: bind
+        source: ${WEIGHTROOM_HOME:?Set WEIGHTROOM_HOME in infrastructure/weightroom/configuration/local.env}/inbox/merge
+        target: /output/merge
+      # ComfyUI's temp folder (--temp-directory): the desktop app's uploads and
+      # PreviewImage results live here in RAM only; the app keeps them in its workspace storage.
+      - type: tmpfs
+        target: /tmp/comfyui
+        tmpfs:
+          size: 8589934592
+          # World-writable like /tmp: a restarted container remounts it root-owned otherwise, and ComfyUI (not root) cannot start.
+          mode: 01777
+
+  # Video-first worker: the same node packs and Forge inbox as the image worker, no ComfyUI Manager. /output is RAM
+  # (SaveVideo can only write to ComfyUI's output folder; Conductor fetches the mp4 through /view) except the Forge inbox.
+  # Models come from the same Weightroom ComfyUI view, read-only.
+  comfyui-video:
+    <<: *comfyui-base
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.aistudio-comfyui-video.rule: "Path(`/comfyui-video`) || PathPrefix(`/comfyui-video/`)"
+      traefik.http.routers.aistudio-comfyui-video.entrypoints: web
+      traefik.http.routers.aistudio-comfyui-video.priority: "10"
+      traefik.http.routers.aistudio-comfyui-video.middlewares: aistudio-comfyui-video-stripprefix
+      traefik.http.middlewares.aistudio-comfyui-video-stripprefix.stripprefix.prefixes: /comfyui-video
+      traefik.http.services.aistudio-comfyui-video.loadbalancer.server.port: "8188"
+    environment:
+      <<: *comfyui-environment
+      AISTUDIO_COMFY_FAST: "${AISTUDIO_COMFY_VIDEO_FAST:-}"
+      # under its catalog name too, which Conductor compares with the saved setting to know the container is current
+      AISTUDIO_COMFY_VIDEO_FAST: "${AISTUDIO_COMFY_VIDEO_FAST:-}"
+    volumes:
+      - *comfyui-pip-ini
+      - *comfyui-model-paths
+      - *comfyui-model-paths-local
+      - *comfyui-models
+      - *comfyui-impact-whitelist
+      - type: bind
+        source: ../../../comfyui/data/input-video
+        target: /input
+      - type: bind
+        source: ../../../comfyui/data/user-video
+        target: /userdata
+      - type: bind
+        source: ../../../comfyui/data/custom_nodes
+        target: /opt/comfyui/custom_nodes
+        read_only: true
+      - type: bind
+        source: ../../../comfyui/nodes/character_multiview
+        target: /opt/aistudio-plugins/aistudio-character-multiview
+        read_only: true
+      - type: bind
+        source: ../../../comfyui/nodes/pixal3d
+        target: /opt/aistudio-plugins/aistudio-pixal3d
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../../../comfyui/nodes/character_mesh
+        target: /opt/aistudio-plugins/aistudio-character-mesh
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../../../comfyui/nodes/ultrashape
+        target: /opt/aistudio-plugins/aistudio-ultrashape
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../../../comfyui/nodes/hunyuan_character
+        target: /opt/aistudio-plugins/aistudio-hunyuan-character
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../../../comfyui/nodes/unirig_character
+        target: /opt/aistudio-plugins/aistudio-unirig-character
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../../../comfyui/nodes/skintokens
+        target: /opt/aistudio-plugins/aistudio-skintokens
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../../../comfyui/nodes/lora_forge
+        target: /opt/aistudio-plugins/aistudio-lora-forge
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../../../comfyui/nodes/model_merge
+        target: /opt/aistudio-plugins/aistudio-model-merge
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../../../comfyui/nodes/sapiens2
+        target: /opt/aistudio-plugins/aistudio-sapiens2
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: tmpfs
+        target: /output
+        tmpfs:
+          size: 4294967296
+          mode: 01777
+      # Forge inbox over the RAM /output, as on comfyui
+      - type: bind
+        source: ${WEIGHTROOM_HOME:?Set WEIGHTROOM_HOME in infrastructure/weightroom/configuration/local.env}/inbox/forge
+        target: /output/forge
+      # Merge inbox over the RAM /output, as on comfyui
+      - type: bind
+        source: ${WEIGHTROOM_HOME:?Set WEIGHTROOM_HOME in infrastructure/weightroom/configuration/local.env}/inbox/merge
+        target: /output/merge
+      - type: tmpfs
+        target: /tmp/comfyui
+        tmpfs:
+          size: 8589934592
+          mode: 01777

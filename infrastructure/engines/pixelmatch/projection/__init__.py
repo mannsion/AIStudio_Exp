@@ -1,0 +1,1 @@
+"""Visibility-aware texture projection."""

@@ -1,0 +1,12 @@
+{
+  "name": "@aistudio/browser",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "bun test tests",
+    "start": "bun run server/main.ts"
+  },
+  "dependencies": {
+    "playwright-core": "1.63.0"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "aistudio.desktop-bootstrap/v1",
+  "version": 1,
+  "query": { "staleMs": 30000, "refetchOnWindowFocus": false },
+  "storage": { "documentReadBytes": 67108864, "binaryReadBytes": 268435456 },
+  "settings": { "documentBytes": 1048576, "documents": 128, "totalBytes": 8388608, "metadataBytes": 8388608, "broadcastBytes": 262144, "readAttempts": 3, "idChars": 256 },
+  "secrets": { "bytes": 1048576, "entries": 64, "valueChars": 16384, "idChars": 160 },
+  "state": { "documentBytes": 65536, "rememberedBytes": 1048576, "workspaceMemoryBytes": 4096 }
+}

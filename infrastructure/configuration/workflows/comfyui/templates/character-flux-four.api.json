@@ -1,0 +1,5540 @@
+{
+  "10803": {
+    "inputs": {
+      "vae": [
+        "41",
+        0
+      ],
+      "image2": [
+        "300001",
+        0
+      ],
+      "clip": [
+        "40",
+        0
+      ],
+      "prompt": "",
+      "image1": [
+        "30",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "ANYPOSE low-front — original front and exact clay camera"
+    },
+    "class_type": "TextEncodeQwenImageEditPlus"
+  },
+  "27": {
+    "inputs": {
+      "images": [
+        "680",
+        3
+      ],
+      "filename_prefix": "right"
+    },
+    "_meta": {
+      "title": "SAVE RIGHT — overwrite"
+    },
+    "class_type": "AIStudioSaveCharacterImage"
+  },
+  "300061": {
+    "inputs": {
+      "mode": "solid",
+      "width": 1024,
+      "height": 1024,
+      "mesh": [
+        "200186",
+        0
+      ],
+      "camera_info": [
+        "300060",
+        0
+      ],
+      "background": "#808080"
+    },
+    "_meta": {
+      "title": "Clay geometry guide — high-back"
+    },
+    "class_type": "RenderMesh"
+  },
+  "10490": {
+    "inputs": {
+      "reference_latents_method": "index_timestep_zero",
+      "conditioning": [
+        "10402",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN 2511 — explicit reference conditioning"
+    },
+    "class_type": "FluxKontextMultiReferenceLatentMethod"
+  },
+  "11430": {
+    "inputs": {
+      "bg_removal_model": [
+        "201",
+        0
+      ],
+      "image": [
+        "11411",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Foreground mask — high-back"
+    },
+    "class_type": "RemoveBackground"
+  },
+  "11105": {
+    "inputs": {
+      "cfg": [
+        "747",
+        0
+      ],
+      "steps": [
+        "745",
+        0
+      ],
+      "sampler_name": "euler",
+      "negative": [
+        "11191",
+        0
+      ],
+      "model": [
+        "400005",
+        0
+      ],
+      "latent_image": [
+        "31",
+        0
+      ],
+      "seed": [
+        "710",
+        0
+      ],
+      "positive": [
+        "11190",
+        0
+      ],
+      "scheduler": "simple",
+      "denoise": 1.0
+    },
+    "_meta": {
+      "title": "ANYPOSE — generate low-right from identity and geometry"
+    },
+    "class_type": "KSampler"
+  },
+  "143": {
+    "inputs": {
+      "clip": [
+        "40",
+        0
+      ],
+      "vae": [
+        "41",
+        0
+      ],
+      "image1": [
+        "30",
+        0
+      ],
+      "prompt": ""
+    },
+    "_meta": {
+      "title": "QWEN — empty negative with ORIGINAL front"
+    },
+    "class_type": "TextEncodeQwenImageEditPlus"
+  },
+  "630": {
+    "inputs": {
+      "upscale_model": [
+        "500",
+        0
+      ],
+      "image": [
+        "166",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Upscale right"
+    },
+    "class_type": "ImageUpscaleWithModel"
+  },
+  "200199": {
+    "class_type": "CFGOverride",
+    "inputs": {
+      "cfg": 1,
+      "start_percent": 0.667,
+      "end_percent": 1,
+      "model": [
+        "200319",
+        0
+      ]
+    }
+  },
+  "11140": {
+    "inputs": {
+      "name": "low-right",
+      "views": [
+        "11040",
+        0
+      ],
+      "image": [
+        "11111",
+        0
+      ],
+      "mask": [
+        "11130",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Collect low-right — preserve camera canvas"
+    },
+    "class_type": "AIStudioCharacterAddView"
+  },
+  "200087": {
+    "class_type": "EmptyTrellis2LatentStructure",
+    "inputs": {
+      "batch_size": 1
+    }
+  },
+  "722": {
+    "inputs": {
+      "value": "Front view, facing directly toward the camera, head aligned with torso."
+    },
+    "_meta": {
+      "title": "FRONT — camera angle"
+    },
+    "class_type": "PrimitiveStringMultiline"
+  },
+  "300050": {
+    "inputs": {
+      "zoom": 1.0,
+      "roll": 0.0,
+      "mode.yaw": 90,
+      "target_x": 0.0,
+      "mode.pitch": 60,
+      "mode": "orbit",
+      "fov": 20.0,
+      "camera_type": "perspective",
+      "target_z": 0.0,
+      "mode.distance": 3.1192050007897403,
+      "target_y": 0.0
+    },
+    "_meta": {
+      "title": "Camera high-left — preserve Pixal3D orbit"
+    },
+    "class_type": "CreateCameraInfo"
+  },
+  "10908": {
+    "inputs": {
+      "images": [
+        "10941",
+        0
+      ],
+      "filename_prefix": "low-left"
+    },
+    "_meta": {
+      "title": "SAVE LOW-LEFT — overwrite"
+    },
+    "class_type": "AIStudioSaveCharacterImage"
+  },
+  "11090": {
+    "inputs": {
+      "reference_latents_method": "index_timestep_zero",
+      "conditioning": [
+        "11002",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN 2511 — explicit reference conditioning"
+    },
+    "class_type": "FluxKontextMultiReferenceLatentMethod"
+  },
+  "10701": {
+    "inputs": {
+      "delimiter": " ",
+      "string_b": [
+        "10700",
+        0
+      ],
+      "string_a": "<sks>"
+    },
+    "_meta": {
+      "title": "Assemble QWEN front-right angle trigger"
+    },
+    "class_type": "StringConcatenate"
+  },
+  "200117": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "trellis_2_shape_vae_bf16.safetensors"
+    }
+  },
+  "11540": {
+    "inputs": {
+      "name": "high-right",
+      "views": [
+        "11440",
+        0
+      ],
+      "image": [
+        "11511",
+        0
+      ],
+      "mask": [
+        "11530",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Collect high-right — preserve camera canvas"
+    },
+    "class_type": "AIStudioCharacterAddView"
+  },
+  "10740": {
+    "inputs": {
+      "name": "front-right",
+      "views": [
+        "10640",
+        0
+      ],
+      "image": [
+        "10711",
+        0
+      ],
+      "mask": [
+        "10730",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Collect front-right — preserve camera canvas"
+    },
+    "class_type": "AIStudioCharacterAddView"
+  },
+  "300070": {
+    "inputs": {
+      "zoom": 1.0,
+      "roll": 0.0,
+      "mode.yaw": 270,
+      "target_x": 0.0,
+      "mode.pitch": 60,
+      "mode": "orbit",
+      "fov": 20.0,
+      "camera_type": "perspective",
+      "target_z": 0.0,
+      "mode.distance": 3.1192050007897403,
+      "target_y": 0.0
+    },
+    "_meta": {
+      "title": "Camera high-right — preserve Pixal3D orbit"
+    },
+    "class_type": "CreateCameraInfo"
+  },
+  "400005": {
+    "inputs": {
+      "strength": 1.0,
+      "model": [
+        "400004",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN — AnyPose CFG normalization"
+    },
+    "class_type": "CFGNorm"
+  },
+  "8": {
+    "inputs": {
+      "clip_name1": "clip_l.safetensors",
+      "device": "default",
+      "clip_name2": "t5xxl_fp16.safetensors",
+      "type": "flux"
+    },
+    "_meta": {
+      "title": "FLUX text encoders"
+    },
+    "class_type": "DualCLIPLoader"
+  },
+  "11141": {
+    "inputs": {
+      "length": 1,
+      "batch_index": 7,
+      "image": [
+        "680",
+        4
+      ]
+    },
+    "_meta": {
+      "title": "Final low-right"
+    },
+    "class_type": "ImageFromBatch"
+  },
+  "11511": {
+    "inputs": {
+      "width": 2048,
+      "crop": "disabled",
+      "image": [
+        "11510",
+        0
+      ],
+      "height": 2048,
+      "upscale_method": "lanczos"
+    },
+    "class_type": "ImageScale"
+  },
+  "11202": {
+    "inputs": {
+      "vae": [
+        "41",
+        0
+      ],
+      "image2": [
+        "300041",
+        0
+      ],
+      "clip": [
+        "40",
+        0
+      ],
+      "prompt": [
+        "400010",
+        0
+      ],
+      "image1": [
+        "30",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "ANYPOSE high-front — original front and exact clay camera"
+    },
+    "class_type": "TextEncodeQwenImageEditPlus"
+  },
+  "230": {
+    "inputs": {
+      "reference_latents_method": "index_timestep_zero",
+      "conditioning": [
+        "142",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN 2511 — explicit reference conditioning"
+    },
+    "class_type": "FluxKontextMultiReferenceLatentMethod"
+  },
+  "11005": {
+    "inputs": {
+      "cfg": [
+        "747",
+        0
+      ],
+      "steps": [
+        "745",
+        0
+      ],
+      "sampler_name": "euler",
+      "negative": [
+        "11091",
+        0
+      ],
+      "model": [
+        "400005",
+        0
+      ],
+      "latent_image": [
+        "31",
+        0
+      ],
+      "seed": [
+        "710",
+        0
+      ],
+      "positive": [
+        "11090",
+        0
+      ],
+      "scheduler": "simple",
+      "denoise": 1.0
+    },
+    "_meta": {
+      "title": "ANYPOSE — generate low-back from identity and geometry"
+    },
+    "class_type": "KSampler"
+  },
+  "650": {
+    "inputs": {
+      "bg_removal_model": [
+        "201",
+        0
+      ],
+      "image": [
+        "631",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Foreground mask — right"
+    },
+    "class_type": "RemoveBackground"
+  },
+  "162": {
+    "inputs": {
+      "clip": [
+        "40",
+        0
+      ],
+      "vae": [
+        "41",
+        0
+      ],
+      "image1": [
+        "30",
+        0
+      ],
+      "prompt": [
+        "164",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN — encode right from ORIGINAL front"
+    },
+    "class_type": "TextEncodeQwenImageEditPlus"
+  },
+  "10791": {
+    "inputs": {
+      "reference_latents_method": "index_timestep_zero",
+      "conditioning": [
+        "10703",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN 2511 — explicit negative reference conditioning"
+    },
+    "class_type": "FluxKontextMultiReferenceLatentMethod"
+  },
+  "530": {
+    "inputs": {
+      "bg_removal_model": [
+        "201",
+        0
+      ],
+      "image": [
+        "511",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Foreground mask — front"
+    },
+    "class_type": "RemoveBackground"
+  },
+  "10603": {
+    "inputs": {
+      "clip": [
+        "40",
+        0
+      ],
+      "vae": [
+        "41",
+        0
+      ],
+      "image1": [
+        "30",
+        0
+      ],
+      "prompt": ""
+    },
+    "_meta": {
+      "title": "QWEN — empty negative with ORIGINAL front"
+    },
+    "class_type": "TextEncodeQwenImageEditPlus"
+  },
+  "551": {
+    "inputs": {
+      "width": 2048,
+      "crop": "disabled",
+      "image": [
+        "550",
+        0
+      ],
+      "height": 2048,
+      "upscale_method": "lanczos"
+    },
+    "class_type": "ImageScale"
+  },
+  "11207": {
+    "inputs": {
+      "images": [
+        "11206",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "RAW HIGH-FRONT — inspect before upscale"
+    },
+    "class_type": "PreviewImage"
+  },
+  "11102": {
+    "inputs": {
+      "vae": [
+        "41",
+        0
+      ],
+      "image2": [
+        "300031",
+        0
+      ],
+      "clip": [
+        "40",
+        0
+      ],
+      "prompt": [
+        "400010",
+        0
+      ],
+      "image1": [
+        "30",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "ANYPOSE low-right — original front and exact clay camera"
+    },
+    "class_type": "TextEncodeQwenImageEditPlus"
+  },
+  "11206": {
+    "inputs": {
+      "vae": [
+        "41",
+        0
+      ],
+      "samples": [
+        "11205",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN — decode high-front"
+    },
+    "class_type": "VAEDecode"
+  },
+  "167": {
+    "inputs": {
+      "images": [
+        "166",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "RAW RIGHT — inspect before upscale"
+    },
+    "class_type": "PreviewImage"
+  },
+  "11491": {
+    "inputs": {
+      "reference_latents_method": "index_timestep_zero",
+      "conditioning": [
+        "11403",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN 2511 — explicit negative reference conditioning"
+    },
+    "class_type": "FluxKontextMultiReferenceLatentMethod"
+  },
+  "11407": {
+    "inputs": {
+      "images": [
+        "11406",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "RAW HIGH-BACK — inspect before upscale"
+    },
+    "class_type": "PreviewImage"
+  },
+  "10405": {
+    "inputs": {
+      "cfg": [
+        "747",
+        0
+      ],
+      "steps": [
+        "745",
+        0
+      ],
+      "sampler_name": "euler",
+      "negative": [
+        "10491",
+        0
+      ],
+      "model": [
+        "24",
+        0
+      ],
+      "latent_image": [
+        "31",
+        0
+      ],
+      "seed": [
+        "710",
+        0
+      ],
+      "positive": [
+        "10490",
+        0
+      ],
+      "scheduler": "simple",
+      "denoise": 1.0
+    },
+    "_meta": {
+      "title": "QWEN — generate FRONT-LEFT from ORIGINAL front"
+    },
+    "class_type": "KSampler"
+  },
+  "400011": {
+    "inputs": {
+      "value": 0.7
+    },
+    "_meta": {
+      "title": "ANYPOSE STRENGTH — shared base and helper"
+    },
+    "class_type": "PrimitiveFloat"
+  },
+  "200023": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 42,
+      "steps": 12,
+      "cfg": 7.5,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "200126",
+        0
+      ],
+      "positive": [
+        "200094",
+        0
+      ],
+      "negative": [
+        "200094",
+        1
+      ],
+      "latent_image": [
+        "200094",
+        2
+      ]
+    },
+    "_meta": {
+      "title": "Refine shape"
+    }
+  },
+  "10830": {
+    "inputs": {
+      "bg_removal_model": [
+        "201",
+        0
+      ],
+      "image": [
+        "10811",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Foreground mask — low-front"
+    },
+    "class_type": "RemoveBackground"
+  },
+  "11408": {
+    "inputs": {
+      "images": [
+        "11441",
+        0
+      ],
+      "filename_prefix": "high-back"
+    },
+    "_meta": {
+      "title": "SAVE HIGH-BACK — overwrite"
+    },
+    "class_type": "AIStudioSaveCharacterImage"
+  },
+  "11441": {
+    "inputs": {
+      "length": 1,
+      "batch_index": 10,
+      "image": [
+        "680",
+        4
+      ]
+    },
+    "_meta": {
+      "title": "Final high-back"
+    },
+    "class_type": "ImageFromBatch"
+  },
+  "10704": {
+    "inputs": {
+      "delimiter": " ",
+      "string_b": [
+        "721",
+        0
+      ],
+      "string_a": [
+        "10701",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Assemble QWEN front-right preservation instructions"
+    },
+    "class_type": "StringConcatenate"
+  },
+  "4": {
+    "inputs": {
+      "delimiter": " ",
+      "string_b": [
+        "722",
+        0
+      ],
+      "string_a": [
+        "700",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Assemble front prompt"
+    },
+    "class_type": "StringConcatenate"
+  },
+  "205032": {
+    "inputs": {
+      "grow_mask": 0,
+      "image": [
+        "205030",
+        0
+      ],
+      "resolution": 1024,
+      "mask": [
+        "205031",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Matte right without cropping"
+    },
+    "class_type": "AIStudioPixal3DPrepareView"
+  },
+  "10491": {
+    "inputs": {
+      "reference_latents_method": "index_timestep_zero",
+      "conditioning": [
+        "10403",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN 2511 — explicit negative reference conditioning"
+    },
+    "class_type": "FluxKontextMultiReferenceLatentMethod"
+  },
+  "22": {
+    "inputs": {
+      "shift": [
+        "748",
+        0
+      ],
+      "model": [
+        "21",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN — sampling shift"
+    },
+    "class_type": "ModelSamplingAuraFlow"
+  },
+  "10707": {
+    "inputs": {
+      "images": [
+        "10706",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "RAW FRONT-RIGHT — inspect before upscale"
+    },
+    "class_type": "PreviewImage"
+  },
+  "300031": {
+    "inputs": {
+      "mode": "solid",
+      "width": 1024,
+      "height": 1024,
+      "mesh": [
+        "200186",
+        0
+      ],
+      "camera_info": [
+        "300030",
+        0
+      ],
+      "background": "#808080"
+    },
+    "_meta": {
+      "title": "Clay geometry guide — low-right"
+    },
+    "class_type": "RenderMesh"
+  },
+  "11411": {
+    "inputs": {
+      "width": 2048,
+      "crop": "disabled",
+      "image": [
+        "11410",
+        0
+      ],
+      "height": 2048,
+      "upscale_method": "lanczos"
+    },
+    "class_type": "ImageScale"
+  },
+  "165": {
+    "inputs": {
+      "cfg": [
+        "747",
+        0
+      ],
+      "steps": [
+        "745",
+        0
+      ],
+      "sampler_name": "euler",
+      "negative": [
+        "251",
+        0
+      ],
+      "model": [
+        "24",
+        0
+      ],
+      "latent_image": [
+        "31",
+        0
+      ],
+      "seed": [
+        "710",
+        0
+      ],
+      "positive": [
+        "250",
+        0
+      ],
+      "scheduler": "simple",
+      "denoise": 1.0
+    },
+    "_meta": {
+      "title": "QWEN — generate RIGHT from ORIGINAL front"
+    },
+    "class_type": "KSampler"
+  },
+  "300000": {
+    "inputs": {
+      "zoom": 1.0,
+      "roll": 0.0,
+      "mode.yaw": 0,
+      "target_x": 0.0,
+      "mode.pitch": -30,
+      "mode": "orbit",
+      "fov": 20.0,
+      "camera_type": "perspective",
+      "target_z": 0.0,
+      "mode.distance": 3.1192050007897403,
+      "target_y": 0.0
+    },
+    "_meta": {
+      "title": "Camera low-front — preserve Pixal3D orbit"
+    },
+    "class_type": "CreateCameraInfo"
+  },
+  "250": {
+    "inputs": {
+      "reference_latents_method": "index_timestep_zero",
+      "conditioning": [
+        "162",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN 2511 — explicit reference conditioning"
+    },
+    "class_type": "FluxKontextMultiReferenceLatentMethod"
+  },
+  "166": {
+    "inputs": {
+      "vae": [
+        "41",
+        0
+      ],
+      "samples": [
+        "165",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN — decode right"
+    },
+    "class_type": "VAEDecode"
+  },
+  "10610": {
+    "inputs": {
+      "upscale_model": [
+        "500",
+        0
+      ],
+      "image": [
+        "10606",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Upscale back-right"
+    },
+    "class_type": "ImageUpscaleWithModel"
+  },
+  "11403": {
+    "inputs": {
+      "vae": [
+        "41",
+        0
+      ],
+      "image2": [
+        "300061",
+        0
+      ],
+      "clip": [
+        "40",
+        0
+      ],
+      "prompt": "",
+      "image1": [
+        "30",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "ANYPOSE high-back — original front and exact clay camera"
+    },
+    "class_type": "TextEncodeQwenImageEditPlus"
+  },
+  "200092": {
+    "class_type": "VaeDecodeShapeTrellis",
+    "_meta": {
+      "title": "Decode detailed geometry"
+    },
+    "inputs": {
+      "samples": [
+        "200023",
+        0
+      ],
+      "vae": [
+        "200117",
+        0
+      ]
+    }
+  },
+  "10903": {
+    "inputs": {
+      "vae": [
+        "41",
+        0
+      ],
+      "image2": [
+        "300011",
+        0
+      ],
+      "clip": [
+        "40",
+        0
+      ],
+      "prompt": "",
+      "image1": [
+        "30",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "ANYPOSE low-left — original front and exact clay camera"
+    },
+    "class_type": "TextEncodeQwenImageEditPlus"
+  },
+  "163": {
+    "inputs": {
+      "clip": [
+        "40",
+        0
+      ],
+      "vae": [
+        "41",
+        0
+      ],
+      "image1": [
+        "30",
+        0
+      ],
+      "prompt": ""
+    },
+    "_meta": {
+      "title": "QWEN — empty negative with ORIGINAL front"
+    },
+    "class_type": "TextEncodeQwenImageEditPlus"
+  },
+  "205011": {
+    "inputs": {
+      "bg_removal_model": [
+        "200193",
+        0
+      ],
+      "image": [
+        "205010",
+        0
+      ]
+    },
+    "class_type": "RemoveBackground"
+  },
+  "11306": {
+    "inputs": {
+      "vae": [
+        "41",
+        0
+      ],
+      "samples": [
+        "11305",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN — decode high-left"
+    },
+    "class_type": "VAEDecode"
+  },
+  "10706": {
+    "inputs": {
+      "vae": [
+        "41",
+        0
+      ],
+      "samples": [
+        "10705",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN — decode front-right"
+    },
+    "class_type": "VAEDecode"
+  },
+  "10590": {
+    "inputs": {
+      "reference_latents_method": "index_timestep_zero",
+      "conditioning": [
+        "10502",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN 2511 — explicit reference conditioning"
+    },
+    "class_type": "FluxKontextMultiReferenceLatentMethod"
+  },
+  "10402": {
+    "inputs": {
+      "clip": [
+        "40",
+        0
+      ],
+      "vae": [
+        "41",
+        0
+      ],
+      "image1": [
+        "30",
+        0
+      ],
+      "prompt": [
+        "10404",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN — encode front-left from ORIGINAL front"
+    },
+    "class_type": "TextEncodeQwenImageEditPlus"
+  },
+  "201": {
+    "_meta": {
+      "title": "Shared BiRefNet foreground extraction"
+    },
+    "inputs": {
+      "bg_removal_name": "birefnet.safetensors"
+    },
+    "class_type": "LoadBackgroundRemovalModel"
+  },
+  "10705": {
+    "inputs": {
+      "cfg": [
+        "747",
+        0
+      ],
+      "steps": [
+        "745",
+        0
+      ],
+      "sampler_name": "euler",
+      "negative": [
+        "10791",
+        0
+      ],
+      "model": [
+        "24",
+        0
+      ],
+      "latent_image": [
+        "31",
+        0
+      ],
+      "seed": [
+        "710",
+        0
+      ],
+      "positive": [
+        "10790",
+        0
+      ],
+      "scheduler": "simple",
+      "denoise": 1.0
+    },
+    "_meta": {
+      "title": "QWEN — generate FRONT-RIGHT from ORIGINAL front"
+    },
+    "class_type": "KSampler"
+  },
+  "205071": {
+    "inputs": {
+      "bg_removal_model": [
+        "200193",
+        0
+      ],
+      "image": [
+        "205070",
+        0
+      ]
+    },
+    "class_type": "RemoveBackground"
+  },
+  "10502": {
+    "inputs": {
+      "clip": [
+        "40",
+        0
+      ],
+      "vae": [
+        "41",
+        0
+      ],
+      "image1": [
+        "30",
+        0
+      ],
+      "prompt": [
+        "10504",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN — encode back-left from ORIGINAL front"
+    },
+    "class_type": "TextEncodeQwenImageEditPlus"
+  },
+  "11003": {
+    "inputs": {
+      "vae": [
+        "41",
+        0
+      ],
+      "image2": [
+        "300021",
+        0
+      ],
+      "clip": [
+        "40",
+        0
+      ],
+      "prompt": "",
+      "image1": [
+        "30",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "ANYPOSE low-back — original front and exact clay camera"
+    },
+    "class_type": "TextEncodeQwenImageEditPlus"
+  },
+  "10541": {
+    "inputs": {
+      "length": 1,
+      "batch_index": 1,
+      "image": [
+        "680",
+        4
+      ]
+    },
+    "_meta": {
+      "title": "Final back-left"
+    },
+    "class_type": "ImageFromBatch"
+  },
+  "11191": {
+    "inputs": {
+      "reference_latents_method": "index_timestep_zero",
+      "conditioning": [
+        "11103",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN 2511 — explicit negative reference conditioning"
+    },
+    "class_type": "FluxKontextMultiReferenceLatentMethod"
+  },
+  "3": {
+    "inputs": {
+      "conditioning": [
+        "11",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Zero negative — Flux CFG 1"
+    },
+    "class_type": "ConditioningZeroOut"
+  },
+  "510": {
+    "inputs": {
+      "upscale_model": [
+        "500",
+        0
+      ],
+      "image": [
+        "6",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Upscale front"
+    },
+    "class_type": "ImageUpscaleWithModel"
+  },
+  "11208": {
+    "inputs": {
+      "images": [
+        "11241",
+        0
+      ],
+      "filename_prefix": "high-front"
+    },
+    "_meta": {
+      "title": "SAVE HIGH-FRONT — overwrite"
+    },
+    "class_type": "AIStudioSaveCharacterImage"
+  },
+  "161": {
+    "inputs": {
+      "delimiter": " ",
+      "string_b": [
+        "160",
+        0
+      ],
+      "string_a": "<sks>"
+    },
+    "_meta": {
+      "title": "Assemble QWEN right angle trigger"
+    },
+    "class_type": "StringConcatenate"
+  },
+  "19": {
+    "inputs": {
+      "images": [
+        "680",
+        1
+      ],
+      "filename_prefix": "left"
+    },
+    "_meta": {
+      "title": "SAVE LEFT — overwrite"
+    },
+    "class_type": "AIStudioSaveCharacterImage"
+  },
+  "40": {
+    "inputs": {
+      "device": "default",
+      "clip_name": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+      "type": "qwen_image"
+    },
+    "_meta": {
+      "title": "QWEN — image/text encoder"
+    },
+    "class_type": "CLIPLoader"
+  },
+  "10411": {
+    "inputs": {
+      "width": 2048,
+      "crop": "disabled",
+      "image": [
+        "10410",
+        0
+      ],
+      "height": 2048,
+      "upscale_method": "lanczos"
+    },
+    "class_type": "ImageScale"
+  },
+  "10840": {
+    "inputs": {
+      "name": "low-front",
+      "views": [
+        "10740",
+        0
+      ],
+      "image": [
+        "10811",
+        0
+      ],
+      "mask": [
+        "10830",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Collect low-front — preserve camera canvas"
+    },
+    "class_type": "AIStudioCharacterAddView"
+  },
+  "2": {
+    "inputs": {
+      "width": [
+        "740",
+        0
+      ],
+      "height": [
+        "741",
+        0
+      ],
+      "batch_size": 1
+    },
+    "_meta": {
+      "title": "Front output dimensions"
+    },
+    "class_type": "EmptySD3LatentImage"
+  },
+  "205030": {
+    "inputs": {
+      "length": 1,
+      "batch_index": 0,
+      "image": [
+        "631",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Bootstrap right from generated RGB"
+    },
+    "class_type": "ImageFromBatch"
+  },
+  "11103": {
+    "inputs": {
+      "vae": [
+        "41",
+        0
+      ],
+      "image2": [
+        "300031",
+        0
+      ],
+      "clip": [
+        "40",
+        0
+      ],
+      "prompt": "",
+      "image1": [
+        "30",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "ANYPOSE low-right — original front and exact clay camera"
+    },
+    "class_type": "TextEncodeQwenImageEditPlus"
+  },
+  "11402": {
+    "inputs": {
+      "vae": [
+        "41",
+        0
+      ],
+      "image2": [
+        "300061",
+        0
+      ],
+      "clip": [
+        "40",
+        0
+      ],
+      "prompt": [
+        "400010",
+        0
+      ],
+      "image1": [
+        "30",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "ANYPOSE high-back — original front and exact clay camera"
+    },
+    "class_type": "TextEncodeQwenImageEditPlus"
+  },
+  "10511": {
+    "inputs": {
+      "width": 2048,
+      "crop": "disabled",
+      "image": [
+        "10510",
+        0
+      ],
+      "height": 2048,
+      "upscale_method": "lanczos"
+    },
+    "class_type": "ImageScale"
+  },
+  "10940": {
+    "inputs": {
+      "name": "low-left",
+      "views": [
+        "10840",
+        0
+      ],
+      "image": [
+        "10911",
+        0
+      ],
+      "mask": [
+        "10930",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Collect low-left — preserve camera canvas"
+    },
+    "class_type": "AIStudioCharacterAddView"
+  },
+  "10409": {
+    "inputs": {
+      "value": "front-right quarter view eye-level shot"
+    },
+    "_meta": {
+      "title": "FRONT-LEFT — camera angle"
+    },
+    "class_type": "PrimitiveStringMultiline"
+  },
+  "123": {
+    "inputs": {
+      "clip": [
+        "40",
+        0
+      ],
+      "vae": [
+        "41",
+        0
+      ],
+      "image1": [
+        "30",
+        0
+      ],
+      "prompt": ""
+    },
+    "_meta": {
+      "title": "QWEN — empty negative with ORIGINAL front"
+    },
+    "class_type": "TextEncodeQwenImageEditPlus"
+  },
+  "11241": {
+    "inputs": {
+      "length": 1,
+      "batch_index": 8,
+      "image": [
+        "680",
+        4
+      ]
+    },
+    "_meta": {
+      "title": "Final high-front"
+    },
+    "class_type": "ImageFromBatch"
+  },
+  "11508": {
+    "inputs": {
+      "images": [
+        "11541",
+        0
+      ],
+      "filename_prefix": "high-right"
+    },
+    "_meta": {
+      "title": "SAVE HIGH-RIGHT — overwrite"
+    },
+    "class_type": "AIStudioSaveCharacterImage"
+  },
+  "205060": {
+    "inputs": {
+      "length": 1,
+      "batch_index": 0,
+      "image": [
+        "10611",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Bootstrap back-right from generated RGB"
+    },
+    "class_type": "ImageFromBatch"
+  },
+  "10891": {
+    "inputs": {
+      "reference_latents_method": "index_timestep_zero",
+      "conditioning": [
+        "10803",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN 2511 — explicit negative reference conditioning"
+    },
+    "class_type": "FluxKontextMultiReferenceLatentMethod"
+  },
+  "6": {
+    "inputs": {
+      "vae": [
+        "9",
+        0
+      ],
+      "samples": [
+        "5",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Decode front reference"
+    },
+    "class_type": "VAEDecode"
+  },
+  "10505": {
+    "inputs": {
+      "cfg": [
+        "747",
+        0
+      ],
+      "steps": [
+        "745",
+        0
+      ],
+      "sampler_name": "euler",
+      "negative": [
+        "10591",
+        0
+      ],
+      "model": [
+        "24",
+        0
+      ],
+      "latent_image": [
+        "31",
+        0
+      ],
+      "seed": [
+        "710",
+        0
+      ],
+      "positive": [
+        "10590",
+        0
+      ],
+      "scheduler": "simple",
+      "denoise": 1.0
+    },
+    "_meta": {
+      "title": "QWEN — generate BACK-LEFT from ORIGINAL front"
+    },
+    "class_type": "KSampler"
+  },
+  "15": {
+    "inputs": {
+      "images": [
+        "680",
+        0
+      ],
+      "filename_prefix": "front"
+    },
+    "_meta": {
+      "title": "SAVE FRONT — overwrite"
+    },
+    "class_type": "AIStudioSaveCharacterImage"
+  },
+  "10591": {
+    "inputs": {
+      "reference_latents_method": "index_timestep_zero",
+      "conditioning": [
+        "10503",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN 2511 — explicit negative reference conditioning"
+    },
+    "class_type": "FluxKontextMultiReferenceLatentMethod"
+  },
+  "205043": {
+    "inputs": {
+      "fov": 20.0,
+      "image": [
+        "205042",
+        0
+      ],
+      "azimuth": 45,
+      "elevation": 0
+    },
+    "_meta": {
+      "title": "front-left: 45 deg / 0 deg"
+    },
+    "class_type": "AIStudioPixal3DAddView"
+  },
+  "10906": {
+    "inputs": {
+      "vae": [
+        "41",
+        0
+      ],
+      "samples": [
+        "10905",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN — decode low-left"
+    },
+    "class_type": "VAEDecode"
+  },
+  "24": {
+    "inputs": {
+      "strength": 1.0,
+      "model": [
+        "22",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN — CFG normalization"
+    },
+    "class_type": "CFGNorm"
+  },
+  "10508": {
+    "inputs": {
+      "images": [
+        "10541",
+        0
+      ],
+      "filename_prefix": "back-left"
+    },
+    "_meta": {
+      "title": "SAVE BACK-LEFT — overwrite"
+    },
+    "class_type": "AIStudioSaveCharacterImage"
+  },
+  "10806": {
+    "inputs": {
+      "vae": [
+        "41",
+        0
+      ],
+      "samples": [
+        "10805",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN — decode low-front"
+    },
+    "class_type": "VAEDecode"
+  },
+  "11111": {
+    "inputs": {
+      "width": 2048,
+      "crop": "disabled",
+      "image": [
+        "11110",
+        0
+      ],
+      "height": 2048,
+      "upscale_method": "lanczos"
+    },
+    "class_type": "ImageScale"
+  },
+  "742": {
+    "inputs": {
+      "value": 28
+    },
+    "_meta": {
+      "title": "STEPS — FLUX generation"
+    },
+    "class_type": "PrimitiveInt"
+  },
+  "200193": {
+    "class_type": "LoadBackgroundRemovalModel",
+    "_meta": {
+      "title": "Load background removal model"
+    },
+    "inputs": {
+      "bg_removal_name": "birefnet.safetensors"
+    }
+  },
+  "11010": {
+    "inputs": {
+      "upscale_model": [
+        "500",
+        0
+      ],
+      "image": [
+        "11006",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Upscale low-back"
+    },
+    "class_type": "ImageUpscaleWithModel"
+  },
+  "10406": {
+    "inputs": {
+      "vae": [
+        "41",
+        0
+      ],
+      "samples": [
+        "10405",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN — decode front-left"
+    },
+    "class_type": "VAEDecode"
+  },
+  "205042": {
+    "inputs": {
+      "grow_mask": 0,
+      "image": [
+        "205040",
+        0
+      ],
+      "resolution": 1024,
+      "mask": [
+        "205041",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Matte front-left without cropping"
+    },
+    "class_type": "AIStudioPixal3DPrepareView"
+  },
+  "10601": {
+    "inputs": {
+      "delimiter": " ",
+      "string_b": [
+        "10600",
+        0
+      ],
+      "string_a": "<sks>"
+    },
+    "_meta": {
+      "title": "Assemble QWEN back-right angle trigger"
+    },
+    "class_type": "StringConcatenate"
+  },
+  "10403": {
+    "inputs": {
+      "clip": [
+        "40",
+        0
+      ],
+      "vae": [
+        "41",
+        0
+      ],
+      "image1": [
+        "30",
+        0
+      ],
+      "prompt": ""
+    },
+    "_meta": {
+      "title": "QWEN — empty negative with ORIGINAL front"
+    },
+    "class_type": "TextEncodeQwenImageEditPlus"
+  },
+  "23": {
+    "inputs": {
+      "images": [
+        "680",
+        2
+      ],
+      "filename_prefix": "back"
+    },
+    "_meta": {
+      "title": "SAVE BACK — overwrite"
+    },
+    "class_type": "AIStudioSaveCharacterImage"
+  },
+  "11505": {
+    "inputs": {
+      "cfg": [
+        "747",
+        0
+      ],
+      "steps": [
+        "745",
+        0
+      ],
+      "sampler_name": "euler",
+      "negative": [
+        "11591",
+        0
+      ],
+      "model": [
+        "400005",
+        0
+      ],
+      "latent_image": [
+        "31",
+        0
+      ],
+      "seed": [
+        "710",
+        0
+      ],
+      "positive": [
+        "11590",
+        0
+      ],
+      "scheduler": "simple",
+      "denoise": 1.0
+    },
+    "_meta": {
+      "title": "ANYPOSE — generate high-right from identity and geometry"
+    },
+    "class_type": "KSampler"
+  },
+  "10510": {
+    "inputs": {
+      "upscale_model": [
+        "500",
+        0
+      ],
+      "image": [
+        "10506",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Upscale back-left"
+    },
+    "class_type": "ImageUpscaleWithModel"
+  },
+  "20": {
+    "inputs": {
+      "strength_model": [
+        "746",
+        0
+      ],
+      "lora_name": "qwen-image-edit-2511-multiple-angles-lora.safetensors",
+      "model": [
+        "10",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN — multiple angles LoRA"
+    },
+    "class_type": "LoraLoaderModelOnly"
+  },
+  "205012": {
+    "inputs": {
+      "grow_mask": 0,
+      "image": [
+        "205010",
+        0
+      ],
+      "resolution": 1024,
+      "mask": [
+        "205011",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Matte left without cropping"
+    },
+    "class_type": "AIStudioPixal3DPrepareView"
+  },
+  "741": {
+    "inputs": {
+      "value": 1024
+    },
+    "_meta": {
+      "title": "HEIGHT — front generation"
+    },
+    "class_type": "PrimitiveInt"
+  },
+  "10907": {
+    "inputs": {
+      "images": [
+        "10906",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "RAW LOW-LEFT — inspect before upscale"
+    },
+    "class_type": "PreviewImage"
+  },
+  "210": {
+    "inputs": {
+      "reference_latents_method": "index_timestep_zero",
+      "conditioning": [
+        "122",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN 2511 — explicit reference conditioning"
+    },
+    "class_type": "FluxKontextMultiReferenceLatentMethod"
+  },
+  "721": {
+    "inputs": {
+      "value": ""
+    },
+    "_meta": {
+      "title": "VIEWS — shared pose and appearance preservation"
+    },
+    "class_type": "PrimitiveStringMultiline"
+  },
+  "11230": {
+    "inputs": {
+      "bg_removal_model": [
+        "201",
+        0
+      ],
+      "image": [
+        "11211",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Foreground mask — high-front"
+    },
+    "class_type": "RemoveBackground"
+  },
+  "10602": {
+    "inputs": {
+      "clip": [
+        "40",
+        0
+      ],
+      "vae": [
+        "41",
+        0
+      ],
+      "image1": [
+        "30",
+        0
+      ],
+      "prompt": [
+        "10604",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN — encode back-right from ORIGINAL front"
+    },
+    "class_type": "TextEncodeQwenImageEditPlus"
+  },
+  "205070": {
+    "inputs": {
+      "length": 1,
+      "batch_index": 0,
+      "image": [
+        "10711",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Bootstrap front-right from generated RGB"
+    },
+    "class_type": "ImageFromBatch"
+  },
+  "740": {
+    "inputs": {
+      "value": 1024
+    },
+    "_meta": {
+      "title": "WIDTH — front generation"
+    },
+    "class_type": "PrimitiveInt"
+  },
+  "122": {
+    "inputs": {
+      "clip": [
+        "40",
+        0
+      ],
+      "vae": [
+        "41",
+        0
+      ],
+      "image1": [
+        "30",
+        0
+      ],
+      "prompt": [
+        "124",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN — encode left from ORIGINAL front"
+    },
+    "class_type": "TextEncodeQwenImageEditPlus"
+  },
+  "10911": {
+    "inputs": {
+      "width": 2048,
+      "crop": "disabled",
+      "image": [
+        "10910",
+        0
+      ],
+      "height": 2048,
+      "upscale_method": "lanczos"
+    },
+    "class_type": "ImageScale"
+  },
+  "747": {
+    "inputs": {
+      "value": 1.0
+    },
+    "_meta": {
+      "title": "QWEN CFG — all angle views"
+    },
+    "class_type": "PrimitiveFloat"
+  },
+  "300001": {
+    "inputs": {
+      "mode": "solid",
+      "width": 1024,
+      "height": 1024,
+      "mesh": [
+        "200186",
+        0
+      ],
+      "camera_info": [
+        "300000",
+        0
+      ],
+      "background": "#808080"
+    },
+    "_meta": {
+      "title": "Clay geometry guide — low-front"
+    },
+    "class_type": "RenderMesh"
+  },
+  "10991": {
+    "inputs": {
+      "reference_latents_method": "index_timestep_zero",
+      "conditioning": [
+        "10903",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN 2511 — explicit negative reference conditioning"
+    },
+    "class_type": "FluxKontextMultiReferenceLatentMethod"
+  },
+  "11490": {
+    "inputs": {
+      "reference_latents_method": "index_timestep_zero",
+      "conditioning": [
+        "11402",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN 2511 — explicit reference conditioning"
+    },
+    "class_type": "FluxKontextMultiReferenceLatentMethod"
+  },
+  "11011": {
+    "inputs": {
+      "width": 2048,
+      "crop": "disabled",
+      "image": [
+        "11010",
+        0
+      ],
+      "height": 2048,
+      "upscale_method": "lanczos"
+    },
+    "class_type": "ImageScale"
+  },
+  "200018": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 42,
+      "steps": 20,
+      "cfg": 7.5,
+      "sampler_name": "euler",
+      "scheduler": "normal",
+      "denoise": 1,
+      "model": [
+        "200126",
+        0
+      ],
+      "positive": [
+        "200091",
+        0
+      ],
+      "negative": [
+        "200091",
+        1
+      ],
+      "latent_image": [
+        "200091",
+        2
+      ]
+    },
+    "_meta": {
+      "title": "Generate shape"
+    }
+  },
+  "300011": {
+    "inputs": {
+      "mode": "solid",
+      "width": 1024,
+      "height": 1024,
+      "mesh": [
+        "200186",
+        0
+      ],
+      "camera_info": [
+        "300010",
+        0
+      ],
+      "background": "#808080"
+    },
+    "_meta": {
+      "title": "Clay geometry guide — low-left"
+    },
+    "class_type": "RenderMesh"
+  },
+  "140": {
+    "inputs": {
+      "delimiter": " ",
+      "string_b": [
+        "720",
+        0
+      ],
+      "string_a": [
+        "724",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Assemble QWEN back camera instruction"
+    },
+    "class_type": "StringConcatenate"
+  },
+  "11590": {
+    "inputs": {
+      "reference_latents_method": "index_timestep_zero",
+      "conditioning": [
+        "11502",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN 2511 — explicit reference conditioning"
+    },
+    "class_type": "FluxKontextMultiReferenceLatentMethod"
+  },
+  "10503": {
+    "inputs": {
+      "clip": [
+        "40",
+        0
+      ],
+      "vae": [
+        "41",
+        0
+      ],
+      "image1": [
+        "30",
+        0
+      ],
+      "prompt": ""
+    },
+    "_meta": {
+      "title": "QWEN — empty negative with ORIGINAL front"
+    },
+    "class_type": "TextEncodeQwenImageEditPlus"
+  },
+  "142": {
+    "inputs": {
+      "clip": [
+        "40",
+        0
+      ],
+      "vae": [
+        "41",
+        0
+      ],
+      "image1": [
+        "30",
+        0
+      ],
+      "prompt": [
+        "144",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN — encode back from ORIGINAL front"
+    },
+    "class_type": "TextEncodeQwenImageEditPlus"
+  },
+  "205061": {
+    "inputs": {
+      "bg_removal_model": [
+        "200193",
+        0
+      ],
+      "image": [
+        "205060",
+        0
+      ]
+    },
+    "class_type": "RemoveBackground"
+  },
+  "11108": {
+    "inputs": {
+      "images": [
+        "11141",
+        0
+      ],
+      "filename_prefix": "low-right"
+    },
+    "_meta": {
+      "title": "SAVE LOW-RIGHT — overwrite"
+    },
+    "class_type": "AIStudioSaveCharacterImage"
+  },
+  "10408": {
+    "inputs": {
+      "images": [
+        "10441",
+        0
+      ],
+      "filename_prefix": "front-left"
+    },
+    "_meta": {
+      "title": "SAVE FRONT-LEFT — overwrite"
+    },
+    "class_type": "AIStudioSaveCharacterImage"
+  },
+  "10607": {
+    "inputs": {
+      "images": [
+        "10606",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "RAW BACK-RIGHT — inspect before upscale"
+    },
+    "class_type": "PreviewImage"
+  },
+  "5": {
+    "inputs": {
+      "cfg": 1.0,
+      "steps": [
+        "742",
+        0
+      ],
+      "sampler_name": "euler",
+      "negative": [
+        "3",
+        0
+      ],
+      "model": [
+        "18",
+        0
+      ],
+      "latent_image": [
+        "2",
+        0
+      ],
+      "seed": [
+        "710",
+        0
+      ],
+      "positive": [
+        "12",
+        0
+      ],
+      "scheduler": "simple",
+      "denoise": 1.0
+    },
+    "_meta": {
+      "title": "Generate FRONT once — reference for all views"
+    },
+    "class_type": "KSampler"
+  },
+  "11507": {
+    "inputs": {
+      "images": [
+        "11506",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "RAW HIGH-RIGHT — inspect before upscale"
+    },
+    "class_type": "PreviewImage"
+  },
+  "10606": {
+    "inputs": {
+      "vae": [
+        "41",
+        0
+      ],
+      "samples": [
+        "10605",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN — decode back-right"
+    },
+    "class_type": "VAEDecode"
+  },
+  "164": {
+    "inputs": {
+      "delimiter": " ",
+      "string_b": [
+        "721",
+        0
+      ],
+      "string_a": [
+        "161",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Assemble QWEN right preservation instructions"
+    },
+    "class_type": "StringConcatenate"
+  },
+  "10506": {
+    "inputs": {
+      "vae": [
+        "41",
+        0
+      ],
+      "samples": [
+        "10505",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN — decode back-left"
+    },
+    "class_type": "VAEDecode"
+  },
+  "200003": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 56,
+      "steps": 12,
+      "cfg": 7.5,
+      "sampler_name": "euler",
+      "scheduler": "normal",
+      "denoise": 1,
+      "model": [
+        "200108",
+        0
+      ],
+      "positive": [
+        "200324",
+        0
+      ],
+      "negative": [
+        "200324",
+        1
+      ],
+      "latent_image": [
+        "200087",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Generate structure"
+    }
+  },
+  "10401": {
+    "inputs": {
+      "delimiter": " ",
+      "string_b": [
+        "10400",
+        0
+      ],
+      "string_a": "<sks>"
+    },
+    "_meta": {
+      "title": "Assemble QWEN front-left angle trigger"
+    },
+    "class_type": "StringConcatenate"
+  },
+  "10930": {
+    "inputs": {
+      "bg_removal_model": [
+        "201",
+        0
+      ],
+      "image": [
+        "10911",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Foreground mask — low-left"
+    },
+    "class_type": "RemoveBackground"
+  },
+  "10741": {
+    "inputs": {
+      "length": 1,
+      "batch_index": 3,
+      "image": [
+        "680",
+        4
+      ]
+    },
+    "_meta": {
+      "title": "Final front-right"
+    },
+    "class_type": "ImageFromBatch"
+  },
+  "205072": {
+    "inputs": {
+      "grow_mask": 0,
+      "image": [
+        "205070",
+        0
+      ],
+      "resolution": 1024,
+      "mask": [
+        "205071",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Matte front-right without cropping"
+    },
+    "class_type": "AIStudioPixal3DPrepareView"
+  },
+  "11205": {
+    "inputs": {
+      "cfg": [
+        "747",
+        0
+      ],
+      "steps": [
+        "745",
+        0
+      ],
+      "sampler_name": "euler",
+      "negative": [
+        "11291",
+        0
+      ],
+      "model": [
+        "400005",
+        0
+      ],
+      "latent_image": [
+        "31",
+        0
+      ],
+      "seed": [
+        "710",
+        0
+      ],
+      "positive": [
+        "11290",
+        0
+      ],
+      "scheduler": "simple",
+      "denoise": 1.0
+    },
+    "_meta": {
+      "title": "ANYPOSE — generate high-front from identity and geometry"
+    },
+    "class_type": "KSampler"
+  },
+  "125": {
+    "inputs": {
+      "cfg": [
+        "747",
+        0
+      ],
+      "steps": [
+        "745",
+        0
+      ],
+      "sampler_name": "euler",
+      "negative": [
+        "211",
+        0
+      ],
+      "model": [
+        "24",
+        0
+      ],
+      "latent_image": [
+        "31",
+        0
+      ],
+      "seed": [
+        "710",
+        0
+      ],
+      "positive": [
+        "210",
+        0
+      ],
+      "scheduler": "simple",
+      "denoise": 1.0
+    },
+    "_meta": {
+      "title": "QWEN — generate LEFT from ORIGINAL front"
+    },
+    "class_type": "KSampler"
+  },
+  "11503": {
+    "inputs": {
+      "vae": [
+        "41",
+        0
+      ],
+      "image2": [
+        "300071",
+        0
+      ],
+      "clip": [
+        "40",
+        0
+      ],
+      "prompt": "",
+      "image1": [
+        "30",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "ANYPOSE high-right — original front and exact clay camera"
+    },
+    "class_type": "TextEncodeQwenImageEditPlus"
+  },
+  "10805": {
+    "inputs": {
+      "cfg": [
+        "747",
+        0
+      ],
+      "steps": [
+        "745",
+        0
+      ],
+      "sampler_name": "euler",
+      "negative": [
+        "10891",
+        0
+      ],
+      "model": [
+        "400005",
+        0
+      ],
+      "latent_image": [
+        "31",
+        0
+      ],
+      "seed": [
+        "710",
+        0
+      ],
+      "positive": [
+        "10890",
+        0
+      ],
+      "scheduler": "simple",
+      "denoise": 1.0
+    },
+    "_meta": {
+      "title": "ANYPOSE — generate low-front from identity and geometry"
+    },
+    "class_type": "KSampler"
+  },
+  "127": {
+    "inputs": {
+      "images": [
+        "126",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "RAW LEFT — inspect before upscale"
+    },
+    "class_type": "PreviewImage"
+  },
+  "200015": {
+    "class_type": "CLIPVisionLoader",
+    "_meta": {
+      "title": "Load image encoder"
+    },
+    "inputs": {
+      "clip_name": "dino_v3_L_naf_fp32.safetensors"
+    }
+  },
+  "680": {
+    "inputs": {
+      "left_mask": [
+        "570",
+        0
+      ],
+      "front_mask": [
+        "530",
+        0
+      ],
+      "additional_views": [
+        "11540",
+        0
+      ],
+      "right_mask": [
+        "650",
+        0
+      ],
+      "back_mask": [
+        "610",
+        0
+      ],
+      "back": [
+        "591",
+        0
+      ],
+      "framing": "preserve_canvas",
+      "right": [
+        "631",
+        0
+      ],
+      "front": [
+        "511",
+        0
+      ],
+      "left": [
+        "551",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "FINAL — 1024 × 1024, foreground, original camera canvas"
+    },
+    "class_type": "AIStudioFrameCharacterViews"
+  },
+  "200126": {
+    "class_type": "RescaleCFG",
+    "inputs": {
+      "multiplier": 0.5,
+      "model": [
+        "200279",
+        0
+      ]
+    }
+  },
+  "11406": {
+    "inputs": {
+      "vae": [
+        "41",
+        0
+      ],
+      "samples": [
+        "11405",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN — decode high-back"
+    },
+    "class_type": "VAEDecode"
+  },
+  "11311": {
+    "inputs": {
+      "width": 2048,
+      "crop": "disabled",
+      "image": [
+        "11310",
+        0
+      ],
+      "height": 2048,
+      "upscale_method": "lanczos"
+    },
+    "class_type": "ImageScale"
+  },
+  "11106": {
+    "inputs": {
+      "vae": [
+        "41",
+        0
+      ],
+      "samples": [
+        "11105",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN — decode low-right"
+    },
+    "class_type": "VAEDecode"
+  },
+  "591": {
+    "inputs": {
+      "width": 2048,
+      "crop": "disabled",
+      "image": [
+        "590",
+        0
+      ],
+      "height": 2048,
+      "upscale_method": "lanczos"
+    },
+    "class_type": "ImageScale"
+  },
+  "200324": {
+    "inputs": {
+      "clip_vision_model": [
+        "200015",
+        0
+      ],
+      "additional_views": [
+        "205073",
+        0
+      ],
+      "fov": 20.0,
+      "back": [
+        "205022",
+        0
+      ],
+      "right": [
+        "205032",
+        0
+      ],
+      "front": [
+        "205002",
+        0
+      ],
+      "left": [
+        "205012",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Encode 8 posed reference views"
+    },
+    "class_type": "AIStudioPixal3DMultiViewConditioning"
+  },
+  "205021": {
+    "inputs": {
+      "bg_removal_model": [
+        "200193",
+        0
+      ],
+      "image": [
+        "205020",
+        0
+      ]
+    },
+    "class_type": "RemoveBackground"
+  },
+  "400002": {
+    "inputs": {
+      "strength_model": [
+        "400011",
+        0
+      ],
+      "lora_name": "2511-AnyPose-helper-00006000.safetensors",
+      "model": [
+        "400001",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN — AnyPose helper"
+    },
+    "class_type": "LoraLoaderModelOnly"
+  },
+  "11305": {
+    "inputs": {
+      "cfg": [
+        "747",
+        0
+      ],
+      "steps": [
+        "745",
+        0
+      ],
+      "sampler_name": "euler",
+      "negative": [
+        "11391",
+        0
+      ],
+      "model": [
+        "400005",
+        0
+      ],
+      "latent_image": [
+        "31",
+        0
+      ],
+      "seed": [
+        "710",
+        0
+      ],
+      "positive": [
+        "11390",
+        0
+      ],
+      "scheduler": "simple",
+      "denoise": 1.0
+    },
+    "_meta": {
+      "title": "ANYPOSE — generate high-left from identity and geometry"
+    },
+    "class_type": "KSampler"
+  },
+  "10611": {
+    "inputs": {
+      "width": 2048,
+      "crop": "disabled",
+      "image": [
+        "10610",
+        0
+      ],
+      "height": 2048,
+      "upscale_method": "lanczos"
+    },
+    "class_type": "ImageScale"
+  },
+  "10600": {
+    "inputs": {
+      "delimiter": " ",
+      "string_b": [
+        "720",
+        0
+      ],
+      "string_a": [
+        "10609",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Assemble QWEN back-right camera instruction"
+    },
+    "class_type": "StringConcatenate"
+  },
+  "10440": {
+    "inputs": {
+      "name": "front-left",
+      "image": [
+        "10411",
+        0
+      ],
+      "mask": [
+        "10430",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Collect front-left — preserve camera canvas"
+    },
+    "class_type": "AIStudioCharacterAddView"
+  },
+  "205000": {
+    "inputs": {
+      "length": 1,
+      "batch_index": 0,
+      "image": [
+        "511",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Bootstrap front from generated RGB"
+    },
+    "class_type": "ImageFromBatch"
+  },
+  "550": {
+    "inputs": {
+      "upscale_model": [
+        "500",
+        0
+      ],
+      "image": [
+        "126",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Upscale left"
+    },
+    "class_type": "ImageUpscaleWithModel"
+  },
+  "10700": {
+    "inputs": {
+      "delimiter": " ",
+      "string_b": [
+        "720",
+        0
+      ],
+      "string_a": [
+        "10709",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Assemble QWEN front-right camera instruction"
+    },
+    "class_type": "StringConcatenate"
+  },
+  "10604": {
+    "inputs": {
+      "delimiter": " ",
+      "string_b": [
+        "721",
+        0
+      ],
+      "string_a": [
+        "10601",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Assemble QWEN back-right preservation instructions"
+    },
+    "class_type": "StringConcatenate"
+  },
+  "146": {
+    "inputs": {
+      "vae": [
+        "41",
+        0
+      ],
+      "samples": [
+        "145",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN — decode back"
+    },
+    "class_type": "VAEDecode"
+  },
+  "200186": {
+    "class_type": "DecimateMesh",
+    "_meta": {
+      "title": "Simplify mesh topology"
+    },
+    "inputs": {
+      "target_face_count": 700000,
+      "placement_mode": "midpoint",
+      "mesh": [
+        "200241",
+        0
+      ]
+    }
+  },
+  "724": {
+    "inputs": {
+      "value": "back view eye-level shot"
+    },
+    "_meta": {
+      "title": "BACK — camera angle"
+    },
+    "class_type": "PrimitiveStringMultiline"
+  },
+  "570": {
+    "inputs": {
+      "bg_removal_model": [
+        "201",
+        0
+      ],
+      "image": [
+        "551",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Foreground mask — left"
+    },
+    "class_type": "RemoveBackground"
+  },
+  "205002": {
+    "inputs": {
+      "grow_mask": 0,
+      "image": [
+        "205000",
+        0
+      ],
+      "resolution": 1024,
+      "mask": [
+        "205001",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Matte front without cropping"
+    },
+    "class_type": "AIStudioPixal3DPrepareView"
+  },
+  "11008": {
+    "inputs": {
+      "images": [
+        "11041",
+        0
+      ],
+      "filename_prefix": "low-back"
+    },
+    "_meta": {
+      "title": "SAVE LOW-BACK — overwrite"
+    },
+    "class_type": "AIStudioSaveCharacterImage"
+  },
+  "743": {
+    "inputs": {
+      "value": 3.5
+    },
+    "_meta": {
+      "title": "FLUX GUIDANCE — shared"
+    },
+    "class_type": "PrimitiveFloat"
+  },
+  "211": {
+    "inputs": {
+      "reference_latents_method": "index_timestep_zero",
+      "conditioning": [
+        "123",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN 2511 — explicit negative reference conditioning"
+    },
+    "class_type": "FluxKontextMultiReferenceLatentMethod"
+  },
+  "126": {
+    "inputs": {
+      "vae": [
+        "41",
+        0
+      ],
+      "samples": [
+        "125",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN — decode left"
+    },
+    "class_type": "VAEDecode"
+  },
+  "10790": {
+    "inputs": {
+      "reference_latents_method": "index_timestep_zero",
+      "conditioning": [
+        "10702",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN 2511 — explicit reference conditioning"
+    },
+    "class_type": "FluxKontextMultiReferenceLatentMethod"
+  },
+  "10501": {
+    "inputs": {
+      "delimiter": " ",
+      "string_b": [
+        "10500",
+        0
+      ],
+      "string_a": "<sks>"
+    },
+    "_meta": {
+      "title": "Assemble QWEN back-left angle trigger"
+    },
+    "class_type": "StringConcatenate"
+  },
+  "10902": {
+    "inputs": {
+      "vae": [
+        "41",
+        0
+      ],
+      "image2": [
+        "300011",
+        0
+      ],
+      "clip": [
+        "40",
+        0
+      ],
+      "prompt": [
+        "400010",
+        0
+      ],
+      "image1": [
+        "30",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "ANYPOSE low-left — original front and exact clay camera"
+    },
+    "class_type": "TextEncodeQwenImageEditPlus"
+  },
+  "11502": {
+    "inputs": {
+      "vae": [
+        "41",
+        0
+      ],
+      "image2": [
+        "300071",
+        0
+      ],
+      "clip": [
+        "40",
+        0
+      ],
+      "prompt": [
+        "400010",
+        0
+      ],
+      "image1": [
+        "30",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "ANYPOSE high-right — original front and exact clay camera"
+    },
+    "class_type": "TextEncodeQwenImageEditPlus"
+  },
+  "10802": {
+    "inputs": {
+      "vae": [
+        "41",
+        0
+      ],
+      "image2": [
+        "300001",
+        0
+      ],
+      "clip": [
+        "40",
+        0
+      ],
+      "prompt": [
+        "400010",
+        0
+      ],
+      "image1": [
+        "30",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "ANYPOSE low-front — original front and exact clay camera"
+    },
+    "class_type": "TextEncodeQwenImageEditPlus"
+  },
+  "10": {
+    "inputs": {
+      "unet_name": "qwen_image_edit_2511_fp8mixed.safetensors",
+      "weight_dtype": "default"
+    },
+    "_meta": {
+      "title": "QWEN — shared reference editing model"
+    },
+    "class_type": "UNETLoader"
+  },
+  "10808": {
+    "inputs": {
+      "images": [
+        "10841",
+        0
+      ],
+      "filename_prefix": "low-front"
+    },
+    "_meta": {
+      "title": "SAVE LOW-FRONT — overwrite"
+    },
+    "class_type": "AIStudioSaveCharacterImage"
+  },
+  "11291": {
+    "inputs": {
+      "reference_latents_method": "index_timestep_zero",
+      "conditioning": [
+        "11203",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN 2511 — explicit negative reference conditioning"
+    },
+    "class_type": "FluxKontextMultiReferenceLatentMethod"
+  },
+  "10690": {
+    "inputs": {
+      "reference_latents_method": "index_timestep_zero",
+      "conditioning": [
+        "10602",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN 2511 — explicit reference conditioning"
+    },
+    "class_type": "FluxKontextMultiReferenceLatentMethod"
+  },
+  "631": {
+    "inputs": {
+      "width": 2048,
+      "crop": "disabled",
+      "image": [
+        "630",
+        0
+      ],
+      "height": 2048,
+      "upscale_method": "lanczos"
+    },
+    "class_type": "ImageScale"
+  },
+  "200241": {
+    "class_type": "RemeshMesh",
+    "_meta": {
+      "title": "Rebuild mesh topology"
+    },
+    "inputs": {
+      "resolution": 768,
+      "sign_mode": "udf",
+      "sign_mode.qef": false,
+      "sign_mode.drop_inverted_components": false,
+      "sign_mode.drop_enclosed_components": false,
+      "band": 1,
+      "project_back": 0,
+      "fix_poles": false,
+      "smooth_iters": 20,
+      "drop_small_components": 0.01,
+      "precluster_max_verts": 20000000,
+      "mesh": [
+        "200092",
+        0
+      ]
+    }
+  },
+  "300040": {
+    "inputs": {
+      "zoom": 1.0,
+      "roll": 0.0,
+      "mode.yaw": 0,
+      "target_x": 0.0,
+      "mode.pitch": 60,
+      "mode": "orbit",
+      "fov": 20.0,
+      "camera_type": "perspective",
+      "target_z": 0.0,
+      "mode.distance": 3.1192050007897403,
+      "target_y": 0.0
+    },
+    "_meta": {
+      "title": "Camera high-front — preserve Pixal3D orbit"
+    },
+    "class_type": "CreateCameraInfo"
+  },
+  "11210": {
+    "inputs": {
+      "upscale_model": [
+        "500",
+        0
+      ],
+      "image": [
+        "11206",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Upscale high-front"
+    },
+    "class_type": "ImageUpscaleWithModel"
+  },
+  "200094": {
+    "class_type": "Trellis2UpsampleStage",
+    "_meta": {
+      "title": "Prepare geometry refinement"
+    },
+    "inputs": {
+      "target_resolution": 1536,
+      "positive": [
+        "200091",
+        0
+      ],
+      "negative": [
+        "200091",
+        1
+      ],
+      "shape_latent": [
+        "200018",
+        0
+      ],
+      "vae": [
+        "200117",
+        0
+      ]
+    }
+  },
+  "300060": {
+    "inputs": {
+      "zoom": 1.0,
+      "roll": 0.0,
+      "mode.yaw": 180,
+      "target_x": 0.0,
+      "mode.pitch": 60,
+      "mode": "orbit",
+      "fov": 20.0,
+      "camera_type": "perspective",
+      "target_z": 0.0,
+      "mode.distance": 3.1192050007897403,
+      "target_y": 0.0
+    },
+    "_meta": {
+      "title": "Camera high-back — preserve Pixal3D orbit"
+    },
+    "class_type": "CreateCameraInfo"
+  },
+  "11310": {
+    "inputs": {
+      "upscale_model": [
+        "500",
+        0
+      ],
+      "image": [
+        "11306",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Upscale high-left"
+    },
+    "class_type": "ImageUpscaleWithModel"
+  },
+  "11530": {
+    "inputs": {
+      "bg_removal_model": [
+        "201",
+        0
+      ],
+      "image": [
+        "11511",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Foreground mask — high-right"
+    },
+    "class_type": "RemoveBackground"
+  },
+  "11002": {
+    "inputs": {
+      "vae": [
+        "41",
+        0
+      ],
+      "image2": [
+        "300021",
+        0
+      ],
+      "clip": [
+        "40",
+        0
+      ],
+      "prompt": [
+        "400010",
+        0
+      ],
+      "image1": [
+        "30",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "ANYPOSE low-back — original front and exact clay camera"
+    },
+    "class_type": "TextEncodeQwenImageEditPlus"
+  },
+  "400001": {
+    "inputs": {
+      "strength_model": [
+        "400011",
+        0
+      ],
+      "lora_name": "2511-AnyPose-base-000006250.safetensors",
+      "model": [
+        "10",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN — AnyPose base"
+    },
+    "class_type": "LoraLoaderModelOnly"
+  },
+  "200119": {
+    "class_type": "VaeDecodeStructureTrellis2",
+    "_meta": {
+      "title": "Decode 3D structure"
+    },
+    "inputs": {
+      "resolution": "32",
+      "samples": [
+        "200003",
+        0
+      ],
+      "vae": [
+        "200117",
+        0
+      ]
+    }
+  },
+  "10630": {
+    "inputs": {
+      "bg_removal_model": [
+        "201",
+        0
+      ],
+      "image": [
+        "10611",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Foreground mask — back-right"
+    },
+    "class_type": "RemoveBackground"
+  },
+  "10730": {
+    "inputs": {
+      "bg_removal_model": [
+        "201",
+        0
+      ],
+      "image": [
+        "10711",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Foreground mask — front-right"
+    },
+    "class_type": "RemoveBackground"
+  },
+  "11007": {
+    "inputs": {
+      "images": [
+        "11006",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "RAW LOW-BACK — inspect before upscale"
+    },
+    "class_type": "PreviewImage"
+  },
+  "10404": {
+    "inputs": {
+      "delimiter": " ",
+      "string_b": [
+        "721",
+        0
+      ],
+      "string_a": [
+        "10401",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Assemble QWEN front-left preservation instructions"
+    },
+    "class_type": "StringConcatenate"
+  },
+  "205041": {
+    "inputs": {
+      "bg_removal_model": [
+        "200193",
+        0
+      ],
+      "image": [
+        "205040",
+        0
+      ]
+    },
+    "class_type": "RemoveBackground"
+  },
+  "11": {
+    "inputs": {
+      "clip": [
+        "8",
+        0
+      ],
+      "text": [
+        "4",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Encode front prompt"
+    },
+    "class_type": "CLIPTextEncode"
+  },
+  "11211": {
+    "inputs": {
+      "width": 2048,
+      "crop": "disabled",
+      "image": [
+        "11210",
+        0
+      ],
+      "height": 2048,
+      "upscale_method": "lanczos"
+    },
+    "class_type": "ImageScale"
+  },
+  "205050": {
+    "inputs": {
+      "length": 1,
+      "batch_index": 0,
+      "image": [
+        "10511",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Bootstrap back-left from generated RGB"
+    },
+    "class_type": "ImageFromBatch"
+  },
+  "11290": {
+    "inputs": {
+      "reference_latents_method": "index_timestep_zero",
+      "conditioning": [
+        "11202",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN 2511 — explicit reference conditioning"
+    },
+    "class_type": "FluxKontextMultiReferenceLatentMethod"
+  },
+  "10509": {
+    "inputs": {
+      "value": "back-right quarter view eye-level shot"
+    },
+    "_meta": {
+      "title": "BACK-LEFT — camera angle"
+    },
+    "class_type": "PrimitiveStringMultiline"
+  },
+  "10530": {
+    "inputs": {
+      "bg_removal_model": [
+        "201",
+        0
+      ],
+      "image": [
+        "10511",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Foreground mask — back-left"
+    },
+    "class_type": "RemoveBackground"
+  },
+  "11303": {
+    "inputs": {
+      "vae": [
+        "41",
+        0
+      ],
+      "image2": [
+        "300051",
+        0
+      ],
+      "clip": [
+        "40",
+        0
+      ],
+      "prompt": "",
+      "image1": [
+        "30",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "ANYPOSE high-left — original front and exact clay camera"
+    },
+    "class_type": "TextEncodeQwenImageEditPlus"
+  },
+  "10890": {
+    "inputs": {
+      "reference_latents_method": "index_timestep_zero",
+      "conditioning": [
+        "10802",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN 2511 — explicit reference conditioning"
+    },
+    "class_type": "FluxKontextMultiReferenceLatentMethod"
+  },
+  "11307": {
+    "inputs": {
+      "images": [
+        "11306",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "RAW HIGH-LEFT — inspect before upscale"
+    },
+    "class_type": "PreviewImage"
+  },
+  "11110": {
+    "inputs": {
+      "upscale_model": [
+        "500",
+        0
+      ],
+      "image": [
+        "11106",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Upscale low-right"
+    },
+    "class_type": "ImageUpscaleWithModel"
+  },
+  "10507": {
+    "inputs": {
+      "images": [
+        "10506",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "RAW BACK-LEFT — inspect before upscale"
+    },
+    "class_type": "PreviewImage"
+  },
+  "11440": {
+    "inputs": {
+      "name": "high-back",
+      "views": [
+        "11340",
+        0
+      ],
+      "image": [
+        "11411",
+        0
+      ],
+      "mask": [
+        "11430",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Collect high-back — preserve camera canvas"
+    },
+    "class_type": "AIStudioCharacterAddView"
+  },
+  "200108": {
+    "class_type": "ModelSamplingSD3",
+    "inputs": {
+      "shift": 5,
+      "model": [
+        "200125",
+        0
+      ]
+    }
+  },
+  "11506": {
+    "inputs": {
+      "vae": [
+        "41",
+        0
+      ],
+      "samples": [
+        "11505",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN — decode high-right"
+    },
+    "class_type": "VAEDecode"
+  },
+  "205001": {
+    "inputs": {
+      "bg_removal_model": [
+        "200193",
+        0
+      ],
+      "image": [
+        "205000",
+        0
+      ]
+    },
+    "class_type": "RemoveBackground"
+  },
+  "400004": {
+    "inputs": {
+      "shift": [
+        "748",
+        0
+      ],
+      "model": [
+        "400003",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN — AnyPose sampling shift"
+    },
+    "class_type": "ModelSamplingAuraFlow"
+  },
+  "147": {
+    "inputs": {
+      "images": [
+        "146",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "RAW BACK — inspect before upscale"
+    },
+    "class_type": "PreviewImage"
+  },
+  "200319": {
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Pixal3D model"
+    },
+    "inputs": {
+      "unet_name": "pixal3d_multiview_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "300021": {
+    "inputs": {
+      "mode": "solid",
+      "width": 1024,
+      "height": 1024,
+      "mesh": [
+        "200186",
+        0
+      ],
+      "camera_info": [
+        "300020",
+        0
+      ],
+      "background": "#808080"
+    },
+    "_meta": {
+      "title": "Clay geometry guide — low-back"
+    },
+    "class_type": "RenderMesh"
+  },
+  "200091": {
+    "class_type": "Trellis2ShapeStage",
+    "_meta": {
+      "title": "Prepare shape generation"
+    },
+    "inputs": {
+      "positive": [
+        "200324",
+        0
+      ],
+      "negative": [
+        "200324",
+        1
+      ],
+      "voxel": [
+        "200119",
+        0
+      ]
+    }
+  },
+  "205062": {
+    "inputs": {
+      "grow_mask": 0,
+      "image": [
+        "205060",
+        0
+      ],
+      "resolution": 1024,
+      "mask": [
+        "205061",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Matte back-right without cropping"
+    },
+    "class_type": "AIStudioPixal3DPrepareView"
+  },
+  "121": {
+    "inputs": {
+      "delimiter": " ",
+      "string_b": [
+        "120",
+        0
+      ],
+      "string_a": "<sks>"
+    },
+    "_meta": {
+      "title": "Assemble QWEN left angle trigger"
+    },
+    "class_type": "StringConcatenate"
+  },
+  "11130": {
+    "inputs": {
+      "bg_removal_model": [
+        "201",
+        0
+      ],
+      "image": [
+        "11111",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Foreground mask — low-right"
+    },
+    "class_type": "RemoveBackground"
+  },
+  "590": {
+    "inputs": {
+      "upscale_model": [
+        "500",
+        0
+      ],
+      "image": [
+        "146",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Upscale back"
+    },
+    "class_type": "ImageUpscaleWithModel"
+  },
+  "300010": {
+    "inputs": {
+      "zoom": 1.0,
+      "roll": 0.0,
+      "mode.yaw": 90,
+      "target_x": 0.0,
+      "mode.pitch": -30,
+      "mode": "orbit",
+      "fov": 20.0,
+      "camera_type": "perspective",
+      "target_z": 0.0,
+      "mode.distance": 3.1192050007897403,
+      "target_y": 0.0
+    },
+    "_meta": {
+      "title": "Camera low-left — preserve Pixal3D orbit"
+    },
+    "class_type": "CreateCameraInfo"
+  },
+  "160": {
+    "inputs": {
+      "delimiter": " ",
+      "string_b": [
+        "720",
+        0
+      ],
+      "string_a": [
+        "725",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Assemble QWEN right camera instruction"
+    },
+    "class_type": "StringConcatenate"
+  },
+  "11240": {
+    "inputs": {
+      "name": "high-front",
+      "views": [
+        "11140",
+        0
+      ],
+      "image": [
+        "11211",
+        0
+      ],
+      "mask": [
+        "11230",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Collect high-front — preserve camera canvas"
+    },
+    "class_type": "AIStudioCharacterAddView"
+  },
+  "10504": {
+    "inputs": {
+      "delimiter": " ",
+      "string_b": [
+        "721",
+        0
+      ],
+      "string_a": [
+        "10501",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Assemble QWEN back-left preservation instructions"
+    },
+    "class_type": "StringConcatenate"
+  },
+  "31": {
+    "inputs": {
+      "vae": [
+        "41",
+        0
+      ],
+      "pixels": [
+        "30",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN — encode ORIGINAL front reference"
+    },
+    "class_type": "VAEEncode"
+  },
+  "11040": {
+    "inputs": {
+      "name": "low-back",
+      "views": [
+        "10940",
+        0
+      ],
+      "image": [
+        "11011",
+        0
+      ],
+      "mask": [
+        "11030",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Collect low-back — preserve camera canvas"
+    },
+    "class_type": "AIStudioCharacterAddView"
+  },
+  "205020": {
+    "inputs": {
+      "length": 1,
+      "batch_index": 0,
+      "image": [
+        "591",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Bootstrap back from generated RGB"
+    },
+    "class_type": "ImageFromBatch"
+  },
+  "141": {
+    "inputs": {
+      "delimiter": " ",
+      "string_b": [
+        "140",
+        0
+      ],
+      "string_a": "<sks>"
+    },
+    "_meta": {
+      "title": "Assemble QWEN back angle trigger"
+    },
+    "class_type": "StringConcatenate"
+  },
+  "11541": {
+    "inputs": {
+      "length": 1,
+      "batch_index": 11,
+      "image": [
+        "680",
+        4
+      ]
+    },
+    "_meta": {
+      "title": "Final high-right"
+    },
+    "class_type": "ImageFromBatch"
+  },
+  "10941": {
+    "inputs": {
+      "length": 1,
+      "batch_index": 5,
+      "image": [
+        "680",
+        4
+      ]
+    },
+    "_meta": {
+      "title": "Final low-left"
+    },
+    "class_type": "ImageFromBatch"
+  },
+  "10500": {
+    "inputs": {
+      "delimiter": " ",
+      "string_b": [
+        "720",
+        0
+      ],
+      "string_a": [
+        "10509",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Assemble QWEN back-left camera instruction"
+    },
+    "class_type": "StringConcatenate"
+  },
+  "200279": {
+    "class_type": "CFGOverride",
+    "inputs": {
+      "cfg": 1,
+      "start_percent": 0.769,
+      "end_percent": 1,
+      "model": [
+        "200319",
+        0
+      ]
+    }
+  },
+  "10910": {
+    "inputs": {
+      "upscale_model": [
+        "500",
+        0
+      ],
+      "image": [
+        "10906",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Upscale low-left"
+    },
+    "class_type": "ImageUpscaleWithModel"
+  },
+  "11190": {
+    "inputs": {
+      "reference_latents_method": "index_timestep_zero",
+      "conditioning": [
+        "11102",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN 2511 — explicit reference conditioning"
+    },
+    "class_type": "FluxKontextMultiReferenceLatentMethod"
+  },
+  "10811": {
+    "inputs": {
+      "width": 2048,
+      "crop": "disabled",
+      "image": [
+        "10810",
+        0
+      ],
+      "height": 2048,
+      "upscale_method": "lanczos"
+    },
+    "class_type": "ImageScale"
+  },
+  "10710": {
+    "inputs": {
+      "upscale_model": [
+        "500",
+        0
+      ],
+      "image": [
+        "10706",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Upscale front-right"
+    },
+    "class_type": "ImageUpscaleWithModel"
+  },
+  "205010": {
+    "inputs": {
+      "length": 1,
+      "batch_index": 0,
+      "image": [
+        "551",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Bootstrap left from generated RGB"
+    },
+    "class_type": "ImageFromBatch"
+  },
+  "11091": {
+    "inputs": {
+      "reference_latents_method": "index_timestep_zero",
+      "conditioning": [
+        "11003",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN 2511 — explicit negative reference conditioning"
+    },
+    "class_type": "FluxKontextMultiReferenceLatentMethod"
+  },
+  "300051": {
+    "inputs": {
+      "mode": "solid",
+      "width": 1024,
+      "height": 1024,
+      "mesh": [
+        "200186",
+        0
+      ],
+      "camera_info": [
+        "300050",
+        0
+      ],
+      "background": "#808080"
+    },
+    "_meta": {
+      "title": "Clay geometry guide — high-left"
+    },
+    "class_type": "RenderMesh"
+  },
+  "11107": {
+    "inputs": {
+      "images": [
+        "11106",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "RAW LOW-RIGHT — inspect before upscale"
+    },
+    "class_type": "PreviewImage"
+  },
+  "11410": {
+    "inputs": {
+      "upscale_model": [
+        "500",
+        0
+      ],
+      "image": [
+        "11406",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Upscale high-back"
+    },
+    "class_type": "ImageUpscaleWithModel"
+  },
+  "205052": {
+    "inputs": {
+      "grow_mask": 0,
+      "image": [
+        "205050",
+        0
+      ],
+      "resolution": 1024,
+      "mask": [
+        "205051",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Matte back-left without cropping"
+    },
+    "class_type": "AIStudioPixal3DPrepareView"
+  },
+  "748": {
+    "inputs": {
+      "value": 3.1
+    },
+    "_meta": {
+      "title": "QWEN SAMPLING SHIFT — all angle views"
+    },
+    "class_type": "PrimitiveFloat"
+  },
+  "11330": {
+    "inputs": {
+      "bg_removal_model": [
+        "201",
+        0
+      ],
+      "image": [
+        "11311",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Foreground mask — high-left"
+    },
+    "class_type": "RemoveBackground"
+  },
+  "745": {
+    "inputs": {
+      "value": 4
+    },
+    "_meta": {
+      "title": "QWEN STEPS — all angle views"
+    },
+    "class_type": "PrimitiveInt"
+  },
+  "10709": {
+    "inputs": {
+      "value": "front-left quarter view eye-level shot"
+    },
+    "_meta": {
+      "title": "FRONT-RIGHT — camera angle"
+    },
+    "class_type": "PrimitiveStringMultiline"
+  },
+  "10703": {
+    "inputs": {
+      "clip": [
+        "40",
+        0
+      ],
+      "vae": [
+        "41",
+        0
+      ],
+      "image1": [
+        "30",
+        0
+      ],
+      "prompt": ""
+    },
+    "_meta": {
+      "title": "QWEN — empty negative with ORIGINAL front"
+    },
+    "class_type": "TextEncodeQwenImageEditPlus"
+  },
+  "10702": {
+    "inputs": {
+      "clip": [
+        "40",
+        0
+      ],
+      "vae": [
+        "41",
+        0
+      ],
+      "image1": [
+        "30",
+        0
+      ],
+      "prompt": [
+        "10704",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN — encode front-right from ORIGINAL front"
+    },
+    "class_type": "TextEncodeQwenImageEditPlus"
+  },
+  "11308": {
+    "inputs": {
+      "images": [
+        "11341",
+        0
+      ],
+      "filename_prefix": "high-left"
+    },
+    "_meta": {
+      "title": "SAVE HIGH-LEFT — overwrite"
+    },
+    "class_type": "AIStudioSaveCharacterImage"
+  },
+  "11203": {
+    "inputs": {
+      "vae": [
+        "41",
+        0
+      ],
+      "image2": [
+        "300041",
+        0
+      ],
+      "clip": [
+        "40",
+        0
+      ],
+      "prompt": "",
+      "image1": [
+        "30",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "ANYPOSE high-front — original front and exact clay camera"
+    },
+    "class_type": "TextEncodeQwenImageEditPlus"
+  },
+  "511": {
+    "inputs": {
+      "width": 2048,
+      "crop": "disabled",
+      "image": [
+        "510",
+        0
+      ],
+      "height": 2048,
+      "upscale_method": "lanczos"
+    },
+    "class_type": "ImageScale"
+  },
+  "1": {
+    "inputs": {
+      "unet_name": "gonzalomoXLFluxPony_v30FluxDAIO.safetensors",
+      "weight_dtype": "default"
+    },
+    "_meta": {
+      "title": "FLUX DEV — front image model"
+    },
+    "class_type": "UNETLoader"
+  },
+  "10410": {
+    "inputs": {
+      "upscale_model": [
+        "500",
+        0
+      ],
+      "image": [
+        "10406",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Upscale front-left"
+    },
+    "class_type": "ImageUpscaleWithModel"
+  },
+  "144": {
+    "inputs": {
+      "delimiter": " ",
+      "string_b": [
+        "721",
+        0
+      ],
+      "string_a": [
+        "141",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Assemble QWEN back preservation instructions"
+    },
+    "class_type": "StringConcatenate"
+  },
+  "205073": {
+    "inputs": {
+      "elevation": 0,
+      "image": [
+        "205072",
+        0
+      ],
+      "views": [
+        "205063",
+        0
+      ],
+      "fov": 20.0,
+      "azimuth": 315
+    },
+    "_meta": {
+      "title": "front-right: 315 deg / 0 deg"
+    },
+    "class_type": "AIStudioPixal3DAddView"
+  },
+  "251": {
+    "inputs": {
+      "reference_latents_method": "index_timestep_zero",
+      "conditioning": [
+        "163",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN 2511 — explicit negative reference conditioning"
+    },
+    "class_type": "FluxKontextMultiReferenceLatentMethod"
+  },
+  "10605": {
+    "inputs": {
+      "cfg": [
+        "747",
+        0
+      ],
+      "steps": [
+        "745",
+        0
+      ],
+      "sampler_name": "euler",
+      "negative": [
+        "10691",
+        0
+      ],
+      "model": [
+        "24",
+        0
+      ],
+      "latent_image": [
+        "31",
+        0
+      ],
+      "seed": [
+        "710",
+        0
+      ],
+      "positive": [
+        "10690",
+        0
+      ],
+      "scheduler": "simple",
+      "denoise": 1.0
+    },
+    "_meta": {
+      "title": "QWEN — generate BACK-RIGHT from ORIGINAL front"
+    },
+    "class_type": "KSampler"
+  },
+  "18": {
+    "inputs": {
+      "height": [
+        "741",
+        0
+      ],
+      "max_shift": 1.15,
+      "width": [
+        "740",
+        0
+      ],
+      "base_shift": 0.5,
+      "model": [
+        "1",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Flux dev sampling — resolution-aware shift"
+    },
+    "class_type": "ModelSamplingFlux"
+  },
+  "723": {
+    "inputs": {
+      "value": "right side view eye-level shot"
+    },
+    "_meta": {
+      "title": "LEFT — camera angle"
+    },
+    "class_type": "PrimitiveStringMultiline"
+  },
+  "10441": {
+    "inputs": {
+      "length": 1,
+      "batch_index": 0,
+      "image": [
+        "680",
+        4
+      ]
+    },
+    "_meta": {
+      "title": "Final front-left"
+    },
+    "class_type": "ImageFromBatch"
+  },
+  "9": {
+    "inputs": {
+      "vae_name": "ae_flux1_vae_raw_fp32.safetensors"
+    },
+    "_meta": {
+      "title": "FLUX VAE"
+    },
+    "class_type": "VAELoader"
+  },
+  "205063": {
+    "inputs": {
+      "elevation": 0,
+      "image": [
+        "205062",
+        0
+      ],
+      "views": [
+        "205053",
+        0
+      ],
+      "fov": 20.0,
+      "azimuth": 225
+    },
+    "_meta": {
+      "title": "back-right: 225 deg / 0 deg"
+    },
+    "class_type": "AIStudioPixal3DAddView"
+  },
+  "11510": {
+    "inputs": {
+      "upscale_model": [
+        "500",
+        0
+      ],
+      "image": [
+        "11506",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Upscale high-right"
+    },
+    "class_type": "ImageUpscaleWithModel"
+  },
+  "725": {
+    "inputs": {
+      "value": "left side view eye-level shot"
+    },
+    "_meta": {
+      "title": "RIGHT — camera angle"
+    },
+    "class_type": "PrimitiveStringMultiline"
+  },
+  "10640": {
+    "inputs": {
+      "name": "back-right",
+      "views": [
+        "10540",
+        0
+      ],
+      "image": [
+        "10611",
+        0
+      ],
+      "mask": [
+        "10630",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Collect back-right — preserve camera canvas"
+    },
+    "class_type": "AIStudioCharacterAddView"
+  },
+  "10691": {
+    "inputs": {
+      "reference_latents_method": "index_timestep_zero",
+      "conditioning": [
+        "10603",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN 2511 — explicit negative reference conditioning"
+    },
+    "class_type": "FluxKontextMultiReferenceLatentMethod"
+  },
+  "21": {
+    "inputs": {
+      "strength_model": 1.0,
+      "lora_name": "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors",
+      "model": [
+        "20",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN — Lightning LoRA"
+    },
+    "class_type": "LoraLoaderModelOnly"
+  },
+  "11391": {
+    "inputs": {
+      "reference_latents_method": "index_timestep_zero",
+      "conditioning": [
+        "11303",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN 2511 — explicit negative reference conditioning"
+    },
+    "class_type": "FluxKontextMultiReferenceLatentMethod"
+  },
+  "10990": {
+    "inputs": {
+      "reference_latents_method": "index_timestep_zero",
+      "conditioning": [
+        "10902",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN 2511 — explicit reference conditioning"
+    },
+    "class_type": "FluxKontextMultiReferenceLatentMethod"
+  },
+  "500": {
+    "inputs": {
+      "model_name": "4xNomos8k_atd_jpg.safetensors"
+    },
+    "class_type": "UpscaleModelLoader"
+  },
+  "10540": {
+    "inputs": {
+      "name": "back-left",
+      "views": [
+        "10440",
+        0
+      ],
+      "image": [
+        "10511",
+        0
+      ],
+      "mask": [
+        "10530",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Collect back-left — preserve camera canvas"
+    },
+    "class_type": "AIStudioCharacterAddView"
+  },
+  "10807": {
+    "inputs": {
+      "images": [
+        "10806",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "RAW LOW-FRONT — inspect before upscale"
+    },
+    "class_type": "PreviewImage"
+  },
+  "231": {
+    "inputs": {
+      "reference_latents_method": "index_timestep_zero",
+      "conditioning": [
+        "143",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN 2511 — explicit negative reference conditioning"
+    },
+    "class_type": "FluxKontextMultiReferenceLatentMethod"
+  },
+  "12": {
+    "inputs": {
+      "guidance": [
+        "743",
+        0
+      ],
+      "conditioning": [
+        "11",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Front Flux guidance"
+    },
+    "class_type": "FluxGuidance"
+  },
+  "300030": {
+    "inputs": {
+      "zoom": 1.0,
+      "roll": 0.0,
+      "mode.yaw": 270,
+      "target_x": 0.0,
+      "mode.pitch": -30,
+      "mode": "orbit",
+      "fov": 20.0,
+      "camera_type": "perspective",
+      "target_z": 0.0,
+      "mode.distance": 3.1192050007897403,
+      "target_y": 0.0
+    },
+    "_meta": {
+      "title": "Camera low-right — preserve Pixal3D orbit"
+    },
+    "class_type": "CreateCameraInfo"
+  },
+  "610": {
+    "inputs": {
+      "bg_removal_model": [
+        "201",
+        0
+      ],
+      "image": [
+        "591",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Foreground mask — back"
+    },
+    "class_type": "RemoveBackground"
+  },
+  "11340": {
+    "inputs": {
+      "name": "high-left",
+      "views": [
+        "11240",
+        0
+      ],
+      "image": [
+        "11311",
+        0
+      ],
+      "mask": [
+        "11330",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Collect high-left — preserve camera canvas"
+    },
+    "class_type": "AIStudioCharacterAddView"
+  },
+  "10905": {
+    "inputs": {
+      "cfg": [
+        "747",
+        0
+      ],
+      "steps": [
+        "745",
+        0
+      ],
+      "sampler_name": "euler",
+      "negative": [
+        "10991",
+        0
+      ],
+      "model": [
+        "400005",
+        0
+      ],
+      "latent_image": [
+        "31",
+        0
+      ],
+      "seed": [
+        "710",
+        0
+      ],
+      "positive": [
+        "10990",
+        0
+      ],
+      "scheduler": "simple",
+      "denoise": 1.0
+    },
+    "_meta": {
+      "title": "ANYPOSE — generate low-left from identity and geometry"
+    },
+    "class_type": "KSampler"
+  },
+  "11405": {
+    "inputs": {
+      "cfg": [
+        "747",
+        0
+      ],
+      "steps": [
+        "745",
+        0
+      ],
+      "sampler_name": "euler",
+      "negative": [
+        "11491",
+        0
+      ],
+      "model": [
+        "400005",
+        0
+      ],
+      "latent_image": [
+        "31",
+        0
+      ],
+      "seed": [
+        "710",
+        0
+      ],
+      "positive": [
+        "11490",
+        0
+      ],
+      "scheduler": "simple",
+      "denoise": 1.0
+    },
+    "_meta": {
+      "title": "ANYPOSE — generate high-back from identity and geometry"
+    },
+    "class_type": "KSampler"
+  },
+  "300071": {
+    "inputs": {
+      "mode": "solid",
+      "width": 1024,
+      "height": 1024,
+      "mesh": [
+        "200186",
+        0
+      ],
+      "camera_info": [
+        "300070",
+        0
+      ],
+      "background": "#808080"
+    },
+    "_meta": {
+      "title": "Clay geometry guide — high-right"
+    },
+    "class_type": "RenderMesh"
+  },
+  "10609": {
+    "inputs": {
+      "value": "back-left quarter view eye-level shot"
+    },
+    "_meta": {
+      "title": "BACK-RIGHT — camera angle"
+    },
+    "class_type": "PrimitiveStringMultiline"
+  },
+  "11302": {
+    "inputs": {
+      "vae": [
+        "41",
+        0
+      ],
+      "image2": [
+        "300051",
+        0
+      ],
+      "clip": [
+        "40",
+        0
+      ],
+      "prompt": [
+        "400010",
+        0
+      ],
+      "image1": [
+        "30",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "ANYPOSE high-left — original front and exact clay camera"
+    },
+    "class_type": "TextEncodeQwenImageEditPlus"
+  },
+  "11030": {
+    "inputs": {
+      "bg_removal_model": [
+        "201",
+        0
+      ],
+      "image": [
+        "11011",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Foreground mask — low-back"
+    },
+    "class_type": "RemoveBackground"
+  },
+  "145": {
+    "inputs": {
+      "cfg": [
+        "747",
+        0
+      ],
+      "steps": [
+        "745",
+        0
+      ],
+      "sampler_name": "euler",
+      "negative": [
+        "231",
+        0
+      ],
+      "model": [
+        "24",
+        0
+      ],
+      "latent_image": [
+        "31",
+        0
+      ],
+      "seed": [
+        "710",
+        0
+      ],
+      "positive": [
+        "230",
+        0
+      ],
+      "scheduler": "simple",
+      "denoise": 1.0
+    },
+    "_meta": {
+      "title": "QWEN — generate BACK from ORIGINAL front"
+    },
+    "class_type": "KSampler"
+  },
+  "720": {
+    "inputs": {
+      "value": "wide shot"
+    },
+    "_meta": {
+      "title": "QWEN CAMERA — shared angle/framing suffix"
+    },
+    "class_type": "PrimitiveStringMultiline"
+  },
+  "746": {
+    "inputs": {
+      "value": 1.0
+    },
+    "_meta": {
+      "title": "QWEN ANGLE LORA STRENGTH — all angle views"
+    },
+    "class_type": "PrimitiveFloat"
+  },
+  "11006": {
+    "inputs": {
+      "vae": [
+        "41",
+        0
+      ],
+      "samples": [
+        "11005",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN — decode low-back"
+    },
+    "class_type": "VAEDecode"
+  },
+  "205022": {
+    "inputs": {
+      "grow_mask": 0,
+      "image": [
+        "205020",
+        0
+      ],
+      "resolution": 1024,
+      "mask": [
+        "205021",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Matte back without cropping"
+    },
+    "class_type": "AIStudioPixal3DPrepareView"
+  },
+  "11390": {
+    "inputs": {
+      "reference_latents_method": "index_timestep_zero",
+      "conditioning": [
+        "11302",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN 2511 — explicit reference conditioning"
+    },
+    "class_type": "FluxKontextMultiReferenceLatentMethod"
+  },
+  "205053": {
+    "inputs": {
+      "elevation": 0,
+      "image": [
+        "205052",
+        0
+      ],
+      "views": [
+        "205043",
+        0
+      ],
+      "fov": 20.0,
+      "azimuth": 135
+    },
+    "_meta": {
+      "title": "back-left: 135 deg / 0 deg"
+    },
+    "class_type": "AIStudioPixal3DAddView"
+  },
+  "710": {
+    "inputs": {
+      "value": 5568579779490627584
+    },
+    "_meta": {
+      "title": "SEED — shared by front and all views"
+    },
+    "class_type": "PrimitiveInt"
+  },
+  "10608": {
+    "inputs": {
+      "images": [
+        "10641",
+        0
+      ],
+      "filename_prefix": "back-right"
+    },
+    "_meta": {
+      "title": "SAVE BACK-RIGHT — overwrite"
+    },
+    "class_type": "AIStudioSaveCharacterImage"
+  },
+  "41": {
+    "inputs": {
+      "vae_name": "qwen_image_vae.safetensors"
+    },
+    "_meta": {
+      "title": "QWEN — VAE"
+    },
+    "class_type": "VAELoader"
+  },
+  "10841": {
+    "inputs": {
+      "length": 1,
+      "batch_index": 4,
+      "image": [
+        "680",
+        4
+      ]
+    },
+    "_meta": {
+      "title": "Final low-front"
+    },
+    "class_type": "ImageFromBatch"
+  },
+  "300041": {
+    "inputs": {
+      "mode": "solid",
+      "width": 1024,
+      "height": 1024,
+      "mesh": [
+        "200186",
+        0
+      ],
+      "camera_info": [
+        "300040",
+        0
+      ],
+      "background": "#808080"
+    },
+    "_meta": {
+      "title": "Clay geometry guide — high-front"
+    },
+    "class_type": "RenderMesh"
+  },
+  "300020": {
+    "inputs": {
+      "zoom": 1.0,
+      "roll": 0.0,
+      "mode.yaw": 180,
+      "target_x": 0.0,
+      "mode.pitch": -30,
+      "mode": "orbit",
+      "fov": 20.0,
+      "camera_type": "perspective",
+      "target_z": 0.0,
+      "mode.distance": 3.1192050007897403,
+      "target_y": 0.0
+    },
+    "_meta": {
+      "title": "Camera low-back — preserve Pixal3D orbit"
+    },
+    "class_type": "CreateCameraInfo"
+  },
+  "10711": {
+    "inputs": {
+      "width": 2048,
+      "crop": "disabled",
+      "image": [
+        "10710",
+        0
+      ],
+      "height": 2048,
+      "upscale_method": "lanczos"
+    },
+    "class_type": "ImageScale"
+  },
+  "700": {
+    "inputs": {
+      "value": "Photorealistic full-body character reference photograph of one adult 18-year-old blonde woman with blue eyes, (bald), no hair, cute, adorable, attractive, (naked:1.2), barefoot. Exact neutral T-pose: upright spine, level shoulders, head aligned with the torso; both upper arms and forearms extended straight sideways at shoulder height, elbows straight, wrists neutral, palms down, five relaxed naturally separated fingers on each hand. Both legs straight and slightly spread, feet hip-width apart, toes pointing forward, heels resting on the same floor plane. Natural human proportions and clearly defined hands, toes and facial features. Eyes open with matching blue irises, round centered pupils, visible white sclera, natural eyelids and small soft catchlights; both eyes looking straight ahead. Relaxed face, lips closed, hair clear of the eyes. Direct front camera view with a level camera aimed at the midpoint of the full body, minimal perspective distortion. One centered person filling the frame while leaving clear space around the head, outstretched fingertips and feet. Entire body sharply in focus, crisp facial and finger detail, natural skin texture, even diffuse studio lighting, plain neutral gray background."
+    },
+    "_meta": {
+      "title": "CHARACTER — describe once"
+    },
+    "class_type": "PrimitiveStringMultiline"
+  },
+  "11041": {
+    "inputs": {
+      "length": 1,
+      "batch_index": 6,
+      "image": [
+        "680",
+        4
+      ]
+    },
+    "_meta": {
+      "title": "Final low-back"
+    },
+    "class_type": "ImageFromBatch"
+  },
+  "124": {
+    "inputs": {
+      "delimiter": " ",
+      "string_b": [
+        "721",
+        0
+      ],
+      "string_a": [
+        "121",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Assemble QWEN left preservation instructions"
+    },
+    "class_type": "StringConcatenate"
+  },
+  "120": {
+    "inputs": {
+      "delimiter": " ",
+      "string_b": [
+        "720",
+        0
+      ],
+      "string_a": [
+        "723",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Assemble QWEN left camera instruction"
+    },
+    "class_type": "StringConcatenate"
+  },
+  "10810": {
+    "inputs": {
+      "upscale_model": [
+        "500",
+        0
+      ],
+      "image": [
+        "10806",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Upscale low-front"
+    },
+    "class_type": "ImageUpscaleWithModel"
+  },
+  "10641": {
+    "inputs": {
+      "length": 1,
+      "batch_index": 2,
+      "image": [
+        "680",
+        4
+      ]
+    },
+    "_meta": {
+      "title": "Final back-right"
+    },
+    "class_type": "ImageFromBatch"
+  },
+  "10400": {
+    "inputs": {
+      "delimiter": " ",
+      "string_b": [
+        "720",
+        0
+      ],
+      "string_a": [
+        "10409",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Assemble QWEN front-left camera instruction"
+    },
+    "class_type": "StringConcatenate"
+  },
+  "205031": {
+    "inputs": {
+      "bg_removal_model": [
+        "200193",
+        0
+      ],
+      "image": [
+        "205030",
+        0
+      ]
+    },
+    "class_type": "RemoveBackground"
+  },
+  "200125": {
+    "class_type": "RescaleCFG",
+    "inputs": {
+      "multiplier": 0.7,
+      "model": [
+        "200199",
+        0
+      ]
+    }
+  },
+  "400010": {
+    "inputs": {
+      "value": "Use the person in the first image as the identity and appearance reference. Reproduce the second image's body pose, limb placement, framing, camera direction and field of view as closely as possible. Match its head orientation and gaze. Retain the first image's skin, face, colors and plain background; replace the gray guide material. The guide is a render of the same standing pose viewed by a different camera."
+    },
+    "_meta": {
+      "title": "GUIDED VIEWS — shared appearance from image 1, geometry from image 2"
+    },
+    "class_type": "PrimitiveStringMultiline"
+  },
+  "10430": {
+    "inputs": {
+      "bg_removal_model": [
+        "201",
+        0
+      ],
+      "image": [
+        "10411",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Foreground mask — front-left"
+    },
+    "class_type": "RemoveBackground"
+  },
+  "10407": {
+    "inputs": {
+      "images": [
+        "10406",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "RAW FRONT-LEFT — inspect before upscale"
+    },
+    "class_type": "PreviewImage"
+  },
+  "30": {
+    "inputs": {
+      "image": [
+        "6",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Prepare ORIGINAL front reference for all views"
+    },
+    "class_type": "FluxKontextImageScale"
+  },
+  "35": {
+    "inputs": {
+      "images": [
+        "6",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "RAW FRONT — inspect before upscale"
+    },
+    "class_type": "PreviewImage"
+  },
+  "11591": {
+    "inputs": {
+      "reference_latents_method": "index_timestep_zero",
+      "conditioning": [
+        "11503",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN 2511 — explicit negative reference conditioning"
+    },
+    "class_type": "FluxKontextMultiReferenceLatentMethod"
+  },
+  "205051": {
+    "inputs": {
+      "bg_removal_model": [
+        "200193",
+        0
+      ],
+      "image": [
+        "205050",
+        0
+      ]
+    },
+    "class_type": "RemoveBackground"
+  },
+  "205040": {
+    "inputs": {
+      "length": 1,
+      "batch_index": 0,
+      "image": [
+        "10411",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Bootstrap front-left from generated RGB"
+    },
+    "class_type": "ImageFromBatch"
+  },
+  "11341": {
+    "inputs": {
+      "length": 1,
+      "batch_index": 9,
+      "image": [
+        "680",
+        4
+      ]
+    },
+    "_meta": {
+      "title": "Final high-left"
+    },
+    "class_type": "ImageFromBatch"
+  },
+  "10708": {
+    "inputs": {
+      "images": [
+        "10741",
+        0
+      ],
+      "filename_prefix": "front-right"
+    },
+    "_meta": {
+      "title": "SAVE FRONT-RIGHT — overwrite"
+    },
+    "class_type": "AIStudioSaveCharacterImage"
+  },
+  "400003": {
+    "inputs": {
+      "strength_model": 1.0,
+      "lora_name": "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors",
+      "model": [
+        "400002",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "QWEN — AnyPose Lightning"
+    },
+    "class_type": "LoraLoaderModelOnly"
+  }
+}

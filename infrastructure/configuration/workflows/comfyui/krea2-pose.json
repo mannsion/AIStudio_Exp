@@ -1,0 +1,245 @@
+{
+  "description": "Krea 2 PoseBridge generation. A Make pose is rendered with the upstream COCO-17 renderer; a reference image is processed by the upstream DWPose extractor. The frozen runtime uses its own Turbo checkpoint, text encoder and VAE, eight steps and mu 1.15. Model selection, other LoRAs, negative prompt and sampling settings do not affect this workflow.",
+  "parameters": {
+    "prompt": {
+      "type": "string",
+      "required": true
+    },
+    "negative": {
+      "type": "string",
+      "default": ""
+    },
+    "width": {
+      "type": "integer",
+      "default": 1024,
+      "min": 256,
+      "max": 4096,
+      "multiple": 16
+    },
+    "height": {
+      "type": "integer",
+      "default": 1024,
+      "min": 256,
+      "max": 4096,
+      "multiple": 16
+    },
+    "steps": {
+      "type": "integer",
+      "default": 8,
+      "min": 1,
+      "max": 100
+    },
+    "cfg": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0,
+      "max": 10
+    },
+    "sampler": {
+      "type": "string",
+      "default": "er_sde"
+    },
+    "scheduler": {
+      "type": "string",
+      "default": "simple"
+    },
+    "seed": {
+      "type": "seed"
+    },
+    "model": {
+      "type": "string",
+      "default": "krea2/krea2_turbo_int8_convrot.safetensors"
+    },
+    "model_gguf": {
+      "type": "string",
+      "default": ""
+    },
+    "weight_dtype": {
+      "type": "string",
+      "default": "default"
+    },
+    "attention": {
+      "type": "string",
+      "default": "pytorch attention"
+    },
+    "text_encoder": {
+      "type": "string",
+      "default": "qwen3vl_4b_fp8_scaled.safetensors"
+    },
+    "vae": {
+      "type": "string",
+      "default": "qwen_image_vae.safetensors"
+    },
+    "loras": {
+      "type": "loras",
+      "default": []
+    },
+    "control_image": {
+      "type": "image"
+    },
+    "pose_json": {
+      "type": "string"
+    },
+    "control_strength": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0,
+      "max": 2
+    },
+    "control_start": {
+      "type": "number",
+      "default": 0.0,
+      "min": 0,
+      "max": 1
+    },
+    "control_end": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0,
+      "max": 1
+    },
+    "pre_pose": {
+      "type": "boolean",
+      "default": false
+    },
+    "pre_depth": {
+      "type": "boolean",
+      "default": false
+    },
+    "pre_canny": {
+      "type": "boolean",
+      "default": false
+    },
+    "pre_lineart": {
+      "type": "boolean",
+      "default": false
+    },
+    "pre_resolution": {
+      "type": "integer",
+      "default": 1024,
+      "min": 64,
+      "max": 4096,
+      "multiple": 64
+    },
+    "control_model": {
+      "type": "string",
+      "default": "krea2-control/krea2-depth-control.safetensors"
+    },
+    "control_latent": {
+      "type": "boolean",
+      "default": true
+    },
+    "control_edit": {
+      "type": "boolean",
+      "default": false
+    },
+    "control_channel_mode": {
+      "type": "string",
+      "default": "grayscale"
+    },
+    "control_normalize": {
+      "type": "string",
+      "default": "per_image_minmax"
+    },
+    "merge": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "outputs": {
+    "image": {
+      "node": "16",
+      "kind": "images"
+    }
+  },
+  "graph": {
+    "p1": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{control_image}}"
+      },
+      "_when": "control_image"
+    },
+    "p2": {
+      "class_type": "ImageScale",
+      "inputs": {
+        "image": [
+          "p1",
+          0
+        ],
+        "upscale_method": "lanczos",
+        "width": "{{width}}",
+        "height": "{{height}}",
+        "crop": "center"
+      },
+      "_when": "control_image"
+    },
+    "p3": {
+      "class_type": "Krea2PoseExtractor",
+      "inputs": {
+        "reference_image": [
+          "p2",
+          0
+        ],
+        "backend": "dwpose",
+        "person_confidence_threshold": 0.5,
+        "keypoint_confidence_threshold": 0.5,
+        "max_people": 0
+      },
+      "_when": "control_image"
+    },
+    "p4": {
+      "class_type": "AIStudioKreaPoseFromJSON",
+      "inputs": {
+        "pose_json": "{{pose_json}}",
+        "width": "{{width}}",
+        "height": "{{height}}"
+      },
+      "_when": "pose_json",
+      "_otherwise": [
+        [
+          "p3",
+          0
+        ]
+      ]
+    },
+    "p5": {
+      "class_type": "Krea2PoseModelLoader",
+      "inputs": {
+        "release_artifact": "krea2-pose/krea2-pose-control-mix025.safetensors",
+        "krea2_turbo": "krea2-pose/krea2-turbo.safetensors",
+        "krea2_raw": ""
+      }
+    },
+    "p6": {
+      "class_type": "Krea2PoseSampler",
+      "inputs": {
+        "krea2_pose_runtime": [
+          "p5",
+          0
+        ],
+        "prompt": "{{prompt}}",
+        "pose_condition": [
+          "p4",
+          0
+        ],
+        "seed": "{{seed}}",
+        "control_scale": "{{control_strength}}",
+        "steps": 8,
+        "mu": 1.15,
+        "geometry_mode": "explicit_size",
+        "width": "{{width}}",
+        "height": "{{height}}"
+      }
+    },
+    "16": {
+      "class_type": "PreviewImage",
+      "inputs": {
+        "images": [
+          "p6",
+          0
+        ]
+      }
+    }
+  }
+}

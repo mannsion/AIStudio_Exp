@@ -1,0 +1,71 @@
+{
+  "schema": "aistudio.bodyplan.joints/1",
+  "records": [
+    {
+      "id": "hip", "sides": ["L", "R"], "type": "ball",
+      "limits": {"swing_cone": 175, "twist": {"dof": "rotation", "range": [-100, 80]}, "src": "swing: flexion and abduction compose inside a cone short of a full half turn; twist: the trained turnout 80 external and the 45-60 internal of the DOF (spec/joints.md §3.3, §4, R, unverified)"}, "parent": "pelvis", "child": "femur", "at": "acetabulum",
+      "rest": [0, 0, "-femur.bicondylar_angle"],
+      "note": "rest tilts the femur by its bicondylar angle so the knee centre lies medial of the HJC; the knee joint's rest_world levels the tibia again",
+      "dofs": [
+        { "name": "flexion", "axis": "X", "sign": -1, "keeps": { "past": 75, "share": 0.6 },
+          "norm": { "F": [-18.1, 133.8], "M": [-17.4, 130.4] }, "trained": { "both": [-55, 140] },
+          "src": "Soucie / CDC 20-44 y, archive.cdc.gov jointrom (spec/joints.md §3.1)",
+          "note": "negative is extension; the trained range is the spec/joints.md §9 record (R, unverified). The value is the thigh's flexion against the trunk, as the goniometer reads it: past 75° the joint keeps 0.6 of each degree and the pelvis tilts back the rest (the lumbo-pelvic rhythm, spec/joints.md §9: pelvis_tilt += 0.4 (flexion - 75))" },
+        { "name": "abduction", "axis": "Z", "sign": 1,
+          "norm": { "both": [-30, 45] }, "trained": { "both": [-35, 90] },
+          "unverified": true, "note": "AAOS abduction 45 / adduction 30 (spec/joints.md §3.3, R); trained from the §9 record (R)" },
+        { "name": "rotation", "axis": "Y", "sign": -1,
+          "norm": { "both": [-45, 45] }, "trained": { "both": [-80, 60] },
+          "unverified": true, "note": "internal positive; AAOS 45 / 45 (spec/joints.md §3.3, R); trained turnout 70-90 external (§4, R)" }
+      ],
+      "ligaments": ["iliofemoral", "pubofemoral", "ischiofemoral", "labrum"],
+      "muscles_limiting": ["hamstrings", "adductors", "iliopsoas", "gluteus_maximus"],
+      "coupling": [
+        { "joint": "lumbosacral", "dof": "flexion", "from": "flexion", "ratio": 0.08, "past": 75, "unverified": true,
+          "note": "the pelvis tilts back 0.4° per degree of hip flexion past 75° (spec/joints.md §6, §9 lumbo-pelvic rhythm, R), spread evenly over the five lumbar levels (0.08 each): the flexion DOF keeps the other 0.6" },
+        { "joint": "l4_l5", "dof": "flexion", "from": "flexion", "ratio": 0.08, "past": 75, "unverified": true, "note": "the same tilt at L4-L5" },
+        { "joint": "l3_l4", "dof": "flexion", "from": "flexion", "ratio": 0.08, "past": 75, "unverified": true, "note": "the same tilt at L3-L4" },
+        { "joint": "l2_l3", "dof": "flexion", "from": "flexion", "ratio": 0.08, "past": 75, "unverified": true, "note": "the same tilt at L2-L3" },
+        { "joint": "l1_l2", "dof": "flexion", "from": "flexion", "ratio": 0.08, "past": 75, "unverified": true, "note": "the same tilt at L1-L2" }
+      ]
+    },
+    {
+      "id": "knee", "sides": ["L", "R"], "type": "hinge",
+      "limits": {"dofs": {"flexion": [-15, 165]}, "src": "the backstop outside the trained range (flexion 0-145 average, deep squat past 155, recurvatum to -10); the passive tibial rotation is not a free axis of the hinge (docs/design.md §4.2)"}, "parent": "femur", "child": "tibia", "at": "knee",
+      "rest_world": [0, 0, 0],
+      "dofs": [
+        { "name": "flexion", "axis": "X", "sign": 1, "glide": [0, 0, 0.1],
+          "norm": { "F": [-1.6, 141.9], "M": [-1.0, 137.7] }, "trained": { "both": [-5, 150] },
+          "src": "Soucie / CDC 20-44 y, archive.cdc.gov jointrom (spec/joints.md §3.1)",
+          "note": "negative is hyperextension; trained from the spec/joints.md §9 knee note (R, unverified). glide: the femur rolls back on the tibia 0.1 mm per degree (12 mm at 120°, spec/joints.md §9's 10-15 mm over 0-120°, linear where the spec says a spline), so the posterior tibial rim clears the femur in deep flexion" },
+        { "name": "rotation", "axis": "Y", "sign": -1,
+          "norm": { "both": [-30, 20] }, "trained": { "both": [-40, 25] },
+          "unverified": true, "note": "internal tibial positive; passive axial rotation 30-45° at 90° flexion, internal to about 20° (spec/joints.md §6, §9, R)" }
+      ],
+      "ligaments": ["acl", "pcl", "mcl", "lcl", "posterior_capsule"],
+      "muscles_limiting": ["rectus_femoris", "hamstrings", "gastrocnemius"],
+      "coupling": [
+        { "joint": "patellofemoral", "dof": "track", "from": "flexion", "ratio": 0.775, "unverified": true,
+          "note": "the patella follows the trochlea through knee flexion; ratio a design value (ligaments pass)" }
+      ]
+    },
+    {
+      "id": "patellofemoral", "sides": ["L", "R"], "type": "gliding", "parent": "femur", "child": "patella", "at": "knee",
+      "offset": ["femur.trochlea_x", "femur.trochlea_y", "femur.trochlea_z"],
+      "note": "centre of the trochlea's arc; the patella swings about it along the groove",
+      "dofs": [
+        { "name": "track", "axis": "X", "sign": 1,
+          "norm": { "both": [0, 110] },
+          "unverified": true, "note": "degrees of arc about the trochlear centre, distal positive; the rig couples it to knee flexion; range a design value" }
+      ],
+      "ligaments": [],
+      "muscles_limiting": []
+    },
+    {
+      "id": "tibiofibular", "sides": ["L", "R"], "type": "fixed", "parent": "tibia", "child": "fibula", "at": "fibula_head",
+      "dofs": [],
+      "ligaments": [],
+      "muscles_limiting": []
+    }
+  ]
+}

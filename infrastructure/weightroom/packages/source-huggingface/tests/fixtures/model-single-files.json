@@ -1,0 +1,120 @@
+{
+  "id": "Comfy-Org/Qwen-Image-2.1",
+  "author": "Comfy-Org",
+  "cardData": {
+    "base_model": [
+      "Qwen/Qwen-Image-2.1"
+    ],
+    "license": "other",
+    "tags": [
+      "comfyui",
+      "diffusion-single-file"
+    ]
+  },
+  "downloads": 6612052,
+  "gated": false,
+  "lastModified": "2026-09-29T16:14:55.000Z",
+  "library_name": "diffusion-single-file",
+  "likes": 962,
+  "sha": "cb504a4090723e43f17ad01cec0359490e2de613",
+  "tags": [
+    "diffusion-single-file",
+    "comfyui",
+    "base_model:Qwen/Qwen-Image-2.1",
+    "base_model:finetune:Qwen/Qwen-Image-2.1",
+    "license:other",
+    "region:us"
+  ],
+  "trendingScore": 99,
+  "siblings": [
+    {
+      "rfilename": ".gitattributes",
+      "size": 1519
+    },
+    {
+      "rfilename": "README.md",
+      "size": 4597
+    },
+    {
+      "rfilename": "diffusion_models/qwen_image_2.1_bf16.safetensors",
+      "size": 14230280616,
+      "lfs": {
+        "sha256": "89f4158d066cc33906a199fca85634f766892dd78f49b6698dabf187ac86c4bc",
+        "size": 14230280616
+      }
+    },
+    {
+      "rfilename": "diffusion_models/qwen_image_2.1_int8_convrot.safetensors",
+      "size": 7256783064,
+      "lfs": {
+        "sha256": "cb74113cb03faecd79611b01fd7fd642f0aa60d6f0b95086abee214d75eaa57d",
+        "size": 7256783064
+      }
+    },
+    {
+      "rfilename": "model_patches/qwen_image_2.1_fun_controlnet_union_bf16.safetensors",
+      "size": 7550977992,
+      "lfs": {
+        "sha256": "1f9dea8384ba167084f39f624908f1dbf2ea8a223bb4a8108a77dafa9b55bfe1",
+        "size": 7550977992
+      }
+    },
+    {
+      "rfilename": "model_patches/qwen_image_2.1_fun_controlnet_union_int8_convrot.safetensors",
+      "size": 3779298944,
+      "lfs": {
+        "sha256": "07aa961570ac0e03d4ca936aecd76854d077a33cde69b5092399afba01b3715d",
+        "size": 3779298944
+      }
+    },
+    {
+      "rfilename": "text_encoders/qwen3.5_9b_qwen_image_2.1_pe_i2i.int8_convrot.safetensors",
+      "size": 9471072252,
+      "lfs": {
+        "sha256": "32707d01b427e488af252b95c551989aad59f9fec611a694f5db6bde7f0f1f6c",
+        "size": 9471072252
+      }
+    },
+    {
+      "rfilename": "text_encoders/qwen3.5_9b_qwen_image_2.1_pe_t2i.int8_convrot.safetensors",
+      "size": 9471072252,
+      "lfs": {
+        "sha256": "9182abae56fe05459840a86d22abd21f972061c92fce032630af680c8c5178d3",
+        "size": 9471072252
+      }
+    },
+    {
+      "rfilename": "text_encoders/qwen3vl_8b_bf16.safetensors",
+      "size": 17534334616,
+      "lfs": {
+        "sha256": "68bdc82bc1b66851162ae656225e7e2068166b603db19bd5d5a3b90eb12669a9",
+        "size": 17534334616
+      }
+    },
+    {
+      "rfilename": "text_encoders/qwen3vl_8b_int8_convrot.safetensors",
+      "size": 9350798360,
+      "lfs": {
+        "sha256": "8bfd0f6e12abf2d2d697ecc888e5e90b0d6741d6708f05799f53afa560452e8f",
+        "size": 9350798360
+      }
+    },
+    {
+      "rfilename": "text_encoders/qwen3vl_8b_w4a8.safetensors",
+      "size": 6312105364,
+      "lfs": {
+        "sha256": "7754425e55e7bea2bfde4dde59a4cc236cb44e5ee9c215ea66ef8d47012824eb",
+        "size": 6312105364
+      }
+    },
+    {
+      "rfilename": "vae/qwen_image_2.1_vae_bf16.safetensors",
+      "size": 675509688,
+      "lfs": {
+        "sha256": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9",
+        "size": 675509688
+      }
+    }
+  ],
+  "createdAt": "2026-09-15T19:41:09.000Z"
+}

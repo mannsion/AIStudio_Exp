@@ -1,0 +1,27 @@
+{
+  "description": "Hunyuan3D-2.1 Paint PBR (visualbruno's ComfyUI-Hunyuan3d-2-1 pack): paints a mesh from one picture of the same object. BiRefNet cuts the object out of the picture; the mesh is UV-unwrapped (xatlas) when `unwrap` is on, rendered as normal and position maps from six cameras (0, 90, 180, 270 around, top and bottom), and the multiview model draws albedo and metallic-roughness views at `view_size` from the cut-out (DINOv2-giant reads it too); the views are baked into `texture_size` textures, the holes inpainted, and the textured GLB (base colour and metallic-roughness, the mesh's own frame and scale) is the output. The mesh comes from elsewhere and travels in the job like a picture. About 21 GB of VRAM: it runs alone on a card. Weights: Weightroom stage `paint21`.",
+  "parameters": {
+    "image": {"type": "image", "required": true},
+    "mesh": {"type": "mesh", "required": true},
+    "steps": {"type": "integer", "default": 10, "min": 1, "max": 100},
+    "guidance": {"type": "number", "default": 3.0, "min": 1, "max": 10},
+    "view_size": {"type": "integer", "default": 512, "min": 512, "max": 1024, "multiple": 256},
+    "texture_size": {"type": "integer", "default": 2048, "min": 512, "max": 4096, "multiple": 512},
+    "unwrap": {"type": "boolean", "default": true},
+    "seed": {"type": "seed"},
+    "background_removal": {"type": "string", "default": "birefnet.safetensors"}
+  },
+  "outputs": {"mesh": {"node": "9", "kind": "3d"}},
+  "graph": {
+    "1": {"class_type": "LoadImage", "inputs": {"image": "{{image}}"}, "_meta": {"title": "Loading the picture"}},
+    "2": {"class_type": "LoadBackgroundRemovalModel", "inputs": {"bg_removal_name": "{{background_removal}}"}},
+    "3": {"class_type": "RemoveBackground", "inputs": {"bg_removal_model": ["2", 0], "image": ["1", 0]}, "_meta": {"title": "Finding the object"}},
+    "4": {"class_type": "InvertMask", "inputs": {"mask": ["3", 0]}},
+    "5": {"class_type": "JoinImageWithAlpha", "inputs": {"image": ["1", 0], "alpha": ["4", 0]}},
+    "6": {"class_type": "Hy3D21LoadMesh", "inputs": {"glb_path": "{{mesh}}"}, "_meta": {"title": "Loading the mesh"}},
+    "7": {"class_type": "Hy3D21CameraConfig", "inputs": {"camera_azimuths": "0, 90, 180, 270, 0, 180", "camera_elevations": "0, 0, 0, 0, 90, -90", "view_weights": "1, 0.1, 0.5, 0.1, 0.05, 0.05", "ortho_scale": 1.0}},
+    "8": {"class_type": "Hy3DMultiViewsGenerator", "inputs": {"trimesh": ["6", 0], "camera_config": ["7", 0], "view_size": "{{view_size}}", "image": ["5", 0], "steps": "{{steps}}", "guidance_scale": "{{guidance}}", "texture_size": "{{texture_size}}", "unwrap_mesh": "{{unwrap}}", "seed": "{{seed}}"}, "_meta": {"title": "Drawing the views"}},
+    "10": {"class_type": "Hy3DBakeMultiViews", "inputs": {"pipeline": ["8", 0], "camera_config": ["8", 5], "albedo": ["8", 1], "mr": ["8", 2]}, "_meta": {"title": "Baking the textures"}},
+    "9": {"class_type": "Hy3DInPaint", "inputs": {"pipeline": ["10", 0], "albedo": ["10", 1], "albedo_mask": ["10", 2], "mr": ["10", 3], "mr_mask": ["10", 4], "output_mesh_name": "aistudio/hunyuan21-paint"}, "_meta": {"title": "Filling the gaps and saving"}}
+  }
+}

@@ -1,0 +1,688 @@
+{
+ "sourcePath": "unet/wan22EnhancedNSFWSVICamera_nsfwFASTMOVEV2Q8H.gguf",
+ "format": "gguf",
+ "version": 3,
+ "tensorCountReal": 1095,
+ "kv": {
+  "general.architecture": "wan",
+  "general.quantization_version": 2,
+  "general.file_type": 7
+ },
+ "tensors": [
+  {
+   "name": "patch_embedding.bias",
+   "type": 0,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "patch_embedding.weight",
+   "type": 0,
+   "shape": [
+    2,
+    2,
+    1,
+    36,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.cross_attn.k.bias",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.cross_attn.k.weight",
+   "type": 8,
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.cross_attn.norm_k.weight",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.cross_attn.norm_q.weight",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.cross_attn.o.bias",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.cross_attn.o.weight",
+   "type": 8,
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.cross_attn.q.bias",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.cross_attn.q.weight",
+   "type": 8,
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.cross_attn.v.bias",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.cross_attn.v.weight",
+   "type": 8,
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.ffn.0.bias",
+   "type": 1,
+   "shape": [
+    13824
+   ]
+  },
+  {
+   "name": "blocks.0.ffn.0.weight",
+   "type": 8,
+   "shape": [
+    5120,
+    13824
+   ]
+  },
+  {
+   "name": "blocks.0.ffn.2.bias",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.ffn.2.weight",
+   "type": 8,
+   "shape": [
+    13824,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.modulation",
+   "type": 1,
+   "shape": [
+    5120,
+    6,
+    1
+   ]
+  },
+  {
+   "name": "blocks.0.norm3.bias",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.norm3.weight",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.self_attn.k.bias",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.self_attn.k.weight",
+   "type": 8,
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.self_attn.norm_k.weight",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.self_attn.norm_q.weight",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.self_attn.o.bias",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.self_attn.o.weight",
+   "type": 8,
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.self_attn.q.bias",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.self_attn.q.weight",
+   "type": 8,
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.self_attn.v.bias",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.0.self_attn.v.weight",
+   "type": 8,
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.cross_attn.k.bias",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.cross_attn.k.weight",
+   "type": 8,
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.cross_attn.norm_k.weight",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.cross_attn.norm_q.weight",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.cross_attn.o.bias",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.cross_attn.o.weight",
+   "type": 8,
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.cross_attn.q.bias",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.cross_attn.q.weight",
+   "type": 8,
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.cross_attn.v.bias",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.cross_attn.v.weight",
+   "type": 8,
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.ffn.0.bias",
+   "type": 1,
+   "shape": [
+    13824
+   ]
+  },
+  {
+   "name": "blocks.1.ffn.0.weight",
+   "type": 8,
+   "shape": [
+    5120,
+    13824
+   ]
+  },
+  {
+   "name": "blocks.1.modulation",
+   "type": 1,
+   "shape": [
+    5120,
+    6,
+    1
+   ]
+  },
+  {
+   "name": "blocks.1.norm3.bias",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.norm3.weight",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.self_attn.k.bias",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.self_attn.k.weight",
+   "type": 8,
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.self_attn.norm_k.weight",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.self_attn.norm_q.weight",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.self_attn.o.bias",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.self_attn.o.weight",
+   "type": 8,
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.self_attn.q.bias",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.self_attn.q.weight",
+   "type": 8,
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.self_attn.v.bias",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.1.self_attn.v.weight",
+   "type": 8,
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.cross_attn.k.bias",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.cross_attn.k.weight",
+   "type": 8,
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.cross_attn.norm_k.weight",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.cross_attn.norm_q.weight",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.cross_attn.o.bias",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.cross_attn.o.weight",
+   "type": 8,
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.cross_attn.q.bias",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.cross_attn.q.weight",
+   "type": 8,
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.cross_attn.v.bias",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.cross_attn.v.weight",
+   "type": 8,
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.modulation",
+   "type": 1,
+   "shape": [
+    5120,
+    6,
+    1
+   ]
+  },
+  {
+   "name": "blocks.10.norm3.bias",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.norm3.weight",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.self_attn.k.bias",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.self_attn.k.weight",
+   "type": 8,
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.self_attn.norm_k.weight",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.self_attn.norm_q.weight",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.self_attn.o.bias",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.self_attn.o.weight",
+   "type": 8,
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.self_attn.q.bias",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.self_attn.q.weight",
+   "type": 8,
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.self_attn.v.bias",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "blocks.10.self_attn.v.weight",
+   "type": 8,
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "head.head.bias",
+   "type": 1,
+   "shape": [
+    64
+   ]
+  },
+  {
+   "name": "head.head.weight",
+   "type": 1,
+   "shape": [
+    5120,
+    64
+   ]
+  },
+  {
+   "name": "head.modulation",
+   "type": 1,
+   "shape": [
+    5120,
+    2,
+    1
+   ]
+  },
+  {
+   "name": "text_embedding.0.bias",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "text_embedding.0.weight",
+   "type": 1,
+   "shape": [
+    4096,
+    5120
+   ]
+  },
+  {
+   "name": "text_embedding.2.bias",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "text_embedding.2.weight",
+   "type": 1,
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "time_embedding.0.bias",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "time_embedding.0.weight",
+   "type": 1,
+   "shape": [
+    256,
+    5120
+   ]
+  },
+  {
+   "name": "time_embedding.2.bias",
+   "type": 1,
+   "shape": [
+    5120
+   ]
+  },
+  {
+   "name": "time_embedding.2.weight",
+   "type": 1,
+   "shape": [
+    5120,
+    5120
+   ]
+  },
+  {
+   "name": "time_projection.1.bias",
+   "type": 1,
+   "shape": [
+    30720
+   ]
+  },
+  {
+   "name": "time_projection.1.weight",
+   "type": 1,
+   "shape": [
+    5120,
+    30720
+   ]
+  }
+ ]
+}

@@ -1,0 +1,917 @@
+{
+  "schema": "aistudio.bodyplan.ligaments/1",
+  "records": [
+    {
+      "id": "anterior_longitudinal_lumbosacral", "joint": "lumbosacral",
+      "bundles": [
+        {"name": "main", "from": "sacrum.promontory", "to": "l5.body_anterior", "strain_rest": 0.0, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "ALL across L5-S1 (spec/joints.md §5: extension), sacral promontory to the front of L5. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "supraspinous_lumbosacral", "joint": "lumbosacral",
+      "bundles": [
+        {"name": "main", "from": "sacrum.posterior_superior_iliac_level", "to": "l5.spinous_tip", "strain_rest": 0.1968, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Supraspinous ligament across L5-S1 (spec/joints.md §5: flexion), the median sacral crest at the PSIS level to the L5 spinous tip. The sacrum declares no lamina, facet or posterior S1 body point, so the flavum, capsule and PLL of L5-S1 are left out; the iliolumbar ligament (pelvis.json) is the other ceiling here. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "anterior_longitudinal_l4_l5", "joint": "l4_l5",
+      "bundles": [
+        {"name": "main", "from": "l5.body_anterior", "to": "l4.body_anterior", "strain_rest": -0.0048, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "ALL, lumbar level (norm flexion 10.7 / extension 5.3 per level, F) (spec/joints.md §5: extension, behind facet contact). strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "posterior_longitudinal_l4_l5", "joint": "l4_l5",
+      "bundles": [
+        {"name": "left", "from": "l5.pedicle", "to": "l4.pedicle", "strain_rest": 0.0973, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "PLL, lumbar level (norm flexion 10.7 / extension 5.3 per level, F) (spec/joints.md §5: flexion, a ceiling). The posterior body wall is not declared; the pedicles are the nearest points behind the body. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "ligamentum_flavum_l4_l5", "joint": "l4_l5",
+      "bundles": [
+        {"name": "left", "from": "l5.lamina", "to": "l4.lamina", "strain_rest": 0.2242, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Ligamentum flavum, lumbar level (norm flexion 10.7 / extension 5.3 per level, F) (spec/joints.md §5: flexion). The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "supraspinous_l4_l5", "joint": "l4_l5",
+      "bundles": [
+        {"name": "main", "from": "l5.spinous_tip", "to": "l4.spinous_tip", "strain_rest": 0.8352, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Supraspinous ligament, lumbar level (norm flexion 10.7 / extension 5.3 per level, F) (spec/joints.md §5: flexion): ends flexion at the level's norm. The interspinous ligament needs the spinous roots, which are not declared (only the tips), and is left out. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "capsular_l4_l5", "joint": "l4_l5",
+      "bundles": [
+        {"name": "left", "from": "l5.facet_superior", "to": "l4.facet_inferior", "strain_rest": 0.6663, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Facet capsule, lumbar level (norm flexion 10.7 / extension 5.3 per level, F) (spec/joints.md §5: flexion): between the two articular surface centres, one facet gap (4 mm) apart at rest, so small slides stretch it by tens of percent; the limit is set past the level's flexion norm. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "anterior_longitudinal_l3_l4", "joint": "l3_l4",
+      "bundles": [
+        {"name": "main", "from": "l4.body_anterior", "to": "l3.body_anterior", "strain_rest": -0.0048, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "ALL, lumbar level (norm flexion 10.7 / extension 5.3 per level, F) (spec/joints.md §5: extension, behind facet contact). strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "posterior_longitudinal_l3_l4", "joint": "l3_l4",
+      "bundles": [
+        {"name": "left", "from": "l4.pedicle", "to": "l3.pedicle", "strain_rest": 0.0787, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "PLL, lumbar level (norm flexion 10.7 / extension 5.3 per level, F) (spec/joints.md §5: flexion, a ceiling). The posterior body wall is not declared; the pedicles are the nearest points behind the body. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "ligamentum_flavum_l3_l4", "joint": "l3_l4",
+      "bundles": [
+        {"name": "left", "from": "l4.lamina", "to": "l3.lamina", "strain_rest": 0.1696, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Ligamentum flavum, lumbar level (norm flexion 10.7 / extension 5.3 per level, F) (spec/joints.md §5: flexion). The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "supraspinous_l3_l4", "joint": "l3_l4",
+      "bundles": [
+        {"name": "main", "from": "l4.spinous_tip", "to": "l3.spinous_tip", "strain_rest": 0.5669, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Supraspinous ligament, lumbar level (norm flexion 10.7 / extension 5.3 per level, F) (spec/joints.md §5: flexion): ends flexion at the level's norm. The interspinous ligament needs the spinous roots, which are not declared (only the tips), and is left out. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "capsular_l3_l4", "joint": "l3_l4",
+      "bundles": [
+        {"name": "left", "from": "l4.facet_superior", "to": "l3.facet_inferior", "strain_rest": 0.6054, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Facet capsule, lumbar level (norm flexion 10.7 / extension 5.3 per level, F) (spec/joints.md §5: flexion): between the two articular surface centres, one facet gap (4 mm) apart at rest, so small slides stretch it by tens of percent; the limit is set past the level's flexion norm. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "anterior_longitudinal_l2_l3", "joint": "l2_l3",
+      "bundles": [
+        {"name": "main", "from": "l3.body_anterior", "to": "l2.body_anterior", "strain_rest": -0.0048, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "ALL, lumbar level (norm flexion 10.7 / extension 5.3 per level, F) (spec/joints.md §5: extension, behind facet contact). strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "posterior_longitudinal_l2_l3", "joint": "l2_l3",
+      "bundles": [
+        {"name": "left", "from": "l3.pedicle", "to": "l2.pedicle", "strain_rest": 0.0706, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "PLL, lumbar level (norm flexion 10.7 / extension 5.3 per level, F) (spec/joints.md §5: flexion, a ceiling). The posterior body wall is not declared; the pedicles are the nearest points behind the body. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "ligamentum_flavum_l2_l3", "joint": "l2_l3",
+      "bundles": [
+        {"name": "left", "from": "l3.lamina", "to": "l2.lamina", "strain_rest": 0.1531, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Ligamentum flavum, lumbar level (norm flexion 10.7 / extension 5.3 per level, F) (spec/joints.md §5: flexion). The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "supraspinous_l2_l3", "joint": "l2_l3",
+      "bundles": [
+        {"name": "main", "from": "l3.spinous_tip", "to": "l2.spinous_tip", "strain_rest": 0.5036, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Supraspinous ligament, lumbar level (norm flexion 10.7 / extension 5.3 per level, F) (spec/joints.md §5: flexion): ends flexion at the level's norm. The interspinous ligament needs the spinous roots, which are not declared (only the tips), and is left out. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "capsular_l2_l3", "joint": "l2_l3",
+      "bundles": [
+        {"name": "left", "from": "l3.facet_superior", "to": "l2.facet_inferior", "strain_rest": 0.5714, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Facet capsule, lumbar level (norm flexion 10.7 / extension 5.3 per level, F) (spec/joints.md §5: flexion): between the two articular surface centres, one facet gap (4 mm) apart at rest, so small slides stretch it by tens of percent; the limit is set past the level's flexion norm. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "anterior_longitudinal_l1_l2", "joint": "l1_l2",
+      "bundles": [
+        {"name": "main", "from": "l2.body_anterior", "to": "l1.body_anterior", "strain_rest": -0.0048, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "ALL, lumbar level (norm flexion 10.7 / extension 5.3 per level, F) (spec/joints.md §5: extension, behind facet contact). strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "posterior_longitudinal_l1_l2", "joint": "l1_l2",
+      "bundles": [
+        {"name": "left", "from": "l2.pedicle", "to": "l1.pedicle", "strain_rest": 0.0698, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "PLL, lumbar level (norm flexion 10.7 / extension 5.3 per level, F) (spec/joints.md §5: flexion, a ceiling). The posterior body wall is not declared; the pedicles are the nearest points behind the body. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "ligamentum_flavum_l1_l2", "joint": "l1_l2",
+      "bundles": [
+        {"name": "left", "from": "l2.lamina", "to": "l1.lamina", "strain_rest": 0.1532, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Ligamentum flavum, lumbar level (norm flexion 10.7 / extension 5.3 per level, F) (spec/joints.md §5: flexion). The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "supraspinous_l1_l2", "joint": "l1_l2",
+      "bundles": [
+        {"name": "main", "from": "l2.spinous_tip", "to": "l1.spinous_tip", "strain_rest": 0.4366, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Supraspinous ligament, lumbar level (norm flexion 10.7 / extension 5.3 per level, F) (spec/joints.md §5: flexion): ends flexion at the level's norm. The interspinous ligament needs the spinous roots, which are not declared (only the tips), and is left out. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "capsular_l1_l2", "joint": "l1_l2",
+      "bundles": [
+        {"name": "left", "from": "l2.facet_superior", "to": "l1.facet_inferior", "strain_rest": 0.5714, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Facet capsule, lumbar level (norm flexion 10.7 / extension 5.3 per level, F) (spec/joints.md §5: flexion): between the two articular surface centres, one facet gap (4 mm) apart at rest, so small slides stretch it by tens of percent; the limit is set past the level's flexion norm. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "anterior_longitudinal_t12_l1", "joint": "t12_l1",
+      "bundles": [
+        {"name": "main", "from": "l1.body_anterior", "to": "t12.body_anterior", "strain_rest": -0.0048, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "ALL, lumbar level (norm flexion 10.7 / extension 5.3 per level, F) (spec/joints.md §5: extension, behind facet contact). strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "posterior_longitudinal_t12_l1", "joint": "t12_l1",
+      "bundles": [
+        {"name": "left", "from": "l1.pedicle", "to": "t12.pedicle", "strain_rest": 0.0286, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "PLL, lumbar level (norm flexion 10.7 / extension 5.3 per level, F) (spec/joints.md §5: flexion, a ceiling). The posterior body wall is not declared; the pedicles are the nearest points behind the body. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "ligamentum_flavum_t12_l1", "joint": "t12_l1",
+      "bundles": [
+        {"name": "left", "from": "l1.lamina", "to": "t12.lamina", "strain_rest": 0.0762, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Ligamentum flavum, lumbar level (norm flexion 10.7 / extension 5.3 per level, F) (spec/joints.md §5: flexion). The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "supraspinous_t12_l1", "joint": "t12_l1",
+      "bundles": [
+        {"name": "main", "from": "l1.spinous_tip", "to": "t12.spinous_tip", "strain_rest": 0.1952, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Supraspinous ligament, lumbar level (norm flexion 10.7 / extension 5.3 per level, F) (spec/joints.md §5: flexion): ends flexion at the level's norm. The interspinous ligament needs the spinous roots, which are not declared (only the tips), and is left out. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "capsular_t12_l1", "joint": "t12_l1",
+      "bundles": [
+        {"name": "left", "from": "l1.facet_superior", "to": "t12.facet_inferior", "strain_rest": 0.5714, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Facet capsule, lumbar level (norm flexion 10.7 / extension 5.3 per level, F) (spec/joints.md §5: flexion): between the two articular surface centres, one facet gap (4 mm) apart at rest, so small slides stretch it by tens of percent; the limit is set past the level's flexion norm. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "anterior_longitudinal_t11_t12", "joint": "t11_t12",
+      "bundles": [
+        {"name": "main", "from": "t12.body_anterior", "to": "t11.body_anterior", "strain_rest": -0.0095, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "ALL, thoracolumbar level with the lumbar norm (flexion 10.7 / extension 5.3) on thoracic geometry (spec/joints.md §5: extension, behind facet contact). strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "posterior_longitudinal_t11_t12", "joint": "t11_t12",
+      "bundles": [
+        {"name": "left", "from": "t12.pedicle", "to": "t11.pedicle", "strain_rest": 0.0286, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "PLL, thoracolumbar level with the lumbar norm (flexion 10.7 / extension 5.3) on thoracic geometry (spec/joints.md §5: flexion, a ceiling). The posterior body wall is not declared; the pedicles are the nearest points behind the body. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "ligamentum_flavum_t11_t12", "joint": "t11_t12",
+      "bundles": [
+        {"name": "left", "from": "t12.lamina", "to": "t11.lamina", "strain_rest": 0.0952, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Ligamentum flavum, thoracolumbar level with the lumbar norm (flexion 10.7 / extension 5.3) on thoracic geometry (spec/joints.md §5: flexion). The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "supraspinous_t11_t12", "joint": "t11_t12",
+      "bundles": [
+        {"name": "main", "from": "t12.spinous_tip", "to": "t11.spinous_tip", "strain_rest": 0.2857, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Supraspinous ligament, thoracolumbar level with the lumbar norm (flexion 10.7 / extension 5.3) on thoracic geometry (spec/joints.md §5: flexion): ends flexion at the level's norm. The interspinous ligament needs the spinous roots, which are not declared (only the tips), and is left out. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "capsular_t11_t12", "joint": "t11_t12",
+      "bundles": [
+        {"name": "left", "from": "t12.facet_superior", "to": "t11.facet_inferior", "strain_rest": 0.5238, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Facet capsule, thoracolumbar level with the lumbar norm (flexion 10.7 / extension 5.3) on thoracic geometry (spec/joints.md §5: flexion): between the two articular surface centres, one facet gap (4 mm) apart at rest, so small slides stretch it by tens of percent; the limit is set past the level's flexion norm. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "anterior_longitudinal_t10_t11", "joint": "t10_t11",
+      "bundles": [
+        {"name": "main", "from": "t11.body_anterior", "to": "t10.body_anterior", "strain_rest": -0.0267, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "ALL, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: extension, behind facet contact). strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "posterior_longitudinal_t10_t11", "joint": "t10_t11",
+      "bundles": [
+        {"name": "left", "from": "t11.pedicle", "to": "t10.pedicle", "strain_rest": 0.0, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "PLL, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: flexion, a ceiling). The posterior body wall is not declared; the pedicles are the nearest points behind the body. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "ligamentum_flavum_t10_t11", "joint": "t10_t11",
+      "bundles": [
+        {"name": "left", "from": "t11.lamina", "to": "t10.lamina", "strain_rest": 0.0095, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Ligamentum flavum, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: flexion). The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "supraspinous_t10_t11", "joint": "t10_t11",
+      "bundles": [
+        {"name": "main", "from": "t11.spinous_tip", "to": "t10.spinous_tip", "strain_rest": 0.0476, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Supraspinous ligament, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: flexion): ends flexion at the level's norm. The interspinous ligament needs the spinous roots, which are not declared (only the tips), and is left out. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "capsular_t10_t11", "joint": "t10_t11",
+      "bundles": [
+        {"name": "left", "from": "t11.facet_superior", "to": "t10.facet_inferior", "strain_rest": 0.1905, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Facet capsule, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: flexion): between the two articular surface centres, one facet gap (4 mm) apart at rest, so small slides stretch it by tens of percent; the limit is set past the level's flexion and axial-rotation norm. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "anterior_longitudinal_t9_t10", "joint": "t9_t10",
+      "bundles": [
+        {"name": "main", "from": "t10.body_anterior", "to": "t9.body_anterior", "strain_rest": -0.0267, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "ALL, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: extension, behind facet contact). strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "posterior_longitudinal_t9_t10", "joint": "t9_t10",
+      "bundles": [
+        {"name": "left", "from": "t10.pedicle", "to": "t9.pedicle", "strain_rest": 0.0, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "PLL, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: flexion, a ceiling). The posterior body wall is not declared; the pedicles are the nearest points behind the body. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "ligamentum_flavum_t9_t10", "joint": "t9_t10",
+      "bundles": [
+        {"name": "left", "from": "t10.lamina", "to": "t9.lamina", "strain_rest": 0.0095, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Ligamentum flavum, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: flexion). The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "supraspinous_t9_t10", "joint": "t9_t10",
+      "bundles": [
+        {"name": "main", "from": "t10.spinous_tip", "to": "t9.spinous_tip", "strain_rest": 0.0476, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Supraspinous ligament, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: flexion): ends flexion at the level's norm. The interspinous ligament needs the spinous roots, which are not declared (only the tips), and is left out. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "capsular_t9_t10", "joint": "t9_t10",
+      "bundles": [
+        {"name": "left", "from": "t10.facet_superior", "to": "t9.facet_inferior", "strain_rest": 0.1905, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Facet capsule, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: flexion): between the two articular surface centres, one facet gap (4 mm) apart at rest, so small slides stretch it by tens of percent; the limit is set past the level's flexion and axial-rotation norm. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "anterior_longitudinal_t8_t9", "joint": "t8_t9",
+      "bundles": [
+        {"name": "main", "from": "t9.body_anterior", "to": "t8.body_anterior", "strain_rest": -0.0267, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "ALL, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: extension, behind facet contact). strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "posterior_longitudinal_t8_t9", "joint": "t8_t9",
+      "bundles": [
+        {"name": "left", "from": "t9.pedicle", "to": "t8.pedicle", "strain_rest": 0.0, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "PLL, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: flexion, a ceiling). The posterior body wall is not declared; the pedicles are the nearest points behind the body. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "ligamentum_flavum_t8_t9", "joint": "t8_t9",
+      "bundles": [
+        {"name": "left", "from": "t9.lamina", "to": "t8.lamina", "strain_rest": 0.0095, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Ligamentum flavum, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: flexion). The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "supraspinous_t8_t9", "joint": "t8_t9",
+      "bundles": [
+        {"name": "main", "from": "t9.spinous_tip", "to": "t8.spinous_tip", "strain_rest": 0.0476, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Supraspinous ligament, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: flexion): ends flexion at the level's norm. The interspinous ligament needs the spinous roots, which are not declared (only the tips), and is left out. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "capsular_t8_t9", "joint": "t8_t9",
+      "bundles": [
+        {"name": "left", "from": "t9.facet_superior", "to": "t8.facet_inferior", "strain_rest": 0.1905, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Facet capsule, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: flexion): between the two articular surface centres, one facet gap (4 mm) apart at rest, so small slides stretch it by tens of percent; the limit is set past the level's flexion and axial-rotation norm. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "anterior_longitudinal_t7_t8", "joint": "t7_t8",
+      "bundles": [
+        {"name": "main", "from": "t8.body_anterior", "to": "t7.body_anterior", "strain_rest": -0.0267, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "ALL, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: extension, behind facet contact). strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "posterior_longitudinal_t7_t8", "joint": "t7_t8",
+      "bundles": [
+        {"name": "left", "from": "t8.pedicle", "to": "t7.pedicle", "strain_rest": 0.0, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "PLL, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: flexion, a ceiling). The posterior body wall is not declared; the pedicles are the nearest points behind the body. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "ligamentum_flavum_t7_t8", "joint": "t7_t8",
+      "bundles": [
+        {"name": "left", "from": "t8.lamina", "to": "t7.lamina", "strain_rest": 0.0095, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Ligamentum flavum, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: flexion). The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "supraspinous_t7_t8", "joint": "t7_t8",
+      "bundles": [
+        {"name": "main", "from": "t8.spinous_tip", "to": "t7.spinous_tip", "strain_rest": 0.0476, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Supraspinous ligament, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: flexion): ends flexion at the level's norm. The interspinous ligament needs the spinous roots, which are not declared (only the tips), and is left out. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "capsular_t7_t8", "joint": "t7_t8",
+      "bundles": [
+        {"name": "left", "from": "t8.facet_superior", "to": "t7.facet_inferior", "strain_rest": 0.1905, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Facet capsule, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: flexion): between the two articular surface centres, one facet gap (4 mm) apart at rest, so small slides stretch it by tens of percent; the limit is set past the level's flexion and axial-rotation norm. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "anterior_longitudinal_t6_t7", "joint": "t6_t7",
+      "bundles": [
+        {"name": "main", "from": "t7.body_anterior", "to": "t6.body_anterior", "strain_rest": -0.0267, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "ALL, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: extension, behind facet contact). strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "posterior_longitudinal_t6_t7", "joint": "t6_t7",
+      "bundles": [
+        {"name": "left", "from": "t7.pedicle", "to": "t6.pedicle", "strain_rest": 0.0, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "PLL, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: flexion, a ceiling). The posterior body wall is not declared; the pedicles are the nearest points behind the body. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "ligamentum_flavum_t6_t7", "joint": "t6_t7",
+      "bundles": [
+        {"name": "left", "from": "t7.lamina", "to": "t6.lamina", "strain_rest": 0.0095, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Ligamentum flavum, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: flexion). The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "supraspinous_t6_t7", "joint": "t6_t7",
+      "bundles": [
+        {"name": "main", "from": "t7.spinous_tip", "to": "t6.spinous_tip", "strain_rest": 0.0476, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Supraspinous ligament, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: flexion): ends flexion at the level's norm. The interspinous ligament needs the spinous roots, which are not declared (only the tips), and is left out. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "capsular_t6_t7", "joint": "t6_t7",
+      "bundles": [
+        {"name": "left", "from": "t7.facet_superior", "to": "t6.facet_inferior", "strain_rest": 0.1905, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Facet capsule, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: flexion): between the two articular surface centres, one facet gap (4 mm) apart at rest, so small slides stretch it by tens of percent; the limit is set past the level's flexion and axial-rotation norm. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "anterior_longitudinal_t5_t6", "joint": "t5_t6",
+      "bundles": [
+        {"name": "main", "from": "t6.body_anterior", "to": "t5.body_anterior", "strain_rest": -0.0267, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "ALL, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: extension, behind facet contact). strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "posterior_longitudinal_t5_t6", "joint": "t5_t6",
+      "bundles": [
+        {"name": "left", "from": "t6.pedicle", "to": "t5.pedicle", "strain_rest": 0.0, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "PLL, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: flexion, a ceiling). The posterior body wall is not declared; the pedicles are the nearest points behind the body. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "ligamentum_flavum_t5_t6", "joint": "t5_t6",
+      "bundles": [
+        {"name": "left", "from": "t6.lamina", "to": "t5.lamina", "strain_rest": 0.0095, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Ligamentum flavum, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: flexion). The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "supraspinous_t5_t6", "joint": "t5_t6",
+      "bundles": [
+        {"name": "main", "from": "t6.spinous_tip", "to": "t5.spinous_tip", "strain_rest": 0.0476, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Supraspinous ligament, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: flexion): ends flexion at the level's norm. The interspinous ligament needs the spinous roots, which are not declared (only the tips), and is left out. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "capsular_t5_t6", "joint": "t5_t6",
+      "bundles": [
+        {"name": "left", "from": "t6.facet_superior", "to": "t5.facet_inferior", "strain_rest": 0.1905, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Facet capsule, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: flexion): between the two articular surface centres, one facet gap (4 mm) apart at rest, so small slides stretch it by tens of percent; the limit is set past the level's flexion and axial-rotation norm. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "anterior_longitudinal_t4_t5", "joint": "t4_t5",
+      "bundles": [
+        {"name": "main", "from": "t5.body_anterior", "to": "t4.body_anterior", "strain_rest": -0.0267, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "ALL, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: extension, behind facet contact). strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "posterior_longitudinal_t4_t5", "joint": "t4_t5",
+      "bundles": [
+        {"name": "left", "from": "t5.pedicle", "to": "t4.pedicle", "strain_rest": 0.0, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "PLL, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: flexion, a ceiling). The posterior body wall is not declared; the pedicles are the nearest points behind the body. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "ligamentum_flavum_t4_t5", "joint": "t4_t5",
+      "bundles": [
+        {"name": "left", "from": "t5.lamina", "to": "t4.lamina", "strain_rest": 0.0095, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Ligamentum flavum, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: flexion). The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "supraspinous_t4_t5", "joint": "t4_t5",
+      "bundles": [
+        {"name": "main", "from": "t5.spinous_tip", "to": "t4.spinous_tip", "strain_rest": 0.0476, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Supraspinous ligament, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: flexion): ends flexion at the level's norm. The interspinous ligament needs the spinous roots, which are not declared (only the tips), and is left out. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "capsular_t4_t5", "joint": "t4_t5",
+      "bundles": [
+        {"name": "left", "from": "t5.facet_superior", "to": "t4.facet_inferior", "strain_rest": 0.1905, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Facet capsule, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: flexion): between the two articular surface centres, one facet gap (4 mm) apart at rest, so small slides stretch it by tens of percent; the limit is set past the level's flexion and axial-rotation norm. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "anterior_longitudinal_t3_t4", "joint": "t3_t4",
+      "bundles": [
+        {"name": "main", "from": "t4.body_anterior", "to": "t3.body_anterior", "strain_rest": -0.0267, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "ALL, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: extension, behind facet contact). strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "posterior_longitudinal_t3_t4", "joint": "t3_t4",
+      "bundles": [
+        {"name": "left", "from": "t4.pedicle", "to": "t3.pedicle", "strain_rest": 0.0, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "PLL, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: flexion, a ceiling). The posterior body wall is not declared; the pedicles are the nearest points behind the body. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "ligamentum_flavum_t3_t4", "joint": "t3_t4",
+      "bundles": [
+        {"name": "left", "from": "t4.lamina", "to": "t3.lamina", "strain_rest": 0.0095, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Ligamentum flavum, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: flexion). The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "supraspinous_t3_t4", "joint": "t3_t4",
+      "bundles": [
+        {"name": "main", "from": "t4.spinous_tip", "to": "t3.spinous_tip", "strain_rest": 0.0476, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Supraspinous ligament, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: flexion): ends flexion at the level's norm. The interspinous ligament needs the spinous roots, which are not declared (only the tips), and is left out. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "capsular_t3_t4", "joint": "t3_t4",
+      "bundles": [
+        {"name": "left", "from": "t4.facet_superior", "to": "t3.facet_inferior", "strain_rest": 0.1905, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Facet capsule, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: flexion): between the two articular surface centres, one facet gap (4 mm) apart at rest, so small slides stretch it by tens of percent; the limit is set past the level's flexion and axial-rotation norm. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "anterior_longitudinal_t2_t3", "joint": "t2_t3",
+      "bundles": [
+        {"name": "main", "from": "t3.body_anterior", "to": "t2.body_anterior", "strain_rest": -0.0267, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "ALL, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: extension, behind facet contact). strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "posterior_longitudinal_t2_t3", "joint": "t2_t3",
+      "bundles": [
+        {"name": "left", "from": "t3.pedicle", "to": "t2.pedicle", "strain_rest": 0.0, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "PLL, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: flexion, a ceiling). The posterior body wall is not declared; the pedicles are the nearest points behind the body. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "ligamentum_flavum_t2_t3", "joint": "t2_t3",
+      "bundles": [
+        {"name": "left", "from": "t3.lamina", "to": "t2.lamina", "strain_rest": 0.0095, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Ligamentum flavum, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: flexion). The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "supraspinous_t2_t3", "joint": "t2_t3",
+      "bundles": [
+        {"name": "main", "from": "t3.spinous_tip", "to": "t2.spinous_tip", "strain_rest": 0.0476, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Supraspinous ligament, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: flexion): ends flexion at the level's norm. The interspinous ligament needs the spinous roots, which are not declared (only the tips), and is left out. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "capsular_t2_t3", "joint": "t2_t3",
+      "bundles": [
+        {"name": "left", "from": "t3.facet_superior", "to": "t2.facet_inferior", "strain_rest": 0.1905, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Facet capsule, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: flexion): between the two articular surface centres, one facet gap (4 mm) apart at rest, so small slides stretch it by tens of percent; the limit is set past the level's flexion and axial-rotation norm. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "anterior_longitudinal_t1_t2", "joint": "t1_t2",
+      "bundles": [
+        {"name": "main", "from": "t2.body_anterior", "to": "t1.body_anterior", "strain_rest": -0.0267, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "ALL, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: extension, behind facet contact). strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "posterior_longitudinal_t1_t2", "joint": "t1_t2",
+      "bundles": [
+        {"name": "left", "from": "t2.pedicle", "to": "t1.pedicle", "strain_rest": 0.0, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "PLL, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: flexion, a ceiling). The posterior body wall is not declared; the pedicles are the nearest points behind the body. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "ligamentum_flavum_t1_t2", "joint": "t1_t2",
+      "bundles": [
+        {"name": "left", "from": "t2.lamina", "to": "t1.lamina", "strain_rest": 0.0095, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Ligamentum flavum, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: flexion). The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "supraspinous_t1_t2", "joint": "t1_t2",
+      "bundles": [
+        {"name": "main", "from": "t2.spinous_tip", "to": "t1.spinous_tip", "strain_rest": 0.0476, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Supraspinous ligament, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: flexion): ends flexion at the level's norm. The interspinous ligament needs the spinous roots, which are not declared (only the tips), and is left out. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "capsular_t1_t2", "joint": "t1_t2",
+      "bundles": [
+        {"name": "left", "from": "t2.facet_superior", "to": "t1.facet_inferior", "strain_rest": 0.1905, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Facet capsule, thoracic level (norm flexion and extension 2.5, lateral 6, rotation 7.5) (spec/joints.md §5: flexion): between the two articular surface centres, one facet gap (4 mm) apart at rest, so small slides stretch it by tens of percent; the limit is set past the level's flexion and axial-rotation norm. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "anterior_longitudinal_c7_t1", "joint": "c7_t1",
+      "bundles": [
+        {"name": "main", "from": "t1.body_anterior", "to": "c7.body_anterior", "strain_rest": 0.0095, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "ALL, cervical level (norm flexion 5.7, extension 7.8, rotation 4.4) (spec/joints.md §5: extension, behind facet contact). strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "posterior_longitudinal_c7_t1", "joint": "c7_t1",
+      "bundles": [
+        {"name": "left", "from": "t1.pedicle", "to": "c7.pedicle", "strain_rest": 0.0571, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "PLL, cervical level (norm flexion 5.7, extension 7.8, rotation 4.4) (spec/joints.md §5: flexion, a ceiling). The posterior body wall is not declared; the pedicles are the nearest points behind the body. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "ligamentum_flavum_c7_t1", "joint": "c7_t1",
+      "bundles": [
+        {"name": "left", "from": "t1.lamina", "to": "c7.lamina", "strain_rest": 0.0571, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Ligamentum flavum, cervical level (norm flexion 5.7, extension 7.8, rotation 4.4) (spec/joints.md §5: flexion). The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "supraspinous_c7_t1", "joint": "c7_t1",
+      "bundles": [
+        {"name": "main", "from": "t1.spinous_tip", "to": "c7.spinous_tip", "strain_rest": 0.1333, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Supraspinous ligament (the nuchal ligament in the neck), cervical level (norm flexion 5.7, extension 7.8, rotation 4.4) (spec/joints.md §5: flexion): ends flexion at the level's norm. The interspinous ligament needs the spinous roots, which are not declared (only the tips), and is left out. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "capsular_c7_t1", "joint": "c7_t1",
+      "bundles": [
+        {"name": "left", "from": "t1.facet_superior", "to": "c7.facet_inferior", "strain_rest": 0.2381, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Facet capsule, cervical level (norm flexion 5.7, extension 7.8, rotation 4.4) (spec/joints.md §5: flexion): between the two articular surface centres, one facet gap (4 mm) apart at rest, so small slides stretch it by tens of percent; the limit is set past the level's flexion and axial-rotation norm. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "anterior_longitudinal_c6_c7", "joint": "c6_c7",
+      "bundles": [
+        {"name": "main", "from": "c7.body_anterior", "to": "c6.body_anterior", "strain_rest": 0.0095, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "ALL, cervical level (norm flexion 5.7, extension 7.8, rotation 4.4) (spec/joints.md §5: extension, behind facet contact). strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "posterior_longitudinal_c6_c7", "joint": "c6_c7",
+      "bundles": [
+        {"name": "left", "from": "c7.pedicle", "to": "c6.pedicle", "strain_rest": 0.0571, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "PLL, cervical level (norm flexion 5.7, extension 7.8, rotation 4.4) (spec/joints.md §5: flexion, a ceiling). The posterior body wall is not declared; the pedicles are the nearest points behind the body. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "ligamentum_flavum_c6_c7", "joint": "c6_c7",
+      "bundles": [
+        {"name": "left", "from": "c7.lamina", "to": "c6.lamina", "strain_rest": 0.0571, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Ligamentum flavum, cervical level (norm flexion 5.7, extension 7.8, rotation 4.4) (spec/joints.md §5: flexion). The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "supraspinous_c6_c7", "joint": "c6_c7",
+      "bundles": [
+        {"name": "main", "from": "c7.spinous_tip", "to": "c6.spinous_tip", "strain_rest": 0.1333, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Supraspinous ligament (the nuchal ligament in the neck), cervical level (norm flexion 5.7, extension 7.8, rotation 4.4) (spec/joints.md §5: flexion): ends flexion at the level's norm. The interspinous ligament needs the spinous roots, which are not declared (only the tips), and is left out. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "capsular_c6_c7", "joint": "c6_c7",
+      "bundles": [
+        {"name": "left", "from": "c7.facet_superior", "to": "c6.facet_inferior", "strain_rest": 0.2381, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Facet capsule, cervical level (norm flexion 5.7, extension 7.8, rotation 4.4) (spec/joints.md §5: flexion): between the two articular surface centres, one facet gap (4 mm) apart at rest, so small slides stretch it by tens of percent; the limit is set past the level's flexion and axial-rotation norm. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "anterior_longitudinal_c5_c6", "joint": "c5_c6",
+      "bundles": [
+        {"name": "main", "from": "c6.body_anterior", "to": "c5.body_anterior", "strain_rest": 0.0095, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "ALL, cervical level (norm flexion 5.7, extension 7.8, rotation 4.4) (spec/joints.md §5: extension, behind facet contact). strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "posterior_longitudinal_c5_c6", "joint": "c5_c6",
+      "bundles": [
+        {"name": "left", "from": "c6.pedicle", "to": "c5.pedicle", "strain_rest": 0.0571, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "PLL, cervical level (norm flexion 5.7, extension 7.8, rotation 4.4) (spec/joints.md §5: flexion, a ceiling). The posterior body wall is not declared; the pedicles are the nearest points behind the body. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "ligamentum_flavum_c5_c6", "joint": "c5_c6",
+      "bundles": [
+        {"name": "left", "from": "c6.lamina", "to": "c5.lamina", "strain_rest": 0.0571, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Ligamentum flavum, cervical level (norm flexion 5.7, extension 7.8, rotation 4.4) (spec/joints.md §5: flexion). The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "supraspinous_c5_c6", "joint": "c5_c6",
+      "bundles": [
+        {"name": "main", "from": "c6.spinous_tip", "to": "c5.spinous_tip", "strain_rest": 0.1333, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Supraspinous ligament (the nuchal ligament in the neck), cervical level (norm flexion 5.7, extension 7.8, rotation 4.4) (spec/joints.md §5: flexion): ends flexion at the level's norm. The interspinous ligament needs the spinous roots, which are not declared (only the tips), and is left out. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "capsular_c5_c6", "joint": "c5_c6",
+      "bundles": [
+        {"name": "left", "from": "c6.facet_superior", "to": "c5.facet_inferior", "strain_rest": 0.2381, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Facet capsule, cervical level (norm flexion 5.7, extension 7.8, rotation 4.4) (spec/joints.md §5: flexion): between the two articular surface centres, one facet gap (4 mm) apart at rest, so small slides stretch it by tens of percent; the limit is set past the level's flexion and axial-rotation norm. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "anterior_longitudinal_c4_c5", "joint": "c4_c5",
+      "bundles": [
+        {"name": "main", "from": "c5.body_anterior", "to": "c4.body_anterior", "strain_rest": 0.0095, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "ALL, cervical level (norm flexion 5.7, extension 7.8, rotation 4.4) (spec/joints.md §5: extension, behind facet contact). strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "posterior_longitudinal_c4_c5", "joint": "c4_c5",
+      "bundles": [
+        {"name": "left", "from": "c5.pedicle", "to": "c4.pedicle", "strain_rest": 0.0571, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "PLL, cervical level (norm flexion 5.7, extension 7.8, rotation 4.4) (spec/joints.md §5: flexion, a ceiling). The posterior body wall is not declared; the pedicles are the nearest points behind the body. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "ligamentum_flavum_c4_c5", "joint": "c4_c5",
+      "bundles": [
+        {"name": "left", "from": "c5.lamina", "to": "c4.lamina", "strain_rest": 0.0571, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Ligamentum flavum, cervical level (norm flexion 5.7, extension 7.8, rotation 4.4) (spec/joints.md §5: flexion). The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "supraspinous_c4_c5", "joint": "c4_c5",
+      "bundles": [
+        {"name": "main", "from": "c5.spinous_tip", "to": "c4.spinous_tip", "strain_rest": 0.1333, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Supraspinous ligament (the nuchal ligament in the neck), cervical level (norm flexion 5.7, extension 7.8, rotation 4.4) (spec/joints.md §5: flexion): ends flexion at the level's norm. The interspinous ligament needs the spinous roots, which are not declared (only the tips), and is left out. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "capsular_c4_c5", "joint": "c4_c5",
+      "bundles": [
+        {"name": "left", "from": "c5.facet_superior", "to": "c4.facet_inferior", "strain_rest": 0.2381, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Facet capsule, cervical level (norm flexion 5.7, extension 7.8, rotation 4.4) (spec/joints.md §5: flexion): between the two articular surface centres, one facet gap (4 mm) apart at rest, so small slides stretch it by tens of percent; the limit is set past the level's flexion and axial-rotation norm. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "anterior_longitudinal_c3_c4", "joint": "c3_c4",
+      "bundles": [
+        {"name": "main", "from": "c4.body_anterior", "to": "c3.body_anterior", "strain_rest": 0.0095, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "ALL, cervical level (norm flexion 5.7, extension 7.8, rotation 4.4) (spec/joints.md §5: extension, behind facet contact). strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "posterior_longitudinal_c3_c4", "joint": "c3_c4",
+      "bundles": [
+        {"name": "left", "from": "c4.pedicle", "to": "c3.pedicle", "strain_rest": 0.0571, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "PLL, cervical level (norm flexion 5.7, extension 7.8, rotation 4.4) (spec/joints.md §5: flexion, a ceiling). The posterior body wall is not declared; the pedicles are the nearest points behind the body. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "ligamentum_flavum_c3_c4", "joint": "c3_c4",
+      "bundles": [
+        {"name": "left", "from": "c4.lamina", "to": "c3.lamina", "strain_rest": 0.0571, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Ligamentum flavum, cervical level (norm flexion 5.7, extension 7.8, rotation 4.4) (spec/joints.md §5: flexion). The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "supraspinous_c3_c4", "joint": "c3_c4",
+      "bundles": [
+        {"name": "main", "from": "c4.spinous_tip", "to": "c3.spinous_tip", "strain_rest": 0.1333, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Supraspinous ligament (the nuchal ligament in the neck), cervical level (norm flexion 5.7, extension 7.8, rotation 4.4) (spec/joints.md §5: flexion): ends flexion at the level's norm. The interspinous ligament needs the spinous roots, which are not declared (only the tips), and is left out. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "capsular_c3_c4", "joint": "c3_c4",
+      "bundles": [
+        {"name": "left", "from": "c4.facet_superior", "to": "c3.facet_inferior", "strain_rest": 0.2381, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Facet capsule, cervical level (norm flexion 5.7, extension 7.8, rotation 4.4) (spec/joints.md §5: flexion): between the two articular surface centres, one facet gap (4 mm) apart at rest, so small slides stretch it by tens of percent; the limit is set past the level's flexion and axial-rotation norm. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "anterior_longitudinal_c2_c3", "joint": "c2_c3",
+      "bundles": [
+        {"name": "main", "from": "c3.body_anterior", "to": "c2.body_anterior", "strain_rest": 0.0095, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "ALL, cervical level (norm flexion 5.7, extension 7.8, rotation 4.4) (spec/joints.md §5: extension, behind facet contact). strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "posterior_longitudinal_c2_c3", "joint": "c2_c3",
+      "bundles": [
+        {"name": "left", "from": "c3.pedicle", "to": "c2.pedicle", "strain_rest": 0.0571, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "PLL, cervical level (norm flexion 5.7, extension 7.8, rotation 4.4) (spec/joints.md §5: flexion, a ceiling). The posterior body wall is not declared; the pedicles are the nearest points behind the body. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "ligamentum_flavum_c2_c3", "joint": "c2_c3",
+      "bundles": [
+        {"name": "left", "from": "c3.lamina", "to": "c2.lamina", "strain_rest": 0.0571, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Ligamentum flavum, cervical level (norm flexion 5.7, extension 7.8, rotation 4.4) (spec/joints.md §5: flexion). The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "supraspinous_c2_c3", "joint": "c2_c3",
+      "bundles": [
+        {"name": "main", "from": "c3.spinous_tip", "to": "c2.spinous_tip", "strain_rest": 0.1333, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Supraspinous ligament (the nuchal ligament in the neck), cervical level (norm flexion 5.7, extension 7.8, rotation 4.4) (spec/joints.md §5: flexion): ends flexion at the level's norm. The interspinous ligament needs the spinous roots, which are not declared (only the tips), and is left out. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "capsular_c2_c3", "joint": "c2_c3",
+      "bundles": [
+        {"name": "left", "from": "c3.facet_superior", "to": "c2.facet_inferior", "strain_rest": 0.2381, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Facet capsule, cervical level (norm flexion 5.7, extension 7.8, rotation 4.4) (spec/joints.md §5: flexion): between the two articular surface centres, one facet gap (4 mm) apart at rest, so small slides stretch it by tens of percent; the limit is set past the level's flexion and axial-rotation norm. The vertebrae declare left-side points only (pedicle, lamina, facets), so this is the left ligament; the right one needs mirrored landmarks, and until then bending and turning toward the left side are not ligament-limited at this level. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "alar_L", "joint": "atlantoaxial",
+      "bundles": [
+        {"name": "main", "from": "c2.facet_superior", "to": "occipital.condyle", "strain_rest": 0.219, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Left alar ligament (spec/joints.md §5: C1-C2 rotation): ends the atlantoaxial rotation near 43°. The alar facet on the dens' side is not declared and c2.dens_tip lies on the rotation axis (a bundle from it keeps its length), so the bundle starts at the nearest declared off-axis point, the left superior articular surface of C2, and ends on the left occipital condyle. Only left-side landmarks exist on C2 and the occipital, so it limits rotation to the left; the right alar needs mirrored landmarks. strain_rest is a design value tuned by hand from the vertebra generator's landmark formulas (a mid-level of the region at the female mean) so the bundle reaches L0 (1 + strain_limit) near the level's norm; strain_limit 0.05 is the 4-6 % of spec/joints.md §5 (UNVERIFIED). Verify with tests/test_plan_ligaments.py and retune"
+    },
+    {
+      "id": "transverse_atlantal", "joint": "atlantoaxial",
+      "bundles": [
+        {"name": "left", "from": "c1.pedicle", "to": "c2.superior", "strain_rest": 0.0, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Transverse ligament of the atlas (spec/joints.md §5): it holds the dens against the anterior arch; the dens lies on the rotation axis, so the bundle keeps its length and never limits rotation (true of the ligament). The tubercle on the lateral mass is not declared; the atlas' left pedicle (root of the posterior arch) is the nearest point. It ends on c2.superior, the joint's own center on the rotation axis: the generated dens tip leans about 2 mm off the axis, which turned the bundle into a rotation limiter at 40°. Attachment record."
+    }
+  ]
+}

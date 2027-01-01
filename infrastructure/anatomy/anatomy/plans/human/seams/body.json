@@ -1,0 +1,83 @@
+{
+  "schema": "aistudio.bodyplan.seams/1",
+  "tiles": [
+    { "tile": 1008, "label": "genitalia and perineum", "groups": ["pelvis", "hip"],
+      "near": { "point": { "segment": ["hip_L", "hip_R"], "t": 0.5, "around": 90 }, "radius": 85 } },
+    { "tile": 1001, "label": "torso front", "groups": ["pelvis", "lumbosacral", "l*_l*", "t12_l1", "t*_t*", "sternoclavicular", "acromioclavicular"], "facing": "front" },
+    { "tile": 1002, "label": "torso back", "groups": ["pelvis", "lumbosacral", "l*_l*", "t12_l1", "t*_t*", "sternoclavicular", "acromioclavicular"], "facing": "back" },
+    { "tile": 1003, "label": "legs", "groups": ["hip", "knee"] },
+    { "tile": 1004, "label": "arms", "groups": ["glenohumeral", "humeroulnar", "radioulnar"] },
+    { "tile": 1005, "label": "face and head front", "groups": ["atlanto_occipital", "tmj"], "facing": "front" },
+    { "tile": 1006, "label": "head back, ears and neck", "groups": ["atlanto_occipital", "tmj", "atlantoaxial", "c*_c*", "c7_t1"] },
+    { "tile": 1007, "label": "hands and feet", "groups": ["wrist", "cmc1", "mcp*", "ip1", "pip*", "dip*", "ankle", "mtp*", "ip_toe1", "pip_toe*", "dip_toe*"] }
+  ],
+  "default_tile": 1001,
+  "tiles_note": "UDIM layout of spec/geometry.md §5; the genital tile's reach (85 mm around the perineum below the hip joints' midpoint) is a design value, UNVERIFIED",
+  "records": [
+    { "id": "back_midline", "unverified": true, "note": "C7 to the coccyx along the spinous processes; design path",
+      "path": [
+        { "segment": ["c7_t1", "c6_c7"], "t": 0, "around": 180 },
+        { "segment": ["t6_t7", "t5_t6"], "t": 0, "around": 180 },
+        { "segment": ["t12_l1", "t11_t12"], "t": 0, "around": 180 },
+        { "segment": ["lumbosacral", "l4_l5"], "t": 0, "around": 180 },
+        { "segment": ["sacrococcygeal", "lumbosacral"], "t": 0, "around": 180 }
+      ] },
+    { "id": "inner_arm", "sides": ["L", "R"], "unverified": true, "note": "armpit to wrist along the medial (ulnar) side; design path",
+      "path": [
+        { "segment": ["glenohumeral", "humeroulnar"], "t": 0.15, "around": 270 },
+        { "segment": ["glenohumeral", "humeroulnar"], "t": 0.6, "around": 270 },
+        { "segment": ["humeroulnar", "wrist"], "t": 0, "around": 270 },
+        { "segment": ["humeroulnar", "wrist"], "t": 1, "around": 270 }
+      ] },
+    { "id": "wrist", "sides": ["L", "R"], "unverified": true, "note": "around the wrist crease at the radiocarpal joint; design path",
+      "path": [
+        { "segment": ["humeroulnar", "wrist"], "t": 1, "around": 0 },
+        { "segment": ["humeroulnar", "wrist"], "t": 1, "around": 90 },
+        { "segment": ["humeroulnar", "wrist"], "t": 1, "around": 180 },
+        { "segment": ["humeroulnar", "wrist"], "t": 1, "around": 270 },
+        { "segment": ["humeroulnar", "wrist"], "t": 1, "around": 0 }
+      ] },
+    { "id": "inner_leg", "sides": ["L", "R"], "unverified": true, "note": "crotch (below the hip joints' midpoint) to the medial malleolus; design path",
+      "path": [
+        { "segment": ["hip_L", "hip_R"], "t": 0.5, "around": 90 },
+        { "segment": ["hip", "knee"], "t": 0.15, "around": 270 },
+        { "segment": ["hip", "knee"], "t": 0.6, "around": 270 },
+        { "segment": ["knee", "ankle"], "t": 0, "around": 270 },
+        { "segment": ["knee", "ankle"], "t": 0.5, "around": 270 },
+        { "segment": ["knee", "ankle"], "t": 1, "around": 270 }
+      ] },
+    { "id": "ankle", "sides": ["L", "R"], "unverified": true, "note": "around the ankle at the talocrural joint; design path",
+      "path": [
+        { "segment": ["knee", "ankle"], "t": 1, "around": 0 },
+        { "segment": ["knee", "ankle"], "t": 1, "around": 90 },
+        { "segment": ["knee", "ankle"], "t": 1, "around": 180 },
+        { "segment": ["knee", "ankle"], "t": 1, "around": 270 },
+        { "segment": ["knee", "ankle"], "t": 1, "around": 0 }
+      ] },
+    { "id": "neck", "unverified": true, "note": "around the base of the neck at C6/C7; design path",
+      "path": [
+        { "segment": ["c6_c7", "c5_c6"], "t": 0, "around": 0 },
+        { "segment": ["c6_c7", "c5_c6"], "t": 0, "around": 90 },
+        { "segment": ["c6_c7", "c5_c6"], "t": 0, "around": 180 },
+        { "segment": ["c6_c7", "c5_c6"], "t": 0, "around": 270 },
+        { "segment": ["c6_c7", "c5_c6"], "t": 0, "around": 0 }
+      ] },
+    { "id": "behind_ear", "sides": ["L", "R"], "unverified": true, "note": "down the mastoid region behind the ear; design path",
+      "path": [
+        { "segment": ["c2_c3", "atlanto_occipital"], "t": 1, "around": 130 },
+        { "segment": ["c2_c3", "atlanto_occipital"], "t": 0.4, "around": 130 }
+      ] },
+    { "id": "scalp_midline", "unverified": true, "note": "vertex to the occiput and down the nape to the neck seam; design path",
+      "path": [
+        { "segment": ["tmj", "atlanto_occipital"], "t": 1, "around": 0 },
+        { "segment": ["atlantoaxial", "atlanto_occipital"], "t": 1, "around": 180 },
+        { "segment": ["c6_c7", "c5_c6"], "t": 0, "around": 180 }
+      ] },
+    { "id": "scalp_arc", "unverified": true, "note": "over the crown from above one ear to above the other; design path",
+      "path": [
+        { "segment": ["tmj", "atlanto_occipital"], "t": 1, "around": 300 },
+        { "segment": ["tmj", "atlanto_occipital"], "t": 1, "around": 0 },
+        { "segment": ["tmj", "atlanto_occipital"], "t": 1, "around": 60 }
+      ] }
+  ]
+}

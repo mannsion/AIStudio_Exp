@@ -1,0 +1,521 @@
+{
+ "schema": "aistudio.bodyplan.skin/1",
+ "defaults": {
+  "thickness_mm": 1.6,
+  "unverified": true,
+  "note": "limb skin (epidermis 0.1 + dermis 1.5, spec/soft-tissue.md §4, §7: R) where no region reaches"
+ },
+ "records": [
+  {
+   "id": "back",
+   "at": {
+    "segment": [
+     "t12_l1",
+     "c7_t1"
+    ],
+    "t": 0.4,
+    "around": 180,
+    "from": "outside",
+    "reach": 260
+   },
+   "dims": {
+    "thickness_mm": {
+     "both": [
+      3.6,
+      0.72
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "epidermis 0.1 + dermis (spec/soft-tissue.md §4, §7: recalled, R); UNVERIFIED: ultrasound skin thickness by site would verify"
+    }
+   },
+   "sigma_mm": 120
+  },
+  {
+   "id": "back_lower",
+   "at": {
+    "segment": [
+     "lumbosacral",
+     "t12_l1"
+    ],
+    "t": 0.5,
+    "around": 180,
+    "from": "outside",
+    "reach": 260
+   },
+   "dims": {
+    "thickness_mm": {
+     "both": [
+      3.6,
+      0.72
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "epidermis 0.1 + dermis (spec/soft-tissue.md §4, §7: recalled, R); UNVERIFIED: ultrasound skin thickness by site would verify"
+    }
+   },
+   "sigma_mm": 100
+  },
+  {
+   "id": "chest_front",
+   "at": {
+    "segment": [
+     "t12_l1",
+     "c7_t1"
+    ],
+    "t": 0.7,
+    "around": 0,
+    "from": "outside",
+    "reach": 350
+   },
+   "dims": {
+    "thickness_mm": {
+     "both": [
+      2.0,
+      0.4
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "epidermis 0.1 + dermis (spec/soft-tissue.md §4, §7: recalled, R); UNVERIFIED: ultrasound skin thickness by site would verify"
+    }
+   },
+   "sigma_mm": 100
+  },
+  {
+   "id": "abdomen_front",
+   "at": {
+    "segment": [
+     "lumbosacral",
+     "t12_l1"
+    ],
+    "t": 0.6,
+    "around": 0,
+    "from": "outside",
+    "reach": 400
+   },
+   "dims": {
+    "thickness_mm": {
+     "both": [
+      2.1,
+      0.42
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "epidermis 0.1 + dermis (spec/soft-tissue.md §4, §7: recalled, R); UNVERIFIED: ultrasound skin thickness by site would verify"
+    }
+   },
+   "sigma_mm": 120
+  },
+  {
+   "id": "upper_arm",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "at": {
+    "segment": [
+     "glenohumeral",
+     "humeroulnar"
+    ],
+    "t": 0.5,
+    "around": 90
+   },
+   "dims": {
+    "thickness_mm": {
+     "both": [
+      1.6,
+      0.32
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "epidermis 0.1 + dermis (spec/soft-tissue.md §4, §7: recalled, R); UNVERIFIED: ultrasound skin thickness by site would verify"
+    }
+   },
+   "sigma_mm": 100
+  },
+  {
+   "id": "forearm",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "at": {
+    "segment": [
+     "humeroulnar",
+     "wrist"
+    ],
+    "t": 0.5,
+    "around": 90
+   },
+   "dims": {
+    "thickness_mm": {
+     "both": [
+      1.6,
+      0.32
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "epidermis 0.1 + dermis (spec/soft-tissue.md §4, §7: recalled, R); UNVERIFIED: ultrasound skin thickness by site would verify"
+    }
+   },
+   "sigma_mm": 100
+  },
+  {
+   "id": "thigh",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "at": {
+    "segment": [
+     "hip",
+     "knee"
+    ],
+    "t": 0.5,
+    "around": 90
+   },
+   "dims": {
+    "thickness_mm": {
+     "both": [
+      1.6,
+      0.32
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "epidermis 0.1 + dermis (spec/soft-tissue.md §4, §7: recalled, R); UNVERIFIED: ultrasound skin thickness by site would verify"
+    }
+   },
+   "sigma_mm": 120
+  },
+  {
+   "id": "calf",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "at": {
+    "segment": [
+     "knee",
+     "ankle"
+    ],
+    "t": 0.5,
+    "around": 90
+   },
+   "dims": {
+    "thickness_mm": {
+     "both": [
+      1.6,
+      0.32
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "epidermis 0.1 + dermis (spec/soft-tissue.md §4, §7: recalled, R); UNVERIFIED: ultrasound skin thickness by site would verify"
+    }
+   },
+   "sigma_mm": 110
+  },
+  {
+   "id": "palm",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "at": {
+    "segment": [
+     "wrist",
+     "mcp3"
+    ],
+    "t": 0.5,
+    "around": 0
+   },
+   "dims": {
+    "thickness_mm": {
+     "both": [
+      2.7,
+      0.54
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "palm epidermis 1.5 (spec/soft-tissue.md §4, R) + dermis 1.2; UNVERIFIED: ultrasound would verify"
+    }
+   },
+   "sigma_mm": 30
+  },
+  {
+   "id": "sole",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "at": {
+    "segment": [
+     "ankle",
+     "mtp2"
+    ],
+    "t": 0.5,
+    "around": 180
+   },
+   "dims": {
+    "thickness_mm": {
+     "both": [
+      3.0,
+      0.6
+     ],
+     "scale": "A",
+     "unverified": true,
+     "note": "sole epidermis 1.5 (spec/soft-tissue.md §4, R) + dermis 1.5; UNVERIFIED: ultrasound would verify"
+    }
+   },
+   "sigma_mm": 45
+  },
+  {
+   "id": "neck",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "at": {
+    "segment": [
+     "c7_t1",
+     "atlanto_occipital"
+    ],
+    "t": 0.4,
+    "around": 90,
+    "from": "outside",
+    "reach": 150
+   },
+   "dims": {
+    "thickness_mm": {
+     "F": [
+      1.13
+     ],
+     "M": [
+      1.15
+     ],
+     "scale": "A",
+     "src": "PMC9205051 (spec/head.md §5)",
+     "note": "epidermis + dermis, 24 MHz ultrasound, 118 adults (spec/head.md §5): neck F 0.17/0.96, M 0.19/0.96"
+    }
+   },
+   "sigma_mm": 40
+  },
+  {
+   "id": "gluteal_fold",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "path": [
+    {
+     "segment": [
+      "hip",
+      "knee"
+     ],
+     "t": 0.21,
+     "around": 140,
+     "from": "outside",
+     "reach": 160
+    },
+    {
+     "segment": [
+      "hip",
+      "knee"
+     ],
+     "t": 0.22,
+     "around": 170,
+     "from": "outside",
+     "reach": 160
+    },
+    {
+     "segment": [
+      "hip",
+      "knee"
+     ],
+     "t": 0.21,
+     "around": 200,
+     "from": "outside",
+     "reach": 160
+    },
+    {
+     "segment": [
+      "hip",
+      "knee"
+     ],
+     "t": 0.19,
+     "around": 230,
+     "from": "outside",
+     "reach": 160
+    }
+   ],
+   "depth_mm": 1.4,
+   "width_mm": 12,
+   "unverified": true,
+   "note": "under the buttock (spec/soft-tissue.md §4); depth and width design values"
+  },
+  {
+   "id": "inframammary",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "F",
+   "path": {
+    "volume": "breast",
+    "curve": "inframammary"
+   },
+   "depth_mm": 1.5,
+   "width_mm": 8,
+   "unverified": true,
+   "note": "the breast's lower fold, from the breast volume's outline (spec/soft-tissue.md §3–§4); design values"
+  },
+  {
+   "id": "groin",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "path": [
+    {
+     "segment": [
+      "hip",
+      "knee"
+     ],
+     "t": -0.1,
+     "around": 45,
+     "from": "outside",
+     "reach": 160
+    },
+    {
+     "segment": [
+      "hip",
+      "knee"
+     ],
+     "t": 0.02,
+     "around": 10,
+     "from": "outside",
+     "reach": 160
+    },
+    {
+     "segment": [
+      "hip",
+      "knee"
+     ],
+     "t": 0.1,
+     "around": 330,
+     "from": "outside",
+     "reach": 160
+    },
+    {
+     "segment": [
+      "hip",
+      "knee"
+     ],
+     "t": 0.16,
+     "around": 300,
+     "from": "outside",
+     "reach": 160
+    }
+   ],
+   "depth_mm": 1.0,
+   "width_mm": 12,
+   "unverified": true,
+   "note": "the inguinal fold from the hip's front to the pubis (spec/soft-tissue.md §4); design values"
+  },
+  {
+   "id": "navel",
+   "sex": "both",
+   "at": {
+    "segment": [
+     "lumbosacral",
+     "t12_l1"
+    ],
+    "t": 0.12,
+    "around": 0,
+    "from": "outside",
+    "reach": 400
+   },
+   "depth_mm": 7,
+   "width_mm": 12,
+   "unverified": true,
+   "note": "the umbilicus as a pocket at the omphalion (spec/soft-tissue.md §4); depth about 1–2 cm (R), design values"
+  },
+  {
+   "id": "popliteal",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "path": [
+    {
+     "segment": [
+      "hip",
+      "knee"
+     ],
+     "t": 0.97,
+     "around": 145
+    },
+    {
+     "segment": [
+      "hip",
+      "knee"
+     ],
+     "t": 0.98,
+     "around": 180
+    },
+    {
+     "segment": [
+      "hip",
+      "knee"
+     ],
+     "t": 0.97,
+     "around": 215
+    }
+   ],
+   "depth_mm": 2,
+   "width_mm": 5,
+   "unverified": true,
+   "note": "the back of the knee (spec/soft-tissue.md §4); design values"
+  },
+  {
+   "id": "elbow",
+   "sides": [
+    "L",
+    "R"
+   ],
+   "sex": "both",
+   "path": [
+    {
+     "segment": [
+      "glenohumeral",
+      "humeroulnar"
+     ],
+     "t": 0.97,
+     "around": 330
+    },
+    {
+     "segment": [
+      "glenohumeral",
+      "humeroulnar"
+     ],
+     "t": 0.98,
+     "around": 0
+    },
+    {
+     "segment": [
+      "glenohumeral",
+      "humeroulnar"
+     ],
+     "t": 0.97,
+     "around": 30
+    }
+   ],
+   "depth_mm": 1.5,
+   "width_mm": 5,
+   "unverified": true,
+   "note": "the antecubital crease (spec/soft-tissue.md §4); design values"
+  }
+ ]
+}

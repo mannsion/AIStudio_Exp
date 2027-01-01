@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "http": {
+    "jsonRequestBytes": 67108864,
+    "modelRequestBytes": 536870912
+  }
+}

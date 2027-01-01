@@ -1,0 +1,29 @@
+{
+  "schema": "aistudio.bodyplan.ligaments/1",
+  "records": [
+    {
+      "id": "temporomandibular_L", "joint": "tmj",
+      "bundles": [
+        {"name": "lateral", "from": "temporal_L.articular_tubercle", "to": "mandible.mid_ramus", "strain_rest": 0.1619, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Lateral (temporomandibular) ligament: articular tubercle to the condylar neck; ends hinge opening near 28°. The posterior condylar neck is not declared (condyle and condylion lie on or beside the hinge axis); mid_ramus is the nearest point below it. The mandible declares left-side points only, so this is the left ligament of the one tmj joint; the right one needs mirrored mandible landmarks (lateral excursion is then limited on one side only). strain_rest is a design value from an estimated joint geometry (tubercle about 10 mm ahead of the condyle, ramus point 30 mm below): UNVERIFIED; verify with tests/test_plan_ligaments.py"
+    },
+    {
+      "id": "stylomandibular_L", "joint": "tmj",
+      "bundles": [
+        {"name": "main", "from": "temporal_L.styloid_tip", "to": "mandible.gonion", "strain_rest": 0.081, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Stylomandibular ligament: ends protrusion near 10 mm. The mandible declares left-side points only, so this is the left ligament of the one tmj joint; the right one needs mirrored mandible landmarks (lateral excursion is then limited on one side only). strain_rest is a design value from an estimated joint geometry (tubercle about 10 mm ahead of the condyle, ramus point 30 mm below): UNVERIFIED; verify with tests/test_plan_ligaments.py"
+    },
+    {
+      "id": "sphenomandibular_L", "joint": "tmj",
+      "bundles": [
+        {"name": "main", "from": "sphenoid.foramen_spinosum", "to": "mandible.mid_ramus", "strain_rest": 0.1905, "strain_limit": 0.05}
+      ],
+      "unverified": true,
+      "note": "Sphenomandibular ligament, a ceiling: the sphenoid spine and the lingula are not declared; the foramen spinosum (beside the spine) and mid_ramus are the nearest. The mandible declares left-side points only, so this is the left ligament of the one tmj joint; the right one needs mirrored mandible landmarks (lateral excursion is then limited on one side only). strain_rest is a design value from an estimated joint geometry (tubercle about 10 mm ahead of the condyle, ramus point 30 mm below): UNVERIFIED; verify with tests/test_plan_ligaments.py"
+    }
+  ]
+}

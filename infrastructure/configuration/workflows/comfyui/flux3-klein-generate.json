@@ -1,0 +1,44 @@
+{
+  "description": "FLUX 3 Image Klein (Black Forest Labs, 5.6B, distilled) text-to-image from one full scene caption. One image out. The caption is the whole prompt: the model is run without its prompt upsampler (the card says a short prompt sent as typed gives generic output), so the app's agents write the caption themselves and this workflow loads no upsampler. The caption is read by Qwen3-VL-4B (text_encoder, CLIPLoader type flux3, comfy/text_encoders/flux.py Flux3TEModel). The picture is sampled from EmptyFlux2LatentImage (128 channels; width and height are multiples of 16) and decoded with FLUX.2's autoencoder (vae). model is the DiT checkpoint (diffusion-model-only, no baked VAE or text encoder). The distilled checkpoint runs at its own settings: 16 steps, cfg 1 (no guidance, so the negative does nothing), euler with the simple scheduler. A cfg above 1 turns the negative prompt on, which is how the undistilled base checkpoint samples (50 steps, cfg 3.5). loras (optional) applies a list of LoRAs, in order, to the model. merge (optional) and trace/trace_spec/trace_name work as in krea2-generate (the trace's arch is flux3-klein).",
+  "parameters": {
+    "prompt": { "type": "string", "required": true },
+    "negative": { "type": "string", "default": "" },
+    "width": { "type": "integer", "default": 1024, "min": 256, "max": 4096, "multiple": 16 },
+    "height": { "type": "integer", "default": 1024, "min": 256, "max": 4096, "multiple": 16 },
+    "steps": { "type": "integer", "default": 16, "min": 1, "max": 100 },
+    "cfg": { "type": "number", "default": 1.0, "min": 0, "max": 10 },
+    "sampler": { "type": "string", "default": "euler" },
+    "scheduler": { "type": "string", "default": "simple" },
+    "seed": { "type": "seed" },
+    "model": { "type": "string", "default": "flux3-klein/flux3-image-klein-int8-convrot.safetensors" },
+    "weight_dtype": { "type": "string", "default": "default" },
+    "attention": { "type": "string", "default": "pytorch attention" },
+    "text_encoder": { "type": "string", "default": "qwen3vl_4b_int8_convrot.safetensors" },
+    "vae": { "type": "string", "default": "flux2-vae.safetensors" },
+    "loras": { "type": "loras", "default": [] },
+    "merge": { "type": "string" },
+    "trace": { "type": "boolean", "default": false },
+    "trace_spec": { "type": "string", "default": "{}" },
+    "trace_name": { "type": "string", "default": "trace" }
+  },
+  "outputs": {
+    "image": { "node": "16", "kind": "images" },
+    "trace": { "node": "ts", "kind": "traces" }
+  },
+  "graph": {
+    "1": { "class_type": "UNETLoader", "inputs": { "unet_name": "{{model}}", "weight_dtype": "{{weight_dtype}}" }, "_meta": { "title": "Loading FLUX 3 Image Klein" } },
+    "2": { "class_type": "LoraLoaderModelOnly", "inputs": { "model": ["mg", 0], "lora_name": "{{item.name}}", "strength_model": "{{item.strength}}" }, "_each": "loras", "_chain": { "model": 0 }, "_otherwise": ["model"], "_meta": { "title": "Applying the LoRA stack" } },
+    "2a": { "class_type": "ModelAttentionBackend", "inputs": { "model": ["2", 0], "attention": "{{attention}}" }, "_meta": { "title": "Choosing the attention kernel" } },
+    "tr": { "class_type": "AIStudioMergeTrace", "inputs": { "model": ["2a", 0], "spec": "{{trace_spec}}" }, "_when": "trace", "_otherwise": ["model"], "_meta": { "title": "Tracing the activations" } },
+    "3": { "class_type": "CLIPLoader", "inputs": { "clip_name": "{{text_encoder}}", "type": "flux3", "device": "default" }, "_meta": { "title": "Loading the Qwen3-VL-4B text encoder" } },
+    "4": { "class_type": "VAELoader", "inputs": { "vae_name": "{{vae}}" }, "_meta": { "title": "Loading the FLUX.2 autoencoder" } },
+    "mg": { "class_type": "AIStudioMerge", "inputs": { "recipe": "{{merge}}", "model": ["1", 0], "clip": ["3", 0], "vae": ["4", 0] }, "_when": "merge", "_otherwise": ["model", "clip", "vae"], "_meta": { "title": "Merging models" } },
+    "10": { "class_type": "CLIPTextEncode", "inputs": { "clip": ["mg", 1], "text": "{{prompt}}" }, "_meta": { "title": "Encoding the caption" } },
+    "11": { "class_type": "CLIPTextEncode", "inputs": { "clip": ["mg", 1], "text": "{{negative}}" }, "_meta": { "title": "Encoding the negative prompt" } },
+    "13": { "class_type": "EmptyFlux2LatentImage", "inputs": { "width": "{{width}}", "height": "{{height}}", "batch_size": 1 }, "_meta": { "title": "New frame" } },
+    "14": { "class_type": "KSampler", "inputs": { "model": ["tr", 0], "positive": ["10", 0], "negative": ["11", 0], "latent_image": ["13", 0], "seed": "{{seed}}", "steps": "{{steps}}", "cfg": "{{cfg}}", "sampler_name": "{{sampler}}", "scheduler": "{{scheduler}}", "denoise": 1.0 }, "_meta": { "title": "Generating" } },
+    "15": { "class_type": "VAEDecode", "inputs": { "samples": ["14", 0], "vae": ["mg", 2] }, "_meta": { "title": "Decoding the image" } },
+    "ts": { "class_type": "AIStudioMergeTraceSave", "inputs": { "model": ["tr", 0], "image": ["15", 0], "filename_prefix": "{{trace_name}}", "render": "{{trace_name}}", "arch": "flux3-klein" }, "_when": "trace", "_meta": { "title": "Saving the trace" } },
+    "16": { "class_type": "PreviewImage", "inputs": { "images": ["15", 0] } }
+  }
+}

@@ -1,0 +1,938 @@
+{
+  "description": "Qwen-Image-2.1 edit: The references reach the encoder scaled to about 1 MP (ImageScaleToTotalPixels): at their own 2K size with the source, the encoder runs out of GPU memory (measured 2026-10-18). one image (plus up to seven optional references: reference, reference_2 … reference_7, filled in order, <image2>..<image8>) and an instruction in, one image out. Use for edits that move things: pose, camera angle, zoom, removing clothes. The output keeps image's size (resolution 0); the encoder's own latent is sampled so Qwen does not zoom. With scale, the source is first resized to width x height (crop \"center\" crops it to that shape; extend instead gives the encoder the whole source alone at fit_width x fit_height and samples a new width x height frame around it, without scale: Qwen-Image centers every reference in its frame, so the source keeps its place in the middle and the model draws the rest, which a canvas around it (gray or blurred) would only have it copy), so the output has that size; reframe instead samples a new width x height frame with the source as a reference, which Qwen recomposes (send resolution 1024 with it). loras (optional) applies a list of LoRAs, in order, to the DiT. negative only acts with cfg above 1; Qwen-Image runs at cfg 1, where it does nothing, so the app sends none. model_gguf (optional) loads a .gguf DiT with UnetLoaderGGUF in place of UNETLoader, which then drops out (the app sends model empty).",
+  "parameters": {
+    "image": {
+      "type": "image",
+      "required": true
+    },
+    "reference": {
+      "type": "image"
+    },
+    "reference_2": {
+      "type": "image"
+    },
+    "reference_3": {
+      "type": "image"
+    },
+    "reference_4": {
+      "type": "image"
+    },
+    "reference_5": {
+      "type": "image"
+    },
+    "reference_6": {
+      "type": "image"
+    },
+    "reference_7": {
+      "type": "image"
+    },
+    "prompt": {
+      "type": "string",
+      "required": true
+    },
+    "negative": {
+      "type": "string",
+      "default": ""
+    },
+    "resolution": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2048,
+      "multiple": 32
+    },
+    "width": {
+      "type": "integer",
+      "default": 1024,
+      "min": 64,
+      "max": 4096,
+      "multiple": 8
+    },
+    "height": {
+      "type": "integer",
+      "default": 1024,
+      "min": 64,
+      "max": 4096,
+      "multiple": 8
+    },
+    "scale": {
+      "type": "boolean",
+      "default": false
+    },
+    "crop": {
+      "type": "string",
+      "default": "disabled"
+    },
+    "extend": {
+      "type": "boolean",
+      "default": false
+    },
+    "fit_width": {
+      "type": "integer",
+      "default": 1024,
+      "min": 8,
+      "max": 8192
+    },
+    "fit_height": {
+      "type": "integer",
+      "default": 1024,
+      "min": 8,
+      "max": 8192
+    },
+    "reframe": {
+      "type": "boolean",
+      "default": false
+    },
+    "steps": {
+      "type": "integer",
+      "default": 40,
+      "min": 1,
+      "max": 200
+    },
+    "cfg": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0,
+      "max": 30
+    },
+    "sampler": {
+      "type": "string",
+      "default": "euler"
+    },
+    "scheduler": {
+      "type": "string",
+      "default": "simple"
+    },
+    "sigmas": {
+      "type": "string"
+    },
+    "seed": {
+      "type": "seed"
+    },
+    "model": {
+      "type": "string",
+      "default": "qwen_image_2.1_bf16.safetensors"
+    },
+    "model_gguf": {
+      "type": "string"
+    },
+    "weight_dtype": {
+      "type": "string",
+      "default": "default"
+    },
+    "attention": {
+      "type": "string",
+      "default": "pytorch attention"
+    },
+    "text_encoder": {
+      "type": "string",
+      "default": "qwen3vl_8b_int8_convrot.safetensors"
+    },
+    "vae": {
+      "type": "string",
+      "default": "texture_fix_vae_for_qwen_image_2.1_bf16.safetensors"
+    },
+    "loras": {
+      "type": "loras",
+      "default": []
+    },
+    "merge": {
+      "type": "string"
+    },
+    "reference_8": {
+      "type": "image"
+    },
+    "reference_9": {
+      "type": "image"
+    },
+    "reference_10": {
+      "type": "image"
+    },
+    "reference_11": {
+      "type": "image"
+    },
+    "reference_12": {
+      "type": "image"
+    },
+    "reference_13": {
+      "type": "image"
+    },
+    "reference_14": {
+      "type": "image"
+    },
+    "reference_15": {
+      "type": "image"
+    }
+  },
+  "outputs": {
+    "image": {
+      "node": "15",
+      "kind": "images"
+    }
+  },
+  "graph": {
+    "1": {
+      "class_type": "UNETLoader",
+      "inputs": {
+        "unet_name": "{{model}}",
+        "weight_dtype": "{{weight_dtype}}"
+      },
+      "_when": "model",
+      "_meta": {
+        "title": "Loading Qwen-Image-2.1"
+      }
+    },
+    "1g": {
+      "class_type": "UnetLoaderGGUF",
+      "inputs": {
+        "unet_name": "{{model_gguf}}"
+      },
+      "_when": "model_gguf",
+      "_otherwise": [
+        [
+          "1",
+          0
+        ]
+      ],
+      "_meta": {
+        "title": "Loading the GGUF Qwen-Image-2.1"
+      }
+    },
+    "6": {
+      "class_type": "LoraLoaderModelOnly",
+      "inputs": {
+        "model": [
+          "mg",
+          0
+        ],
+        "lora_name": "{{item.name}}",
+        "strength_model": "{{item.strength}}"
+      },
+      "_each": "loras",
+      "_chain": {
+        "model": 0
+      },
+      "_otherwise": [
+        "model"
+      ],
+      "_meta": {
+        "title": "Applying the LoRA stack"
+      }
+    },
+    "6a": {
+      "class_type": "ModelAttentionBackend",
+      "inputs": {
+        "model": [
+          "6",
+          0
+        ],
+        "attention": "{{attention}}"
+      },
+      "_meta": {
+        "title": "Choosing the attention kernel"
+      }
+    },
+    "2": {
+      "class_type": "QwenImage21Cache",
+      "inputs": {
+        "model": [
+          "6a",
+          0
+        ],
+        "device": "auto",
+        "dtype": "default"
+      }
+    },
+    "3": {
+      "class_type": "CLIPLoader",
+      "inputs": {
+        "clip_name": "{{text_encoder}}",
+        "type": "qwen_image",
+        "device": "default"
+      },
+      "_meta": {
+        "title": "Loading Qwen3-VL text encoder"
+      }
+    },
+    "4": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "{{vae}}"
+      }
+    },
+    "mg": {
+      "class_type": "AIStudioMerge",
+      "inputs": {
+        "recipe": "{{merge}}",
+        "model": [
+          "1g",
+          0
+        ],
+        "clip": [
+          "3",
+          0
+        ],
+        "vae": [
+          "4",
+          0
+        ]
+      },
+      "_when": "merge",
+      "_otherwise": [
+        "model",
+        "clip",
+        "vae"
+      ],
+      "_meta": {
+        "title": "Merging models"
+      }
+    },
+    "10": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{image}}"
+      },
+      "_meta": {
+        "title": "Loading source image"
+      }
+    },
+    "16": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{reference}}"
+      },
+      "_when": "reference",
+      "_meta": {
+        "title": "Loading reference image"
+      }
+    },
+    "16b": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{reference_2}}"
+      },
+      "_when": "reference_2",
+      "_meta": {
+        "title": "Loading reference image 2"
+      }
+    },
+    "16c": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{reference_3}}"
+      },
+      "_when": "reference_3",
+      "_meta": {
+        "title": "Loading reference image 3"
+      }
+    },
+    "16d": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{reference_4}}"
+      },
+      "_when": "reference_4",
+      "_meta": {
+        "title": "Loading reference image 4"
+      }
+    },
+    "16e": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{reference_5}}"
+      },
+      "_when": "reference_5",
+      "_meta": {
+        "title": "Loading reference image 5"
+      }
+    },
+    "16f": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{reference_6}}"
+      },
+      "_when": "reference_6",
+      "_meta": {
+        "title": "Loading reference image 6"
+      }
+    },
+    "16g": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{reference_7}}"
+      },
+      "_when": "reference_7",
+      "_meta": {
+        "title": "Loading reference image 7"
+      }
+    },
+    "16s": {
+      "class_type": "ImageScaleToTotalPixels",
+      "inputs": {
+        "image": [
+          "16",
+          0
+        ],
+        "upscale_method": "lanczos",
+        "megapixels": 1.0,
+        "resolution_steps": 32
+      },
+      "_when": "reference",
+      "_meta": {
+        "title": "Fitting reference image to the encoder"
+      }
+    },
+    "16bs": {
+      "class_type": "ImageScaleToTotalPixels",
+      "inputs": {
+        "image": [
+          "16b",
+          0
+        ],
+        "upscale_method": "lanczos",
+        "megapixels": 1.0,
+        "resolution_steps": 32
+      },
+      "_when": "reference_2",
+      "_meta": {
+        "title": "Fitting reference image 2 to the encoder"
+      }
+    },
+    "16cs": {
+      "class_type": "ImageScaleToTotalPixels",
+      "inputs": {
+        "image": [
+          "16c",
+          0
+        ],
+        "upscale_method": "lanczos",
+        "megapixels": 1.0,
+        "resolution_steps": 32
+      },
+      "_when": "reference_3",
+      "_meta": {
+        "title": "Fitting reference image 3 to the encoder"
+      }
+    },
+    "16ds": {
+      "class_type": "ImageScaleToTotalPixels",
+      "inputs": {
+        "image": [
+          "16d",
+          0
+        ],
+        "upscale_method": "lanczos",
+        "megapixels": 1.0,
+        "resolution_steps": 32
+      },
+      "_when": "reference_4",
+      "_meta": {
+        "title": "Fitting reference image 4 to the encoder"
+      }
+    },
+    "16es": {
+      "class_type": "ImageScaleToTotalPixels",
+      "inputs": {
+        "image": [
+          "16e",
+          0
+        ],
+        "upscale_method": "lanczos",
+        "megapixels": 1.0,
+        "resolution_steps": 32
+      },
+      "_when": "reference_5",
+      "_meta": {
+        "title": "Fitting reference image 5 to the encoder"
+      }
+    },
+    "16fs": {
+      "class_type": "ImageScaleToTotalPixels",
+      "inputs": {
+        "image": [
+          "16f",
+          0
+        ],
+        "upscale_method": "lanczos",
+        "megapixels": 1.0,
+        "resolution_steps": 32
+      },
+      "_when": "reference_6",
+      "_meta": {
+        "title": "Fitting reference image 6 to the encoder"
+      }
+    },
+    "16gs": {
+      "class_type": "ImageScaleToTotalPixels",
+      "inputs": {
+        "image": [
+          "16g",
+          0
+        ],
+        "upscale_method": "lanczos",
+        "megapixels": 1.0,
+        "resolution_steps": 32
+      },
+      "_when": "reference_7",
+      "_meta": {
+        "title": "Fitting reference image 7 to the encoder"
+      }
+    },
+    "17": {
+      "class_type": "ImageScale",
+      "inputs": {
+        "image": [
+          "10",
+          0
+        ],
+        "upscale_method": "lanczos",
+        "width": "{{fit_width}}",
+        "height": "{{fit_height}}",
+        "crop": "disabled"
+      },
+      "_when": "extend",
+      "_otherwise": [
+        [
+          "10",
+          0
+        ]
+      ],
+      "_meta": {
+        "title": "Placing the source in the new frame"
+      }
+    },
+    "18": {
+      "class_type": "ImageScale",
+      "inputs": {
+        "image": [
+          "17",
+          0
+        ],
+        "upscale_method": "lanczos",
+        "width": "{{width}}",
+        "height": "{{height}}",
+        "crop": "{{crop}}"
+      },
+      "_when": "scale",
+      "_otherwise": [
+        "image"
+      ],
+      "_meta": {
+        "title": "Resizing the source"
+      }
+    },
+    "11": {
+      "class_type": "TextEncodeQwenImage21",
+      "inputs": {
+        "clip": [
+          "mg",
+          1
+        ],
+        "vae": [
+          "mg",
+          2
+        ],
+        "prompt": "{{prompt}}",
+        "negative_prompt": "{{negative}}",
+        "resolution": "{{resolution}}",
+        "images.image_1": [
+          "18",
+          0
+        ],
+        "images.image_2": [
+          "16s",
+          0
+        ],
+        "images.image_3": [
+          "16bs",
+          0
+        ],
+        "images.image_4": [
+          "16cs",
+          0
+        ],
+        "images.image_5": [
+          "16ds",
+          0
+        ],
+        "images.image_6": [
+          "16es",
+          0
+        ],
+        "images.image_7": [
+          "16fs",
+          0
+        ],
+        "images.image_8": [
+          "16gs",
+          0
+        ],
+        "images.image_9": [
+          "16hs",
+          0
+        ],
+        "images.image_10": [
+          "16is",
+          0
+        ],
+        "images.image_11": [
+          "16js",
+          0
+        ],
+        "images.image_12": [
+          "16ks",
+          0
+        ],
+        "images.image_13": [
+          "16ls",
+          0
+        ],
+        "images.image_14": [
+          "16ms",
+          0
+        ],
+        "images.image_15": [
+          "16ns",
+          0
+        ],
+        "images.image_16": [
+          "16os",
+          0
+        ]
+      }
+    },
+    "12a": {
+      "class_type": "RandomNoise",
+      "inputs": {
+        "noise_seed": "{{seed}}"
+      }
+    },
+    "12b": {
+      "class_type": "KSamplerSelect",
+      "inputs": {
+        "sampler_name": "{{sampler}}"
+      }
+    },
+    "12c": {
+      "class_type": "BasicGuider",
+      "inputs": {
+        "model": [
+          "2",
+          0
+        ],
+        "conditioning": [
+          "11",
+          0
+        ]
+      }
+    },
+    "12d": {
+      "class_type": "CFGGuider",
+      "inputs": {
+        "model": [
+          "2",
+          0
+        ],
+        "positive": [
+          "11",
+          0
+        ],
+        "negative": [
+          "11",
+          1
+        ],
+        "cfg": "{{cfg}}"
+      },
+      "_when": "negative",
+      "_otherwise": [
+        [
+          "12c",
+          0
+        ]
+      ],
+      "_meta": {
+        "title": "Guiding (negative acts above cfg 1)"
+      }
+    },
+    "12f": {
+      "class_type": "BasicScheduler",
+      "inputs": {
+        "model": [
+          "2",
+          0
+        ],
+        "scheduler": "{{scheduler}}",
+        "steps": "{{steps}}",
+        "denoise": 1.0
+      }
+    },
+    "12e": {
+      "class_type": "ManualSigmas",
+      "inputs": {
+        "sigmas": "{{sigmas}}"
+      },
+      "_when": "sigmas",
+      "_otherwise": [
+        [
+          "12f",
+          0
+        ]
+      ]
+    },
+    "12": {
+      "class_type": "SamplerCustomAdvanced",
+      "inputs": {
+        "noise": [
+          "12a",
+          0
+        ],
+        "guider": [
+          "12d",
+          0
+        ],
+        "sampler": [
+          "12b",
+          0
+        ],
+        "sigmas": [
+          "12e",
+          0
+        ],
+        "latent_image": [
+          "19",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Editing"
+      }
+    },
+    "19": {
+      "class_type": "EmptyLatentImage",
+      "inputs": {
+        "width": "{{width}}",
+        "height": "{{height}}",
+        "batch_size": 1
+      },
+      "_when": "reframe",
+      "_otherwise": [
+        [
+          "20",
+          0
+        ]
+      ],
+      "_meta": {
+        "title": "New frame"
+      }
+    },
+    "20": {
+      "class_type": "EmptyLatentImage",
+      "inputs": {
+        "width": "{{width}}",
+        "height": "{{height}}",
+        "batch_size": 1
+      },
+      "_when": "extend",
+      "_otherwise": [
+        [
+          "11",
+          2
+        ]
+      ],
+      "_meta": {
+        "title": "The new frame around the source"
+      }
+    },
+    "13": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "12",
+          0
+        ],
+        "vae": [
+          "mg",
+          2
+        ]
+      }
+    },
+    "14": {
+      "class_type": "SplitImageWithAlpha",
+      "inputs": {
+        "image": [
+          "13",
+          0
+        ]
+      }
+    },
+    "15": {
+      "class_type": "PreviewImage",
+      "inputs": {
+        "images": [
+          "14",
+          0
+        ]
+      }
+    },
+    "16h": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{reference_8}}"
+      },
+      "_when": "reference_8"
+    },
+    "16hs": {
+      "class_type": "ImageScaleToTotalPixels",
+      "inputs": {
+        "image": [
+          "16h",
+          0
+        ],
+        "upscale_method": "lanczos",
+        "megapixels": 1.0,
+        "resolution_steps": 32
+      },
+      "_when": "reference_8"
+    },
+    "16i": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{reference_9}}"
+      },
+      "_when": "reference_9"
+    },
+    "16is": {
+      "class_type": "ImageScaleToTotalPixels",
+      "inputs": {
+        "image": [
+          "16i",
+          0
+        ],
+        "upscale_method": "lanczos",
+        "megapixels": 1.0,
+        "resolution_steps": 32
+      },
+      "_when": "reference_9"
+    },
+    "16j": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{reference_10}}"
+      },
+      "_when": "reference_10"
+    },
+    "16js": {
+      "class_type": "ImageScaleToTotalPixels",
+      "inputs": {
+        "image": [
+          "16j",
+          0
+        ],
+        "upscale_method": "lanczos",
+        "megapixels": 1.0,
+        "resolution_steps": 32
+      },
+      "_when": "reference_10"
+    },
+    "16k": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{reference_11}}"
+      },
+      "_when": "reference_11"
+    },
+    "16ks": {
+      "class_type": "ImageScaleToTotalPixels",
+      "inputs": {
+        "image": [
+          "16k",
+          0
+        ],
+        "upscale_method": "lanczos",
+        "megapixels": 1.0,
+        "resolution_steps": 32
+      },
+      "_when": "reference_11"
+    },
+    "16l": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{reference_12}}"
+      },
+      "_when": "reference_12"
+    },
+    "16ls": {
+      "class_type": "ImageScaleToTotalPixels",
+      "inputs": {
+        "image": [
+          "16l",
+          0
+        ],
+        "upscale_method": "lanczos",
+        "megapixels": 1.0,
+        "resolution_steps": 32
+      },
+      "_when": "reference_12"
+    },
+    "16m": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{reference_13}}"
+      },
+      "_when": "reference_13"
+    },
+    "16ms": {
+      "class_type": "ImageScaleToTotalPixels",
+      "inputs": {
+        "image": [
+          "16m",
+          0
+        ],
+        "upscale_method": "lanczos",
+        "megapixels": 1.0,
+        "resolution_steps": 32
+      },
+      "_when": "reference_13"
+    },
+    "16n": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{reference_14}}"
+      },
+      "_when": "reference_14"
+    },
+    "16ns": {
+      "class_type": "ImageScaleToTotalPixels",
+      "inputs": {
+        "image": [
+          "16n",
+          0
+        ],
+        "upscale_method": "lanczos",
+        "megapixels": 1.0,
+        "resolution_steps": 32
+      },
+      "_when": "reference_14"
+    },
+    "16o": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "{{reference_15}}"
+      },
+      "_when": "reference_15"
+    },
+    "16os": {
+      "class_type": "ImageScaleToTotalPixels",
+      "inputs": {
+        "image": [
+          "16o",
+          0
+        ],
+        "upscale_method": "lanczos",
+        "megapixels": 1.0,
+        "resolution_steps": 32
+      },
+      "_when": "reference_15"
+    }
+  }
+}

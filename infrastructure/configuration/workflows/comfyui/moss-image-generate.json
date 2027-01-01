@@ -1,0 +1,46 @@
+{
+  "description": "MOSS-Image (SFT) text-to-image from English prose, one image out. A 5B single-stream DiT conditioned by Qwen3.5-9B (CLIPLoader type moss_image) and decoded by the FLUX.2 small VAE, as the Comfy-Org template wires it. It samples with guidance (50 steps, cfg 3 and euler from the model card, the simple scheduler; the template's faster set is 25 steps, cfg 2.5, er_sde), so the negative prompt works. width and height are multiples of 16; 1 to 2 megapixels is the recommended range. model is the DiT checkpoint alone (diffusion-model-only, no baked encoder or VAE); text_encoder and vae are the encoder and VAE files; loras (optional) applies a list of LoRAs, in order, to the model only. slg (off by default, as in the template's plain graph) adds SkipLayerGuidanceDiTSimple on layer 22 of the negative branch over the first half of the steps; the template's layout variant turns it on. trace and merge work as on the other image workflows; the trace is saved with arch moss-image. Not in this workflow yet: the template's layout nodes (CreateBoundingBoxes, MOSSImageLayoutPrompt: JSON layouts drawn as boxes) and its prompt upsampler, since the agent writes the prompt itself.",
+  "parameters": {
+    "prompt": { "type": "string", "required": true },
+    "negative": { "type": "string", "default": "" },
+    "width": { "type": "integer", "default": 1344, "min": 256, "max": 4096, "multiple": 16 },
+    "height": { "type": "integer", "default": 1024, "min": 256, "max": 4096, "multiple": 16 },
+    "steps": { "type": "integer", "default": 50, "min": 1, "max": 100 },
+    "cfg": { "type": "number", "default": 3.0, "min": 0, "max": 10 },
+    "sampler": { "type": "string", "default": "euler" },
+    "scheduler": { "type": "string", "default": "simple" },
+    "seed": { "type": "seed" },
+    "model": { "type": "string", "default": "moss-image/moss_image_sft_int8_convrot.safetensors" },
+    "weight_dtype": { "type": "string", "default": "default" },
+    "attention": { "type": "string", "default": "pytorch attention" },
+    "text_encoder": { "type": "string", "default": "qwen3.5_9b_w4a8_gptq.safetensors" },
+    "vae": { "type": "string", "default": "flux2-vae_small.safetensors" },
+    "slg": { "type": "boolean", "default": false },
+    "loras": { "type": "loras", "default": [] },
+    "merge": { "type": "string" },
+    "trace": { "type": "boolean", "default": false },
+    "trace_spec": { "type": "string", "default": "{}" },
+    "trace_name": { "type": "string", "default": "trace" }
+  },
+  "outputs": {
+    "image": { "node": "16", "kind": "images" },
+    "trace": { "node": "ts", "kind": "traces" }
+  },
+  "graph": {
+    "1": { "class_type": "UNETLoader", "inputs": { "unet_name": "{{model}}", "weight_dtype": "{{weight_dtype}}" }, "_meta": { "title": "Loading MOSS-Image" } },
+    "3": { "class_type": "CLIPLoader", "inputs": { "clip_name": "{{text_encoder}}", "type": "moss_image", "device": "default" }, "_meta": { "title": "Loading the Qwen3.5-9B text encoder" } },
+    "4": { "class_type": "VAELoader", "inputs": { "vae_name": "{{vae}}" }, "_meta": { "title": "Loading the FLUX.2 VAE" } },
+    "mg": { "class_type": "AIStudioMerge", "inputs": { "recipe": "{{merge}}", "model": ["1", 0], "clip": ["3", 0], "vae": ["4", 0] }, "_when": "merge", "_otherwise": ["model", "clip", "vae"], "_meta": { "title": "Merging models" } },
+    "2": { "class_type": "LoraLoaderModelOnly", "inputs": { "model": ["mg", 0], "lora_name": "{{item.name}}", "strength_model": "{{item.strength}}" }, "_each": "loras", "_chain": { "model": 0 }, "_otherwise": ["model"], "_meta": { "title": "Applying the LoRA stack" } },
+    "2a": { "class_type": "ModelAttentionBackend", "inputs": { "model": ["2", 0], "attention": "{{attention}}" }, "_meta": { "title": "Choosing the attention kernel" } },
+    "slg": { "class_type": "SkipLayerGuidanceDiTSimple", "inputs": { "model": ["2a", 0], "double_layers": "", "single_layers": "22", "start_percent": 0, "end_percent": 0.5 }, "_when": "slg", "_otherwise": ["model"], "_meta": { "title": "Skipping layer 22 on the negative branch" } },
+    "tr": { "class_type": "AIStudioMergeTrace", "inputs": { "model": ["slg", 0], "spec": "{{trace_spec}}" }, "_when": "trace", "_otherwise": ["model"], "_meta": { "title": "Tracing the activations" } },
+    "10": { "class_type": "CLIPTextEncode", "inputs": { "clip": ["mg", 1], "text": "{{prompt}}" }, "_meta": { "title": "Encoding the prompt" } },
+    "11": { "class_type": "CLIPTextEncode", "inputs": { "clip": ["mg", 1], "text": "{{negative}}" }, "_meta": { "title": "Encoding the negative prompt" } },
+    "13": { "class_type": "EmptyFlux2LatentImage", "inputs": { "width": "{{width}}", "height": "{{height}}", "batch_size": 1 }, "_meta": { "title": "Empty latent" } },
+    "14": { "class_type": "KSampler", "inputs": { "model": ["tr", 0], "positive": ["10", 0], "negative": ["11", 0], "latent_image": ["13", 0], "seed": "{{seed}}", "steps": "{{steps}}", "cfg": "{{cfg}}", "sampler_name": "{{sampler}}", "scheduler": "{{scheduler}}", "denoise": 1.0 }, "_meta": { "title": "Generating" } },
+    "15": { "class_type": "VAEDecode", "inputs": { "samples": ["14", 0], "vae": ["mg", 2] }, "_meta": { "title": "Decoding the image" } },
+    "ts": { "class_type": "AIStudioMergeTraceSave", "inputs": { "model": ["tr", 0], "image": ["15", 0], "filename_prefix": "{{trace_name}}", "render": "{{trace_name}}", "arch": "moss-image" }, "_when": "trace", "_meta": { "title": "Saving the trace" } },
+    "16": { "class_type": "PreviewImage", "inputs": { "images": ["15", 0] } }
+  }
+}
