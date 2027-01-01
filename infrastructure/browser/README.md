@@ -4,7 +4,7 @@ A headless-Chromium service AI agents use to search the web and read pages as pl
 
 ## Running
 
-Started as a managed worker by Conductor; `bun run up` brings up the foundation (Traefik, vault, Conductor) that Conductor's startup depends on.
+Started as a managed worker by Conductor; `bun run up` brings up the foundation (Traefik and Conductor).
 
 API: behind the Traefik gateway (`infrastructure/traefik`) at `http://127.0.0.1:3000/browser`
 (no published port of its own anymore), bearer token in `data/api.token`.
@@ -39,8 +39,8 @@ after 10 minutes unused.
 
 ## Isolation
 
-- Its own Docker network — it cannot reach the vault or ComfyUI containers, only the
-  public internet.
+- Its own Docker network, shared only with the gateway: it cannot reach ComfyUI or the other
+  services, only the public internet.
 - A URL policy blocks local/private network addresses (loopback, RFC1918, link-local, CGNAT and
   their IPv6 equivalents) and anything but `http`/`https`, for both page navigation and every
   subresource a page loads.
@@ -56,7 +56,7 @@ bun run --cwd infrastructure/browser test
 
 Runs the URL-policy tests (no browser needed) always, and the browser tests (open a local
 fixture site with a real Chromium) whenever one is reachable — set `BROWSER_CHROMIUM_PATH` to use
-a host-installed Chromium; otherwise those tests are skipped. `bun run browser:test` instead
-builds the service's image and runs the same tests inside a container built from it.
+a host-installed Chromium; otherwise those tests are skipped. `bun run browser:test` from the
+repository root runs the same tests.
 
 Operator rules are centralized in `infrastructure/configuration/services/browser/policy.json`: pool capacity and idle/wait pacing, HTTP/body/text bounds, page/extraction limits, navigation/action deadlines, locale/viewport, search order, DNS cache and blocked host/IP ranges. The service loads and validates this file before accepting requests; source modules implement the browser operations and protocol/address parsing.

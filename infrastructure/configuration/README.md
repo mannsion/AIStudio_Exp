@@ -7,9 +7,9 @@ This is the canonical tree for AIStudio-owned operator configuration, model mani
 | `bootstrap/` | Desktop and Conductor startup, service readiness and configuration needed before the app opens. |
 | `services/<service>/` | Service Compose definitions, operator policies, environment examples, ignored machine-local overrides, and launch configuration. |
 | `services/comfyui/cuda/compose.yaml` | Implemented CUDA build/runtime override, merged over the common service definition. |
-| `services/weightroom/traefik.yaml` | AIStudio's routing override for the unchanged Weightroom submodule. |
+| `services/weightroom/traefik.yaml` | AIStudio's routing override, merged onto Weightroom's own Compose definition. |
 | `models/comfyui.json` | Pinned model acquisition and ComfyUI placements, grouped by pipeline stage. |
-| `workflows/comfyui/*.json` | Parameterized workflow graphs shared by the desktop and PowerShell runners. |
+| `workflows/comfyui/*.json` | Parameterized workflow graphs the app runs through `apps/desktop/src/server/comfy/`. |
 | `workflows/comfyui/pipelines/` | Character and SkinTokens pipeline inputs. |
 | `workflows/comfyui/templates/` | Exportable ComfyUI graph/UI templates. |
 
@@ -17,9 +17,9 @@ Root `compose.yaml` is a thin entry point for `stack.yaml`, loading `bootstrap/l
 
 Generic defaults and examples are tracked. Machine-specific `local.env`, Blender `local.json` and `extra-model-paths.local.yaml` stay ignored beside their examples. Their existing values are preserved when relocating the configuration. Never place service tokens or workspace data in this tree.
 
-Implementation remains under `infrastructure/<service>/`: service source, Dockerfiles, PowerShell launchers, tests, build dependency manifests and source patches. Runtime state remains in the existing service `data/` directories.
+Implementation remains under `infrastructure/<service>/`: service source, Dockerfiles, scripts, tests, build dependency manifests and source patches. Runtime state remains in the existing service `data/` directories.
 
-Weightroom is a separate repository. Its own Compose definition, configuration, model library and settings remain under its ownership. AIStudio's routing, managed profile and transient credential entrypoint override live here; Weightroom keeps its configured UID/GID. Bootstrap selects the existing vendor environment file or its tracked example read-only, uses Weightroom's own location resolver and records the public effective home and selector in `bootstrap/local.env`; no vendor configuration is created or edited.
+Weightroom lives in `infrastructure/weightroom` and keeps its own Compose definition, configuration, model library and settings. AIStudio's routing, managed profile and transient credential entrypoint override live here; Weightroom keeps its configured UID/GID. Bootstrap selects the existing vendor environment file or its tracked example read-only, uses Weightroom's own location resolver and records the public effective home and selector in `bootstrap/local.env`; no vendor configuration is created or edited.
 
 Desktop preferences, providers, engines, tools and post-unlock policies belong to the settings engine, seeded by `apps/desktop/defaultSettings/`. This infrastructure tree supplies the bootstrap and service/pipeline definitions that must also work before the app opens or when standalone pipeline commands are used.
 

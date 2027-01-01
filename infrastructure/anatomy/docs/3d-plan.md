@@ -1,6 +1,6 @@
 # 3D Humans: the template-free engine
 
-The plan of the earlier engine, kept because the older anatomy ops cite its sections and stages. The Characters plugin now runs the grow engine (`infrastructure/anatomy/docs/grow.md`) under the one-shot rule in `AGENTS.md`, which replaces this plan's GPU-first rule, its no-template rule and its blocking gates.
+The plan of the earlier engine, kept because the older anatomy ops cite its sections and stages. The Characters plugin now runs the grow engine (`infrastructure/anatomy/docs/grow.md`) under the one-shot rule in the root `AGENTS.md`, which replaces this plan's GPU-first rule, its no-template rule and its blocking gates.
 
 Build plan to check off. A finished task gets `[x]` in its Done column. Research behind it: the session reports "Template free 3D human engine" and "Production 3D human pipeline".
 
@@ -83,7 +83,7 @@ Workers: Sonnet 5.5 at medium effort (Agent `model: sonnet`, `effort: medium`). 
 
 ```text
 You are one builder in a swarm. Write your files straight into the repo in one pass: no drafts, no harnesses, no scratch copies.
-Read first: the repository root's AGENTS.md, the AGENTS.md of every folder you touch, and the root's 3d-plan.md sections 0-4.
+Read first: the repository root's AGENTS.md, the AGENTS.md of every folder you touch, and infrastructure/anatomy/docs/3d-plan.md sections 0-4.
 Own only the files your task lists. Never edit another file; if you need a change elsewhere, say so in your report.
 Do not run bun run check, bun test, tsc, pytest, builds, docker, services or the app. The main session runs every check, one at a time.
 Write each file's whole change in one write (the user watches the app live on the dev server).

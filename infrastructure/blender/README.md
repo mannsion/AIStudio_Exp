@@ -1,6 +1,6 @@
 # Blender worker
 
-Blender 5.2 LTS (the official build) as a AIStudio stack worker behind Conductor's `blender` lane: Cycles on the CPU, no GPU. A small HTTP server (`server/`) queues typed tools and dispatches them to a pool of N headless Blender workers (`BLENDER_WORKERS`, default `max(1, cpu_count // 8)`; Unix sockets plus shared memory), each running one job at a time on its main thread and recycled after `BLENDER_WORKER_MAX_JOBS` jobs or `BLENDER_WORKER_MAX_RSS_MB` MB. `BLENDER_EXECUTABLE` names the Blender binary (default: `blender` on PATH). `/health` reports `workers` and `workers_up`. Bound to loopback.
+Blender 5.2 LTS (the official build) as an AIStudio stack worker behind Conductor's `blender` lane: Cycles on the CPU, no GPU. A small HTTP server (`server/`) queues typed tools and dispatches them to a pool of N headless Blender workers (`BLENDER_WORKERS`, default `max(1, cpu_count // 8)`; Unix sockets plus shared memory), each running one job at a time on its main thread and recycled after `BLENDER_WORKER_MAX_JOBS` jobs or `BLENDER_WORKER_MAX_RSS_MB` MB. `BLENDER_EXECUTABLE` names the Blender binary (default: `blender` on PATH). `/health` reports `workers` and `workers_up`. Bound to loopback.
 
 ## Tools (`pipeline/tools.py`)
 

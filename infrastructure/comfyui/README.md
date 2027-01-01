@@ -1,44 +1,81 @@
-# Character pipeline (ComfyUI)
+# ComfyUI service
 
-An approved character image in, a plain Blender-ready 3D mesh of that character out. Every step is a separate, parameterized ComfyUI workflow, runs locally on one 24 GB GPU. The app's image engines and agents drive these workflows; Blender rigging is the next stage (not wired yet).
+ComfyUI runs every picture, edit, video, music and mesh workflow the app uses. One CUDA image runs as two containers:
+
+- `comfyui` is the image engine, at `<gateway>/comfyui`.
+- `comfyui-video` is the video engine, at `<gateway>/comfyui-video`, pinned to its own card.
+
+Conductor's pool shares the work between them. Video runs only on the video card. Everything else goes to whichever card is free. With the video engine turned off (one-GPU machines), the image engine runs everything.
+
+Neither container publishes a port. Both sit behind the Traefik gateway (`http://127.0.0.1:3000` by default) and are started by Conductor once runtime setup has a valid model library and GPU assignment.
 
 ## Workflows
 
-Each file in `infrastructure/configuration/workflows/comfyui/` is one interchangeable workflow: typed parameters, named outputs, and a ComfyUI API graph with `{{parameter}}` placeholders. Image parameters are local files, uploaded automatically. The desktop app runs them through `apps/desktop/src/server/comfy/`.
+The workflows are in `infrastructure/configuration/workflows/comfyui/`, one JSON file each. Every file declares its typed parameters and named outputs, and holds a ComfyUI API graph with `{{parameter}}` placeholders. The app compiles and submits them through `apps/desktop/src/server/comfy/`. Nodes marked `_when` drop out when their parameter is unset, so one file covers its optional parts.
 
-| Workflow | Use |
+They are grouped by engine:
+
+| Group | Workflows |
 |---|---|
-| `qwen-image-generate` | Text-to-image (hero). |
-| `qwen-image-edit` | Edits that move things: pose, camera angle, zoom, removing clothes. Optional `reference` image. |
-| `qwen-image-edit-consistency` | Frame-locked cleanup, local repairs and matching a character or object to up to three reference pictures (`reference`..`reference_3`), with the consistency LoRA. Never for angle or pose changes. |
-| `qwen-image-enhance` | Image Edit's increase of resolution: a 4x model upscaler (`upscaler`: 4xRealWebPhoto v4 DAT2 for photos by default, 4xHFA2k RealPLKSR for art, anime and renders) to `refine_width` × `refine_height`, then (`refine`) a light Qwen-Image-2.1 redraw of fine detail at `denoise` (tiled VAE), then (`second_pass`) the same upscaler again and a scale to `width` × `height` for targets above the redraw cap. No LoRAs. |
-| `image-resize` | Plain scaling to `width` × `height` (`crop` "center" for another shape), no model. |
+| Qwen-Image 2.1 | `qwen-image-generate`, `-edit`, `-edit-consistency`, `-control`, `-edit-control`, `-enhance`, `-forge` |
+| SDXL | `sdxl-generate` (second pass, face pass, detail pass), `-edit`, `-control`, `-detail` |
+| Other image engines | FLUX.1 [dev], Krea 2, FLUX 3 Image Klein, MOSS-Image, Anima, Z-Image, Pony V7, Chroma, HiDream O1, MiniMax H3 Image, Ideogram 4 and 4.6, Ming-Image, SenseNova U1.6, Fibo 2 |
+| Video | `minimax-h3-fl2va` (first/last frame), `minimax-h3-ref2va` (references), plus refine, face, audio, interpolation and upscale passes |
+| Music | `minimax-music3` |
+| 3D | `pixal3d-coarse`, `trellis2-coarse`, `hunyuan-coarse`, `hi3d-refine`, `hunyuan21-paint`, `skintokens-rig`, turnaround and body helpers |
+| Model Studio | `forge-features`, `forge-compose`, `model-merge`, `model-merge-save`, `model-merge-analyze` |
+| Plain image | `image-resize`, `birefnet-mask`, `kandinsky-imagesr-enhance` |
 
-Defaults: Comfy-Org's official Qwen-Image-2.1 INT8 ConvRot DiT and INT8 ConvRot Qwen3-VL-8B text encoder, texture-fix VAE (no grain/checkerboard), 40 steps (8 on the official Turbo DiT or with the Turbo LoRA), CFG 1, euler/simple. Every image workflow the app runs also takes `weight_dtype` (UNETLoader's cast while loading) and `attention` (`pytorch attention` or `comfy kitchen attention`), set from the app engine's `performance`. Another image model is added as another workflow file; the character pipeline only passes files between steps.
+To add a model, add a workflow file and its engine declaration in the app's catalog. Don't hard-code a model in a graph.
 
-## Mesh and sharp (Pixal3D / UltraShape nodes)
+## Node packs
 
-`nodes/pixal3d` (Pixal3D / TRELLIS.2 fork) and `nodes/ultrashape` (UltraShape 1.0 fork) provide mesh generation and surface-detail refinement nodes for the app's mesh/3D workflows. Both are Git submodules tracking `main` (`git submodule update --init --remote`); `nodes/pixal3d` calls private ComfyUI functions, so a ComfyUI upgrade can break it. UltraShape loads only safetensors from `/models/ultrashape` per run and frees it, outside ComfyUI model management; upstream ships a pickle (`.pt`) that weightroom's model setup converts to safetensors in a network-less container.
+AIStudio's own packs are in `nodes/`. Most are bind-mounted read-only, so editing one needs only a service restart. `aistudio_control` is baked into the image, so it needs a rebuild.
 
-## Setup
+| Pack | What it does |
+|---|---|
+| `aistudio_control` | Pose from JSON, pose tracks, layout tracks, body-region masks |
+| `lora_forge` | LoRA Forge: LoRAs as SVD side branches, activation traces, composing a new LoRA |
+| `model_merge` | Merge Exp: recipe merges in RAM, analysis, traces, saving |
+| `character_mesh`, `character_multiview` | Mesh normalization and loading, turnaround view helpers |
+| `sapiens2`, `skintokens`, `aistudio_qwen3tts`, `krea2_pose` | Normals and segmentation, SkinTokens rigging, Qwen3-TTS, Krea 2 pose control |
+| `hunyuan_character`, `unirig_character` | The earlier Hunyuan/UniRig path, no longer used |
 
-AIStudio starts this managed worker through runtime setup after its library and GPU assignment are valid. Linux CUDA hosts first need the [NVIDIA runtime registration](../configuration/README.md#gpu-compute-backends).
+`nodes/pixal3d` and `nodes/ultrashape` ship empty. They are mount points for a Pixal3D (TRELLIS.2) fork and an UltraShape 1.0 fork, which aren't part of this repository. ComfyUI starts without them, and the workflows that use them fail until a fork is cloned into the folder.
 
-```powershell
-Copy-Item infrastructure/configuration/services/comfyui/local.env.example infrastructure/configuration/services/comfyui/local.env
-Copy-Item infrastructure/configuration/services/comfyui/extra-model-paths.local.example.yaml infrastructure/configuration/services/comfyui/extra-model-paths.local.yaml
-git submodule update --init --remote
-docker compose build comfyui
+Third-party packs (ComfyUI Manager, Impact Pack, KJNodes, controlnet_aux, GGUF, Hi3D, frame interpolation, FlashVSR and others) are installed in the image at pinned commits by `container/cuda/Dockerfile`.
+
+## Models
+
+All weights come from Weightroom. Its ComfyUI view is mounted read-only at `/models`. `infrastructure/configuration/models/comfyui.json` lists every file by pipeline stage, with its pinned source revision, SHA-256 and the exact name the workflows load. The app has Weightroom fetch a stage before the first run that needs it. ComfyUI never downloads anything at run time.
+
+To add a model, add it to that manifest. Don't copy files into the view or into this folder.
+
+## Building and running on its own
+
+Conductor normally builds and starts this service. To build the image by hand:
+
+```bash
+cp infrastructure/configuration/services/comfyui/local.env.example infrastructure/configuration/services/comfyui/local.env
+```
+```bash
+docker compose --profile managed build comfyui
 ```
 
-Set a stable NVIDIA UUID in `COMFY_GPU` for standalone startup; models come from weightroom (`infrastructure/weightroom`, its ComfyUI view is mounted at `/models`), ensured against `infrastructure/configuration/models/comfyui.json`. `bun run up` starts the foundation (Traefik, vault, Conductor); Conductor starts this service behind the Traefik gateway (`infrastructure/traefik`) at `http://127.0.0.1:3000/comfyui` (no published port of its own) once setup is valid. Local nodes in `nodes/` are bind-mounted, so node edits need only a service restart.
+For a standalone start, set `COMFY_GPU` in that `local.env` to the UUID of the card to use (`nvidia-smi -L` lists them). Extra model folders go in `extra-model-paths.local.yaml`, beside its example. Linux hosts need the [NVIDIA runtime registered](../configuration/README.md#gpu-compute-backends) first.
 
-## Compute variants
+CUDA is the only backend. `container/cuda/Dockerfile` builds the image, and `infrastructure/configuration/services/comfyui/cuda/compose.yaml` adds the NVIDIA runtime and the GPU selection to the common service definition. Conductor passes each engine's card by UUID through `NVIDIA_VISIBLE_DEVICES`. Don't add Docker `gpus` requests, `--cuda-device` or `--default-device`, which bypass that.
 
-`container/cuda/Dockerfile` contains the CUDA image build, with the unchanged service-root build context and `aistudio-comfyui:local` tag. Common storage, routing and lifecycle configuration remains in `infrastructure/configuration/services/comfyui/compose.yaml`; `cuda/compose.yaml` owns the build, NVIDIA runtime, CUDA command and health check. Merged relative paths stay anchored at the common service directory. `AISTUDIO_COMFYUI_BACKEND` selects the override; Conductor derives it from the saved connection’s `computeBackend`.
+## Local data
 
-CUDA is the only available variant. ROCm (AMD) and XPU/oneAPI (Intel) are documented unavailable plans, with no empty folders or launchable definitions. These accelerator backends are independent of container CPU architecture (`amd64` or `arm64`). NVIDIA runtime injection uses the selected UUID; do not add `--default-device`, `--cuda-device` or Docker `gpus`/DeviceRequests that bypass this allocation path.
+`data/` holds ComfyUI's input, user and custom-node folders. It is git-ignored and kept out of the image build. ComfyUI's temp folder is a RAM disk that empties on restart. The app uploads its inputs there and copies results into the workspace.
 
-## Licenses
+## Licences
 
-Qwen-Image-2.1, the consistency LoRA and the texture-fix VAE are under the Qwen Research License (non-commercial). UltraShape's weights are Apache-2.0; its code derives from Hunyuan3D 2.1 under the Tencent Hunyuan non-commercial license. Accepted for proving the pipeline; these will be revisited before commercial use.
+Several models have restrictive licences:
+
+- Qwen-Image 2.1, its consistency LoRA and the texture-fix VAE are under the Qwen Research License, which is non-commercial.
+- MiniMax H3 is under the MiniMax H3 Community License. Its permitted territory excludes the US, the EU, the UK and South Korea.
+- UltraShape's weights are Apache-2.0, but its code derives from Hunyuan3D 2.1, which is under Tencent's non-commercial licence.
+
+Check each model's card before using its output.
